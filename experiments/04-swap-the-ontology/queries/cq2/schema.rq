@@ -1,0 +1,14 @@
+# CQ2: six-year (150%) graduation rate of the 2018 bachelor's-seeking cohort.
+# schema.org's PropertyValue has a name, a value and a description, but no
+# slot for a cohort, a student group or a timeframe. The only way in is the
+# words in the name and the description.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?value WHERE {
+  ?school schema:additionalProperty ?pv .
+  ?pv schema:name ?name ;
+      schema:description ?desc ;
+      schema:value ?value .
+  FILTER(CONTAINS(LCASE(?name), "bachelor") && CONTAINS(?name, "150%")
+         && CONTAINS(?desc, "2018"))
+}

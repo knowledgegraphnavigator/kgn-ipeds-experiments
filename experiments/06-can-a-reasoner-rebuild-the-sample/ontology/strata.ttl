@@ -1,0 +1,466 @@
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://knowledgegraphnavigator.com/vocab/ipeds> a owl:Ontology .
+
+kgn:S01 a owl:Class ;
+    rdfs:label "S01: Public 4yr R1 (Carnegie 15)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:hasValue 15 ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ] ) ] ) ] .
+
+kgn:S02 a owl:Class ;
+    rdfs:label "S02: Public 4yr R2 (Carnegie 16)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:hasValue 16 ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ] ) ] ) ] .
+
+kgn:S03 a owl:Class ;
+    rdfs:label "S03: Public regional/master's (Carnegie 18-20, <50% exclusively distance)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxInclusive 20 ] [ xsd:minInclusive 18 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:exclusivelyDistanceSharePct ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:maxExclusive 50.0 ] ) ] ] ) ] ) ] .
+
+kgn:S04 a owl:Class ;
+    rdfs:label "S04: Private nonprofit R1 (Carnegie 15)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 2 ;
+                                    owl:onProperty kgn:controlCode ] [ a owl:Restriction ;
+                                    owl:hasValue 15 ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ] ) ] ) ] .
+
+kgn:S05 a owl:Class ;
+    rdfs:label "S05: Private nonprofit large doctoral/prof or master's (Carnegie 17-18)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 2 ;
+                                    owl:onProperty kgn:controlCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxInclusive 18 ] [ xsd:minInclusive 17 ] ) ] ] ) ] ) ] .
+
+kgn:S06 a owl:Class ;
+    rdfs:label "S06: Private nonprofit liberal arts (Carnegie 21)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 2 ;
+                                    owl:onProperty kgn:controlCode ] [ a owl:Restriction ;
+                                    owl:hasValue 21 ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ] ) ] ) ] .
+
+kgn:S07 a owl:Class ;
+    rdfs:label "S07: Private nonprofit small baccalaureate diverse (Carnegie 22, <5,000)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 2 ;
+                                    owl:onProperty kgn:controlCode ] [ a owl:Restriction ;
+                                    owl:hasValue 22 ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:enrollmentTotal ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxExclusive 5000 ] ) ] ] ) ] ) ] .
+
+kgn:S08 a owl:Class ;
+    rdfs:label "S08: Religious-affiliated private nonprofit, campus-based (RELAFFIL coded, <50% exclusively distance, distinct affiliations)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 2 ;
+                                    owl:onProperty kgn:controlCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:religiousAffiliationCode ;
+                                    owl:someValuesFrom xsd:integer ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:exclusivelyDistanceSharePct ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:maxExclusive 50.0 ] ) ] ] ) ] ) ] .
+
+kgn:S09 a owl:Class ;
+    rdfs:label "S09: Faith-related special focus (Carnegie 24)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 24 ;
+                        owl:onProperty kgn:carnegieBasic2021Code ] ) ] .
+
+kgn:S10 a owl:Class ;
+    rdfs:label "S10: For-profit 4yr, online-heavy (>=80% exclusively distance)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 3 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:exclusivelyDistanceSharePct ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:minInclusive 80.0 ] ) ] ] ) ] ) ] .
+
+kgn:S11 a owl:Class ;
+    rdfs:label "S11: For-profit 4yr, campus-based (<50% exclusively distance)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 3 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:exclusivelyDistanceSharePct ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:maxExclusive 50.0 ] ) ] ] ) ] ) ] .
+
+kgn:S12 a owl:Class ;
+    rdfs:label "S12: For-profit 2yr"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 6 ;
+                        owl:onProperty kgn:sectorCode ] ) ] .
+
+kgn:S13 a owl:Class ;
+    rdfs:label "S13: Public 2yr community college"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 4 ;
+                        owl:onProperty kgn:sectorCode ] ) ] .
+
+kgn:S14 a owl:Class ;
+    rdfs:label "S14: Private nonprofit 2yr"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 5 ;
+                        owl:onProperty kgn:sectorCode ] ) ] .
+
+kgn:S15 a owl:Class ;
+    rdfs:label "S15: HBCU - public 4yr"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:hbcuCode ] [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:sectorCode ] ) ] ) ] .
+
+kgn:S16 a owl:Class ;
+    rdfs:label "S16: HBCU - private nonprofit"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:hbcuCode ] [ a owl:Restriction ;
+                                    owl:hasValue 2 ;
+                                    owl:onProperty kgn:controlCode ] ) ] ) ] .
+
+kgn:S17 a owl:Class ;
+    rdfs:label "S17: Tribal college (TRIBAL=1)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 1 ;
+                        owl:onProperty kgn:tribalCode ] ) ] .
+
+kgn:S18 a owl:Class ;
+    rdfs:label "S18: HSI proxy - public 4yr regional (Carnegie 17-20, >=25% Hispanic UG headcount, 50 states)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxInclusive 20 ] [ xsd:minInclusive 17 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:ugHispanicSharePct ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:minInclusive 25.0 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:stateAbbr ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:oneOf ( "AK"^^xsd:string "AL"^^xsd:string "AR"^^xsd:string "AZ"^^xsd:string "CA"^^xsd:string "CO"^^xsd:string "CT"^^xsd:string "DC"^^xsd:string "DE"^^xsd:string "FL"^^xsd:string "GA"^^xsd:string "HI"^^xsd:string "IA"^^xsd:string "ID"^^xsd:string "IL"^^xsd:string "IN"^^xsd:string "KS"^^xsd:string "KY"^^xsd:string "LA"^^xsd:string "MA"^^xsd:string "MD"^^xsd:string "ME"^^xsd:string "MI"^^xsd:string "MN"^^xsd:string "MO"^^xsd:string "MS"^^xsd:string "MT"^^xsd:string "NC"^^xsd:string "ND"^^xsd:string "NE"^^xsd:string "NH"^^xsd:string "NJ"^^xsd:string "NM"^^xsd:string "NV"^^xsd:string "NY"^^xsd:string "OH"^^xsd:string "OK"^^xsd:string "OR"^^xsd:string "PA"^^xsd:string "RI"^^xsd:string "SC"^^xsd:string "SD"^^xsd:string "TN"^^xsd:string "TX"^^xsd:string "UT"^^xsd:string "VA"^^xsd:string "VT"^^xsd:string "WA"^^xsd:string "WI"^^xsd:string "WV"^^xsd:string "WY"^^xsd:string ) ] ] ) ] ) ] .
+
+kgn:S19 a owl:Class ;
+    rdfs:label "S19: HSI proxy - public 2yr (>=25% Hispanic UG headcount, 50 states)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 4 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:ugHispanicSharePct ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:minInclusive 25.0 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:stateAbbr ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:oneOf ( "AK"^^xsd:string "AL"^^xsd:string "AR"^^xsd:string "AZ"^^xsd:string "CA"^^xsd:string "CO"^^xsd:string "CT"^^xsd:string "DC"^^xsd:string "DE"^^xsd:string "FL"^^xsd:string "GA"^^xsd:string "HI"^^xsd:string "IA"^^xsd:string "ID"^^xsd:string "IL"^^xsd:string "IN"^^xsd:string "KS"^^xsd:string "KY"^^xsd:string "LA"^^xsd:string "MA"^^xsd:string "MD"^^xsd:string "ME"^^xsd:string "MI"^^xsd:string "MN"^^xsd:string "MO"^^xsd:string "MS"^^xsd:string "MT"^^xsd:string "NC"^^xsd:string "ND"^^xsd:string "NE"^^xsd:string "NH"^^xsd:string "NJ"^^xsd:string "NM"^^xsd:string "NV"^^xsd:string "NY"^^xsd:string "OH"^^xsd:string "OK"^^xsd:string "OR"^^xsd:string "PA"^^xsd:string "RI"^^xsd:string "SC"^^xsd:string "SD"^^xsd:string "TN"^^xsd:string "TX"^^xsd:string "UT"^^xsd:string "VA"^^xsd:string "VT"^^xsd:string "WA"^^xsd:string "WI"^^xsd:string "WV"^^xsd:string "WY"^^xsd:string ) ] ] ) ] ) ] .
+
+kgn:S20 a owl:Class ;
+    rdfs:label "S20: Graduate-only (INSTCAT=1)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 1 ;
+                        owl:onProperty kgn:institutionCategoryCode ] ) ] .
+
+kgn:S21 a owl:Class ;
+    rdfs:label "S21: Predominantly online nonprofit/public (>=80% exclusively distance)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Class ;
+                                    owl:unionOf ( [ a owl:Restriction ;
+                                                owl:hasValue 1 ;
+                                                owl:onProperty kgn:controlCode ] [ a owl:Restriction ;
+                                                owl:hasValue 2 ;
+                                                owl:onProperty kgn:controlCode ] ) ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:exclusivelyDistanceSharePct ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:decimal ;
+                                            owl:withRestrictions ( [ xsd:minInclusive 80.0 ] ) ] ] ) ] ) ] .
+
+kgn:S22 a owl:Class ;
+    rdfs:label "S22: Nursing/health special focus 4yr (Carnegie 26)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 26 ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ] [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:levelCode ] ) ] ) ] .
+
+kgn:S23 a owl:Class ;
+    rdfs:label "S23: Health special focus 2yr (Carnegie 10)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 10 ;
+                                    owl:onProperty kgn:carnegieBasic2021Code ] [ a owl:Restriction ;
+                                    owl:hasValue 2 ;
+                                    owl:onProperty kgn:levelCode ] ) ] ) ] .
+
+kgn:S24 a owl:Class ;
+    rdfs:label "S24: Engineering/technology special focus (Carnegie 28)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 28 ;
+                        owl:onProperty kgn:carnegieBasic2021Code ] ) ] .
+
+kgn:S25 a owl:Class ;
+    rdfs:label "S25: Arts/music/design special focus (Carnegie 30)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Restriction ;
+                        owl:hasValue 30 ;
+                        owl:onProperty kgn:carnegieBasic2021Code ] ) ] .
+
+kgn:S26 a owl:Class ;
+    rdfs:label "S26: Rural public 2yr (LOCALE 41-43)"^^xsd:string ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:EligibleInstitution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 4 ;
+                                    owl:onProperty kgn:sectorCode ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:localeCode ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxInclusive 43 ] [ xsd:minInclusive 41 ] ) ] ] ) ] ) ] .
+
+kgn:inRegion a owl:FunctionalProperty,
+        owl:ObjectProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range kgn:Region .
+
+kgn:regionCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:Region a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+kgn:applicants a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:gr2AdjustedCohort a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:gr4AdjustedCohort a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:localeCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:openAdmission a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:boolean .
+
+kgn:programReporterTuitionFees a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:religiousAffiliationCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:tribalCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:ugTuitionFeesInState a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:webAddress a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:string .
+
+kgn:enrollmentTotal a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:hbcuCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:institutionCategoryCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:levelCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:stateAbbr a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:string .
+
+kgn:ugHispanicSharePct a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:decimal .
+
+kgn:exclusivelyDistanceSharePct a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:decimal .
+
+kgn:controlCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:carnegieBasic2021Code a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:sectorCode a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:domain kgn:Institution ;
+    rdfs:range xsd:integer .
+
+kgn:Institution a owl:Class ;
+    rdfs:subClassOf owl:Thing .
+
+kgn:EligibleInstitution a owl:Class ;
+    rdfs:subClassOf owl:Thing ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( kgn:Institution [ a owl:Class ;
+                        owl:intersectionOf ( [ a owl:Restriction ;
+                                    owl:onProperty kgn:webAddress ;
+                                    owl:someValuesFrom xsd:string ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:sectorCode ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:maxInclusive 6 ] [ xsd:minInclusive 1 ] ) ] ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:enrollmentTotal ;
+                                    owl:someValuesFrom [ a rdfs:Datatype ;
+                                            owl:onDatatype xsd:integer ;
+                                            owl:withRestrictions ( [ xsd:minExclusive 0 ] ) ] ] ) ] [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:onProperty kgn:ugTuitionFeesInState ;
+                                    owl:someValuesFrom xsd:integer ] [ a owl:Restriction ;
+                                    owl:onProperty kgn:programReporterTuitionFees ;
+                                    owl:someValuesFrom xsd:integer ] ) ] [ a owl:Class ;
+                        owl:unionOf ( [ a owl:Restriction ;
+                                    owl:hasValue 1 ;
+                                    owl:onProperty kgn:institutionCategoryCode ] [ a owl:Class ;
+                                    owl:intersectionOf ( [ a owl:Class ;
+                                                owl:unionOf ( [ a owl:Restriction ;
+                                                            owl:onProperty kgn:gr4AdjustedCohort ;
+                                                            owl:someValuesFrom [ a rdfs:Datatype ;
+                                                                    owl:onDatatype xsd:integer ;
+                                                                    owl:withRestrictions ( [ xsd:minExclusive 0 ] ) ] ] [ a owl:Restriction ;
+                                                            owl:onProperty kgn:gr2AdjustedCohort ;
+                                                            owl:someValuesFrom [ a rdfs:Datatype ;
+                                                                    owl:onDatatype xsd:integer ;
+                                                                    owl:withRestrictions ( [ xsd:minExclusive 0 ] ) ] ] ) ] [ a owl:Class ;
+                                                owl:unionOf ( [ a owl:Restriction ;
+                                                            owl:onProperty kgn:applicants ;
+                                                            owl:someValuesFrom xsd:integer ] [ a owl:Restriction ;
+                                                            owl:hasValue true ;
+                                                            owl:onProperty kgn:openAdmission ] ) ] ) ] ) ] ) ] .
+

@@ -1,0 +1,885 @@
+{
+  "source": {
+    "url": "https://nces.ed.gov/ipeds/cipcode/Files/CIPCode2020.csv",
+    "sha256": "6cf0882c1f5beb94981d0a1a72285ab5cf633759f45433fb909afbfb6d6b2657",
+    "sha256_ok": true,
+    "bytes": 1099448,
+    "rows": 2848,
+    "excel_quoted_values": 5696
+  },
+  "scheme": {
+    "triples": 27154,
+    "concepts_cip2020": 2687,
+    "concepts_retired": 161,
+    "top_concepts": 50,
+    "skos_related": 588,
+    "skos_example": 1039,
+    "skos_definition": 2687,
+    "awlevel_concepts": 12,
+    "awlevel_triples": 75,
+    "offering_triples": 40170
+  },
+  "source_checks": {
+    "actions": {
+      "No substantive changes": 1994,
+      "New": 544,
+      "Moved from": 149,
+      "Moved to": 149,
+      "Deleted": 12
+    },
+    "concepts": {
+      "active": {
+        "family": 50,
+        "series": 464,
+        "code": 2173
+      },
+      "retired": {
+        "code": 152,
+        "series": 9
+      }
+    },
+    "crossrefs": {
+      "rows_with_refs": 414,
+      "rows_unparsed": 0,
+      "refs": 588,
+      "refs_from_retired_rows": 0,
+      "to_codes_not_in_file": [],
+      "to_retired_codes": [],
+      "title_text_differs": 0,
+      "title_text_differs_examples": [],
+      "self": [],
+      "reciprocal_pairs": 230,
+      "linked_as_skos_related": 588
+    },
+    "moves": {
+      "moved_from": 149,
+      "moved_to": 149,
+      "deleted": 12,
+      "move_targets_not_marked_moved_to": [],
+      "move_targets_hit_twice": [],
+      "delete_targets_not_active": [],
+      "mapping": {
+        "exactMatch": 63,
+        "closeMatch": 86,
+        "broadMatch": 12
+      },
+      "cross_family": 143,
+      "cross_family_by_route": {
+        "39 -> 38": 1,
+        "51 -> 01": 17,
+        "60 -> 61": 125
+      }
+    }
+  },
+  "integrity": [
+    {
+      "check": "preflabel-count",
+      "label": "Concepts without exactly one skos:prefLabel",
+      "count": 0,
+      "must_be_zero": true,
+      "ok": true,
+      "examples": []
+    },
+    {
+      "check": "pref-alt-clash",
+      "label": "Same text as prefLabel and altLabel (S13)",
+      "count": 0,
+      "must_be_zero": true,
+      "ok": true,
+      "examples": []
+    },
+    {
+      "check": "broader-cycle",
+      "label": "Concepts that are their own ancestor",
+      "count": 0,
+      "must_be_zero": true,
+      "ok": true,
+      "examples": []
+    },
+    {
+      "check": "broader-missing",
+      "label": "skos:broader pointing outside the scheme",
+      "count": 0,
+      "must_be_zero": true,
+      "ok": true,
+      "examples": []
+    },
+    {
+      "check": "broader-count",
+      "label": "Series or codes without exactly one broader; families with one",
+      "count": 0,
+      "must_be_zero": true,
+      "ok": true,
+      "examples": []
+    },
+    {
+      "check": "notation-duplicate",
+      "label": "Duplicate notations",
+      "count": 0,
+      "must_be_zero": true,
+      "ok": true,
+      "examples": []
+    },
+    {
+      "check": "related-self",
+      "label": "Concepts cross-referenced to themselves",
+      "count": 0,
+      "must_be_zero": true,
+      "ok": true,
+      "examples": []
+    },
+    {
+      "check": "related-hierarchy-clash",
+      "label": "Cross-references to an ancestor or descendant (S27)",
+      "count": 0,
+      "must_be_zero": false,
+      "ok": null,
+      "examples": []
+    },
+    {
+      "check": "empty-groups",
+      "label": "Families or series with no narrower concepts",
+      "count": 0,
+      "must_be_zero": false,
+      "ok": null,
+      "examples": []
+    },
+    {
+      "check": "preflabel-shared",
+      "label": "Pairs of concepts that share a prefLabel",
+      "count": 869,
+      "must_be_zero": false,
+      "ok": null,
+      "examples": [
+        {
+          "a": "09.09",
+          "b": "09.0900",
+          "l": "Public Relations, Advertising, and Applied Communication"
+        },
+        {
+          "a": "38.02",
+          "b": "38.0201",
+          "l": "Religion/Religious Studies"
+        },
+        {
+          "a": "26.10",
+          "b": "26.1007",
+          "l": "Pharmacology and Toxicology"
+        },
+        {
+          "a": "09.04",
+          "b": "09.0401",
+          "l": "Journalism"
+        },
+        {
+          "a": "26.07",
+          "b": "26.0701",
+          "l": "Zoology/Animal Biology"
+        },
+        {
+          "a": "11.01",
+          "b": "11.0101",
+          "l": "Computer and Information Sciences, General"
+        },
+        {
+          "a": "55.14",
+          "b": "55.99",
+          "l": "Reserved"
+        },
+        {
+          "a": "55.14",
+          "b": "55.9999",
+          "l": "Reserved"
+        }
+      ],
+      "breakdown": {
+        "ancestor_descendant": 198,
+        "reserved_placeholder": 667,
+        "unrelated": 4
+      },
+      "unrelated": [
+        {
+          "a": "16.17",
+          "b": "32.0109",
+          "l": "Second Language Learning"
+        },
+        {
+          "a": "45.0199",
+          "b": "45.99",
+          "l": "Social Sciences, Other"
+        },
+        {
+          "a": "45.0199",
+          "b": "45.9999",
+          "l": "Social Sciences, Other"
+        },
+        {
+          "a": "36.0115",
+          "b": "50.09",
+          "l": "Music"
+        }
+      ],
+      "reserved_concepts": 39
+    }
+  ],
+  "join": {
+    "codes": 1065,
+    "found_active": 1065,
+    "retired": [],
+    "missing": [],
+    "series_used": 342,
+    "families_used": 38,
+    "family_title_mismatch": [],
+    "family_display_labels": {
+      "generated": 50,
+      "in_dataset": 38,
+      "match_dataset": 38,
+      "differ": []
+    },
+    "zero_completion_offerings": 1562,
+    "completions_total": 451677,
+    "synopsis": {
+      "distinct_codes": {
+        "claim": 1065,
+        "actual": 1065
+      },
+      "offerings": {
+        "claim": 8034,
+        "actual": 8034
+      },
+      "health_professions_979": {
+        "claim": 979,
+        "actual_offerings": 979,
+        "actual_distinct_codes": 155,
+        "actual_school_code_pairs": 650,
+        "actual_schools": 39,
+        "completions": 88661,
+        "share_of_offerings_pct": 12.2
+      },
+      "award_levels": {
+        "claim": 12,
+        "actual": 12
+      }
+    },
+    "offerings_without_cip2020_concept": 0,
+    "offerings_without_award_level_concept": 0
+  },
+  "rollups": {
+    "families": [
+      {
+        "code": "52",
+        "title": "BUSINESS, MANAGEMENT, MARKETING, AND RELATED SUPPORT SERVICES",
+        "offerings": 799,
+        "codes": 74,
+        "completions": 93123,
+        "share_pct": 20.6
+      },
+      {
+        "code": "51",
+        "title": "HEALTH PROFESSIONS AND RELATED PROGRAMS",
+        "offerings": 979,
+        "codes": 155,
+        "completions": 88661,
+        "share_pct": 19.6
+      },
+      {
+        "code": "11",
+        "title": "COMPUTER AND INFORMATION SCIENCES AND SUPPORT SERVICES",
+        "offerings": 418,
+        "codes": 32,
+        "completions": 36806,
+        "share_pct": 8.1
+      },
+      {
+        "code": "13",
+        "title": "EDUCATION",
+        "offerings": 773,
+        "codes": 89,
+        "completions": 32627,
+        "share_pct": 7.2
+      },
+      {
+        "code": "24",
+        "title": "LIBERAL ARTS AND SCIENCES, GENERAL STUDIES AND HUMANITIES",
+        "offerings": 87,
+        "codes": 4,
+        "completions": 29166,
+        "share_pct": 6.5
+      },
+      {
+        "code": "42",
+        "title": "PSYCHOLOGY",
+        "offerings": 149,
+        "codes": 20,
+        "completions": 18964,
+        "share_pct": 4.2
+      },
+      {
+        "code": "14",
+        "title": "ENGINEERING",
+        "offerings": 466,
+        "codes": 42,
+        "completions": 17919,
+        "share_pct": 4.0
+      },
+      {
+        "code": "50",
+        "title": "VISUAL AND PERFORMING ARTS",
+        "offerings": 579,
+        "codes": 61,
+        "completions": 13965,
+        "share_pct": 3.1
+      },
+      {
+        "code": "45",
+        "title": "SOCIAL SCIENCES",
+        "offerings": 362,
+        "codes": 25,
+        "completions": 13286,
+        "share_pct": 2.9
+      },
+      {
+        "code": "43",
+        "title": "HOMELAND SECURITY, LAW ENFORCEMENT, FIREFIGHTING AND RELATED PROTECTIVE SERVICES",
+        "offerings": 178,
+        "codes": 24,
+        "completions": 12203,
+        "share_pct": 2.7
+      },
+      {
+        "code": "26",
+        "title": "BIOLOGICAL AND BIOMEDICAL SCIENCES",
+        "offerings": 369,
+        "codes": 60,
+        "completions": 11000,
+        "share_pct": 2.4
+      },
+      {
+        "code": "09",
+        "title": "COMMUNICATION, JOURNALISM, AND RELATED PROGRAMS",
+        "offerings": 170,
+        "codes": 21,
+        "completions": 9827,
+        "share_pct": 2.2
+      },
+      {
+        "code": "44",
+        "title": "PUBLIC ADMINISTRATION AND SOCIAL SERVICE PROFESSIONS",
+        "offerings": 143,
+        "codes": 13,
+        "completions": 8500,
+        "share_pct": 1.9
+      },
+      {
+        "code": "12",
+        "title": "CULINARY, ENTERTAINMENT, AND PERSONAL SERVICES",
+        "offerings": 45,
+        "codes": 14,
+        "completions": 8225,
+        "share_pct": 1.8
+      },
+      {
+        "code": "30",
+        "title": "MULTI/INTERDISCIPLINARY STUDIES",
+        "offerings": 266,
+        "codes": 39,
+        "completions": 6894,
+        "share_pct": 1.5
+      },
+      {
+        "code": "22",
+        "title": "LEGAL PROFESSIONS AND STUDIES",
+        "offerings": 108,
+        "codes": 19,
+        "completions": 5480,
+        "share_pct": 1.2
+      },
+      {
+        "code": "31",
+        "title": "PARKS, RECREATION, LEISURE, FITNESS, AND KINESIOLOGY",
+        "offerings": 113,
+        "codes": 11,
+        "completions": 4946,
+        "share_pct": 1.1
+      },
+      {
+        "code": "15",
+        "title": "ENGINEERING/ENGINEERING-RELATED TECHNOLOGIES/TECHNICIANS",
+        "offerings": 191,
+        "codes": 48,
+        "completions": 4700,
+        "share_pct": 1.0
+      },
+      {
+        "code": "23",
+        "title": "ENGLISH LANGUAGE AND LITERATURE/LETTERS",
+        "offerings": 111,
+        "codes": 9,
+        "completions": 4265,
+        "share_pct": 0.9
+      },
+      {
+        "code": "27",
+        "title": "MATHEMATICS AND STATISTICS",
+        "offerings": 146,
+        "codes": 13,
+        "completions": 3482,
+        "share_pct": 0.8
+      },
+      {
+        "code": "47",
+        "title": "MECHANIC AND REPAIR TECHNOLOGIES/TECHNICIANS",
+        "offerings": 74,
+        "codes": 18,
+        "completions": 3129,
+        "share_pct": 0.7
+      },
+      {
+        "code": "46",
+        "title": "CONSTRUCTION TRADES",
+        "offerings": 49,
+        "codes": 18,
+        "completions": 2880,
+        "share_pct": 0.6
+      },
+      {
+        "code": "40",
+        "title": "PHYSICAL SCIENCES",
+        "offerings": 218,
+        "codes": 24,
+        "completions": 2537,
+        "share_pct": 0.6
+      },
+      {
+        "code": "03",
+        "title": "NATURAL RESOURCES AND CONSERVATION",
+        "offerings": 105,
+        "codes": 17,
+        "completions": 2445,
+        "share_pct": 0.5
+      },
+      {
+        "code": "54",
+        "title": "HISTORY",
+        "offerings": 78,
+        "codes": 5,
+        "completions": 2328,
+        "share_pct": 0.5
+      },
+      {
+        "code": "19",
+        "title": "FAMILY AND CONSUMER SCIENCES/HUMAN SCIENCES",
+        "offerings": 108,
+        "codes": 25,
+        "completions": 2286,
+        "share_pct": 0.5
+      },
+      {
+        "code": "04",
+        "title": "ARCHITECTURE AND RELATED SERVICES",
+        "offerings": 71,
+        "codes": 10,
+        "completions": 1714,
+        "share_pct": 0.4
+      },
+      {
+        "code": "48",
+        "title": "PRECISION PRODUCTION",
+        "offerings": 37,
+        "codes": 10,
+        "completions": 1540,
+        "share_pct": 0.3
+      },
+      {
+        "code": "16",
+        "title": "FOREIGN LANGUAGES, LITERATURES, AND LINGUISTICS",
+        "offerings": 291,
+        "codes": 42,
+        "completions": 1488,
+        "share_pct": 0.3
+      },
+      {
+        "code": "01",
+        "title": "AGRICULTURAL/ANIMAL/PLANT/VETERINARY SCIENCE AND RELATED FIELDS",
+        "offerings": 77,
+        "codes": 33,
+        "completions": 1204,
+        "share_pct": 0.3
+      },
+      {
+        "code": "25",
+        "title": "LIBRARY SCIENCE",
+        "offerings": 16,
+        "codes": 4,
+        "completions": 1080,
+        "share_pct": 0.2
+      },
+      {
+        "code": "49",
+        "title": "TRANSPORTATION AND MATERIALS MOVING",
+        "offerings": 25,
+        "codes": 5,
+        "completions": 1014,
+        "share_pct": 0.2
+      },
+      {
+        "code": "05",
+        "title": "AREA, ETHNIC, CULTURAL, GENDER, AND GROUP STUDIES",
+        "offerings": 217,
+        "codes": 37,
+        "completions": 970,
+        "share_pct": 0.2
+      },
+      {
+        "code": "29",
+        "title": "MILITARY TECHNOLOGIES AND APPLIED SCIENCES",
+        "offerings": 15,
+        "codes": 6,
+        "completions": 858,
+        "share_pct": 0.2
+      },
+      {
+        "code": "39",
+        "title": "THEOLOGY AND RELIGIOUS VOCATIONS",
+        "offerings": 48,
+        "codes": 11,
+        "completions": 759,
+        "share_pct": 0.2
+      },
+      {
+        "code": "38",
+        "title": "PHILOSOPHY AND RELIGIOUS STUDIES",
+        "offerings": 90,
+        "codes": 11,
+        "completions": 695,
+        "share_pct": 0.2
+      },
+      {
+        "code": "10",
+        "title": "COMMUNICATIONS TECHNOLOGIES/TECHNICIANS AND SUPPORT SERVICES",
+        "offerings": 48,
+        "codes": 10,
+        "completions": 600,
+        "share_pct": 0.1
+      },
+      {
+        "code": "41",
+        "title": "SCIENCE TECHNOLOGIES/TECHNICIANS",
+        "offerings": 15,
+        "codes": 6,
+        "completions": 111,
+        "share_pct": 0.0
+      }
+    ],
+    "top_series": [
+      {
+        "code": "52.02",
+        "title": "Business Administration, Management and Operations",
+        "offerings": 202,
+        "codes": 15,
+        "completions": 53164
+      },
+      {
+        "code": "51.38",
+        "title": "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing",
+        "offerings": 173,
+        "codes": 20,
+        "completions": 34490
+      },
+      {
+        "code": "24.01",
+        "title": "Liberal Arts and Sciences, General Studies and Humanities",
+        "offerings": 87,
+        "codes": 4,
+        "completions": 29166
+      },
+      {
+        "code": "51.07",
+        "title": "Health and Medical Administrative Services",
+        "offerings": 118,
+        "codes": 15,
+        "completions": 18581
+      },
+      {
+        "code": "42.01",
+        "title": "Psychology, General",
+        "offerings": 54,
+        "codes": 1,
+        "completions": 14053
+      },
+      {
+        "code": "11.01",
+        "title": "Computer and Information Sciences, General",
+        "offerings": 111,
+        "codes": 6,
+        "completions": 11449
+      },
+      {
+        "code": "11.10",
+        "title": "Computer/Information Technology Administration and Management",
+        "offerings": 104,
+        "codes": 7,
+        "completions": 10434
+      },
+      {
+        "code": "43.01",
+        "title": "Criminal Justice and Corrections",
+        "offerings": 97,
+        "codes": 11,
+        "completions": 9401
+      },
+      {
+        "code": "11.07",
+        "title": "Computer Science",
+        "offerings": 53,
+        "codes": 1,
+        "completions": 9304
+      },
+      {
+        "code": "13.12",
+        "title": "Teacher Education and Professional Development, Specific Levels and Methods",
+        "offerings": 139,
+        "codes": 11,
+        "completions": 9189
+      }
+    ],
+    "top_codes": [
+      {
+        "code": "52.0201",
+        "title": "Business Administration and Management, General",
+        "offerings": 96,
+        "completions": 47148
+      },
+      {
+        "code": "51.3801",
+        "title": "Registered Nursing/Registered Nurse",
+        "offerings": 68,
+        "completions": 26925
+      },
+      {
+        "code": "42.0101",
+        "title": "Psychology, General",
+        "offerings": 54,
+        "completions": 14053
+      },
+      {
+        "code": "24.0102",
+        "title": "General Studies",
+        "offerings": 21,
+        "completions": 13107
+      },
+      {
+        "code": "11.0701",
+        "title": "Computer Science",
+        "offerings": 53,
+        "completions": 9304
+      },
+      {
+        "code": "24.0199",
+        "title": "Liberal Arts and Sciences, General Studies and Humanities, Other",
+        "offerings": 12,
+        "completions": 8433
+      },
+      {
+        "code": "11.1003",
+        "title": "Computer and Information Systems Security/Auditing/Information Assurance",
+        "offerings": 48,
+        "completions": 7652
+      },
+      {
+        "code": "52.0301",
+        "title": "Accounting",
+        "offerings": 61,
+        "completions": 6827
+      },
+      {
+        "code": "24.0101",
+        "title": "Liberal Arts and Sciences/Liberal Studies",
+        "offerings": 30,
+        "completions": 6826
+      },
+      {
+        "code": "52.1301",
+        "title": "Management Science",
+        "offerings": 30,
+        "completions": 5982
+      }
+    ],
+    "series_with_completions": 342,
+    "matches_csv": {
+      "family": true,
+      "series": true
+    }
+  },
+  "family_51_sparql": {
+    "concepts_under_51": {
+      "series": 31,
+      "code": 263
+    },
+    "offerings": {
+      "offerings": 979,
+      "codes": 155,
+      "completions": 88661
+    },
+    "matches_csv": true
+  },
+  "owl_vs_skos": {
+    "edition_links": {
+      "exact_as_equivalentClass": 63,
+      "close_skipped_in_class_model": 86,
+      "deleted_as_subClassOf": 12
+    },
+    "class_model": {
+      "reasoning": {
+        "triples_before": 32510,
+        "triples_after": 85912
+      },
+      "family_51": {
+        "offerings": 986,
+        "completions": 88919
+      },
+      "offerings_in_two_families": [
+        {
+          "offering": "204796-01.8001-18",
+          "school": "Ohio State University-Main Campus",
+          "cip": "01.8001",
+          "title": "Veterinary Medicine",
+          "award_level": "Doctor's degree - professional practice",
+          "completions": 168,
+          "families": [
+            "01",
+            "51"
+          ]
+        },
+        {
+          "offering": "129367-01.8301-3",
+          "school": "Connecticut State Community College",
+          "cip": "01.8301",
+          "title": "Veterinary/Animal Health Technology/Technician and Veterinary Assistant",
+          "award_level": "Associate's degree",
+          "completions": 31,
+          "families": [
+            "01",
+            "51"
+          ]
+        },
+        {
+          "offering": "232946-01.8301-3",
+          "school": "Northern Virginia Community College",
+          "cip": "01.8301",
+          "title": "Veterinary/Animal Health Technology/Technician and Veterinary Assistant",
+          "award_level": "Associate's degree",
+          "completions": 27,
+          "families": [
+            "01",
+            "51"
+          ]
+        },
+        {
+          "offering": "204796-01.8102-17",
+          "school": "Ohio State University-Main Campus",
+          "cip": "01.8102",
+          "title": "Comparative and Laboratory Animal Medicine",
+          "award_level": "Doctor's degree - research/scholarship",
+          "completions": 9,
+          "families": [
+            "01",
+            "51"
+          ]
+        },
+        {
+          "offering": "204796-01.8110-7",
+          "school": "Ohio State University-Main Campus",
+          "cip": "01.8110",
+          "title": "Veterinary Preventive Medicine, Epidemiology, and Public Health",
+          "award_level": "Master's degree",
+          "completions": 9,
+          "families": [
+            "01",
+            "51"
+          ]
+        },
+        {
+          "offering": "204796-01.8102-7",
+          "school": "Ohio State University-Main Campus",
+          "cip": "01.8102",
+          "title": "Comparative and Laboratory Animal Medicine",
+          "award_level": "Master's degree",
+          "completions": 8,
+          "families": [
+            "01",
+            "51"
+          ]
+        },
+        {
+          "offering": "236948-01.8102-7",
+          "school": "University of Washington-Seattle Campus",
+          "cip": "01.8102",
+          "title": "Comparative and Laboratory Animal Medicine",
+          "award_level": "Master's degree",
+          "completions": 6,
+          "families": [
+            "01",
+            "51"
+          ]
+        }
+      ],
+      "example": {
+        "offering": "204796-01.8001-18",
+        "types": [
+          "01",
+          "01.80",
+          "01.8001",
+          "51",
+          "51.24",
+          "51.2401"
+        ]
+      },
+      "nursing_example": {
+        "offering": "454227-51.3801-5",
+        "school": "Chamberlain University-Illinois",
+        "award_level": "Bachelor's degree",
+        "completions": 7843,
+        "types": [
+          "51",
+          "51.38",
+          "51.3801"
+        ]
+      }
+    },
+    "class_model_disjoint": {
+      "reasoning": {
+        "triples_before": 32612,
+        "triples_after": 86084
+      },
+      "inconsistencies": 7,
+      "messages": [
+        "Disjoint classes cip:01 and cip:51 have a common individual offering:129367-01.8301-3",
+        "Disjoint classes cip:01 and cip:51 have a common individual offering:204796-01.8001-18",
+        "Disjoint classes cip:01 and cip:51 have a common individual offering:204796-01.8102-17",
+        "Disjoint classes cip:01 and cip:51 have a common individual offering:204796-01.8102-7",
+        "Disjoint classes cip:01 and cip:51 have a common individual offering:204796-01.8110-7",
+        "Disjoint classes cip:01 and cip:51 have a common individual offering:232946-01.8301-3",
+        "Disjoint classes cip:01 and cip:51 have a common individual offering:236948-01.8102-7"
+      ]
+    },
+    "skos_model": {
+      "reasoning": {
+        "triples_before": 19061,
+        "triples_after": 59809
+      },
+      "family_51": {
+        "offerings": 979,
+        "completions": 88661
+      },
+      "offerings_in_two_families": [],
+      "errors": 0
+    }
+  },
+  "engines": {
+    "rdflib": "7.6.0",
+    "pyoxigraph": "0.5.13",
+    "owlrl": "7.6.2"
+  },
+  "all_checks_pass": true
+}

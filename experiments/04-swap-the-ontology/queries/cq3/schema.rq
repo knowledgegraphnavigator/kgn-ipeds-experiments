@@ -1,0 +1,11 @@
+# CQ3: schools that admitted fewer than half of their fall 2024 applicants.
+# The admit rate is found by its propertyID, an IPEDS code this markup chose
+# to use. schema.org itself has no admit-rate property.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?value WHERE {
+  ?school schema:additionalProperty ?pv .
+  ?pv schema:propertyID "ADM2024 ADMSSN/APPLCN" ;
+      schema:value ?value .
+  FILTER(?value < 50)
+}

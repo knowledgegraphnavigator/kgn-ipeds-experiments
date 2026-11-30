@@ -1,0 +1,15 @@
+# CIP is a strict tree: every series and code has exactly one broader concept,
+# and families (the top concepts) have none.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT ?c (COUNT(?b) AS ?broader)
+WHERE {
+  ?c skos:inScheme scheme:cip2020 .
+  OPTIONAL { ?c skos:broader ?b }
+  BIND(EXISTS { ?c skos:topConceptOf scheme:cip2020 } AS ?top)
+}
+GROUP BY ?c ?top
+HAVING ((?top && COUNT(?b) != 0) || (!?top && COUNT(?b) != 1))

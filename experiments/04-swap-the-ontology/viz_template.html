@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Same Data, Three Worldviews</title>
+<meta name="description" content="The same IPEDS facts about 45 institutions modeled in schema.org, a Wikidata-style statement model and a custom OWL ontology, with six competency questions asked of each.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4;
+  --warn: #8a5a00; --warn-bg: #fbf0d9;
+  --node: #2457c5; --node-2: #c2572b; --lit: #6d6d66; --edge: #a8a8a0; --code: #2a2a27;
+  --hl: #fff2b3; --hl-border: #c9a300;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+    --warn: #f0c060; --warn-bg: #3a2e14;
+    --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+    --hl: #4a3f0f; --hl-border: #d9b52c;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+  --warn: #f0c060; --warn-bg: #3a2e14;
+  --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+  --hl: #4a3f0f; --hl-border: #d9b52c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 17px; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.controls label { font-size: 13px; color: var(--muted); }
+select { font: inherit; font-size: 14px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); max-width: 100%; min-width: 0; }
+.views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 16px; }
+.view { text-align: left; font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 10px; padding: 12px 14px; cursor: pointer; min-width: 0; }
+.view[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.view .t { font-weight: 600; font-size: 15px; }
+.view .lang { font-size: 12px; color: var(--muted); }
+.view .d { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.view .n { font-size: 13px; margin: 6px 0 0; font-variant-numeric: tabular-nums; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+section.graph { padding-top: 12px; }
+.graph .head { padding: 12px 14px 0; display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
+.graph .head p { margin: 0; font-size: 13px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1.5px solid var(--node); }
+.legend i.lit { background: var(--surface-2); border-color: var(--surface-2); }
+.legend i.mid { border-color: var(--node-2); }
+.legend i.bn { border-style: dashed; }
+.legend i.hl { background: var(--hl); border-color: var(--hl-border); }
+.scroll { overflow-x: auto; padding: 8px 6px 10px; }
+#graph { display: block; transition: opacity .18s ease; }
+#graph.fade { opacity: 0; }
+.g-text { font: 11.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--text); }
+.g-type { font: 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--muted); }
+.g-edge { font: 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace; fill: var(--muted); }
+.g-lit { fill: var(--lit); }
+.note { margin: 0 14px 12px; font-size: 13px; color: var(--muted); }
+section.table { padding-top: 16px; }
+.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 9px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+th.active, td.active { background: var(--surface-2); }
+tbody tr { cursor: pointer; }
+tbody tr.sel td:first-child { box-shadow: 3px 0 0 var(--accent) inset; }
+td.q { min-width: 190px; }
+td.q b { display: block; font-size: 13px; }
+td.m { min-width: 200px; }
+.chip { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 8px; border-radius: 999px; }
+.chip.direct { background: var(--ok-bg); color: var(--ok); }
+.chip.convention { background: var(--warn-bg); color: var(--warn); }
+.chip.text { background: var(--warn-bg); color: var(--warn); }
+.chip.partial { background: var(--bad-bg); color: var(--bad); }
+.ans { margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.ans .yes { color: var(--ok); font-weight: 600; }
+.ans .no { color: var(--bad); font-weight: 600; }
+.stat { color: var(--muted); font-size: 12px; margin: 3px 0 0; }
+.short { margin: 6px 0 0; padding: 5px 8px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 12px; }
+.tnote { margin: 0; padding: 10px 12px 12px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--border); }
+section.queries { padding-top: 16px; padding-bottom: 8px; }
+.qgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.qcard { padding: 10px 12px 12px; }
+.qcard h3 { font-size: 14px; margin: 0; }
+.qcard p { font-size: 12.5px; color: var(--muted); margin: 4px 0 0; }
+pre { margin: 8px 0 0; padding: 10px 12px; overflow: auto; background: var(--surface-2); border-radius: 8px;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); white-space: pre; }
+details { margin-top: 8px; font-size: 13px; }
+summary { cursor: pointer; color: var(--accent); }
+footer { padding-top: 12px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1000px) { .qgrid { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .views { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .view { padding: 9px 12px; }
+  .view .d { display: none; }
+  select { width: 100%; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Same Data, Three Worldviews</h1>
+  <p class="sub">The same IPEDS facts about 45 institutions, written three ways: schema.org, a Wikidata-style statement model and a small purpose-built OWL ontology. Pick a school and switch views to see where the same two numbers land, then check which questions each view can answer.</p>
+  <div class="controls">
+    <label for="inst">Institution</label>
+    <select id="inst"></select>
+  </div>
+</header>
+<main class="views" id="views"></main>
+<section class="graph">
+  <div class="card">
+    <div class="head">
+      <p id="gcaption"></p>
+      <div class="legend">
+        <span><i></i>resource</span><span><i class="mid"></i>statement / observation</span>
+        <span><i class="bn"></i>blank node</span><span><i class="lit"></i>literal</span>
+        <span><i class="hl"></i>the two facts</span>
+      </div>
+    </div>
+    <div class="scroll"><svg id="graph" role="img"></svg></div>
+    <p class="note" id="gnote"></p>
+  </div>
+</section>
+<section class="table">
+  <div class="card wide">
+    <table>
+      <thead><tr><th>Competency question</th><th data-m="schema">schema.org</th><th data-m="wikibase">Wikibase-style</th><th data-m="owl">Custom OWL</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <p class="tnote" id="tnote"></p>
+  </div>
+</section>
+<section class="queries">
+  <h2 id="qtitle"></h2>
+  <div class="qgrid" id="qgrid"></div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection (HD2024, COST1_2024, ADM2024, EF2024A, EF2024D, GR2024, GR200_24), 45-institution sample.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/04-swap-the-ontology">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const MODELS = ["schema", "wikibase", "owl"];
+const VIEW = {
+  schema: { t: "schema.org", lang: "JSON-LD · CollegeOrUniversity, Offer, PropertyValue",
+    d: "Built for search engines and LLMs that read web pages. Every measure hangs off the school as a name and a value; cohort, residency and student group survive only as words.",
+    note: "Tuition is an Offer with a free-text category and an ineligibleRegion standing in for \"out-of-state\". The graduation rate is a PropertyValue: the 2018 cohort appears only inside the description, which also mentions a 2021 cohort." },
+  wikibase: { t: "Wikibase-style statements", lang: "RDF · wdt: p: ps: pq: pr: (minted locally, not Wikidata)",
+    d: "Every value is a statement with qualifiers and a reference to its IPEDS file. A shortcut wdt: triple drops the qualifiers and keeps every best-rank value.",
+    note: "Each fact is a statement node: the value (ps:), qualifiers (pq:) for student group, residency, cohort and time, and a reference to the survey file. The wdt: shortcut triples hang straight off the school with every qualifier gone." },
+  owl: { t: "Custom OWL ontology", lang: "Turtle · Institution, TuitionCharge, CohortRate, Cohort",
+    d: "Says exactly what the domain means: a tuition charge has a residency and a level; a rate points to a cohort. No search engine or public tool knows these classes.",
+    note: "Each figure is an Observation that points to the school. The graduation rate points to a Cohort node with a type and an entry year, which the cohort size and the other rates share." },
+};
+const HOW = { direct: "Direct", convention: "By convention", text: "Text match", partial: "Partial" };
+let cur = DATA.institutions.findIndex(i => i.unitid === "104151"), view = "wikibase", cq = "cq1";
+const NS = "http://www.w3.org/2000/svg";
+
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const fmtNum = v => Number.isInteger(v) ? v.toLocaleString("en-US") : String(v);
+const money = v => "$" + v.toLocaleString("en-US");
+
+// ---------------------------------------------------------------- graph
+const CW = 6.9, EW = 6.4, ROW = 30, ROW2 = 40, MAXC = 46;
+function clip(s) { return s.length > MAXC ? s.slice(0, MAXC - 1) + "…" : s; }
+function measure(n, depth) {
+  n.depth = depth;
+  n.lines = [clip(n.label)];
+  if (n.types && n.types.length && n.kind !== "literal") n.lines.push("a " + n.types.join(", "));
+  n.w = Math.max(...n.lines.map(s => s.length)) * CW + 18;
+  n.h = n.lines.length > 1 ? 34 : 22;
+  (n.children || []).forEach(c => measure(c.node, depth + 1));
+}
+function place(n, y) {
+  const kids = n.children || [];
+  if (!kids.length) { n.y = y + n.h / 2; return y + (n.lines.length > 1 ? ROW2 : ROW); }
+  let yy = y;
+  kids.forEach(c => { yy = place(c.node, yy); });
+  n.y = (kids[0].node.y + kids[kids.length - 1].node.y) / 2;
+  return Math.max(yy, n.y + n.h / 2 + 8);
+}
+function draw() {
+  const inst = DATA.institutions[cur], root = JSON.parse(JSON.stringify(DATA.views[inst.unitid][view]));
+  const focus = new Set();
+  for (const c of ["cq1", "cq2"]) for (const r of DATA.answers[inst.unitid][c][view].expected || []) focus.add(fmtNum(r[0]));
+  measure(root, 0);
+  const all = [], edges = [];
+  (function walk(n) { all.push(n); (n.children || []).forEach(c => { edges.push([n, c]); walk(c.node); }); })(root);
+  const depth = Math.max(...all.map(n => n.depth));
+  const colW = [], labW = [];
+  for (let d = 0; d <= depth; d++) {
+    colW[d] = Math.max(...all.filter(n => n.depth === d).map(n => n.w));
+    labW[d] = Math.max(0, ...edges.filter(([, c]) => c.node.depth === d).map(([, c]) => (c.edge.length + (c.reverse ? 2 : 0)) * EW));
+  }
+  const X = [8];
+  for (let d = 1; d <= depth; d++) X[d] = X[d - 1] + colW[d - 1] + labW[d] + 34;
+  const H = place(root, 10) + 6, W = X[depth] + colW[depth] + 12;
+  const svg = document.getElementById("graph");
+  svg.innerHTML = "";
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.setAttribute("width", W); svg.setAttribute("height", H);
+  svg.setAttribute("aria-label", `${VIEW[view].t} view of ${inst.name}`);
+  const defs = el("defs", {}, svg);
+  const mk = el("marker", { id: "arr", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: "var(--edge)" }, mk);
+  for (const [p, c] of edges) {
+    const x1 = X[p.depth] + p.w, y1 = p.y, x2 = X[c.node.depth], y2 = c.node.y, mx = x1 + 16;
+    el("path", { d: `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${mx + 8},${y2} L${x2 - 2},${y2}`, fill: "none",
+      stroke: "var(--edge)", "stroke-width": 1.3,
+      [c.reverse ? "marker-start" : "marker-end"]: "url(#arr)" }, svg);
+    el("text", { x: x2 - 7, y: y2 - 4, "text-anchor": "end", class: "g-edge" }, svg, (c.reverse ? "← " : "") + c.edge);
+  }
+  for (const n of all) {
+    const x = X[n.depth], y = n.y - n.h / 2;
+    const mid = n.kind === "iri" && n.children && n.children.length && !n.root;
+    const hl = n.kind === "literal" && focus.has(n.label);
+    const g = el("g", {}, svg);
+    el("title", {}, g, n.label + (n.types && n.types.length ? "  a " + n.types.join(", ") : ""));
+    el("rect", { x, y, width: n.w, height: n.h, rx: n.kind === "literal" ? 11 : 5,
+      fill: hl ? "var(--hl)" : n.kind === "literal" ? "var(--surface-2)" : n.root ? "var(--node)" : "var(--surface)",
+      stroke: hl ? "var(--hl-border)" : n.kind === "literal" ? "none" : mid ? "var(--node-2)" : "var(--node)",
+      "stroke-width": 1.5, "stroke-dasharray": n.kind === "bnode" ? "4 3" : "none" }, g);
+    n.lines.forEach((s, i) => el("text", { x: x + 9, y: y + 15 + i * 13,
+      class: (i ? "g-type" : "g-text") + (n.kind === "literal" ? " g-lit" : ""),
+      style: n.root ? "fill:#fff" : "" }, g, s));
+  }
+}
+
+// ---------------------------------------------------------------- views
+function views() {
+  const box = document.getElementById("views"); box.innerHTML = "";
+  for (const m of MODELS) {
+    const s = DATA.sizes[m], b = document.createElement("button");
+    b.className = "view"; b.setAttribute("aria-pressed", m === view);
+    b.innerHTML = `<div class="t"></div><div class="lang"></div><p class="d"></p><p class="n"></p>`;
+    b.querySelector(".t").textContent = VIEW[m].t;
+    b.querySelector(".lang").textContent = VIEW[m].lang;
+    b.querySelector(".d").textContent = VIEW[m].d;
+    b.querySelector(".n").textContent = `${s.triples.toLocaleString()} triples for all 45 schools · ${(s.triples / s.values).toFixed(1)} per value`;
+    b.onclick = () => { view = m; render(true); };
+    box.appendChild(b);
+  }
+}
+
+// ---------------------------------------------------------------- table
+function answerText(c, a, m) {
+  if (c === "cq5") {
+    if (!a.expected) return ["No figures", true];
+    if (a.correct === a.expected) return [`${a.correct} of ${a.expected} figures with file, variable and year`, true];
+    return [`File and variable for ${a.file_ok} of ${a.expected} figures; year only as prose`, false];
+  }
+  const exp = a.expected, got = a.got;
+  const f = v => c === "cq1" || c === "cq4" ? money(v[0]) : c === "cq6"
+    ? `${v[0].toLocaleString("en-US")} students · ${fmtNum(v[1])} / ${fmtNum(v[2])} / ${fmtNum(v[3])}%` : fmtNum(v[0]) + "%";
+  if (!exp.length && !got.length) return [c === "cq3" ? "Not in the list" : "No figure in IPEDS", true];
+  return [got.length ? got.map(f).join("; ") : "No answer", a.ok];
+}
+function table() {
+  const inst = DATA.institutions[cur], tb = document.getElementById("tbody"); tb.innerHTML = "";
+  document.querySelectorAll("thead th[data-m]").forEach(th => th.classList.toggle("active", th.dataset.m === view));
+  DATA.cqs.forEach((c, k) => {
+    const tr = document.createElement("tr"); tr.className = c.id === cq ? "sel" : "";
+    const q = document.createElement("td"); q.className = "q";
+    q.innerHTML = `<b></b><div class="stat"></div>`;
+    q.querySelector("b").textContent = `CQ${k + 1}. ${c.title}`;
+    q.querySelector(".stat").textContent = `Answer rows expected from the CSVs: ${c.expected.toLocaleString()}`;
+    tr.appendChild(q);
+    for (const m of MODELS) {
+      const v = c.models[m], a = DATA.answers[inst.unitid][c.id][m];
+      const td = document.createElement("td"); td.className = "m" + (m === view ? " active" : "");
+      const [txt, ok] = answerText(c.id, a, m);
+      td.innerHTML = `<span class="chip ${v.how}"></span><div class="ans"><span></span> <span></span></div><div class="stat"></div>`;
+      td.querySelector(".chip").textContent = HOW[v.how];
+      const s = td.querySelectorAll(".ans span");
+      s[0].className = ok ? "yes" : "no"; s[0].textContent = ok ? "✓" : "✗"; s[1].textContent = txt;
+      const all = c.id === "cq5" ? `${v.correct.toLocaleString()}/${v.expected.toLocaleString()} rows right`
+                                 : `${v.correct}/${v.expected} rows right`;
+      td.querySelector(".stat").textContent = `All schools: ${all} · ${v.lines} lines · ${v.patterns} triple patterns`
+        + (v.string_tests ? ` · ${v.string_tests} string test${v.string_tests > 1 ? "s" : ""}` : "");
+      const sc = DATA.answers[inst.unitid][c.id][m + "-shortcut"];
+      if (sc && c.shortcuts[m]) {
+        const d = document.createElement("div"); d.className = "short";
+        const vals = sc.got.map(v => c.id === "cq1" ? money(v[0]) : fmtNum(v[0]) + "%");
+        d.textContent = `Shortcut query returns ${vals.length} value${vals.length === 1 ? "" : "s"}${vals.length ? ": " + vals.join(", ") : ""}`;
+        td.appendChild(d);
+      }
+      tr.appendChild(td);
+    }
+    tr.onclick = () => { cq = c.id; table(); queries(); };
+    tb.appendChild(tr);
+  });
+  const cc = DATA.cardinality;
+  document.getElementById("tnote").textContent =
+    `Direct: every condition matches a term the vocabulary defines. By convention: relies on strings or codes the vocabulary doesn't define. ` +
+    `Text match: relies on words in names and descriptions. Partial: part of the answer isn't in the graph. ` +
+    `Every query ran in ${DATA.engine} against all 45 schools; click a row to see its queries.`;
+}
+
+// ---------------------------------------------------------------- queries
+function queries() {
+  const c = DATA.cqs.find(x => x.id === cq), k = DATA.cqs.indexOf(c) + 1;
+  document.getElementById("qtitle").textContent = `CQ${k} queries: ${c.title}`;
+  const box = document.getElementById("qgrid"); box.innerHTML = "";
+  for (const m of MODELS) {
+    const v = c.models[m], d = document.createElement("div"); d.className = "card qcard";
+    d.innerHTML = `<h3></h3><p></p><pre></pre>`;
+    d.querySelector("h3").textContent = VIEW[m].t;
+    d.querySelector("p").textContent = v.note;
+    d.querySelector("pre").textContent = DATA.queries[cq][m];
+    const sq = DATA.queries[cq][m + "-shortcut"];
+    if (sq) {
+      const s = c.shortcuts[m], det = document.createElement("details");
+      det.innerHTML = "<summary></summary><pre></pre>";
+      det.querySelector("summary").textContent =
+        `Shortcut query: ${s.schools_with_several_answers} schools get more than one answer (up to ${s.max_answers_per_school})`;
+      det.querySelector("pre").textContent = sq;
+      d.appendChild(det);
+    }
+    box.appendChild(d);
+  }
+}
+
+function render(fade) {
+  const inst = DATA.institutions[cur];
+  [...document.querySelectorAll(".view")].forEach((b, i) => b.setAttribute("aria-pressed", MODELS[i] === view));
+  document.getElementById("gcaption").textContent =
+    `${inst.name} in the ${VIEW[view].t} view: identity, out-of-state undergraduate tuition and fees (2024-25), and the six-year rate of the 2018 bachelor's-seeking cohort.`;
+  document.getElementById("gnote").textContent = VIEW[view].note;
+  const svg = document.getElementById("graph");
+  if (fade) { svg.classList.add("fade"); setTimeout(() => { draw(); svg.classList.remove("fade"); }, 180); }
+  else draw();
+  table();
+}
+
+const sel = document.getElementById("inst");
+[...DATA.institutions].map((x, i) => [x, i]).sort((a, b) => a[0].name.localeCompare(b[0].name)).forEach(([x, i]) => {
+  const o = document.createElement("option"); o.value = i; o.textContent = `${x.name} (${x.state})`;
+  if (i === cur) o.selected = true;
+  sel.appendChild(o);
+});
+sel.onchange = () => { cur = +sel.value; render(true); };
+views(); render(false); queries();
+</script>
+</body>
+</html>

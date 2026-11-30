@@ -1,0 +1,223 @@
+{
+  "@context": {
+    "@vocab": "https://schema.org/",
+    "ipeds": "https://knowledgegraphnavigator.com/id/ipeds/"
+  },
+  "@graph": [
+    {
+      "@id": "ipeds:104151",
+      "@type": "CollegeOrUniversity",
+      "name": "Arizona State University Campus Immersion",
+      "url": "https://www.asu.edu/",
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "IPEDS UNITID",
+        "value": "104151"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "University Drive and Mill Avenue",
+        "addressLocality": "Tempe",
+        "addressRegion": "AZ",
+        "postalCode": "85287",
+        "addressCountry": "US"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.417721,
+        "longitude": -111.934383
+      },
+      "alternateName": "ASU Tempe",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "name": "UG published tuition + required fees, in-district, 2024-25",
+          "category": "Undergraduate",
+          "price": 12223,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "UG published tuition + required fees, in-state, 2024-25",
+          "category": "Undergraduate",
+          "price": 12223,
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "State",
+            "name": "AZ"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "UG published tuition + required fees, out-of-state, 2024-25",
+          "category": "Undergraduate",
+          "price": 33139,
+          "priceCurrency": "USD",
+          "ineligibleRegion": {
+            "@type": "State",
+            "name": "AZ"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Graduate average tuition, full-time, in-district",
+          "category": "Graduate",
+          "price": 12562,
+          "priceCurrency": "USD"
+        },
+        {
+          "@type": "Offer",
+          "name": "Graduate average tuition, full-time, in-state",
+          "category": "Graduate",
+          "price": 12562,
+          "priceCurrency": "USD",
+          "eligibleRegion": {
+            "@type": "State",
+            "name": "AZ"
+          }
+        },
+        {
+          "@type": "Offer",
+          "name": "Graduate average tuition, full-time, out-of-state",
+          "category": "Graduate",
+          "price": 26496,
+          "priceCurrency": "USD",
+          "ineligibleRegion": {
+            "@type": "State",
+            "name": "AZ"
+          }
+        }
+      ],
+      "additionalProperty": [
+        {
+          "@type": "PropertyValue",
+          "name": "Applicants, first-time degree/cert-seeking UG, fall 2024",
+          "propertyID": "ADM2024 APPLCN",
+          "value": 70928,
+          "unitText": "students",
+          "description": "Fall 2024 admissions"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Admissions (admitted applicants)",
+          "propertyID": "ADM2024 ADMSSN",
+          "value": 63756,
+          "unitText": "students",
+          "description": "Fall 2024 admissions"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Admission rate (%), computed",
+          "propertyID": "ADM2024 ADMSSN/APPLCN",
+          "value": 89.9,
+          "unitText": "percent",
+          "description": "Fall 2024 admissions"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Fall 2024 total enrollment (all students)",
+          "propertyID": "EF2024A EFTOTLT where EFALEVEL=1",
+          "value": 79818,
+          "unitText": "students",
+          "description": "Fall 2024 enrollment"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Fall 2024 undergraduate enrollment",
+          "propertyID": "EF2024A EFTOTLT where EFALEVEL=2",
+          "value": 65450,
+          "unitText": "students",
+          "description": "Fall 2024 enrollment"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Fall 2024 graduate enrollment",
+          "propertyID": "EF2024A EFTOTLT where EFALEVEL=12",
+          "value": 14368,
+          "unitText": "students",
+          "description": "Fall 2024 enrollment"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Full-time adjusted retention cohort",
+          "propertyID": "EF2024D RRFTCTA",
+          "value": 13867,
+          "unitText": "students",
+          "description": "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Full-time retention rate (%), fall 2023 cohort to fall 2024",
+          "propertyID": "EF2024D RET_PCF",
+          "value": 87,
+          "unitText": "percent",
+          "description": "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "4-yr inst: adjusted cohort, all degree/cert-seeking FTFT (2018 cohort)",
+          "propertyID": "GR2024 GRTYPE=2",
+          "value": 12429,
+          "unitText": "students",
+          "description": "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "4-yr inst: graduation rate within 150%, all degree-seeking",
+          "propertyID": "GR2024 GRTYPE 3/2",
+          "value": 68,
+          "unitText": "percent",
+          "description": "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "4-yr inst: adjusted bachelor's-seeking cohort",
+          "propertyID": "GR2024 GRTYPE=8",
+          "value": 12429,
+          "unitText": "students",
+          "description": "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Bachelor's 4-year (100%) graduation rate",
+          "propertyID": "GR2024 GRTYPE 13/8",
+          "value": 55.6,
+          "unitText": "percent",
+          "description": "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Bachelor's 5-year (125%) graduation rate",
+          "propertyID": "GR2024 GRTYPE (13+14)/8",
+          "value": 65.6,
+          "unitText": "percent",
+          "description": "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "Bachelor's-seeking graduation rate within 150% (6 yrs)",
+          "propertyID": "GR2024 GRTYPE 9/8",
+          "value": 68,
+          "unitText": "percent",
+          "description": "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "GR200: bachelor's completion within 150%",
+          "propertyID": "GR200_24 BAGR150",
+          "value": 67,
+          "unitText": "percent",
+          "description": "GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort"
+        },
+        {
+          "@type": "PropertyValue",
+          "name": "GR200: bachelor's completion within 200% (8 yrs)",
+          "propertyID": "GR200_24 BAGR200",
+          "value": 69,
+          "unitText": "percent",
+          "description": "GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort"
+        }
+      ]
+    }
+  ]
+}

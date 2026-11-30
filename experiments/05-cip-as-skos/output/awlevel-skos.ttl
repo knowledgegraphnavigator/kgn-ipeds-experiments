@@ -1,0 +1,93 @@
+@prefix awlevel: <https://knowledgegraphnavigator.com/id/ipeds/awlevel/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+awlevel:17 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "17" ;
+    skos:prefLabel "Doctor's degree - research/scholarship"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:18 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "18" ;
+    skos:prefLabel "Doctor's degree - professional practice"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:19 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "19" ;
+    skos:prefLabel "Doctor's degree - other"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:2 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "2" ;
+    skos:prefLabel "Certificate of at least 1 but less than 2 academic years"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:20 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "20" ;
+    skos:prefLabel "Certificate of less than 12 weeks"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:21 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "21" ;
+    skos:prefLabel "Certificate of at least 12 weeks but less than 1 year"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:3 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "3" ;
+    skos:prefLabel "Associate's degree"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:4 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "4" ;
+    skos:prefLabel "Certificate of at least 2 but less than 4 academic years"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:5 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "5" ;
+    skos:prefLabel "Bachelor's degree"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:6 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "6" ;
+    skos:prefLabel "Postbaccalaureate certificate"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:7 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "7" ;
+    skos:prefLabel "Master's degree"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+awlevel:8 a skos:Concept ;
+    skos:inScheme scheme:awlevel ;
+    skos:notation "8" ;
+    skos:prefLabel "Post-master's certificate"@en ;
+    skos:topConceptOf scheme:awlevel .
+
+scheme:awlevel a skos:ConceptScheme ;
+    dcterms:source "NCES IPEDS C2024_A, AWLEVEL" ;
+    skos:hasTopConcept awlevel:17,
+        awlevel:18,
+        awlevel:19,
+        awlevel:2,
+        awlevel:20,
+        awlevel:21,
+        awlevel:3,
+        awlevel:4,
+        awlevel:5,
+        awlevel:6,
+        awlevel:7,
+        awlevel:8 ;
+    skos:prefLabel "IPEDS award levels (AWLEVEL) used in programs-v1.0.csv"@en .
+

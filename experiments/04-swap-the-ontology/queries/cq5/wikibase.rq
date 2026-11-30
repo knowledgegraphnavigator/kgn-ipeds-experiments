@@ -1,0 +1,25 @@
+# CQ5: for every figure, which IPEDS survey file and variable it comes from,
+# and which year it describes (cohort entry year, else academic-year start,
+# else point in time).
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kwd: <https://knowledgegraphnavigator.com/wikibase/entity/>
+PREFIX wdt: <https://knowledgegraphnavigator.com/wikibase/prop/direct/>
+PREFIX p: <https://knowledgegraphnavigator.com/wikibase/prop/>
+PREFIX ps: <https://knowledgegraphnavigator.com/wikibase/prop/statement/>
+PREFIX pq: <https://knowledgegraphnavigator.com/wikibase/prop/qualifier/>
+PREFIX pr: <https://knowledgegraphnavigator.com/wikibase/prop/reference/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?school ?file ?variable ?year WHERE {
+  ?school ?claim ?st .
+  ?st prov:wasDerivedFrom ?ref .
+  ?ref pr:P248 ?source ;
+       pr:ipedsVariable ?variable .
+  ?source rdfs:label ?file .
+  OPTIONAL { ?st pq:cohortStartYear ?cohortYear }
+  OPTIONAL { ?st pq:academicYear ?ay }
+  OPTIONAL { ?st pq:P585 ?when }
+  BIND(xsd:integer(COALESCE(STR(?cohortYear), SUBSTR(?ay, 1, 4), SUBSTR(STR(?when), 1, 4))) AS ?year)
+}

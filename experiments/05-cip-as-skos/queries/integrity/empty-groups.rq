@@ -1,0 +1,13 @@
+# Families and series with no narrower concepts.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT ?c ?level
+WHERE {
+  ?c skos:inScheme scheme:cip2020 ; kgn:cipLevel ?level .
+  FILTER(?level IN ("family", "series"))
+  FILTER NOT EXISTS { ?c skos:narrower ?x }
+}
+ORDER BY ?c

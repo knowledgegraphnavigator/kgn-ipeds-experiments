@@ -1,0 +1,16 @@
+# CQ5: for every figure, which IPEDS survey file and variable it comes from,
+# and which year it describes (cohort entry year, else period start year).
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX measure: <https://knowledgegraphnavigator.com/id/ipeds/measure/>
+PREFIX period: <https://knowledgegraphnavigator.com/id/ipeds/period/>
+
+SELECT ?school ?file ?variable ?year WHERE {
+  ?obs kgn:institution ?school ;
+       kgn:fromSurvey ?source ;
+       kgn:ipedsVariable ?variable .
+  ?source kgn:fileName ?file .
+  OPTIONAL { ?obs kgn:cohort/kgn:entryYear ?cohortYear }
+  OPTIONAL { ?obs kgn:period/kgn:startYear ?periodYear }
+  BIND(xsd:integer(STR(COALESCE(?cohortYear, ?periodYear))) AS ?year)
+}

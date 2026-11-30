@@ -1,0 +1,50 @@
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ipeds:122755 a owl:NamedIndividual,
+        kgn:Institution ;
+    rdfs:label "San Jose State University"^^xsd:string ;
+    kgn:applicants 37132 ;
+    kgn:carnegieBasic2021Code 18 ;
+    kgn:controlCode 1 ;
+    kgn:enrollmentTotal 37661 ;
+    kgn:exclusivelyDistanceSharePct 16.0 ;
+    kgn:gr4AdjustedCohort 3704 ;
+    kgn:hbcuCode 2 ;
+    kgn:inRegion <https://knowledgegraphnavigator.com/id/ipeds/region/8> ;
+    kgn:institutionCategoryCode 2 ;
+    kgn:levelCode 1 ;
+    kgn:localeCode 11 ;
+    kgn:openAdmission false ;
+    kgn:regionCode 8 ;
+    kgn:sectorCode 1 ;
+    kgn:stateAbbr "CA"^^xsd:string ;
+    kgn:tribalCode 2 ;
+    kgn:ugHispanicSharePct 32.1 ;
+    kgn:ugTuitionFeesInState 8410 ;
+    kgn:webAddress "www.sjsu.edu/"^^xsd:string .
+
+ipeds:173957 a owl:NamedIndividual,
+        kgn:Institution ;
+    rdfs:label "Mayo Clinic College of Medicine and Science"^^xsd:string ;
+    kgn:applicants 141 ;
+    kgn:carnegieBasic2021Code 27 ;
+    kgn:controlCode 2 ;
+    kgn:enrollmentTotal 1439 ;
+    kgn:hbcuCode 2 ;
+    kgn:inRegion <https://knowledgegraphnavigator.com/id/ipeds/region/4> ;
+    kgn:institutionCategoryCode 1 ;
+    kgn:levelCode 1 ;
+    kgn:localeCode 12 ;
+    kgn:openAdmission false ;
+    kgn:regionCode 4 ;
+    kgn:sectorCode 2 ;
+    kgn:stateAbbr "MN"^^xsd:string ;
+    kgn:tribalCode 2 ;
+    kgn:ugHispanicSharePct 10.0 ;
+    kgn:ugTuitionFeesInState 3257 ;
+    kgn:webAddress "https://college.mayo.edu/"^^xsd:string .
+

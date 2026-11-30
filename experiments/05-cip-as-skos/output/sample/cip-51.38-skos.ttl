@@ -1,0 +1,294 @@
+@prefix cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+cip:51 a skos:Concept ;
+    skos:altLabel "Health Professions and Related Programs"@en ;
+    skos:definition "Instructional programs that prepare individuals to practice as licensed professionals and assistants in the health care professions and related clinical sciences and administrative and support services."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:narrower cip:51.38 ;
+    skos:notation "51" ;
+    skos:prefLabel "HEALTH PROFESSIONS AND RELATED PROGRAMS"@en ;
+    skos:topConceptOf scheme:cip2020 ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "family" .
+
+cip:51.3801 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that generally prepares individuals in the knowledge, techniques and procedures for promoting health, providing care for sick, disabled, infirmed, or other individuals or groups. Includes instruction in the administration of medication and treatments, assisting a physician during treatments and examinations, Referring patients to physicians and other health care specialists, and planning education for health maintenance."@en ;
+    skos:example "Nursing (ASN)"@en,
+        "Nursing (BSN, BScN)"@en,
+        "Nursing (MSN, MScN, MN)"@en,
+        "Registered Nurse (RN)"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3801" ;
+    skos:prefLabel "Registered Nursing/Registered Nurse"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3802 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to manage nursing personnel and services in hospitals and other health care delivery agencies. Includes instruction in principles of health care administration, resource and financial management, health care law and policy, medical personnel management, and managed care operations."@en ;
+    skos:example "Nursing Administration (MSN, MScN, MS, MSc, MN)"@en,
+        "Nursing Administration (PhD)"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3802" ;
+    skos:prefLabel "Nursing Administration"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3803 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide general care for adult patients. Includes instruction in adult primary care, adult pathophysiology, clinical management of medication and treatments, patient assessment and education, patient referral, and planning adult health maintenance programs."@en ;
+    skos:example "Adult Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3803" ;
+    skos:prefLabel "Adult Health Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3804 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to administer anesthetics and provide care for patients before, during and after anesthesia. Includes instruction in the biochemistry and physics of anesthesia; advanced anatomy and physiology; clinical pharmacology of anesthetics and adjunctive drugs; pain management; acute care and operating room practice; clinical technology and procedures; emergency intervention; patient assessment and education; and legal issues."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3804" ;
+    skos:prefLabel "Nurse Anesthetist"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3805 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide independent general care for family groups and individuals in the context of family living. Includes instruction in family theory and intervention, role synthesis, family primary care, nursing practice and health care policy, holistic practice, pediatric practice, gerontological practice, health assessment, clinical pharmacotherapeutics, clinical techniques, and pathopsychology."@en ;
+    skos:example "Family Nurse Practitioner"@en,
+        "Family Practice Nurse Practitioner"@en,
+        "Primary Care Nurse Practitioner"@en,
+        "Primary Health Care Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3805" ;
+    skos:prefLabel "Family Practice Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3806 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide prenatal care to pregnant women and to mothers and their newborn infants. Includes instruction in perinatal and newborn health assessment, stabilization, and care; pathophysiology of pregnancy, fetuses, and the newborn; clinical management of high-risk pregnancies and newborns; perinatal and neonatal technology and clinical procedures; and patient education."@en ;
+    skos:example "Neonatal Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3806" ;
+    skos:prefLabel "Maternal/Child Health and Neonatal Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3807 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to independently deliver babies and treat mothers in the prenatal, delivery, and post-delivery periods. Includes instruction in pre-delivery screening, physician referral, and the care of infants during the delivery and immediate post-delivery phases."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3807" ;
+    skos:prefLabel "Nurse Midwife/Nursing Midwifery"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3808 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A research program that focuses on the study of advanced clinical practices, research methodologies, the administration of complex nursing services, and that prepares nurses to further the progress of nursing research through experimentation and clinical applications."@en ;
+    skos:example "Nursing Science (MS, MSc, MSN, MN)"@en,
+        "Nursing Science (PhD)"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3808" ;
+    skos:prefLabel "Nursing Science"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3809 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide care for children from infancy through adolescence. Includes instruction in the administration of medication and treatments, assisting physicians, patient examination and referral, and planning and delivering health maintenance and health education programs."@en ;
+    skos:example "Pediatric Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3809" ;
+    skos:prefLabel "Pediatric Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3810 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to promote mental health and provide nursing care to patients with mental, emotional or behavioral disorders, in mental institutions or other settings. Includes instruction in psychopathology, behavioral health, counseling and intervention strategies, psychoeducation, mental health assessment and dual diagnosis, stabilization and management of psychotic illness, psychiatric care and rehabilitation, substance abuse, and crisis intervention."@en ;
+    skos:example "Psychiatric Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3810" ;
+    skos:prefLabel "Psychiatric/Mental Health Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3811 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to promote health and provide preventive and curative nursing services for groups or communities under the supervision of a public health agency. Includes instruction in community and rural health, family therapy and intervention, disease prevention, health education, and community health assessment."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3811" ;
+    skos:prefLabel "Public Health/Community Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3812 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide care to patients before and during surgery, and provide tableside assistance to surgeons. Includes instruction in operating room safety and preparation, aseptic technique, anesthesia, patient preparation, surgical instruments and procedures, sterilization and disinfecting, surgical drugs and solutions, hemostasis, emergency procedures, and patient/family education."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3812" ;
+    skos:prefLabel "Perioperative/Operating Room and Surgical Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3813 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to deliver direct patient and client care in clinical settings. Includes instruction in clinical pharmacotherapeutics, advanced clinical practice, holistic nursing, nursing practice and health care policy, administration and consultation services, health assessment, patient stabilization and care, and patient education."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3813" ;
+    skos:prefLabel "Clinical Nurse Specialist"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3814 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide specialized care to patients with life-threatening problems, including those in intensive care facilities and on life support. Includes instruction in adult, neonatal, and pediatric critical care; technical skills; patient monitoring and assessment; normal and abnormal readings; and troubleshooting."@en ;
+    skos:example "Acute Care Nurse Practitioner"@en,
+        "Acute Care Nursing"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3814" ;
+    skos:prefLabel "Critical Care Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3815 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to deliver nursing health care services to workers and worker populations in clinical settings and at job sites. Includes instruction in public and community health, occupational safety and health, occupational health surveillance, case management, fitness for duty testing, medication, allergies and immunization, emergency and ambulatory care, and applicable laws and regulations."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3815" ;
+    skos:prefLabel "Occupational and Environmental Health Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3816 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to deliver advanced, direct patient care in emergency and trauma settings. Includes instruction in advanced health assessment, pharmacology, physiology, emergency management, trauma conditions, trauma assessments and acute care."@en ;
+    skos:example "Emergency Nurse Practitioner"@en,
+        "Emergency Nursing"@en,
+        "Trauma Nursing"@en,
+        "Trauma, Critical Care and Emergency Nursing"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3816" ;
+    skos:prefLabel "Emergency Room/Trauma Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3818 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A practice-focused program that prepares registered nurses for increasingly complex evidence-based nursing practice, including translating research into practice, evaluating evidence, applying research in decision-making, and implementing viable clinical innovations to change practice. Includes instruction in healthcare delivery systems, health economics and finance, health policy, research methods, translating evidence into practice, concepts in population health, and nursing leadership."@en ;
+    skos:example "Nursing Practice (DNP)"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3818" ;
+    skos:prefLabel "Nursing Practice"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3819 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide a combination of active and compassionate therapies intended to comfort and support patients and their families who are living with life-threatening illness. Includes instruction in pathophysiology, palliative care processes, pain management, pharmacology, loss, grief, death, and bereavement."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3819" ;
+    skos:prefLabel "Palliative Care Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3820 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses for careers as clinical nurse leaders in which they work as part of an interdisciplinary team that provides direct medical care for patients based on evidence-based practice and research. Includes instruction in pharmacology, pathophysiology, epidemiology, research in nursing methods, advanced health assessment, statistics, and clinical practice management."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3820" ;
+    skos:prefLabel "Clinical Nurse Leader"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3821 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide health care to aging and elderly patients. Includes instruction in geriatric primary care, geriatric diagnosis, mental health and aging, primary care management, geriatric acute and chronic illness, advanced nursing practices for geriatric patients, evidence-based nursing practice, advanced physiology, pathophysiology, pharmacology, and pharmacotherapeutics."@en ;
+    skos:example "Gerontological Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3821" ;
+    skos:prefLabel "Geriatric Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3822 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares registered nurses to provide health care specific to women. Includes instruction in the wellness and care of women, gynecology, obstetrics, advanced nursing practices for women, evidence-based nursing practice, advanced physiology and pathophysiology, advanced pharmacology, and pharmacotherapeutics."@en ;
+    skos:example "Women's Health Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3822" ;
+    skos:prefLabel "Women's Health Nurse/Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.3823 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "Reserved for use by Statistics Canada. This CIP code is not valid for IPEDS reporting."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3823" ;
+    skos:prefLabel "Reserved"@en ;
+    kgn:cip2020Action "New" ;
+    kgn:cipLevel "code" .
+
+cip:51.3824 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "A program that prepares individuals to apply the law and forensic science to nursing practice and collaborate with other professionals for the care of victims and the prosecution of criminals. Includes instruction in advanced physical assessment, evidence collection and preservation, forensic anthropology, legal testimony, medicolegal investigation, pathophysiology, pathohistology, pharmacology, and violence prevention."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3824" ;
+    skos:prefLabel "Forensic Nursing"@en ;
+    kgn:cip2020Action "New" ;
+    kgn:cipLevel "code" .
+
+cip:51.3899 a skos:Concept ;
+    skos:broader cip:51.38 ;
+    skos:definition "Any instructional program in registered nursing, nursing administration, nursing research, and clinical nursing not listed above."@en ;
+    skos:example "Cardiology Nurse Practitioner"@en,
+        "Nephrology Nurse Practitioner"@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:notation "51.3899" ;
+    skos:prefLabel "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing, Other"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "code" .
+
+cip:51.38 a skos:Concept ;
+    skos:broader cip:51 ;
+    skos:definition "Instructional content for this group of programs is defined in codes 51.3801 - 51.3899."@en ;
+    skos:inScheme scheme:cip2020 ;
+    skos:narrower cip:51.3801,
+        cip:51.3802,
+        cip:51.3803,
+        cip:51.3804,
+        cip:51.3805,
+        cip:51.3806,
+        cip:51.3807,
+        cip:51.3808,
+        cip:51.3809,
+        cip:51.3810,
+        cip:51.3811,
+        cip:51.3812,
+        cip:51.3813,
+        cip:51.3814,
+        cip:51.3815,
+        cip:51.3816,
+        cip:51.3818,
+        cip:51.3819,
+        cip:51.3820,
+        cip:51.3821,
+        cip:51.3822,
+        cip:51.3823,
+        cip:51.3824,
+        cip:51.3899 ;
+    skos:notation "51.38" ;
+    skos:prefLabel "Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing"@en ;
+    kgn:cip2020Action "No substantive changes" ;
+    kgn:cipLevel "series" .
+
+scheme:cip2020 a skos:ConceptScheme .
+

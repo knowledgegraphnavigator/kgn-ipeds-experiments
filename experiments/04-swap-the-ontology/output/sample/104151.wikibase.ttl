@@ -1,0 +1,294 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix wikibase: <http://wikiba.se/ontology#> .
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix kwd: <https://knowledgegraphnavigator.com/wikibase/entity/> .
+@prefix wdt: <https://knowledgegraphnavigator.com/wikibase/prop/direct/> .
+@prefix p: <https://knowledgegraphnavigator.com/wikibase/prop/> .
+@prefix ps: <https://knowledgegraphnavigator.com/wikibase/prop/statement/> .
+@prefix pq: <https://knowledgegraphnavigator.com/wikibase/prop/qualifier/> .
+@prefix pr: <https://knowledgegraphnavigator.com/wikibase/prop/reference/> .
+@prefix kws: <https://knowledgegraphnavigator.com/wikibase/statement/> .
+@prefix kwr: <https://knowledgegraphnavigator.com/wikibase/reference/> .
+
+kwd:COST1_2024 rdfs:label "COST1_2024" ; wdt:coversPeriod "2024-25 academic year charges" .
+kwd:ADM2024 rdfs:label "ADM2024" ; wdt:coversPeriod "Fall 2024 admissions" .
+kwd:EF2024A rdfs:label "EF2024A" ; wdt:coversPeriod "Fall 2024 enrollment" .
+kwd:EF2024D rdfs:label "EF2024D" ; wdt:coversPeriod "Fall 2024 (retention: fall 2023 cohort returning fall 2024)" .
+kwd:GR2024 rdfs:label "GR2024" ; wdt:coversPeriod "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)" .
+kwd:GR200_24 rdfs:label "GR200_24" ; wdt:coversPeriod "GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort" .
+
+kwd:sector-1 rdfs:label "Public, 4-year or above" .
+
+ipeds:104151 a wikibase:Item ; rdfs:label "Arizona State University Campus Immersion" ;
+    wdt:P31 kwd:sector-1 ;
+    p:P31 kws:104151-P31 ;
+    wdt:P1771 "104151" ;
+    p:P1771 kws:104151-P1771 ;
+    wdt:P856 <https://www.asu.edu/> ;
+    p:P856 kws:104151-P856 ;
+    wdt:P625 "Point(-111.934383 33.417721)"^^geo:wktLiteral ;
+    p:P625 kws:104151-P625 ;
+    wdt:streetAddress "University Drive and Mill Avenue" ;
+    p:streetAddress kws:104151-streetAddress ;
+    wdt:locatedInState "AZ" ;
+    p:locatedInState kws:104151-locatedInState ;
+    wdt:tuitionAndFees 12223 ;
+    p:tuitionAndFees kws:104151-ug_tuition_fees_in_district ;
+    wdt:tuitionAndFees 12223 ;
+    p:tuitionAndFees kws:104151-ug_tuition_fees_in_state ;
+    wdt:tuitionAndFees 33139 ;
+    p:tuitionAndFees kws:104151-ug_tuition_fees_out_of_state ;
+    wdt:tuition 12562 ;
+    p:tuition kws:104151-grad_tuition_in_district ;
+    wdt:tuition 12562 ;
+    p:tuition kws:104151-grad_tuition_in_state ;
+    wdt:tuition 26496 ;
+    p:tuition kws:104151-grad_tuition_out_of_state ;
+    wdt:numberOfApplicants 70928 ;
+    p:numberOfApplicants kws:104151-applicants ;
+    wdt:numberOfAdmissions 63756 ;
+    p:numberOfAdmissions kws:104151-admits ;
+    wdt:admissionRate "89.9"^^xsd:decimal ;
+    p:admissionRate kws:104151-admit_rate_pct ;
+    wdt:P2196 79818 ;
+    p:P2196 kws:104151-enroll_total ;
+    p:P2196 kws:104151-enroll_ug ;
+    p:P2196 kws:104151-enroll_grad ;
+    wdt:cohortSize 13867 ;
+    p:cohortSize kws:104151-retention_cohort_ft_adj ;
+    wdt:retentionRate 87 ;
+    p:retentionRate kws:104151-retention_rate_ft_pct ;
+    wdt:cohortSize 12429 ;
+    p:cohortSize kws:104151-gr4_cohort_all ;
+    wdt:graduationRate 68 ;
+    p:graduationRate kws:104151-gr4_rate_150_all_pct ;
+    wdt:cohortSize 12429 ;
+    p:cohortSize kws:104151-gr4_cohort_bach ;
+    wdt:graduationRate "55.6"^^xsd:decimal ;
+    p:graduationRate kws:104151-gr4_rate_100_bach_pct ;
+    wdt:graduationRate "65.6"^^xsd:decimal ;
+    p:graduationRate kws:104151-gr4_rate_125_bach_pct ;
+    wdt:graduationRate 68 ;
+    p:graduationRate kws:104151-gr4_rate_150_bach_pct ;
+    wdt:graduationRate 67 ;
+    p:graduationRate kws:104151-gr200_bach_rate_150_pct ;
+    wdt:graduationRate 69 ;
+    p:graduationRate kws:104151-gr200_bach_rate_200_pct .
+kws:104151-P31 a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:P31 kwd:sector-1 .
+kws:104151-P1771 a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:P1771 "104151" .
+kws:104151-P856 a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:P856 <https://www.asu.edu/> .
+kws:104151-P625 a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:P625 "Point(-111.934383 33.417721)"^^geo:wktLiteral .
+kws:104151-streetAddress a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:streetAddress "University Drive and Mill Avenue" .
+kws:104151-locatedInState a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:locatedInState "AZ" .
+kws:104151-ug_tuition_fees_in_district a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:tuitionAndFees 12223 ;
+    pq:appliesToPart kwd:undergraduate ;
+    pq:residency kwd:inDistrict ;
+    pq:academicYear "2024-25" ;
+    pq:unit kwd:USD ;
+    prov:wasDerivedFrom kwr:COST1_2024-CHG1AY3 .
+kws:104151-ug_tuition_fees_in_state a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:tuitionAndFees 12223 ;
+    pq:appliesToPart kwd:undergraduate ;
+    pq:residency kwd:inState ;
+    pq:academicYear "2024-25" ;
+    pq:unit kwd:USD ;
+    prov:wasDerivedFrom kwr:COST1_2024-CHG2AY3 .
+kws:104151-ug_tuition_fees_out_of_state a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:tuitionAndFees 33139 ;
+    pq:appliesToPart kwd:undergraduate ;
+    pq:residency kwd:outOfState ;
+    pq:academicYear "2024-25" ;
+    pq:unit kwd:USD ;
+    prov:wasDerivedFrom kwr:COST1_2024-CHG3AY3 .
+kws:104151-grad_tuition_in_district a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:tuition 12562 ;
+    pq:appliesToPart kwd:graduate ;
+    pq:residency kwd:inDistrict ;
+    pq:academicYear "2024-25" ;
+    pq:unit kwd:USD ;
+    prov:wasDerivedFrom kwr:COST1_2024-TUITION5 .
+kws:104151-grad_tuition_in_state a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:tuition 12562 ;
+    pq:appliesToPart kwd:graduate ;
+    pq:residency kwd:inState ;
+    pq:academicYear "2024-25" ;
+    pq:unit kwd:USD ;
+    prov:wasDerivedFrom kwr:COST1_2024-TUITION6 .
+kws:104151-grad_tuition_out_of_state a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:tuition 26496 ;
+    pq:appliesToPart kwd:graduate ;
+    pq:residency kwd:outOfState ;
+    pq:academicYear "2024-25" ;
+    pq:unit kwd:USD ;
+    prov:wasDerivedFrom kwr:COST1_2024-TUITION7 .
+kws:104151-applicants a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:numberOfApplicants 70928 ;
+    pq:appliesToPart kwd:firstTimeUndergraduate ;
+    pq:P585 "2024"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:ADM2024-APPLCN .
+kws:104151-admits a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:numberOfAdmissions 63756 ;
+    pq:appliesToPart kwd:firstTimeUndergraduate ;
+    pq:P585 "2024"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:ADM2024-ADMSSN .
+kws:104151-admit_rate_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:admissionRate "89.9"^^xsd:decimal ;
+    pq:appliesToPart kwd:firstTimeUndergraduate ;
+    pq:P585 "2024"^^xsd:gYear ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:ADM2024-ADMSSN_APPLCN .
+kws:104151-enroll_total a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:PreferredRank ;
+    ps:P2196 79818 ;
+    pq:P585 "2024"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:EF2024A-EFTOTLT_where_EFALEVEL_1 .
+kws:104151-enroll_ug a wikibase:Statement ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:P2196 65450 ;
+    pq:appliesToPart kwd:undergraduate ;
+    pq:P585 "2024"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:EF2024A-EFTOTLT_where_EFALEVEL_2 .
+kws:104151-enroll_grad a wikibase:Statement ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:P2196 14368 ;
+    pq:appliesToPart kwd:graduate ;
+    pq:P585 "2024"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:EF2024A-EFTOTLT_where_EFALEVEL_12 .
+kws:104151-retention_cohort_ft_adj a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:cohortSize 13867 ;
+    pq:appliesToPart kwd:fullTimeFirstTimeCohort ;
+    pq:cohortStartYear "2023"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:EF2024D-RRFTCTA .
+kws:104151-retention_rate_ft_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:retentionRate 87 ;
+    pq:appliesToPart kwd:fullTimeFirstTimeCohort ;
+    pq:cohortStartYear "2023"^^xsd:gYear ;
+    pq:P585 "2024"^^xsd:gYear ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:EF2024D-RET_PCF .
+kws:104151-gr4_cohort_all a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:cohortSize 12429 ;
+    pq:appliesToPart kwd:allDegreeSeekingCohort ;
+    pq:cohortStartYear "2018"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:GR2024-GRTYPE_2 .
+kws:104151-gr4_rate_150_all_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:graduationRate 68 ;
+    pq:appliesToPart kwd:allDegreeSeekingCohort ;
+    pq:cohortStartYear "2018"^^xsd:gYear ;
+    pq:normalTimePercent 150 ;
+    pq:P585 "2024-08-31"^^xsd:date ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:GR2024-GRTYPE_3_2 .
+kws:104151-gr4_cohort_bach a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:cohortSize 12429 ;
+    pq:appliesToPart kwd:bachelorsSeekingCohort ;
+    pq:cohortStartYear "2018"^^xsd:gYear ;
+    pq:unit kwd:students ;
+    prov:wasDerivedFrom kwr:GR2024-GRTYPE_8 .
+kws:104151-gr4_rate_100_bach_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:graduationRate "55.6"^^xsd:decimal ;
+    pq:appliesToPart kwd:bachelorsSeekingCohort ;
+    pq:cohortStartYear "2018"^^xsd:gYear ;
+    pq:normalTimePercent 100 ;
+    pq:P585 "2024-08-31"^^xsd:date ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:GR2024-GRTYPE_13_8 .
+kws:104151-gr4_rate_125_bach_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:graduationRate "65.6"^^xsd:decimal ;
+    pq:appliesToPart kwd:bachelorsSeekingCohort ;
+    pq:cohortStartYear "2018"^^xsd:gYear ;
+    pq:normalTimePercent 125 ;
+    pq:P585 "2024-08-31"^^xsd:date ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:GR2024-GRTYPE_13_14_8 .
+kws:104151-gr4_rate_150_bach_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:graduationRate 68 ;
+    pq:appliesToPart kwd:bachelorsSeekingCohort ;
+    pq:cohortStartYear "2018"^^xsd:gYear ;
+    pq:normalTimePercent 150 ;
+    pq:P585 "2024-08-31"^^xsd:date ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:GR2024-GRTYPE_9_8 .
+kws:104151-gr200_bach_rate_150_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:graduationRate 67 ;
+    pq:appliesToPart kwd:bachelorsSeekingCohort ;
+    pq:cohortStartYear "2016"^^xsd:gYear ;
+    pq:normalTimePercent 150 ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:GR200_24-BAGR150 .
+kws:104151-gr200_bach_rate_200_pct a wikibase:Statement, wikibase:BestRank ;
+    wikibase:rank wikibase:NormalRank ;
+    ps:graduationRate 69 ;
+    pq:appliesToPart kwd:bachelorsSeekingCohort ;
+    pq:cohortStartYear "2016"^^xsd:gYear ;
+    pq:normalTimePercent 200 ;
+    pq:unit kwd:percent ;
+    prov:wasDerivedFrom kwr:GR200_24-BAGR200 .
+
+kwr:COST1_2024-CHG1AY3 a wikibase:Reference ; pr:P248 kwd:COST1_2024 ; pr:ipedsVariable "CHG1AY3" .
+kwr:COST1_2024-CHG2AY3 a wikibase:Reference ; pr:P248 kwd:COST1_2024 ; pr:ipedsVariable "CHG2AY3" .
+kwr:COST1_2024-CHG3AY3 a wikibase:Reference ; pr:P248 kwd:COST1_2024 ; pr:ipedsVariable "CHG3AY3" .
+kwr:COST1_2024-TUITION5 a wikibase:Reference ; pr:P248 kwd:COST1_2024 ; pr:ipedsVariable "TUITION5" .
+kwr:COST1_2024-TUITION6 a wikibase:Reference ; pr:P248 kwd:COST1_2024 ; pr:ipedsVariable "TUITION6" .
+kwr:COST1_2024-TUITION7 a wikibase:Reference ; pr:P248 kwd:COST1_2024 ; pr:ipedsVariable "TUITION7" .
+kwr:ADM2024-APPLCN a wikibase:Reference ; pr:P248 kwd:ADM2024 ; pr:ipedsVariable "APPLCN" .
+kwr:ADM2024-ADMSSN a wikibase:Reference ; pr:P248 kwd:ADM2024 ; pr:ipedsVariable "ADMSSN" .
+kwr:ADM2024-ADMSSN_APPLCN a wikibase:Reference ; pr:P248 kwd:ADM2024 ; pr:ipedsVariable "ADMSSN/APPLCN" .
+kwr:EF2024A-EFTOTLT_where_EFALEVEL_1 a wikibase:Reference ; pr:P248 kwd:EF2024A ; pr:ipedsVariable "EFTOTLT where EFALEVEL=1" .
+kwr:EF2024A-EFTOTLT_where_EFALEVEL_2 a wikibase:Reference ; pr:P248 kwd:EF2024A ; pr:ipedsVariable "EFTOTLT where EFALEVEL=2" .
+kwr:EF2024A-EFTOTLT_where_EFALEVEL_12 a wikibase:Reference ; pr:P248 kwd:EF2024A ; pr:ipedsVariable "EFTOTLT where EFALEVEL=12" .
+kwr:EF2024D-RRFTCTA a wikibase:Reference ; pr:P248 kwd:EF2024D ; pr:ipedsVariable "RRFTCTA" .
+kwr:EF2024D-RET_PCF a wikibase:Reference ; pr:P248 kwd:EF2024D ; pr:ipedsVariable "RET_PCF" .
+kwr:GR2024-GRTYPE_2 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE=2" .
+kwr:GR2024-GRTYPE_3_2 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE 3/2" .
+kwr:GR2024-GRTYPE_8 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE=8" .
+kwr:GR2024-GRTYPE_13_8 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE 13/8" .
+kwr:GR2024-GRTYPE_13_14_8 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE (13+14)/8" .
+kwr:GR2024-GRTYPE_9_8 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE 9/8" .
+kwr:GR2024-GRTYPE_29 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE=29" .
+kwr:GR2024-GRTYPE_30_29 a wikibase:Reference ; pr:P248 kwd:GR2024 ; pr:ipedsVariable "GRTYPE 30/29" .
+kwr:GR200_24-BAGR150 a wikibase:Reference ; pr:P248 kwd:GR200_24 ; pr:ipedsVariable "BAGR150" .
+kwr:GR200_24-BAGR200 a wikibase:Reference ; pr:P248 kwd:GR200_24 ; pr:ipedsVariable "BAGR200" .

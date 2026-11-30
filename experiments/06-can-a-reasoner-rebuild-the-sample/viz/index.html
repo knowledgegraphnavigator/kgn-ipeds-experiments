@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can a Reasoner Rebuild the Sample?</title>
+<meta name="description" content="The 26 stratum rules behind a 45-institution IPEDS sample, written as OWL 2 classes and classified by HermiT and Pellet, then closed with SPARQL.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4;
+  --warn: #b45309; --warn-bg: #fdf0e1;
+  --node: #2457c5; --node-2: #c2572b; --lit: #6d6d66; --edge: #a8a8a0; --code: #2a2a27;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+    --warn: #f0a35e; --warn-bg: #3a2a17;
+    --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+  --warn: #f0a35e; --warn-bg: #3a2a17;
+  --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.controls > span { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.run { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 8px; border: 1px solid var(--accent);
+  background: var(--accent); color: #fff; cursor: pointer; }
+.run:disabled { opacity: .55; cursor: default; }
+.reset { font: inherit; font-size: 13px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); cursor: pointer; }
+.summary { margin: 12px 0 0; max-width: 980px; }
+.engine { font-size: 12px; color: var(--muted); }
+main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; padding-top: 16px; padding-bottom: 8px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.card .head { padding: 12px 14px 8px; }
+.card .body { padding: 0 14px 12px; font-size: 14px; }
+.card .desc { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+#graph svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 14px 10px; font-size: 12px; color: var(--muted); }
+.legend svg { vertical-align: middle; margin-right: 4px; }
+.nlabel { font-size: 12px; fill: var(--text); cursor: pointer; }
+.slabel { font-size: 12px; fill: var(--text); cursor: pointer; font-weight: 600; }
+.slabel .sname { font-weight: 400; fill: var(--muted); }
+.band { fill: var(--surface-2); }
+.asserted { stroke: var(--edge); stroke-width: 1.4; fill: none; }
+.asserted.miss { stroke: var(--bad); stroke-dasharray: 4 3; stroke-width: 1.8; }
+.inferred { fill: none; stroke-width: 2; }
+.inferred.match { stroke: var(--ok); }
+.inferred.extra { stroke: var(--warn); }
+.dim { opacity: .12; }
+.snode { fill: var(--node); cursor: pointer; }
+.inode { fill: var(--surface); stroke: var(--node-2); stroke-width: 2; cursor: pointer; }
+.sel { stroke: var(--text); stroke-width: 2.5; }
+pre { margin: 6px 0 0; padding: 10px 12px; overflow: auto; background: var(--surface-2); border-radius: 8px;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); white-space: pre; }
+details { margin: 8px 0 0; font-size: 13px; }
+summary { cursor: pointer; color: var(--accent); }
+.chip { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-right: 4px; white-space: nowrap; }
+.chip.order, .chip.complement { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.chip.top-n, .chip.one-per-region, .chip.one-per-affiliation { background: var(--warn-bg); color: var(--warn); }
+.chip.displaced { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+.chip.unexplained, .chip.open-world, .chip.miss, .chip.outranked { background: var(--bad-bg); color: var(--bad); }
+.chip.ok { background: var(--ok-bg); color: var(--ok); }
+ul.plain { margin: 6px 0 0; padding-left: 18px; }
+ul.plain li { margin: 3px 0; }
+section.table, section.more { padding-top: 8px; padding-bottom: 8px; }
+section.more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 12px; border-top: 1px solid var(--border); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.pick { cursor: pointer; }
+tr.pick:hover td { background: var(--surface-2); }
+.yes { color: var(--ok); font-weight: 600; }
+.no { color: var(--bad); font-weight: 600; }
+.warn { color: var(--warn); font-weight: 600; }
+.hint { color: var(--muted); font-size: 13px; padding: 12px 14px; }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1100px) { main, section.more { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  th, td { padding: 6px 8px; }
+  .gapcol { min-width: 0; }
+  th.col-a, td.col-a { display: none; }
+  #variants { display: flex; flex-direction: column; width: 100%; }
+  #variants button { text-align: left; }
+  #variants button + button { border-left: 0; border-top: 1px solid var(--border); }
+}
+@media (prefers-reduced-motion: reduce) { .inferred { transition: none !important; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Can a Reasoner Rebuild the Sample?</h1>
+  <p class="sub">The 45 institutions in this IPEDS dataset were picked with 26 written stratum rules. Each rule is written here as an OWL 2 class, the raw facts are loaded as individuals, and a description-logic reasoner decides which school belongs where, without being told. Gray lines are the strata the sample assigned. Colored arcs are what the reasoner (or SPARQL) infers.</p>
+  <div class="controls">
+    <span>Method:</span>
+    <div class="seg" id="variants"></div>
+    <button class="run" id="run">Run reasoner</button>
+    <button class="reset" id="reset">Reset</button>
+  </div>
+  <p class="summary" id="summary"></p>
+  <div class="engine" id="engine"></div>
+</header>
+<main>
+  <div class="card" id="graphcard">
+    <div class="head"><h2>Strata and institutions</h2>
+      <p class="desc">Left: the 26 stratum classes. Right: the 45 institutions, grouped by the stratum the sample assigned. Click a stratum or school for details.</p></div>
+    <div class="legend" id="legend"></div>
+    <div id="graph"></div>
+  </div>
+  <div class="card" id="panel">
+    <div class="head"><h2 id="ptitle">Pick a stratum</h2><p class="desc" id="pdesc"></p></div>
+    <div class="body" id="pbody"></div>
+  </div>
+</main>
+<section class="table">
+  <div class="card wide">
+    <div class="head"><h2>Agreement by stratum</h2><p class="desc" id="tdesc"></p></div>
+    <table>
+      <thead><tr><th>Stratum</th><th>N</th><th class="col-a">Asserted</th><th class="col-a">Inferred</th><th>Agreement</th><th class="gapcol">Gaps and why</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+<section class="more">
+  <div class="card">
+    <div class="head"><h2>&ldquo;At most one per region&rdquo; as an OWL axiom</h2>
+      <p class="desc">Written as <code>kgn:Region SubClassOf: inverse kgn:inRegion max 1 kgn:Sxx</code>. OWL has no unique-name assumption, so the reasoner satisfies the axiom by deciding two schools are the same school. It never picks one.</p></div>
+    <div class="body" id="probe"></div>
+  </div>
+  <div class="card">
+    <div class="head"><h2>What closes the gap: one SPARQL Update per pick</h2>
+      <p class="desc">Ranking, &ldquo;not already chosen&rdquo; and one-per-region need ORDER BY, LIMIT and FILTER NOT EXISTS: closed-world, order-dependent operations that OWL doesn't have. Eligibility still comes from the reasoner's classes.</p></div>
+    <div class="body" id="sparql"></div>
+  </div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection: HD2024 and IC2024 (institution characteristics), EF2024A and EF2024A_DIST (fall 2024 enrollment and distance education), COST1_2024, ADM2024 and GR2024 (eligibility), 45-institution sample.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/06-can-a-reasoner-rebuild-the-sample">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = {"institutions": [{"unitid": "104151", "name": "Arizona State University Campus Immersion", "asserted": "S01", "region": "Southwest", "enrollment": 79818, "online": 4.8, "short": "ASU Campus Immersion"}, {"unitid": "132903", "name": "University of Central Florida", "asserted": "S01", "region": "Southeast", "enrollment": 69713, "online": 17.9, "short": "Central Florida"}, {"unitid": "204796", "name": "Ohio State University-Main Campus", "asserted": "S01", "region": "Great Lakes", "enrollment": 61443, "online": 6.5, "short": "Ohio State"}, {"unitid": "236948", "name": "University of Washington-Seattle Campus", "asserted": "S01", "region": "Far West", "enrollment": 56997, "online": 2.9, "short": "U. of Washington"}, {"unitid": "486840", "name": "Kennesaw State University", "asserted": "S02", "region": "Southeast", "enrollment": 47764, "online": 21.8, "short": "Kennesaw State"}, {"unitid": "110565", "name": "California State University-Fullerton", "asserted": "S02", "region": "Far West", "enrollment": 43662, "online": 8.6, "short": "Cal State Fullerton"}, {"unitid": "230737", "name": "Utah Valley University", "asserted": "S03", "region": "Rocky Mountains", "enrollment": 46807, "online": 14.2, "short": "Utah Valley"}, {"unitid": "110608", "name": "California State University-Northridge", "asserted": "S03", "region": "Far West", "enrollment": 38313, "online": 7.5, "short": "Cal State Northridge"}, {"unitid": "190594", "name": "CUNY Hunter College", "asserted": "S03", "region": "Mid East", "enrollment": 22538, "online": 3.3, "short": "CUNY Hunter"}, {"unitid": "193900", "name": "New York University", "asserted": "S04", "region": "Mid East", "enrollment": 56832, "online": 6.1, "short": "NYU"}, {"unitid": "123961", "name": "University of Southern California", "asserted": "S04", "region": "Far West", "enrollment": 46566, "online": 13.1, "short": "USC"}, {"unitid": "135081", "name": "Keiser University-Ft Lauderdale", "asserted": "S05", "region": "Southeast", "enrollment": 20888, "online": 47.4, "short": "Keiser (Ft Lauderdale)"}, {"unitid": "195809", "name": "St. John's University-New York", "asserted": "S05", "region": "Mid East", "enrollment": 19389, "online": 5.1, "short": "St. John's (NY)"}, {"unitid": "130697", "name": "Wesleyan University", "asserted": "S06", "region": "New England", "enrollment": 4011, "online": 17.3, "short": "Wesleyan"}, {"unitid": "211291", "name": "Bucknell University", "asserted": "S06", "region": "Mid East", "enrollment": 3969, "online": 0.0, "short": "Bucknell"}, {"unitid": "233374", "name": "University of Richmond", "asserted": "S06", "region": "Southeast", "enrollment": 3722, "online": 3.0, "short": "U. of Richmond"}, {"unitid": "152567", "name": "Trine University", "asserted": "S07", "region": "Great Lakes", "enrollment": 4646, "online": 6.0, "short": "Trine"}, {"unitid": "195173", "name": "St. Francis College", "asserted": "S07", "region": "Mid East", "enrollment": 4567, "online": 1.2, "short": "St. Francis College"}, {"unitid": "230038", "name": "Brigham Young University", "asserted": "S08", "region": "Rocky Mountains", "enrollment": 35873, "online": 2.5, "short": "BYU"}, {"unitid": "144740", "name": "DePaul University", "asserted": "S08", "region": "Great Lakes", "enrollment": 21210, "online": 11.4, "short": "DePaul"}, {"unitid": "223232", "name": "Baylor University", "asserted": "S08", "region": "Southwest", "enrollment": 20626, "online": 14.9, "short": "Baylor"}, {"unitid": "178208", "name": "Midwestern Baptist Theological Seminary", "asserted": "S09", "region": "Plains", "enrollment": 3945, "online": 46.4, "short": "Midwestern Baptist Sem."}, {"unitid": "484613", "name": "University of Phoenix-Arizona", "asserted": "S10", "region": "Southwest", "enrollment": 111248, "online": 99.8, "short": "U. of Phoenix"}, {"unitid": "449339", "name": "American Public University System", "asserted": "S10", "region": "Southeast", "enrollment": 50715, "online": 100.0, "short": "American Public U."}, {"unitid": "242972", "name": "NUC University", "asserted": "S11", "region": "Outlying areas", "enrollment": 30794, "online": 29.4, "short": "NUC University"}, {"unitid": "454810", "name": "Auguste Escoffier School of Culinary Arts-Boulder", "asserted": "S12", "region": "Rocky Mountains", "enrollment": 8504, "online": 0.0, "short": "Escoffier (Boulder)"}, {"unitid": "150987", "name": "Ivy Tech Community College", "asserted": "S13", "region": "Great Lakes", "enrollment": 110710, "online": 14.9, "short": "Ivy Tech"}, {"unitid": "232946", "name": "Northern Virginia Community College", "asserted": "S13", "region": "Southeast", "enrollment": 56457, "online": 23.0, "short": "Northern Virginia CC"}, {"unitid": "228547", "name": "Tarrant County College District", "asserted": "S13", "region": "Southwest", "enrollment": 43928, "online": 18.1, "short": "Tarrant County College"}, {"unitid": "129367", "name": "Connecticut State Community College", "asserted": "S13", "region": "New England", "enrollment": 36315, "online": 22.8, "short": "CT State CC"}, {"unitid": "441371", "name": "Ultimate Medical Academy", "asserted": "S14", "region": "Southeast", "enrollment": 8932, "online": 99.1, "short": "Ultimate Medical Acad."}, {"unitid": "199102", "name": "North Carolina A & T State University", "asserted": "S15", "region": "Southeast", "enrollment": 14311, "online": 11.6, "short": "NC A&T"}, {"unitid": "131520", "name": "Howard University", "asserted": "S16", "region": "Mid East", "enrollment": 14890, "online": 10.0, "short": "Howard"}, {"unitid": "380368", "name": "Fond du Lac Tribal and Community College", "asserted": "S17", "region": "Plains", "enrollment": 1789, "online": 8.8, "short": "Fond du Lac Tribal"}, {"unitid": "122755", "name": "San Jose State University", "asserted": "S18", "region": "Far West", "enrollment": 37661, "online": 16.0, "short": "San Jose State"}, {"unitid": "113856", "name": "East Los Angeles College", "asserted": "S19", "region": "Far West", "enrollment": 33677, "online": 38.4, "short": "East LA College"}, {"unitid": "173957", "name": "Mayo Clinic College of Medicine and Science", "asserted": "S20", "region": "Plains", "enrollment": 1439, "online": null, "short": "Mayo Clinic College"}, {"unitid": "459736", "name": "Touro University California", "asserted": "S20", "region": "Far West", "enrollment": 1144, "online": 14.4, "short": "Touro California"}, {"unitid": "433387", "name": "Western Governors University", "asserted": "S21", "region": "Rocky Mountains", "enrollment": 210208, "online": 100.0, "short": "WGU"}, {"unitid": "183026", "name": "Southern New Hampshire University", "asserted": "S21", "region": "New England", "enrollment": 189531, "online": 97.0, "short": "SNHU"}, {"unitid": "454227", "name": "Chamberlain University-Illinois", "asserted": "S22", "region": "Great Lakes", "enrollment": 32944, "online": 91.8, "short": "Chamberlain"}, {"unitid": "455196", "name": "Jersey College", "asserted": "S23", "region": "Mid East", "enrollment": 4478, "online": 0.0, "short": "Jersey College"}, {"unitid": "152318", "name": "Rose-Hulman Institute of Technology", "asserted": "S24", "region": "Great Lakes", "enrollment": 2334, "online": 0.2, "short": "Rose-Hulman"}, {"unitid": "436429", "name": "Los Angeles Film School", "asserted": "S25", "region": "Far West", "enrollment": 5472, "online": 77.5, "short": "LA Film School"}, {"unitid": "113193", "name": "Cuesta College", "asserted": "S26", "region": "Far West", "enrollment": 11283, "online": 29.2, "short": "Cuesta College"}], "strata": [{"id": "S01", "label": "Public 4yr R1 (Carnegie 15)", "n": 4, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S01\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code value 15", "short": "Public R1", "sparql": "?i kgn:sectorCode 1 .\n    ?i kgn:carnegieBasic2021Code 15 ."}, {"id": "S02", "label": "Public 4yr R2 (Carnegie 16)", "n": 2, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S02\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code value 16", "short": "Public R2", "sparql": "?i kgn:sectorCode 1 .\n    ?i kgn:carnegieBasic2021Code 16 ."}, {"id": "S03", "label": "Public regional/master's (Carnegie 18-20, <50% exclusively distance)", "n": 3, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S03\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code some xsd:integer[>= 18, <= 20]\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[< 50.0]", "short": "Public regional", "sparql": "?i kgn:sectorCode 1 .\n    ?i kgn:carnegieBasic2021Code ?carnegieBasic2021Code . FILTER(?carnegieBasic2021Code >= 18 && ?carnegieBasic2021Code <= 20)\n    ?i kgn:exclusivelyDistanceSharePct ?exclusivelyDistanceSharePct . FILTER(?exclusivelyDistanceSharePct < 50)"}, {"id": "S04", "label": "Private nonprofit R1 (Carnegie 15)", "n": 2, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S04\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code value 15", "short": "Private R1", "sparql": "?i kgn:controlCode 2 .\n    ?i kgn:carnegieBasic2021Code 15 ."}, {"id": "S05", "label": "Private nonprofit large doctoral/prof or master's (Carnegie 17-18)", "n": 2, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S05\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code some xsd:integer[>= 17, <= 18]", "short": "Private doctoral/master's", "sparql": "?i kgn:controlCode 2 .\n    ?i kgn:carnegieBasic2021Code ?carnegieBasic2021Code . FILTER(?carnegieBasic2021Code >= 17 && ?carnegieBasic2021Code <= 18)"}, {"id": "S06", "label": "Private nonprofit liberal arts (Carnegie 21)", "n": 3, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S06\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code value 21", "short": "Liberal arts", "sparql": "?i kgn:controlCode 2 .\n    ?i kgn:carnegieBasic2021Code 21 ."}, {"id": "S07", "label": "Private nonprofit small baccalaureate diverse (Carnegie 22, <5,000)", "n": 2, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S07\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code value 22\n        and kgn:enrollmentTotal some xsd:integer[< 5000]", "short": "Small baccalaureate", "sparql": "?i kgn:controlCode 2 .\n    ?i kgn:carnegieBasic2021Code 22 .\n    ?i kgn:enrollmentTotal ?enrollmentTotal . FILTER(?enrollmentTotal < 5000)"}, {"id": "S08", "label": "Religious-affiliated private nonprofit, campus-based (RELAFFIL coded, <50% exclusively distance, distinct affiliations)", "n": 3, "distinct_region": true, "distinct_affiliation": true, "manchester": "Class: kgn:S08\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:religiousAffiliationCode some xsd:integer\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[< 50.0]", "short": "Religious, campus-based", "sparql": "?i kgn:controlCode 2 .\n    ?i kgn:religiousAffiliationCode [] .\n    ?i kgn:exclusivelyDistanceSharePct ?exclusivelyDistanceSharePct . FILTER(?exclusivelyDistanceSharePct < 50)"}, {"id": "S09", "label": "Faith-related special focus (Carnegie 24)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S09\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 24", "short": "Faith special focus", "sparql": "?i kgn:carnegieBasic2021Code 24 ."}, {"id": "S10", "label": "For-profit 4yr, online-heavy (>=80% exclusively distance)", "n": 2, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S10\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 3\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[>= 80.0]", "short": "For-profit online", "sparql": "?i kgn:sectorCode 3 .\n    ?i kgn:exclusivelyDistanceSharePct ?exclusivelyDistanceSharePct . FILTER(?exclusivelyDistanceSharePct >= 80)"}, {"id": "S11", "label": "For-profit 4yr, campus-based (<50% exclusively distance)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S11\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 3\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[< 50.0]", "short": "For-profit campus", "sparql": "?i kgn:sectorCode 3 .\n    ?i kgn:exclusivelyDistanceSharePct ?exclusivelyDistanceSharePct . FILTER(?exclusivelyDistanceSharePct < 50)"}, {"id": "S12", "label": "For-profit 2yr", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S12\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 6", "short": "For-profit 2yr", "sparql": "?i kgn:sectorCode 6 ."}, {"id": "S13", "label": "Public 2yr community college", "n": 4, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S13\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 4", "short": "Public 2yr", "sparql": "?i kgn:sectorCode 4 ."}, {"id": "S14", "label": "Private nonprofit 2yr", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S14\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 5", "short": "Private 2yr", "sparql": "?i kgn:sectorCode 5 ."}, {"id": "S15", "label": "HBCU - public 4yr", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S15\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:hbcuCode value 1\n        and kgn:sectorCode value 1", "short": "HBCU public", "sparql": "?i kgn:hbcuCode 1 .\n    ?i kgn:sectorCode 1 ."}, {"id": "S16", "label": "HBCU - private nonprofit", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S16\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:hbcuCode value 1\n        and kgn:controlCode value 2", "short": "HBCU private", "sparql": "?i kgn:hbcuCode 1 .\n    ?i kgn:controlCode 2 ."}, {"id": "S17", "label": "Tribal college (TRIBAL=1)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S17\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:tribalCode value 1", "short": "Tribal college", "sparql": "?i kgn:tribalCode 1 ."}, {"id": "S18", "label": "HSI proxy - public 4yr regional (Carnegie 17-20, >=25% Hispanic UG headcount, 50 states)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S18\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code some xsd:integer[>= 17, <= 20]\n        and kgn:ugHispanicSharePct some xsd:decimal[>= 25.0]\n        and kgn:stateAbbr some {\"AK\" \"AL\" \"AR\" \"AZ\" ... (51 values)}", "short": "HSI proxy 4yr", "sparql": "?i kgn:sectorCode 1 .\n    ?i kgn:carnegieBasic2021Code ?carnegieBasic2021Code . FILTER(?carnegieBasic2021Code >= 17 && ?carnegieBasic2021Code <= 20)\n    ?i kgn:ugHispanicSharePct ?ugHispanicSharePct . FILTER(?ugHispanicSharePct >= 25)\n    ?i kgn:stateAbbr ?stateAbbr . FILTER(STR(?stateAbbr) IN (\"AK\", \"AL\", \"AR\", \"AZ\", \"CA\", \"CO\", \"CT\", \"DC\", \"DE\", \"FL\", \"GA\", \"HI\", \"IA\", \"ID\", \"IL\", \"IN\", \"KS\", \"KY\", \"LA\", \"MA\", \"MD\", \"ME\", \"MI\", \"MN\", \"MO\", \"MS\", \"MT\", \"NC\", \"ND\", \"NE\", \"NH\", \"NJ\", \"NM\", \"NV\", \"NY\", \"OH\", \"OK\", \"OR\", \"PA\", \"RI\", \"SC\", \"SD\", \"TN\", \"TX\", \"UT\", \"VA\", \"VT\", \"WA\", \"WI\", \"WV\", \"WY\"))"}, {"id": "S19", "label": "HSI proxy - public 2yr (>=25% Hispanic UG headcount, 50 states)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S19\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 4\n        and kgn:ugHispanicSharePct some xsd:decimal[>= 25.0]\n        and kgn:stateAbbr some {\"AK\" \"AL\" \"AR\" \"AZ\" ... (51 values)}", "short": "HSI proxy 2yr", "sparql": "?i kgn:sectorCode 4 .\n    ?i kgn:ugHispanicSharePct ?ugHispanicSharePct . FILTER(?ugHispanicSharePct >= 25)\n    ?i kgn:stateAbbr ?stateAbbr . FILTER(STR(?stateAbbr) IN (\"AK\", \"AL\", \"AR\", \"AZ\", \"CA\", \"CO\", \"CT\", \"DC\", \"DE\", \"FL\", \"GA\", \"HI\", \"IA\", \"ID\", \"IL\", \"IN\", \"KS\", \"KY\", \"LA\", \"MA\", \"MD\", \"ME\", \"MI\", \"MN\", \"MO\", \"MS\", \"MT\", \"NC\", \"ND\", \"NE\", \"NH\", \"NJ\", \"NM\", \"NV\", \"NY\", \"OH\", \"OK\", \"OR\", \"PA\", \"RI\", \"SC\", \"SD\", \"TN\", \"TX\", \"UT\", \"VA\", \"VT\", \"WA\", \"WI\", \"WV\", \"WY\"))"}, {"id": "S20", "label": "Graduate-only (INSTCAT=1)", "n": 2, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S20\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:institutionCategoryCode value 1", "short": "Graduate-only", "sparql": "?i kgn:institutionCategoryCode 1 ."}, {"id": "S21", "label": "Predominantly online nonprofit/public (>=80% exclusively distance)", "n": 2, "distinct_region": true, "distinct_affiliation": false, "manchester": "Class: kgn:S21\n    EquivalentTo: kgn:EligibleInstitution\n        and (kgn:controlCode value 1 or kgn:controlCode value 2)\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[>= 80.0]", "short": "Online nonprofit/public", "sparql": "?i kgn:controlCode ?controlCode . FILTER(?controlCode IN (1, 2))\n    ?i kgn:exclusivelyDistanceSharePct ?exclusivelyDistanceSharePct . FILTER(?exclusivelyDistanceSharePct >= 80)"}, {"id": "S22", "label": "Nursing/health special focus 4yr (Carnegie 26)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S22\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 26\n        and kgn:levelCode value 1", "short": "Nursing special focus", "sparql": "?i kgn:carnegieBasic2021Code 26 .\n    ?i kgn:levelCode 1 ."}, {"id": "S23", "label": "Health special focus 2yr (Carnegie 10)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S23\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 10\n        and kgn:levelCode value 2", "short": "Health 2yr", "sparql": "?i kgn:carnegieBasic2021Code 10 .\n    ?i kgn:levelCode 2 ."}, {"id": "S24", "label": "Engineering/technology special focus (Carnegie 28)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S24\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 28", "short": "Engineering special focus", "sparql": "?i kgn:carnegieBasic2021Code 28 ."}, {"id": "S25", "label": "Arts/music/design special focus (Carnegie 30)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S25\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 30", "short": "Arts special focus", "sparql": "?i kgn:carnegieBasic2021Code 30 ."}, {"id": "S26", "label": "Rural public 2yr (LOCALE 41-43)", "n": 1, "distinct_region": false, "distinct_affiliation": false, "manchester": "Class: kgn:S26\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 4\n        and kgn:localeCode some xsd:integer[>= 41, <= 43]", "short": "Rural public 2yr", "sparql": "?i kgn:sectorCode 4 .\n    ?i kgn:localeCode ?localeCode . FILTER(?localeCode >= 41 && ?localeCode <= 43)"}], "variants": [{"key": "defs", "kind": "owl", "label": "OWL definitions", "engine": "HermiT 1.3.8.1099 and Pellet 2.3.1 (identical results)", "edges": [["S01", "104151"], ["S01", "132903"], ["S01", "204796"], ["S01", "236948"], ["S02", "110565"], ["S02", "199102"], ["S02", "486840"], ["S03", "110608"], ["S03", "122755"], ["S03", "190594"], ["S03", "230737"], ["S04", "123961"], ["S04", "193900"], ["S04", "223232"], ["S05", "135081"], ["S05", "183026"], ["S05", "195809"], ["S05", "433387"], ["S06", "130697"], ["S06", "211291"], ["S06", "233374"], ["S07", "152567"], ["S07", "195173"], ["S08", "144740"], ["S08", "178208"], ["S08", "195809"], ["S08", "223232"], ["S08", "230038"], ["S08", "459736"], ["S09", "178208"], ["S10", "449339"], ["S10", "454227"], ["S10", "484613"], ["S11", "242972"], ["S12", "454810"], ["S12", "455196"], ["S13", "113193"], ["S13", "113856"], ["S13", "129367"], ["S13", "150987"], ["S13", "228547"], ["S13", "232946"], ["S14", "441371"], ["S15", "199102"], ["S16", "131520"], ["S17", "380368"], ["S18", "110608"], ["S18", "122755"], ["S18", "190594"], ["S19", "113193"], ["S19", "113856"], ["S19", "129367"], ["S19", "228547"], ["S20", "173957"], ["S20", "459736"], ["S21", "183026"], ["S21", "433387"], ["S21", "441371"], ["S22", "454227"], ["S23", "441371"], ["S23", "455196"], ["S24", "152318"], ["S25", "436429"], ["S26", "113193"]], "table": [{"id": "S01", "asserted": ["104151", "132903", "204796", "236948"], "inferred": ["104151", "132903", "204796", "236948"], "extras": [], "misses": []}, {"id": "S02", "asserted": ["110565", "486840"], "inferred": ["110565", "199102", "486840"], "extras": [["199102", "top-n", "ranks below the 2 picks by enrollment (14,311 vs. 43,662)"]], "misses": []}, {"id": "S03", "asserted": ["110608", "190594", "230737"], "inferred": ["110608", "122755", "190594", "230737"], "extras": [["122755", "one-per-region", "Far West region already taken by California State University-Northridge"]], "misses": []}, {"id": "S04", "asserted": ["123961", "193900"], "inferred": ["123961", "193900", "223232"], "extras": [["223232", "top-n", "ranks below the 2 picks by enrollment (20,626 vs. 46,566)"]], "misses": []}, {"id": "S05", "asserted": ["135081", "195809"], "inferred": ["135081", "183026", "195809", "433387"], "extras": [["433387", "unexplained", "not explained by the written rule: 210,208 students would rank it above St. John's University-New York"], ["183026", "unexplained", "not explained by the written rule: 189,531 students would rank it above St. John's University-New York"]], "misses": []}, {"id": "S06", "asserted": ["130697", "211291", "233374"], "inferred": ["130697", "211291", "233374"], "extras": [], "misses": []}, {"id": "S07", "asserted": ["152567", "195173"], "inferred": ["152567", "195173"], "extras": [], "misses": []}, {"id": "S08", "asserted": ["144740", "223232", "230038"], "inferred": ["144740", "178208", "195809", "223232", "230038", "459736"], "extras": [["195809", "order", "already chosen by S05, which comes earlier"], ["178208", "top-n", "ranks below the 3 picks by enrollment (3,945 vs. 20,626)"], ["459736", "top-n", "ranks below the 3 picks by enrollment (1,144 vs. 20,626)"]], "misses": []}, {"id": "S09", "asserted": ["178208"], "inferred": ["178208"], "extras": [], "misses": []}, {"id": "S10", "asserted": ["449339", "484613"], "inferred": ["449339", "454227", "484613"], "extras": [["454227", "top-n", "ranks below the 2 picks by enrollment (32,944 vs. 50,715)"]], "misses": []}, {"id": "S11", "asserted": ["242972"], "inferred": ["242972"], "extras": [], "misses": []}, {"id": "S12", "asserted": ["454810"], "inferred": ["454810", "455196"], "extras": [["455196", "top-n", "ranks below the 1 pick by enrollment (4,478 vs. 8,504)"]], "misses": []}, {"id": "S13", "asserted": ["129367", "150987", "228547", "232946"], "inferred": ["113193", "113856", "129367", "150987", "228547", "232946"], "extras": [["113856", "top-n", "ranks below the 4 picks by enrollment (33,677 vs. 36,315)"], ["113193", "top-n", "ranks below the 4 picks by enrollment (11,283 vs. 36,315)"]], "misses": []}, {"id": "S14", "asserted": ["441371"], "inferred": ["441371"], "extras": [], "misses": []}, {"id": "S15", "asserted": ["199102"], "inferred": ["199102"], "extras": [], "misses": []}, {"id": "S16", "asserted": ["131520"], "inferred": ["131520"], "extras": [], "misses": []}, {"id": "S17", "asserted": ["380368"], "inferred": ["380368"], "extras": [], "misses": []}, {"id": "S18", "asserted": ["122755"], "inferred": ["110608", "122755", "190594"], "extras": [["110608", "order", "already chosen by S03, which comes earlier"], ["190594", "order", "already chosen by S03, which comes earlier"]], "misses": []}, {"id": "S19", "asserted": ["113856"], "inferred": ["113193", "113856", "129367", "228547"], "extras": [["228547", "order", "already chosen by S13, which comes earlier"], ["129367", "order", "already chosen by S13, which comes earlier"], ["113193", "top-n", "ranks below the 1 pick by enrollment (11,283 vs. 33,677)"]], "misses": []}, {"id": "S20", "asserted": ["173957", "459736"], "inferred": ["173957", "459736"], "extras": [], "misses": []}, {"id": "S21", "asserted": ["183026", "433387"], "inferred": ["183026", "433387", "441371"], "extras": [["441371", "order", "already chosen by S14, which comes earlier"]], "misses": []}, {"id": "S22", "asserted": ["454227"], "inferred": ["454227"], "extras": [], "misses": []}, {"id": "S23", "asserted": ["455196"], "inferred": ["441371", "455196"], "extras": [["441371", "order", "already chosen by S14, which comes earlier"]], "misses": []}, {"id": "S24", "asserted": ["152318"], "inferred": ["152318"], "extras": [], "misses": []}, {"id": "S25", "asserted": ["436429"], "inferred": ["436429"], "extras": [], "misses": []}, {"id": "S26", "asserted": ["113193"], "inferred": ["113193"], "extras": [], "misses": []}]}, {"key": "ordered", "kind": "owl", "label": "OWL + “not an earlier stratum”", "engine": "Pellet 2.3.1; HermiT 1.3.8.1099 agrees", "edges": [["S01", "104151"], ["S01", "132903"], ["S01", "204796"], ["S01", "236948"], ["S02", "110565"], ["S02", "199102"], ["S02", "486840"], ["S03", "110608"], ["S03", "122755"], ["S03", "190594"], ["S03", "230737"], ["S04", "123961"], ["S04", "193900"], ["S04", "223232"], ["S05", "135081"], ["S05", "183026"], ["S05", "195809"], ["S05", "433387"], ["S06", "130697"], ["S06", "211291"], ["S06", "233374"], ["S07", "152567"], ["S07", "195173"], ["S08", "144740"], ["S08", "178208"], ["S08", "230038"], ["S08", "459736"], ["S10", "449339"], ["S10", "454227"], ["S10", "484613"], ["S11", "242972"], ["S12", "454810"], ["S12", "455196"], ["S13", "113193"], ["S13", "113856"], ["S13", "129367"], ["S13", "150987"], ["S13", "228547"], ["S13", "232946"], ["S14", "441371"], ["S17", "380368"], ["S25", "436429"]], "table": [{"id": "S01", "asserted": ["104151", "132903", "204796", "236948"], "inferred": ["104151", "132903", "204796", "236948"], "extras": [], "misses": []}, {"id": "S02", "asserted": ["110565", "486840"], "inferred": ["110565", "199102", "486840"], "extras": [["199102", "top-n", "ranks below the 2 picks by enrollment (14,311 vs. 43,662)"]], "misses": []}, {"id": "S03", "asserted": ["110608", "190594", "230737"], "inferred": ["110608", "122755", "190594", "230737"], "extras": [["122755", "one-per-region", "Far West region already taken by California State University-Northridge"]], "misses": []}, {"id": "S04", "asserted": ["123961", "193900"], "inferred": ["123961", "193900", "223232"], "extras": [["223232", "top-n", "ranks below the 2 picks by enrollment (20,626 vs. 46,566)"]], "misses": []}, {"id": "S05", "asserted": ["135081", "195809"], "inferred": ["135081", "183026", "195809", "433387"], "extras": [["433387", "unexplained", "not explained by the written rule: 210,208 students would rank it above St. John's University-New York"], ["183026", "unexplained", "not explained by the written rule: 189,531 students would rank it above St. John's University-New York"]], "misses": []}, {"id": "S06", "asserted": ["130697", "211291", "233374"], "inferred": ["130697", "211291", "233374"], "extras": [], "misses": []}, {"id": "S07", "asserted": ["152567", "195173"], "inferred": ["152567", "195173"], "extras": [], "misses": []}, {"id": "S08", "asserted": ["144740", "223232", "230038"], "inferred": ["144740", "178208", "230038", "459736"], "extras": [["178208", "top-n", "ranks below the 3 picks by enrollment (3,945 vs. 20,626)"], ["459736", "top-n", "ranks below the 3 picks by enrollment (1,144 vs. 20,626)"]], "misses": [["223232", "complement", "also matches the definition of S04, so 'not S04' removes it, though S04 never chose it"]]}, {"id": "S09", "asserted": ["178208"], "inferred": [], "extras": [], "misses": [["178208", "complement", "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"]]}, {"id": "S10", "asserted": ["449339", "484613"], "inferred": ["449339", "454227", "484613"], "extras": [["454227", "top-n", "ranks below the 2 picks by enrollment (32,944 vs. 50,715)"]], "misses": []}, {"id": "S11", "asserted": ["242972"], "inferred": ["242972"], "extras": [], "misses": []}, {"id": "S12", "asserted": ["454810"], "inferred": ["454810", "455196"], "extras": [["455196", "top-n", "ranks below the 1 pick by enrollment (4,478 vs. 8,504)"]], "misses": []}, {"id": "S13", "asserted": ["129367", "150987", "228547", "232946"], "inferred": ["113193", "113856", "129367", "150987", "228547", "232946"], "extras": [["113856", "top-n", "ranks below the 4 picks by enrollment (33,677 vs. 36,315)"], ["113193", "top-n", "ranks below the 4 picks by enrollment (11,283 vs. 36,315)"]], "misses": []}, {"id": "S14", "asserted": ["441371"], "inferred": ["441371"], "extras": [], "misses": []}, {"id": "S15", "asserted": ["199102"], "inferred": [], "extras": [], "misses": [["199102", "complement", "also matches the definition of S02, so 'not S02' removes it, though S02 never chose it"]]}, {"id": "S16", "asserted": ["131520"], "inferred": [], "extras": [], "misses": [["131520", "open-world", "can't prove it is outside S08: religiousAffiliationCode is blank, and a blank is not a 'no'"]]}, {"id": "S17", "asserted": ["380368"], "inferred": ["380368"], "extras": [], "misses": []}, {"id": "S18", "asserted": ["122755"], "inferred": [], "extras": [], "misses": [["122755", "complement", "also matches the definition of S03, so 'not S03' removes it, though S03 never chose it"]]}, {"id": "S19", "asserted": ["113856"], "inferred": [], "extras": [], "misses": [["113856", "complement", "also matches the definition of S13, so 'not S13' removes it, though S13 never chose it"]]}, {"id": "S20", "asserted": ["173957", "459736"], "inferred": [], "extras": [], "misses": [["173957", "open-world", "can't prove it is outside S08: exclusivelyDistanceSharePct and religiousAffiliationCode are blank, and a blank is not a 'no'"], ["459736", "complement", "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"]]}, {"id": "S21", "asserted": ["183026", "433387"], "inferred": [], "extras": [], "misses": [["433387", "complement", "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"], ["183026", "complement", "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"]]}, {"id": "S22", "asserted": ["454227"], "inferred": [], "extras": [], "misses": [["454227", "complement", "also matches the definition of S10, so 'not S10' removes it, though S10 never chose it"]]}, {"id": "S23", "asserted": ["455196"], "inferred": [], "extras": [], "misses": [["455196", "complement", "also matches the definition of S12, so 'not S12' removes it, though S12 never chose it"]]}, {"id": "S24", "asserted": ["152318"], "inferred": [], "extras": [], "misses": [["152318", "open-world", "can't prove it is outside S08: religiousAffiliationCode is blank, and a blank is not a 'no'"]]}, {"id": "S25", "asserted": ["436429"], "inferred": ["436429"], "extras": [], "misses": []}, {"id": "S26", "asserted": ["113193"], "inferred": [], "extras": [], "misses": [["113193", "complement", "also matches the definition of S13, S19, so 'not S13' removes it, though S13 never chose it"]]}]}, {"key": "closed", "kind": "owl", "label": "… + “no affiliation” stated", "engine": "Pellet 2.3.1", "edges": [["S01", "104151"], ["S01", "132903"], ["S01", "204796"], ["S01", "236948"], ["S02", "110565"], ["S02", "199102"], ["S02", "486840"], ["S03", "110608"], ["S03", "122755"], ["S03", "190594"], ["S03", "230737"], ["S04", "123961"], ["S04", "193900"], ["S04", "223232"], ["S05", "135081"], ["S05", "183026"], ["S05", "195809"], ["S05", "433387"], ["S06", "130697"], ["S06", "211291"], ["S06", "233374"], ["S07", "152567"], ["S07", "195173"], ["S08", "144740"], ["S08", "178208"], ["S08", "230038"], ["S08", "459736"], ["S10", "449339"], ["S10", "454227"], ["S10", "484613"], ["S11", "242972"], ["S12", "454810"], ["S12", "455196"], ["S13", "113193"], ["S13", "113856"], ["S13", "129367"], ["S13", "150987"], ["S13", "228547"], ["S13", "232946"], ["S14", "441371"], ["S16", "131520"], ["S17", "380368"], ["S20", "173957"], ["S24", "152318"], ["S25", "436429"]], "table": [{"id": "S01", "asserted": ["104151", "132903", "204796", "236948"], "inferred": ["104151", "132903", "204796", "236948"], "extras": [], "misses": []}, {"id": "S02", "asserted": ["110565", "486840"], "inferred": ["110565", "199102", "486840"], "extras": [["199102", "top-n", "ranks below the 2 picks by enrollment (14,311 vs. 43,662)"]], "misses": []}, {"id": "S03", "asserted": ["110608", "190594", "230737"], "inferred": ["110608", "122755", "190594", "230737"], "extras": [["122755", "one-per-region", "Far West region already taken by California State University-Northridge"]], "misses": []}, {"id": "S04", "asserted": ["123961", "193900"], "inferred": ["123961", "193900", "223232"], "extras": [["223232", "top-n", "ranks below the 2 picks by enrollment (20,626 vs. 46,566)"]], "misses": []}, {"id": "S05", "asserted": ["135081", "195809"], "inferred": ["135081", "183026", "195809", "433387"], "extras": [["433387", "unexplained", "not explained by the written rule: 210,208 students would rank it above St. John's University-New York"], ["183026", "unexplained", "not explained by the written rule: 189,531 students would rank it above St. John's University-New York"]], "misses": []}, {"id": "S06", "asserted": ["130697", "211291", "233374"], "inferred": ["130697", "211291", "233374"], "extras": [], "misses": []}, {"id": "S07", "asserted": ["152567", "195173"], "inferred": ["152567", "195173"], "extras": [], "misses": []}, {"id": "S08", "asserted": ["144740", "223232", "230038"], "inferred": ["144740", "178208", "230038", "459736"], "extras": [["178208", "top-n", "ranks below the 3 picks by enrollment (3,945 vs. 20,626)"], ["459736", "top-n", "ranks below the 3 picks by enrollment (1,144 vs. 20,626)"]], "misses": [["223232", "complement", "also matches the definition of S04, so 'not S04' removes it, though S04 never chose it"]]}, {"id": "S09", "asserted": ["178208"], "inferred": [], "extras": [], "misses": [["178208", "complement", "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"]]}, {"id": "S10", "asserted": ["449339", "484613"], "inferred": ["449339", "454227", "484613"], "extras": [["454227", "top-n", "ranks below the 2 picks by enrollment (32,944 vs. 50,715)"]], "misses": []}, {"id": "S11", "asserted": ["242972"], "inferred": ["242972"], "extras": [], "misses": []}, {"id": "S12", "asserted": ["454810"], "inferred": ["454810", "455196"], "extras": [["455196", "top-n", "ranks below the 1 pick by enrollment (4,478 vs. 8,504)"]], "misses": []}, {"id": "S13", "asserted": ["129367", "150987", "228547", "232946"], "inferred": ["113193", "113856", "129367", "150987", "228547", "232946"], "extras": [["113856", "top-n", "ranks below the 4 picks by enrollment (33,677 vs. 36,315)"], ["113193", "top-n", "ranks below the 4 picks by enrollment (11,283 vs. 36,315)"]], "misses": []}, {"id": "S14", "asserted": ["441371"], "inferred": ["441371"], "extras": [], "misses": []}, {"id": "S15", "asserted": ["199102"], "inferred": [], "extras": [], "misses": [["199102", "complement", "also matches the definition of S02, so 'not S02' removes it, though S02 never chose it"]]}, {"id": "S16", "asserted": ["131520"], "inferred": ["131520"], "extras": [], "misses": []}, {"id": "S17", "asserted": ["380368"], "inferred": ["380368"], "extras": [], "misses": []}, {"id": "S18", "asserted": ["122755"], "inferred": [], "extras": [], "misses": [["122755", "complement", "also matches the definition of S03, so 'not S03' removes it, though S03 never chose it"]]}, {"id": "S19", "asserted": ["113856"], "inferred": [], "extras": [], "misses": [["113856", "complement", "also matches the definition of S13, so 'not S13' removes it, though S13 never chose it"]]}, {"id": "S20", "asserted": ["173957", "459736"], "inferred": ["173957"], "extras": [], "misses": [["459736", "complement", "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"]]}, {"id": "S21", "asserted": ["183026", "433387"], "inferred": [], "extras": [], "misses": [["433387", "complement", "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"], ["183026", "complement", "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"]]}, {"id": "S22", "asserted": ["454227"], "inferred": [], "extras": [], "misses": [["454227", "complement", "also matches the definition of S10, so 'not S10' removes it, though S10 never chose it"]]}, {"id": "S23", "asserted": ["455196"], "inferred": [], "extras": [], "misses": [["455196", "complement", "also matches the definition of S12, so 'not S12' removes it, though S12 never chose it"]]}, {"id": "S24", "asserted": ["152318"], "inferred": ["152318"], "extras": [], "misses": []}, {"id": "S25", "asserted": ["436429"], "inferred": ["436429"], "extras": [], "misses": []}, {"id": "S26", "asserted": ["113193"], "inferred": [], "extras": [], "misses": [["113193", "complement", "also matches the definition of S13, S19, so 'not S13' removes it, though S13 never chose it"]]}]}, {"key": "sparql", "kind": "sparql", "label": "SPARQL selection, as written", "engine": "rdflib 7.6.0, over HermiT's classes", "edges": [["S01", "104151"], ["S01", "132903"], ["S01", "204796"], ["S01", "236948"], ["S02", "110565"], ["S02", "486840"], ["S03", "110608"], ["S03", "190594"], ["S03", "230737"], ["S04", "123961"], ["S04", "193900"], ["S05", "183026"], ["S05", "433387"], ["S06", "130697"], ["S06", "211291"], ["S06", "233374"], ["S07", "152567"], ["S07", "195173"], ["S08", "144740"], ["S08", "223232"], ["S08", "230038"], ["S09", "178208"], ["S10", "449339"], ["S10", "484613"], ["S11", "242972"], ["S12", "454810"], ["S13", "129367"], ["S13", "150987"], ["S13", "228547"], ["S13", "232946"], ["S14", "441371"], ["S15", "199102"], ["S16", "131520"], ["S17", "380368"], ["S18", "122755"], ["S19", "113856"], ["S20", "173957"], ["S20", "459736"], ["S22", "454227"], ["S23", "455196"], ["S24", "152318"], ["S25", "436429"], ["S26", "113193"]], "table": [{"id": "S01", "asserted": ["104151", "132903", "204796", "236948"], "inferred": ["104151", "132903", "204796", "236948"], "extras": [], "misses": []}, {"id": "S02", "asserted": ["110565", "486840"], "inferred": ["110565", "486840"], "extras": [], "misses": []}, {"id": "S03", "asserted": ["110608", "190594", "230737"], "inferred": ["110608", "190594", "230737"], "extras": [], "misses": []}, {"id": "S04", "asserted": ["123961", "193900"], "inferred": ["123961", "193900"], "extras": [], "misses": []}, {"id": "S05", "asserted": ["135081", "195809"], "inferred": ["183026", "433387"], "extras": [["433387", "displaced", "asserted S21; the rule as run ranks it into S05"], ["183026", "displaced", "asserted S21; the rule as run ranks it into S05"]], "misses": [["135081", "outranked", "not picked anywhere: Southern New Hampshire University and Western Governors University took S05"], ["195809", "outranked", "not picked anywhere: Southern New Hampshire University and Western Governors University took S05"]]}, {"id": "S06", "asserted": ["130697", "211291", "233374"], "inferred": ["130697", "211291", "233374"], "extras": [], "misses": []}, {"id": "S07", "asserted": ["152567", "195173"], "inferred": ["152567", "195173"], "extras": [], "misses": []}, {"id": "S08", "asserted": ["144740", "223232", "230038"], "inferred": ["144740", "223232", "230038"], "extras": [], "misses": []}, {"id": "S09", "asserted": ["178208"], "inferred": ["178208"], "extras": [], "misses": []}, {"id": "S10", "asserted": ["449339", "484613"], "inferred": ["449339", "484613"], "extras": [], "misses": []}, {"id": "S11", "asserted": ["242972"], "inferred": ["242972"], "extras": [], "misses": []}, {"id": "S12", "asserted": ["454810"], "inferred": ["454810"], "extras": [], "misses": []}, {"id": "S13", "asserted": ["129367", "150987", "228547", "232946"], "inferred": ["129367", "150987", "228547", "232946"], "extras": [], "misses": []}, {"id": "S14", "asserted": ["441371"], "inferred": ["441371"], "extras": [], "misses": []}, {"id": "S15", "asserted": ["199102"], "inferred": ["199102"], "extras": [], "misses": []}, {"id": "S16", "asserted": ["131520"], "inferred": ["131520"], "extras": [], "misses": []}, {"id": "S17", "asserted": ["380368"], "inferred": ["380368"], "extras": [], "misses": []}, {"id": "S18", "asserted": ["122755"], "inferred": ["122755"], "extras": [], "misses": []}, {"id": "S19", "asserted": ["113856"], "inferred": ["113856"], "extras": [], "misses": []}, {"id": "S20", "asserted": ["173957", "459736"], "inferred": ["173957", "459736"], "extras": [], "misses": []}, {"id": "S21", "asserted": ["183026", "433387"], "inferred": [], "extras": [], "misses": [["433387", "displaced", "picked for S05 instead"], ["183026", "displaced", "picked for S05 instead"]]}, {"id": "S22", "asserted": ["454227"], "inferred": ["454227"], "extras": [], "misses": []}, {"id": "S23", "asserted": ["455196"], "inferred": ["455196"], "extras": [], "misses": []}, {"id": "S24", "asserted": ["152318"], "inferred": ["152318"], "extras": [], "misses": []}, {"id": "S25", "asserted": ["436429"], "inferred": ["436429"], "extras": [], "misses": []}, {"id": "S26", "asserted": ["113193"], "inferred": ["113193"], "extras": [], "misses": []}]}, {"key": "sparql-s05", "kind": "sparql", "label": "SPARQL + S05 campus filter", "engine": "rdflib 7.6.0, over HermiT's classes", "edges": [["S01", "104151"], ["S01", "132903"], ["S01", "204796"], ["S01", "236948"], ["S02", "110565"], ["S02", "486840"], ["S03", "110608"], ["S03", "190594"], ["S03", "230737"], ["S04", "123961"], ["S04", "193900"], ["S05", "135081"], ["S05", "195809"], ["S06", "130697"], ["S06", "211291"], ["S06", "233374"], ["S07", "152567"], ["S07", "195173"], ["S08", "144740"], ["S08", "223232"], ["S08", "230038"], ["S09", "178208"], ["S10", "449339"], ["S10", "484613"], ["S11", "242972"], ["S12", "454810"], ["S13", "129367"], ["S13", "150987"], ["S13", "228547"], ["S13", "232946"], ["S14", "441371"], ["S15", "199102"], ["S16", "131520"], ["S17", "380368"], ["S18", "122755"], ["S19", "113856"], ["S20", "173957"], ["S20", "459736"], ["S21", "183026"], ["S21", "433387"], ["S22", "454227"], ["S23", "455196"], ["S24", "152318"], ["S25", "436429"], ["S26", "113193"]], "table": [{"id": "S01", "asserted": ["104151", "132903", "204796", "236948"], "inferred": ["104151", "132903", "204796", "236948"], "extras": [], "misses": []}, {"id": "S02", "asserted": ["110565", "486840"], "inferred": ["110565", "486840"], "extras": [], "misses": []}, {"id": "S03", "asserted": ["110608", "190594", "230737"], "inferred": ["110608", "190594", "230737"], "extras": [], "misses": []}, {"id": "S04", "asserted": ["123961", "193900"], "inferred": ["123961", "193900"], "extras": [], "misses": []}, {"id": "S05", "asserted": ["135081", "195809"], "inferred": ["135081", "195809"], "extras": [], "misses": []}, {"id": "S06", "asserted": ["130697", "211291", "233374"], "inferred": ["130697", "211291", "233374"], "extras": [], "misses": []}, {"id": "S07", "asserted": ["152567", "195173"], "inferred": ["152567", "195173"], "extras": [], "misses": []}, {"id": "S08", "asserted": ["144740", "223232", "230038"], "inferred": ["144740", "223232", "230038"], "extras": [], "misses": []}, {"id": "S09", "asserted": ["178208"], "inferred": ["178208"], "extras": [], "misses": []}, {"id": "S10", "asserted": ["449339", "484613"], "inferred": ["449339", "484613"], "extras": [], "misses": []}, {"id": "S11", "asserted": ["242972"], "inferred": ["242972"], "extras": [], "misses": []}, {"id": "S12", "asserted": ["454810"], "inferred": ["454810"], "extras": [], "misses": []}, {"id": "S13", "asserted": ["129367", "150987", "228547", "232946"], "inferred": ["129367", "150987", "228547", "232946"], "extras": [], "misses": []}, {"id": "S14", "asserted": ["441371"], "inferred": ["441371"], "extras": [], "misses": []}, {"id": "S15", "asserted": ["199102"], "inferred": ["199102"], "extras": [], "misses": []}, {"id": "S16", "asserted": ["131520"], "inferred": ["131520"], "extras": [], "misses": []}, {"id": "S17", "asserted": ["380368"], "inferred": ["380368"], "extras": [], "misses": []}, {"id": "S18", "asserted": ["122755"], "inferred": ["122755"], "extras": [], "misses": []}, {"id": "S19", "asserted": ["113856"], "inferred": ["113856"], "extras": [], "misses": []}, {"id": "S20", "asserted": ["173957", "459736"], "inferred": ["173957", "459736"], "extras": [], "misses": []}, {"id": "S21", "asserted": ["183026", "433387"], "inferred": ["183026", "433387"], "extras": [], "misses": []}, {"id": "S22", "asserted": ["454227"], "inferred": ["454227"], "extras": [], "misses": []}, {"id": "S23", "asserted": ["455196"], "inferred": ["455196"], "extras": [], "misses": []}, {"id": "S24", "asserted": ["152318"], "inferred": ["152318"], "extras": [], "misses": []}, {"id": "S25", "asserted": ["436429"], "inferred": ["436429"], "extras": [], "misses": []}, {"id": "S26", "asserted": ["113193"], "inferred": ["113193"], "extras": [], "misses": []}]}], "subsumptions": [["S19", "S13"], ["S26", "S13"]], "probe": {"strata": ["S02", "S03", "S13"], "pairs": [{"stratum": "S02", "a": "199102", "b": "486840", "region": "Southeast", "same_region": true, "entailed_same_as": true}, {"stratum": "S03", "a": "110608", "b": "122755", "region": "Far West", "same_region": true, "entailed_same_as": true}, {"stratum": "S13", "a": "113193", "b": "113856", "region": "Far West", "same_region": true, "entailed_same_as": true}, {"stratum": "S03", "a": "230737", "b": "110608", "region": "Rocky Mountains", "same_region": false, "entailed_same_as": false}], "consistent_without_una": true, "consistent_functional": false, "consistent_with_all_different": false}, "s05_cutoff": {"above": 47.4, "at_most": 97.0, "blockers": ["183026", "433387"]}, "selection_scores": {"as_written": {"in_asserted_stratum": 41, "in_other_stratum": ["183026", "433387"], "not_selected": ["135081", "195809"], "strata_exact": 24}, "no_region_rule": {"in_asserted_stratum": 39, "in_other_stratum": ["122755", "183026", "190594", "433387"], "not_selected": ["135081", "195809"], "strata_exact": 22}, "s05_campus": {"in_asserted_stratum": 45, "in_other_stratum": [], "not_selected": [], "strata_exact": 26}}, "select_query": "# Pick the next institution for one stratum: the selection rule that OWL can't express.\n# run.py runs this SPARQL 1.1 Update once per pick, for S01 to S26 in order, replacing\n# kgn:S03 with the stratum's class. Lines tagged #?name are dropped when that part\n# of the rule is off for the stratum.\n#\n# Eligibility comes from the reasoner: \"?pick a kgn:S03\" matches the class\n# memberships HermiT inferred from the OWL definitions.\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\n\nINSERT { ?pick kgn:selectedFor kgn:S03 }\nWHERE {\n  SELECT ?pick WHERE {\n    ?pick a kgn:S03 ;\n          kgn:enrollmentTotal ?enrollment ;\n          kgn:regionCode ?region .\n\n    # Not already chosen by an earlier stratum (negation as failure).\n    FILTER NOT EXISTS { ?pick kgn:selectedFor ?earlier }\n\n    # At most one per BEA region within the stratum.\n    FILTER NOT EXISTS { ?other kgn:selectedFor kgn:S03 ; kgn:regionCode ?region }\n\n    # At most one per religious affiliation code (S08).\n\n    # Hypothesis, not in the README: S05 only takes campus-based schools.\n  }\n  # Largest fall 2024 enrollment first; ties by UNITID. Take one.\n  ORDER BY DESC(?enrollment) STR(?pick)\n  LIMIT 1\n}", "engines": {"owlready2": "0.49", "hermit": "1.3.8.1099", "pellet": "2.3.1", "java": "openjdk version \"21.0.13.1\" 2026-11-17", "rdflib": "7.6.0"}};
+const NS = "http://www.w3.org/2000/svg";
+const TEXT = {
+  "defs": "Each stratum rule is an OWL class: owl:equivalentClass with hasValue and datatype restrictions. The reasoner finds every school that fits each definition, including schools the selection passed over.",
+  "ordered": "Each class also says “and not any earlier stratum.” That sorts every school into the first definition it matches, which is not what “not already chosen” meant: the sample chose by rank, not by first match.",
+  "closed": "Same as the previous method, but where IPEDS control/affiliation says “no religious affiliation,” that is stated as a fact (religiousAffiliationCode max 0). The open-world misses go away; the first-match misses stay.",
+  "sparql": "The reasoner's classes feed a SPARQL Update that ranks by enrollment, skips schools already chosen and keeps one per region, run in stratum order exactly as the README describes it.",
+  "sparql-s05": "Same as the previous method, plus one filter the README doesn't state: S05 takes only schools under 50% exclusively distance. With it, every school lands in its asserted stratum."
+};
+const REASON = { "order": "chosen earlier", "top-n": "below top N", "one-per-region": "region taken",
+  "one-per-affiliation": "affiliation taken", "unexplained": "unexplained", "open-world": "open world",
+  "complement": "first match", "miss": "missed", "displaced": "moved", "outranked": "outranked" };
+const inst = Object.fromEntries(DATA.institutions.map(i => [i.unitid, i]));
+const strat = Object.fromEntries(DATA.strata.map(s => [s.id, s]));
+const order = DATA.strata.map(s => s.id);
+let vi = 0, ran = false, selected = null, layout = null;
+
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function fmt(n) { return n == null ? "blank" : n.toLocaleString("en-US"); }
+function V() { return DATA.variants[vi]; }
+
+// Institutions in asserted-stratum order, largest first within a stratum
+const rows = DATA.institutions.slice().sort((a, b) =>
+  order.indexOf(a.asserted) - order.indexOf(b.asserted) || b.enrollment - a.enrollment);
+
+function geometry() {
+  const narrow = document.getElementById("graph").clientWidth < 600;
+  const rowH = narrow ? 21 : 20, top = 22;
+  const W = narrow ? 400 : 760;
+  const sx = narrow ? 52 : 262, ix = narrow ? 232 : 512;
+  const iy = {}, sy = {};
+  rows.forEach((r, k) => iy[r.unitid] = top + k * rowH);
+  for (const s of order) {
+    const ys = rows.filter(r => r.asserted === s).map(r => iy[r.unitid]);
+    sy[s] = ys.reduce((a, b) => a + b, 0) / ys.length;
+  }
+  return { narrow, W, H: top + rows.length * rowH, sx, ix, iy, sy, rowH };
+}
+
+function arc(g, s, u) {
+  const x1 = g.sx + 6, y1 = g.sy[s], x2 = g.ix - 6, y2 = g.iy[u];
+  const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy);
+  const bulge = 16;
+  const cx = mx - dy / len * bulge, cy = my + dx / len * bulge;
+  return `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
+}
+
+function draw() {
+  const g = layout = geometry();
+  const box = document.getElementById("graph"); box.innerHTML = "";
+  const svg = el("svg", { viewBox: `0 0 ${g.W} ${g.H + 8}`, role: "img",
+    "aria-label": "Bipartite graph of 26 stratum classes and 45 institutions, with asserted and inferred memberships" }, box);
+  // alternating bands per asserted stratum
+  order.forEach((s, k) => {
+    const ys = rows.filter(r => r.asserted === s).map(r => g.iy[r.unitid]);
+    if (k % 2 === 0) el("rect", { x: 0, y: Math.min(...ys) - g.rowH / 2, width: g.W, height: ys.length * g.rowH, class: "band" }, svg);
+  });
+  const ea = el("g", {}, svg), ei = el("g", { id: "inferred" }, svg), nodes = el("g", {}, svg);
+  for (const r of rows) {
+    el("line", { x1: g.sx + 6, y1: g.sy[r.asserted], x2: g.ix - 6, y2: g.iy[r.unitid], class: "asserted",
+      "data-s": r.asserted, "data-u": r.unitid }, ea);
+  }
+  for (const s of order) {
+    const y = g.sy[s];
+    const c = el("circle", { cx: g.sx, cy: y, r: 6, class: "snode", "data-s": s }, nodes);
+    el("title", {}, c, `${s}: ${strat[s].label}`);
+    const t = el("text", { x: g.sx - 12, y: y + 4, "text-anchor": "end", class: "slabel", "data-s": s }, nodes);
+    el("tspan", {}, t, s);
+    if (!g.narrow) el("tspan", { class: "sname" }, t, " " + strat[s].short);
+    el("title", {}, t, `${s}: ${strat[s].label}`);
+    [c, t].forEach(n => n.addEventListener("click", () => select({ s })));
+  }
+  for (const r of rows) {
+    const y = g.iy[r.unitid];
+    const c = el("circle", { cx: g.ix, cy: y, r: 5, class: "inode", "data-u": r.unitid }, nodes);
+    const t = el("text", { x: g.ix + 10, y: y + 4, class: "nlabel", "data-u": r.unitid }, nodes, r.short);
+    for (const n of [c, t]) {
+      el("title", {}, n, `${r.name} (asserted ${r.asserted}, ${fmt(r.enrollment)} students)`);
+      n.addEventListener("click", () => select({ u: r.unitid }));
+    }
+  }
+  if (ran) showInferred(false);
+  highlight();
+}
+
+function legend() {
+  const L = document.getElementById("legend"); L.innerHTML = "";
+  const items = [["asserted", "Asserted stratum (from the CSV)", "var(--edge)", ""],
+    ["match", "Inferred, agrees", "var(--ok)", ""], ["extra", "Inferred, not asserted", "var(--warn)", "5 4"],
+    ["miss", "Asserted, not inferred", "var(--bad)", "4 3"]];
+  for (const [k, txt, col, dash] of items) {
+    const s = h("span");
+    const svg = el("svg", { width: 26, height: 10 }, s);
+    el("line", { x1: 1, y1: 5, x2: 25, y2: 5, stroke: col, "stroke-width": 2.2, "stroke-dasharray": dash || "none" }, svg);
+    s.appendChild(document.createTextNode(txt));
+    L.appendChild(s);
+  }
+}
+
+function membership() {
+  const v = V(), inferred = {};
+  for (const [s, u] of v.edges) (inferred[s] = inferred[s] || new Set()).add(u);
+  return inferred;
+}
+
+function showInferred(animate) {
+  const g = layout, grp = document.getElementById("inferred"); grp.innerHTML = "";
+  const inf = membership();
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const paths = [];
+  for (const [s, u] of V().edges) {
+    const match = inst[u].asserted === s;
+    const p = el("path", { d: arc(g, s, u), class: "inferred " + (match ? "match" : "extra"), "data-s": s, "data-u": u }, grp);
+    paths.push([p, order.indexOf(s), match]);
+  }
+  document.querySelectorAll("line.asserted").forEach(l => {
+    const s = l.dataset.s, u = l.dataset.u;
+    l.classList.toggle("miss", !(inf[s] && inf[s].has(u)));
+  });
+  for (const [p, k, match] of paths) {
+    if (!animate || reduce) { if (!match) p.setAttribute("stroke-dasharray", "5 4"); continue; }
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = `${len}`; p.style.strokeDashoffset = `${len}`;
+    p.getBoundingClientRect();
+    p.style.transition = `stroke-dashoffset 600ms ease ${k * 70}ms`;
+    p.style.strokeDashoffset = "0";
+    p.addEventListener("transitionend", () => {
+      p.style.transition = ""; p.style.strokeDasharray = ""; p.style.strokeDashoffset = "";
+      if (!match) p.setAttribute("stroke-dasharray", "5 4");
+    }, { once: true });
+  }
+}
+
+function hideInferred() {
+  const grp = document.getElementById("inferred"); if (grp) grp.innerHTML = "";
+  document.querySelectorAll("line.asserted").forEach(l => l.classList.remove("miss"));
+}
+
+function highlight() {
+  const all = document.querySelectorAll("#graph [data-s], #graph [data-u]");
+  if (!selected) { all.forEach(n => n.classList.remove("dim", "sel")); return; }
+  all.forEach(n => {
+    const s = n.dataset.s, u = n.dataset.u, isEdge = s && u;
+    let on;
+    if (selected.s) on = isEdge ? s === selected.s : s ? s === selected.s : edgeTouches(selected.s, u);
+    else on = isEdge ? u === selected.u : u ? u === selected.u : stratTouches(s, selected.u);
+    n.classList.toggle("dim", !on);
+    n.classList.toggle("sel", (n.tagName === "circle") && ((selected.s && s === selected.s && !u) || (selected.u && u === selected.u)));
+  });
+}
+function edgeTouches(s, u) {
+  if (inst[u].asserted === s) return true;
+  return ran && V().edges.some(([a, b]) => a === s && b === u);
+}
+function stratTouches(s, u) {
+  if (inst[u].asserted === s) return true;
+  return ran && V().edges.some(([a, b]) => a === s && b === u);
+}
+
+function names(list) { return list.map(u => inst[u].short).join(", ") || "none"; }
+
+function select(x) {
+  selected = (selected && ((x.s && selected.s === x.s) || (x.u && selected.u === x.u))) ? null : x;
+  highlight(); panel();
+}
+
+function panel() {
+  const T = document.getElementById("ptitle"), D = document.getElementById("pdesc"), B = document.getElementById("pbody");
+  B.innerHTML = "";
+  if (!selected) {
+    T.textContent = "Pick a stratum or a school";
+    D.textContent = "Click a node or a row in the table to see the OWL definition, the members on each side and the reason for every gap.";
+    const p = h("p", null, "");
+    p.innerHTML = "";
+    const sub = DATA.subsumptions.map(([a, b]) => `${a} ⊑ ${b}`).join(", ");
+    p.textContent = `The reasoner also classifies the classes themselves. From the definitions alone it infers ${sub}: every HSI-proxy 2-year school and every rural public 2-year school is also a public 2-year school.`;
+    B.appendChild(p);
+    return;
+  }
+  if (selected.s) {
+    const s = strat[selected.s], row = V().table.find(r => r.id === s.id);
+    T.textContent = `${s.id}: ${s.label}`;
+    D.textContent = `Take ${s.n}` + (s.distinct_region ? ", at most one per BEA region" : "") +
+      (s.distinct_affiliation ? ", at most one per religious affiliation" : "") + ", largest fall 2024 enrollment first, skipping schools already chosen.";
+    const a = h("div"); a.innerHTML = "<strong>Asserted:</strong> "; a.appendChild(document.createTextNode(names(row.asserted))); B.appendChild(a);
+    const i = h("div"); i.innerHTML = `<strong>${V().kind === "owl" ? "Inferred" : "Selected"}:</strong> `;
+    i.appendChild(document.createTextNode(ran ? names(row.inferred) : "press Run to see")); B.appendChild(i);
+    if (ran && (row.extras.length || row.misses.length)) {
+      const ul = h("ul", "plain");
+      for (const [u, type, why] of row.extras) ul.appendChild(gapItem(u, "+", type, why));
+      for (const [u, type, why] of row.misses) ul.appendChild(gapItem(u, "−", type, why));
+      B.appendChild(ul);
+    }
+    const d1 = h("details"); d1.open = true;
+    d1.appendChild(h("summary", null, "OWL 2 definition (Manchester syntax)"));
+    let def = s.manchester;
+    if (V().key === "ordered" || V().key === "closed") {
+      const earlier = order.slice(0, order.indexOf(s.id));
+      if (earlier.length) def += `\n\nClass: kgn:Ordered_${s.id}\n    EquivalentTo: kgn:${s.id}` +
+        earlier.map((e, k) => (k % 4 === 0 ? "\n        " : " ") + `and not kgn:${e}`).join("");
+    }
+    d1.appendChild(h("pre", null, def)); B.appendChild(d1);
+    const d2 = h("details");
+    d2.appendChild(h("summary", null, "The same conditions as a SPARQL pattern"));
+    d2.appendChild(h("pre", null, s.sparql)); B.appendChild(d2);
+  } else {
+    const r = inst[selected.u];
+    T.textContent = r.name;
+    D.textContent = `Asserted stratum: ${r.asserted} (${strat[r.asserted].short}). ${r.region} region.`;
+    const ul = h("ul", "plain");
+    ul.appendChild(h("li", null, `Fall 2024 enrollment: ${fmt(r.enrollment)}`));
+    ul.appendChild(h("li", null, `Exclusively distance: ${r.online == null ? "blank in the CSV" : r.online.toFixed(1) + "%"}`));
+    const memb = V().edges.filter(([, u]) => u === r.unitid).map(([s]) => s);
+    ul.appendChild(h("li", null, ran ? `${V().kind === "owl" ? "Inferred classes" : "Selected for"}: ${memb.join(", ") || "none"}` : "Press Run to see the inferred classes."));
+    B.appendChild(ul);
+    if (ran) {
+      const gaps = h("ul", "plain");
+      for (const row of V().table) {
+        for (const [u, type, why] of row.extras) if (u === r.unitid) gaps.appendChild(gapItem(u, "+", type, why, row.id));
+        for (const [u, type, why] of row.misses) if (u === r.unitid) gaps.appendChild(gapItem(u, "−", type, why, row.id));
+      }
+      if (gaps.children.length) B.appendChild(gaps);
+    }
+  }
+}
+
+function gapItem(u, sign, type, why, sid) {
+  const li = h("li");
+  const chip = h("span", "chip " + (type || "miss"), REASON[type] || (sign === "+" ? "extra" : "missed"));
+  li.appendChild(chip);
+  li.appendChild(document.createTextNode(`${sign} ${sid ? sid + " " : ""}${inst[u].short}` + (why ? `: ${why}` : "")));
+  return li;
+}
+
+function stats() {
+  let hit = 0, extra = 0, miss = 0, exact = 0;
+  for (const r of V().table) {
+    const inf = new Set(r.inferred);
+    hit += r.asserted.filter(u => inf.has(u)).length;
+    extra += r.extras.length; miss += r.misses.length;
+    if (!r.extras.length && !r.misses.length) exact++;
+  }
+  return { hit, extra, miss, exact };
+}
+
+function summary() {
+  const v = V(), S = document.getElementById("summary");
+  document.getElementById("engine").textContent = "Engine: " + v.engine;
+  if (!ran) { S.textContent = TEXT[v.key]; return; }
+  const st = stats();
+  S.innerHTML = "";
+  S.appendChild(document.createTextNode(TEXT[v.key] + " "));
+  const b = h("strong", null, `${st.hit} of 45 asserted memberships ${v.kind === "owl" ? "inferred" : "reproduced"}, ${st.extra} extra, ${st.miss} missed; ${st.exact} of 26 strata match exactly.`);
+  S.appendChild(b);
+}
+
+function table() {
+  const tb = document.getElementById("tbody"); tb.innerHTML = "";
+  document.getElementById("tdesc").textContent = ran ? `${V().label}. Click a row to see it in the graph.`
+    : "Press Run to classify the schools and fill in the comparison.";
+  for (const r of V().table) {
+    const s = strat[r.id], tr = h("tr", "pick");
+    const td = () => { const c = h("td"); tr.appendChild(c); return c; };
+    const c0 = td(); c0.innerHTML = `<strong></strong> `; c0.firstChild.textContent = r.id; c0.appendChild(document.createTextNode(s.short));
+    const c1 = td(); c1.className = "num"; c1.textContent = s.n;
+    const c2 = td(); c2.className = "col-a"; c2.textContent = names(r.asserted);
+    const c3 = td(); c3.className = "col-a"; const c4 = td(); c4.className = "num"; const c5 = td();
+    if (!ran) { c3.textContent = "–"; c4.textContent = "–"; }
+    else {
+      c3.textContent = names(r.inferred);
+      if (!r.extras.length && !r.misses.length) c4.innerHTML = '<span class="yes">exact</span>';
+      else c4.innerHTML = (r.extras.length ? `<span class="warn">+${r.extras.length}</span> ` : "") + (r.misses.length ? `<span class="no">−${r.misses.length}</span>` : "");
+      const ul = h("ul", "plain"); ul.style.margin = "0"; ul.style.paddingLeft = "0"; ul.style.listStyle = "none";
+      for (const [u, type, why] of r.extras) ul.appendChild(gapItem(u, "+", type, why));
+      for (const [u, type, why] of r.misses) ul.appendChild(gapItem(u, "−", type, why));
+      c5.appendChild(ul);
+    }
+    tr.addEventListener("click", () => { selected = null; select({ s: r.id });
+      document.getElementById("graphcard").scrollIntoView({ behavior: "smooth", block: "start" }); });
+    tb.appendChild(tr);
+  }
+}
+
+function probe() {
+  const P = DATA.probe, B = document.getElementById("probe");
+  const t = h("table"); t.innerHTML = "<thead><tr><th>Class</th><th>Pair (same BEA region?)</th><th>HermiT entails owl:sameAs</th></tr></thead>";
+  const tb = h("tbody"); t.appendChild(tb);
+  for (const x of P.pairs) {
+    const tr = h("tr");
+    tr.appendChild(h("td", null, x.stratum));
+    tr.appendChild(h("td", null, `${inst[x.a].short} / ${inst[x.b].short} (${x.same_region ? x.region : "different regions"})`));
+    const c = h("td"); c.appendChild(h("span", x.entailed_same_as ? "no" : "yes", x.entailed_same_as ? "yes: one school" : "no"));
+    tr.appendChild(c); tb.appendChild(tr);
+  }
+  B.appendChild(t);
+  const ul = h("ul", "plain");
+  ul.appendChild(h("li", null, `Without a unique-name assumption the ontology stays consistent: ${P.consistent_without_una ? "yes" : "no"}. The reasoner merges the pairs instead.`));
+  ul.appendChild(h("li", null, `With functional data properties (one enrollment per school): consistent = ${P.consistent_functional ? "yes" : "no"}. Two schools with different enrollments can't be one school.`));
+  ul.appendChild(h("li", null, `With owl:AllDifferent over the 45 schools: consistent = ${P.consistent_with_all_different ? "yes" : "no"}.`));
+  B.appendChild(ul);
+  B.appendChild(h("p", "engine", `Axiom added for ${P.strata.join(", ")}, the classes where two inferred members share a region. The last row is a control pair from different regions.`));
+}
+
+function sparql() {
+  const B = document.getElementById("sparql"), sc = DATA.selection_scores, c = DATA.s05_cutoff;
+  const ul = h("ul", "plain");
+  ul.appendChild(h("li", null, `As the README writes the rules: ${sc.as_written.in_asserted_stratum} of 45 schools land in their asserted stratum. WGU and SNHU (Carnegie 18, private nonprofit) outrank Keiser and St. John's in S05, so S21 is left with no one.`));
+  ul.appendChild(h("li", null, `Without the one-per-region rule: ${sc.no_region_rule.in_asserted_stratum} of 45. San Jose State takes CUNY Hunter's place in S03, and Hunter moves to S18.`));
+  ul.appendChild(h("li", null, `With an S05 filter on exclusively distance share below c, for any c above ${c.above} and at most ${c.at_most}: ${sc.s05_campus.in_asserted_stratum} of 45. The README doesn't state this filter.`));
+  B.appendChild(ul);
+  const d = h("details"); d.appendChild(h("summary", null, "The query (shown for S03)"));
+  d.appendChild(h("pre", null, DATA.select_query)); B.appendChild(d);
+}
+
+function setRunLabel() {
+  const b = document.getElementById("run");
+  b.textContent = V().kind === "owl" ? "Run reasoner" : "Run SPARQL selection";
+  b.disabled = ran;
+}
+
+const vbox = document.getElementById("variants");
+DATA.variants.forEach((v, k) => {
+  const b = h("button", null, v.label);
+  b.addEventListener("click", () => { vi = k; ran = false; hideInferred(); refresh(); });
+  vbox.appendChild(b);
+});
+function refresh() {
+  [...vbox.children].forEach((b, k) => b.setAttribute("aria-pressed", k === vi));
+  setRunLabel(); summary(); table(); panel(); highlight();
+}
+document.getElementById("run").addEventListener("click", () => { ran = true; showInferred(true); refresh(); });
+document.getElementById("reset").addEventListener("click", () => { ran = false; selected = null; hideInferred(); refresh(); });
+let lastNarrow = null;
+window.addEventListener("resize", () => { const n = document.getElementById("graph").clientWidth < 600; if (n !== lastNarrow) { lastNarrow = n; draw(); } });
+legend(); draw(); lastNarrow = layout.narrow; probe(); sparql(); refresh();
+</script>
+</body>
+</html>

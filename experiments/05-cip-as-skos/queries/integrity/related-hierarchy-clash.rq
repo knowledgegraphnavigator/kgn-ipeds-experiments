@@ -1,0 +1,12 @@
+# S27: skos:related is disjoint with skos:broaderTransitive. A cross-reference
+# between a concept and one of its own ancestors or descendants breaks it.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT ?a ?b
+WHERE {
+  ?a skos:related ?b .
+  { ?a skos:broader+ ?b } UNION { ?b skos:broader+ ?a }
+}

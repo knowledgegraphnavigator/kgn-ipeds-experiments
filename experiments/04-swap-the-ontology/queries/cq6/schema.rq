@@ -1,0 +1,13 @@
+# CQ6: size of the 2018 bachelor's-seeking cohort, and the share that
+# graduated within 4, 5 and 6 years. Nothing in schema.org links a rate to
+# the cohort it was measured on. The four values are found by IPEDS codes
+# in propertyID; only the shared "8" in those codes says they belong together.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?size ?r100 ?r125 ?r150 WHERE {
+  ?school schema:additionalProperty ?a , ?b , ?c , ?d .
+  ?a schema:propertyID "GR2024 GRTYPE=8" ; schema:value ?size .
+  ?b schema:propertyID "GR2024 GRTYPE 13/8" ; schema:value ?r100 .
+  ?c schema:propertyID "GR2024 GRTYPE (13+14)/8" ; schema:value ?r125 .
+  ?d schema:propertyID "GR2024 GRTYPE 9/8" ; schema:value ?r150 .
+}

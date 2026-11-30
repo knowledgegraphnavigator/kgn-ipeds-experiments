@@ -1,0 +1,17 @@
+# CQ6: size of the 2018 bachelor's-seeking cohort, and the share that
+# graduated within 4, 5 and 6 years. The rates and the count share a Cohort node.
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX measure: <https://knowledgegraphnavigator.com/id/ipeds/measure/>
+PREFIX period: <https://knowledgegraphnavigator.com/id/ipeds/period/>
+
+SELECT ?school ?size ?r100 ?r125 ?r150 WHERE {
+  ?cohort a kgn:Cohort ;
+          kgn:institution ?school ;
+          kgn:cohortType kgn:BachelorsSeeking ;
+          kgn:entryYear "2018"^^xsd:gYear .
+  ?n  kgn:cohort ?cohort ; kgn:measure measure:cohort-size ; kgn:value ?size .
+  ?g1 kgn:cohort ?cohort ; kgn:normalTimePercent 100 ; kgn:value ?r100 .
+  ?g2 kgn:cohort ?cohort ; kgn:normalTimePercent 125 ; kgn:value ?r125 .
+  ?g3 kgn:cohort ?cohort ; kgn:normalTimePercent 150 ; kgn:value ?r150 .
+}

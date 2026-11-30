@@ -1,0 +1,23 @@
+# CQ4: out-of-state minus in-state undergraduate tuition and fees, 2024-25.
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kwd: <https://knowledgegraphnavigator.com/wikibase/entity/>
+PREFIX wdt: <https://knowledgegraphnavigator.com/wikibase/prop/direct/>
+PREFIX p: <https://knowledgegraphnavigator.com/wikibase/prop/>
+PREFIX ps: <https://knowledgegraphnavigator.com/wikibase/prop/statement/>
+PREFIX pq: <https://knowledgegraphnavigator.com/wikibase/prop/qualifier/>
+PREFIX pr: <https://knowledgegraphnavigator.com/wikibase/prop/reference/>
+
+SELECT ?school ?value WHERE {
+  ?school p:tuitionAndFees ?inSt , ?outSt .
+  ?inSt  ps:tuitionAndFees ?inPrice ;
+         pq:appliesToPart kwd:undergraduate ;
+         pq:residency kwd:inState ;
+         pq:academicYear "2024-25" .
+  ?outSt ps:tuitionAndFees ?outPrice ;
+         pq:appliesToPart kwd:undergraduate ;
+         pq:residency kwd:outOfState ;
+         pq:academicYear "2024-25" .
+  BIND(?outPrice - ?inPrice AS ?value)
+}

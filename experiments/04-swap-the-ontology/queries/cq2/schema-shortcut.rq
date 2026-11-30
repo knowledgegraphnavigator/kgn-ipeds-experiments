@@ -1,0 +1,9 @@
+# CQ2 shortcut: the name match alone, without the cohort year.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?value WHERE {
+  ?school schema:additionalProperty ?pv .
+  ?pv schema:name ?name ;
+      schema:value ?value .
+  FILTER(CONTAINS(LCASE(?name), "bachelor") && CONTAINS(?name, "150%"))
+}

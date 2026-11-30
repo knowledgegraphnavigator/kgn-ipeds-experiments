@@ -1,0 +1,14 @@
+# CQ2 shortcut: the truthy wdt: triple. Every graduation rate, any cohort.
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kwd: <https://knowledgegraphnavigator.com/wikibase/entity/>
+PREFIX wdt: <https://knowledgegraphnavigator.com/wikibase/prop/direct/>
+PREFIX p: <https://knowledgegraphnavigator.com/wikibase/prop/>
+PREFIX ps: <https://knowledgegraphnavigator.com/wikibase/prop/statement/>
+PREFIX pq: <https://knowledgegraphnavigator.com/wikibase/prop/qualifier/>
+PREFIX pr: <https://knowledgegraphnavigator.com/wikibase/prop/reference/>
+
+SELECT ?school ?value WHERE {
+  ?school wdt:graduationRate ?value .
+}

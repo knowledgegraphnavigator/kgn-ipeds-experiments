@@ -1,0 +1,13 @@
+# CQ3: schools that admitted fewer than half of their fall 2024 applicants.
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX measure: <https://knowledgegraphnavigator.com/id/ipeds/measure/>
+PREFIX period: <https://knowledgegraphnavigator.com/id/ipeds/period/>
+
+SELECT ?school ?value WHERE {
+  ?obs kgn:measure measure:admit-rate ;
+       kgn:institution ?school ;
+       kgn:period period:Fall2024 ;
+       kgn:value ?value .
+  FILTER(?value < 50)
+}

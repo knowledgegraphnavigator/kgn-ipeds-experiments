@@ -1,0 +1,16 @@
+# CQ2: six-year (150%) graduation rate of the 2018 bachelor's-seeking cohort.
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX measure: <https://knowledgegraphnavigator.com/id/ipeds/measure/>
+PREFIX period: <https://knowledgegraphnavigator.com/id/ipeds/period/>
+
+SELECT ?school ?value WHERE {
+  ?rate a kgn:CohortRate ;
+        kgn:measure measure:graduation-rate ;
+        kgn:normalTimePercent 150 ;
+        kgn:cohort ?cohort ;
+        kgn:value ?value .
+  ?cohort kgn:institution ?school ;
+          kgn:cohortType kgn:BachelorsSeeking ;
+          kgn:entryYear "2018"^^xsd:gYear .
+}

@@ -1,0 +1,14 @@
+# Offerings the reasoner places in more than one CIP family.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT ?o (GROUP_CONCAT(DISTINCT ?fam; separator=" ") AS ?families)
+WHERE {
+  ?o a ?f ; kgn:completions ?n .
+  FILTER(REGEX(STR(?f), "/cip/[0-9]{2}$"))
+  BIND(STRAFTER(STR(?f), "/cip/") AS ?fam)
+}
+GROUP BY ?o
+HAVING (COUNT(DISTINCT ?f) > 1)

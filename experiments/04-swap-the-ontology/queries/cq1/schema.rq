@@ -1,0 +1,13 @@
+# CQ1: published out-of-state undergraduate tuition and fees, 2024-25.
+# schema.org has no residency or student-level property for a price. This
+# markup uses Offer.category "Undergraduate" (free text) and ineligibleRegion
+# = the home state to mean out-of-state.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?value WHERE {
+  ?school a schema:CollegeOrUniversity ;
+          schema:makesOffer ?offer .
+  ?offer schema:category "Undergraduate" ;
+         schema:ineligibleRegion ?region ;
+         schema:price ?value .
+}

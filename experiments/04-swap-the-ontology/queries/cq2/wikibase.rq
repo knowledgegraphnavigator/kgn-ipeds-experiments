@@ -1,0 +1,18 @@
+# CQ2: six-year (150%) graduation rate of the 2018 bachelor's-seeking cohort.
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kwd: <https://knowledgegraphnavigator.com/wikibase/entity/>
+PREFIX wdt: <https://knowledgegraphnavigator.com/wikibase/prop/direct/>
+PREFIX p: <https://knowledgegraphnavigator.com/wikibase/prop/>
+PREFIX ps: <https://knowledgegraphnavigator.com/wikibase/prop/statement/>
+PREFIX pq: <https://knowledgegraphnavigator.com/wikibase/prop/qualifier/>
+PREFIX pr: <https://knowledgegraphnavigator.com/wikibase/prop/reference/>
+
+SELECT ?school ?value WHERE {
+  ?school p:graduationRate ?st .
+  ?st ps:graduationRate ?value ;
+      pq:appliesToPart kwd:bachelorsSeekingCohort ;
+      pq:cohortStartYear "2018"^^xsd:gYear ;
+      pq:normalTimePercent 150 .
+}

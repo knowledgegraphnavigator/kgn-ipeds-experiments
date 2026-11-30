@@ -1,0 +1,135 @@
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+
+# A small purpose-built ontology for IPEDS institutional measures.
+# Experiment 4 of kgn-ipeds-experiments. Every figure is an Observation of one
+# Measure, about one Institution, taken from one IPEDS SurveyFile. Tuition
+# charges carry residency and student level. Rates and counts that describe a
+# cohort point to a Cohort node, so a rate and the size of the cohort it was
+# measured on share a node.
+
+<https://knowledgegraphnavigator.com/vocab/ipeds> a owl:Ontology ;
+    rdfs:label "KGN IPEDS measures ontology" ;
+    owl:versionInfo "0.1 (Experiment 4)" ;
+    rdfs:comment "Purpose-built for kgn-ipeds-experiments. Not a published standard." .
+
+# ---------------------------------------------------------------- classes
+
+kgn:Institution a owl:Class ; rdfs:label "Institution" ;
+    rdfs:comment "A postsecondary institution identified by an IPEDS UNITID." ;
+    rdfs:subClassOf schema:CollegeOrUniversity ,
+        [ a owl:Restriction ; owl:onProperty kgn:unitid ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+kgn:Observation a owl:Class ; rdfs:label "Observation" ;
+    rdfs:comment "One reported figure: one measure, one institution, one value, one source file." ;
+    rdfs:subClassOf prov:Entity ,
+        [ a owl:Restriction ; owl:onProperty kgn:institution ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:measure ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:value ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:unit ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:fromSurvey ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:period ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:studentLevel ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+
+kgn:TuitionCharge a owl:Class ; rdfs:label "Tuition charge" ;
+    rdfs:comment "A published annual charge for one student level and one residency category." ;
+    rdfs:subClassOf kgn:Observation ,
+        [ a owl:Restriction ; owl:onProperty kgn:residency ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:studentLevel ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:period ; owl:someValuesFrom kgn:AcademicYear ] .
+
+kgn:CohortObservation a owl:Class ; rdfs:label "Cohort observation" ;
+    rdfs:comment "An observation that describes one cohort of entering students." ;
+    rdfs:subClassOf kgn:Observation ,
+        [ a owl:Restriction ; owl:onProperty kgn:cohort ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+kgn:CohortRate a owl:Class ; rdfs:label "Cohort rate" ;
+    rdfs:comment "A graduation or retention rate measured on a cohort." ;
+    rdfs:subClassOf kgn:CohortObservation ,
+        [ a owl:Restriction ; owl:onProperty kgn:normalTimePercent ; owl:maxCardinality "1"^^xsd:nonNegativeInteger ] .
+
+kgn:CohortCount a owl:Class ; rdfs:label "Cohort count" ;
+    rdfs:comment "The adjusted size of a cohort." ;
+    rdfs:subClassOf kgn:CohortObservation .
+
+kgn:Cohort a owl:Class ; rdfs:label "Cohort" ;
+    rdfs:comment "Students of one type who entered one institution in one year." ;
+    rdfs:subClassOf
+        [ a owl:Restriction ; owl:onProperty kgn:institution ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:cohortType ; owl:cardinality "1"^^xsd:nonNegativeInteger ] ,
+        [ a owl:Restriction ; owl:onProperty kgn:entryYear ; owl:cardinality "1"^^xsd:nonNegativeInteger ] .
+
+kgn:Measure a owl:Class ; rdfs:label "Measure" ; rdfs:comment "What is measured: tuition, enrollment, graduation rate..." .
+kgn:SurveyFile a owl:Class ; rdfs:label "IPEDS survey file" ; rdfs:subClassOf prov:Entity .
+kgn:Period a owl:Class ; rdfs:label "Period" .
+kgn:AcademicYear a owl:Class ; rdfs:subClassOf kgn:Period ; rdfs:label "Academic year" .
+kgn:Term a owl:Class ; rdfs:subClassOf kgn:Period ; rdfs:label "Term" .
+kgn:Residency a owl:Class ; rdfs:label "Residency category" ;
+    owl:oneOf ( kgn:InDistrict kgn:InState kgn:OutOfState ) .
+kgn:StudentLevel a owl:Class ; rdfs:label "Student level" ;
+    owl:oneOf ( kgn:Undergraduate kgn:Graduate kgn:AllStudents kgn:FirstTimeUndergraduate ) .
+kgn:CohortType a owl:Class ; rdfs:label "Cohort type" ;
+    owl:oneOf ( kgn:BachelorsSeeking kgn:AllDegreeSeeking4yr kgn:AllDegreeSeeking2yr kgn:FullTimeFirstTime ) .
+kgn:Unit a owl:Class ; rdfs:label "Unit" ; owl:oneOf ( kgn:USD kgn:Percent kgn:Students ) .
+
+kgn:Residency owl:disjointWith kgn:StudentLevel .
+
+# ------------------------------------------------------------ individuals
+
+kgn:InDistrict a kgn:Residency , owl:NamedIndividual ; rdfs:label "in-district" .
+kgn:InState a kgn:Residency , owl:NamedIndividual ; rdfs:label "in-state" .
+kgn:OutOfState a kgn:Residency , owl:NamedIndividual ; rdfs:label "out-of-state" .
+kgn:Undergraduate a kgn:StudentLevel , owl:NamedIndividual ; rdfs:label "undergraduate" .
+kgn:Graduate a kgn:StudentLevel , owl:NamedIndividual ; rdfs:label "graduate" .
+kgn:AllStudents a kgn:StudentLevel , owl:NamedIndividual ; rdfs:label "all students" .
+kgn:FirstTimeUndergraduate a kgn:StudentLevel , owl:NamedIndividual ; rdfs:label "first-time degree/certificate-seeking undergraduates" .
+kgn:BachelorsSeeking a kgn:CohortType , owl:NamedIndividual ; rdfs:label "bachelor's-seeking" .
+kgn:AllDegreeSeeking4yr a kgn:CohortType , owl:NamedIndividual ; rdfs:label "all degree/certificate-seeking, 4-year institution" .
+kgn:AllDegreeSeeking2yr a kgn:CohortType , owl:NamedIndividual ; rdfs:label "all degree/certificate-seeking, 2-year institution" .
+kgn:FullTimeFirstTime a kgn:CohortType , owl:NamedIndividual ; rdfs:label "full-time first-time (retention)" .
+kgn:USD a kgn:Unit , owl:NamedIndividual ; rdfs:label "US dollars" .
+kgn:Percent a kgn:Unit , owl:NamedIndividual ; rdfs:label "percent" .
+kgn:Students a kgn:Unit , owl:NamedIndividual ; rdfs:label "students" .
+
+# -------------------------------------------------------- object properties
+
+kgn:institution a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:label "institution" ;
+    rdfs:range kgn:Institution .
+kgn:measure a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain kgn:Observation ; rdfs:range kgn:Measure .
+kgn:unit a owl:ObjectProperty ; rdfs:domain kgn:Observation ; rdfs:range kgn:Unit .
+kgn:fromSurvey a owl:ObjectProperty ; rdfs:subPropertyOf prov:wasDerivedFrom ;
+    rdfs:domain kgn:Observation ; rdfs:range kgn:SurveyFile .
+kgn:period a owl:ObjectProperty ; rdfs:domain kgn:Observation ; rdfs:range kgn:Period .
+kgn:studentLevel a owl:ObjectProperty ; rdfs:domain kgn:Observation ; rdfs:range kgn:StudentLevel .
+kgn:residency a owl:ObjectProperty ; rdfs:domain kgn:TuitionCharge ; rdfs:range kgn:Residency .
+kgn:cohort a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain kgn:CohortObservation ; rdfs:range kgn:Cohort .
+kgn:cohortType a owl:ObjectProperty ; rdfs:domain kgn:Cohort ; rdfs:range kgn:CohortType .
+kgn:website a owl:ObjectProperty ; rdfs:domain kgn:Institution ; rdfs:subPropertyOf schema:url .
+
+# ------------------------------------------------------ datatype properties
+
+kgn:unitid a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:string .
+kgn:value a owl:DatatypeProperty , owl:FunctionalProperty ; rdfs:domain kgn:Observation ; rdfs:range xsd:decimal .
+kgn:ipedsVariable a owl:DatatypeProperty ; rdfs:domain kgn:Observation ; rdfs:range xsd:string .
+kgn:normalTimePercent a owl:DatatypeProperty ; rdfs:domain kgn:CohortRate ; rdfs:range xsd:integer ;
+    rdfs:comment "Time allowed to finish, as a percent of normal program length (100, 125, 150, 200)." .
+kgn:statusDate a owl:DatatypeProperty ; rdfs:domain kgn:CohortObservation ; rdfs:range xsd:date ;
+    rdfs:comment "Date the cohort's status was taken (GR2024: August 31, 2024)." .
+kgn:statusYear a owl:DatatypeProperty ; rdfs:domain kgn:CohortObservation ; rdfs:range xsd:gYear .
+kgn:entryYear a owl:DatatypeProperty ; rdfs:domain kgn:Cohort ; rdfs:range xsd:gYear .
+kgn:startYear a owl:DatatypeProperty ; rdfs:domain kgn:Period ; rdfs:range xsd:gYear .
+kgn:fileName a owl:DatatypeProperty ; rdfs:domain kgn:SurveyFile ; rdfs:range xsd:string .
+kgn:coverage a owl:DatatypeProperty ; rdfs:domain kgn:SurveyFile ; rdfs:range xsd:string ;
+    rdfs:comment "Period text from the dataset's data dictionary (survey_year)." .
+kgn:sector a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:string .
+kgn:streetAddress a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:string .
+kgn:city a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:string .
+kgn:state a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:string .
+kgn:postalCode a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:string .
+kgn:latitude a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:decimal .
+kgn:longitude a owl:DatatypeProperty ; rdfs:domain kgn:Institution ; rdfs:range xsd:decimal .

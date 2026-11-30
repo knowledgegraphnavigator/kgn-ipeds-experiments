@@ -1,0 +1,13 @@
+# The same question against the subClassOf model after OWL RL reasoning.
+# Here an offering IS an instance of its code, and so of its family.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+PREFIX schema: <https://schema.org/>
+
+SELECT (COUNT(?o) AS ?offerings) (SUM(?n) AS ?completions)
+WHERE {
+  ?o a cip:51 , schema:EducationalOccupationalProgram ;
+     kgn:completions ?n .
+}

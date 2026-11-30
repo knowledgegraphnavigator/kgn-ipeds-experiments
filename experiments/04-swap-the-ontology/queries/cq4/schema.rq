@@ -1,0 +1,11 @@
+# CQ4: out-of-state minus in-state undergraduate tuition and fees, 2024-25.
+# In-state = the offer whose eligibleRegion is the home state; out-of-state =
+# the offer whose ineligibleRegion is. Both are conventions of this markup.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?value WHERE {
+  ?school schema:makesOffer ?in , ?out .
+  ?in  schema:category "Undergraduate" ; schema:eligibleRegion ?r1 ; schema:price ?inPrice .
+  ?out schema:category "Undergraduate" ; schema:ineligibleRegion ?r2 ; schema:price ?outPrice .
+  BIND(?outPrice - ?inPrice AS ?value)
+}

@@ -1,0 +1,4516 @@
+{
+  "engines": {
+    "owlready2": "0.49",
+    "hermit": "1.3.8.1099",
+    "pellet": "2.3.1",
+    "java": "openjdk version \"21.0.13.1\" 2026-11-17",
+    "rdflib": "7.6.0"
+  },
+  "institutions": [
+    {
+      "unitid": "104151",
+      "name": "Arizona State University Campus Immersion",
+      "asserted": "S01",
+      "region": "Southwest",
+      "enrollment": 79818,
+      "online": 4.8
+    },
+    {
+      "unitid": "132903",
+      "name": "University of Central Florida",
+      "asserted": "S01",
+      "region": "Southeast",
+      "enrollment": 69713,
+      "online": 17.9
+    },
+    {
+      "unitid": "204796",
+      "name": "Ohio State University-Main Campus",
+      "asserted": "S01",
+      "region": "Great Lakes",
+      "enrollment": 61443,
+      "online": 6.5
+    },
+    {
+      "unitid": "236948",
+      "name": "University of Washington-Seattle Campus",
+      "asserted": "S01",
+      "region": "Far West",
+      "enrollment": 56997,
+      "online": 2.9
+    },
+    {
+      "unitid": "486840",
+      "name": "Kennesaw State University",
+      "asserted": "S02",
+      "region": "Southeast",
+      "enrollment": 47764,
+      "online": 21.8
+    },
+    {
+      "unitid": "110565",
+      "name": "California State University-Fullerton",
+      "asserted": "S02",
+      "region": "Far West",
+      "enrollment": 43662,
+      "online": 8.6
+    },
+    {
+      "unitid": "230737",
+      "name": "Utah Valley University",
+      "asserted": "S03",
+      "region": "Rocky Mountains",
+      "enrollment": 46807,
+      "online": 14.2
+    },
+    {
+      "unitid": "110608",
+      "name": "California State University-Northridge",
+      "asserted": "S03",
+      "region": "Far West",
+      "enrollment": 38313,
+      "online": 7.5
+    },
+    {
+      "unitid": "190594",
+      "name": "CUNY Hunter College",
+      "asserted": "S03",
+      "region": "Mid East",
+      "enrollment": 22538,
+      "online": 3.3
+    },
+    {
+      "unitid": "193900",
+      "name": "New York University",
+      "asserted": "S04",
+      "region": "Mid East",
+      "enrollment": 56832,
+      "online": 6.1
+    },
+    {
+      "unitid": "123961",
+      "name": "University of Southern California",
+      "asserted": "S04",
+      "region": "Far West",
+      "enrollment": 46566,
+      "online": 13.1
+    },
+    {
+      "unitid": "135081",
+      "name": "Keiser University-Ft Lauderdale",
+      "asserted": "S05",
+      "region": "Southeast",
+      "enrollment": 20888,
+      "online": 47.4
+    },
+    {
+      "unitid": "195809",
+      "name": "St. John's University-New York",
+      "asserted": "S05",
+      "region": "Mid East",
+      "enrollment": 19389,
+      "online": 5.1
+    },
+    {
+      "unitid": "130697",
+      "name": "Wesleyan University",
+      "asserted": "S06",
+      "region": "New England",
+      "enrollment": 4011,
+      "online": 17.3
+    },
+    {
+      "unitid": "211291",
+      "name": "Bucknell University",
+      "asserted": "S06",
+      "region": "Mid East",
+      "enrollment": 3969,
+      "online": 0.0
+    },
+    {
+      "unitid": "233374",
+      "name": "University of Richmond",
+      "asserted": "S06",
+      "region": "Southeast",
+      "enrollment": 3722,
+      "online": 3.0
+    },
+    {
+      "unitid": "152567",
+      "name": "Trine University",
+      "asserted": "S07",
+      "region": "Great Lakes",
+      "enrollment": 4646,
+      "online": 6.0
+    },
+    {
+      "unitid": "195173",
+      "name": "St. Francis College",
+      "asserted": "S07",
+      "region": "Mid East",
+      "enrollment": 4567,
+      "online": 1.2
+    },
+    {
+      "unitid": "230038",
+      "name": "Brigham Young University",
+      "asserted": "S08",
+      "region": "Rocky Mountains",
+      "enrollment": 35873,
+      "online": 2.5
+    },
+    {
+      "unitid": "144740",
+      "name": "DePaul University",
+      "asserted": "S08",
+      "region": "Great Lakes",
+      "enrollment": 21210,
+      "online": 11.4
+    },
+    {
+      "unitid": "223232",
+      "name": "Baylor University",
+      "asserted": "S08",
+      "region": "Southwest",
+      "enrollment": 20626,
+      "online": 14.9
+    },
+    {
+      "unitid": "178208",
+      "name": "Midwestern Baptist Theological Seminary",
+      "asserted": "S09",
+      "region": "Plains",
+      "enrollment": 3945,
+      "online": 46.4
+    },
+    {
+      "unitid": "484613",
+      "name": "University of Phoenix-Arizona",
+      "asserted": "S10",
+      "region": "Southwest",
+      "enrollment": 111248,
+      "online": 99.8
+    },
+    {
+      "unitid": "449339",
+      "name": "American Public University System",
+      "asserted": "S10",
+      "region": "Southeast",
+      "enrollment": 50715,
+      "online": 100.0
+    },
+    {
+      "unitid": "242972",
+      "name": "NUC University",
+      "asserted": "S11",
+      "region": "Outlying areas",
+      "enrollment": 30794,
+      "online": 29.4
+    },
+    {
+      "unitid": "454810",
+      "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+      "asserted": "S12",
+      "region": "Rocky Mountains",
+      "enrollment": 8504,
+      "online": 0.0
+    },
+    {
+      "unitid": "150987",
+      "name": "Ivy Tech Community College",
+      "asserted": "S13",
+      "region": "Great Lakes",
+      "enrollment": 110710,
+      "online": 14.9
+    },
+    {
+      "unitid": "232946",
+      "name": "Northern Virginia Community College",
+      "asserted": "S13",
+      "region": "Southeast",
+      "enrollment": 56457,
+      "online": 23.0
+    },
+    {
+      "unitid": "228547",
+      "name": "Tarrant County College District",
+      "asserted": "S13",
+      "region": "Southwest",
+      "enrollment": 43928,
+      "online": 18.1
+    },
+    {
+      "unitid": "129367",
+      "name": "Connecticut State Community College",
+      "asserted": "S13",
+      "region": "New England",
+      "enrollment": 36315,
+      "online": 22.8
+    },
+    {
+      "unitid": "441371",
+      "name": "Ultimate Medical Academy",
+      "asserted": "S14",
+      "region": "Southeast",
+      "enrollment": 8932,
+      "online": 99.1
+    },
+    {
+      "unitid": "199102",
+      "name": "North Carolina A & T State University",
+      "asserted": "S15",
+      "region": "Southeast",
+      "enrollment": 14311,
+      "online": 11.6
+    },
+    {
+      "unitid": "131520",
+      "name": "Howard University",
+      "asserted": "S16",
+      "region": "Mid East",
+      "enrollment": 14890,
+      "online": 10.0
+    },
+    {
+      "unitid": "380368",
+      "name": "Fond du Lac Tribal and Community College",
+      "asserted": "S17",
+      "region": "Plains",
+      "enrollment": 1789,
+      "online": 8.8
+    },
+    {
+      "unitid": "122755",
+      "name": "San Jose State University",
+      "asserted": "S18",
+      "region": "Far West",
+      "enrollment": 37661,
+      "online": 16.0
+    },
+    {
+      "unitid": "113856",
+      "name": "East Los Angeles College",
+      "asserted": "S19",
+      "region": "Far West",
+      "enrollment": 33677,
+      "online": 38.4
+    },
+    {
+      "unitid": "173957",
+      "name": "Mayo Clinic College of Medicine and Science",
+      "asserted": "S20",
+      "region": "Plains",
+      "enrollment": 1439,
+      "online": null
+    },
+    {
+      "unitid": "459736",
+      "name": "Touro University California",
+      "asserted": "S20",
+      "region": "Far West",
+      "enrollment": 1144,
+      "online": 14.4
+    },
+    {
+      "unitid": "433387",
+      "name": "Western Governors University",
+      "asserted": "S21",
+      "region": "Rocky Mountains",
+      "enrollment": 210208,
+      "online": 100.0
+    },
+    {
+      "unitid": "183026",
+      "name": "Southern New Hampshire University",
+      "asserted": "S21",
+      "region": "New England",
+      "enrollment": 189531,
+      "online": 97.0
+    },
+    {
+      "unitid": "454227",
+      "name": "Chamberlain University-Illinois",
+      "asserted": "S22",
+      "region": "Great Lakes",
+      "enrollment": 32944,
+      "online": 91.8
+    },
+    {
+      "unitid": "455196",
+      "name": "Jersey College",
+      "asserted": "S23",
+      "region": "Mid East",
+      "enrollment": 4478,
+      "online": 0.0
+    },
+    {
+      "unitid": "152318",
+      "name": "Rose-Hulman Institute of Technology",
+      "asserted": "S24",
+      "region": "Great Lakes",
+      "enrollment": 2334,
+      "online": 0.2
+    },
+    {
+      "unitid": "436429",
+      "name": "Los Angeles Film School",
+      "asserted": "S25",
+      "region": "Far West",
+      "enrollment": 5472,
+      "online": 77.5
+    },
+    {
+      "unitid": "113193",
+      "name": "Cuesta College",
+      "asserted": "S26",
+      "region": "Far West",
+      "enrollment": 11283,
+      "online": 29.2
+    }
+  ],
+  "strata": [
+    {
+      "id": "S01",
+      "label": "Public 4yr R1 (Carnegie 15)",
+      "n": 4,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S01\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code value 15"
+    },
+    {
+      "id": "S02",
+      "label": "Public 4yr R2 (Carnegie 16)",
+      "n": 2,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S02\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code value 16"
+    },
+    {
+      "id": "S03",
+      "label": "Public regional/master's (Carnegie 18-20, <50% exclusively distance)",
+      "n": 3,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S03\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code some xsd:integer[>= 18, <= 20]\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[< 50.0]"
+    },
+    {
+      "id": "S04",
+      "label": "Private nonprofit R1 (Carnegie 15)",
+      "n": 2,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S04\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code value 15"
+    },
+    {
+      "id": "S05",
+      "label": "Private nonprofit large doctoral/prof or master's (Carnegie 17-18)",
+      "n": 2,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S05\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code some xsd:integer[>= 17, <= 18]"
+    },
+    {
+      "id": "S06",
+      "label": "Private nonprofit liberal arts (Carnegie 21)",
+      "n": 3,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S06\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code value 21"
+    },
+    {
+      "id": "S07",
+      "label": "Private nonprofit small baccalaureate diverse (Carnegie 22, <5,000)",
+      "n": 2,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S07\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:carnegieBasic2021Code value 22\n        and kgn:enrollmentTotal some xsd:integer[< 5000]"
+    },
+    {
+      "id": "S08",
+      "label": "Religious-affiliated private nonprofit, campus-based (RELAFFIL coded, <50% exclusively distance, distinct affiliations)",
+      "n": 3,
+      "distinct_region": true,
+      "distinct_affiliation": true,
+      "manchester": "Class: kgn:S08\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:controlCode value 2\n        and kgn:religiousAffiliationCode some xsd:integer\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[< 50.0]"
+    },
+    {
+      "id": "S09",
+      "label": "Faith-related special focus (Carnegie 24)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S09\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 24"
+    },
+    {
+      "id": "S10",
+      "label": "For-profit 4yr, online-heavy (>=80% exclusively distance)",
+      "n": 2,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S10\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 3\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[>= 80.0]"
+    },
+    {
+      "id": "S11",
+      "label": "For-profit 4yr, campus-based (<50% exclusively distance)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S11\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 3\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[< 50.0]"
+    },
+    {
+      "id": "S12",
+      "label": "For-profit 2yr",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S12\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 6"
+    },
+    {
+      "id": "S13",
+      "label": "Public 2yr community college",
+      "n": 4,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S13\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 4"
+    },
+    {
+      "id": "S14",
+      "label": "Private nonprofit 2yr",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S14\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 5"
+    },
+    {
+      "id": "S15",
+      "label": "HBCU - public 4yr",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S15\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:hbcuCode value 1\n        and kgn:sectorCode value 1"
+    },
+    {
+      "id": "S16",
+      "label": "HBCU - private nonprofit",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S16\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:hbcuCode value 1\n        and kgn:controlCode value 2"
+    },
+    {
+      "id": "S17",
+      "label": "Tribal college (TRIBAL=1)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S17\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:tribalCode value 1"
+    },
+    {
+      "id": "S18",
+      "label": "HSI proxy - public 4yr regional (Carnegie 17-20, >=25% Hispanic UG headcount, 50 states)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S18\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 1\n        and kgn:carnegieBasic2021Code some xsd:integer[>= 17, <= 20]\n        and kgn:ugHispanicSharePct some xsd:decimal[>= 25.0]\n        and kgn:stateAbbr some {\"AK\" \"AL\" \"AR\" \"AZ\" ... (51 values)}"
+    },
+    {
+      "id": "S19",
+      "label": "HSI proxy - public 2yr (>=25% Hispanic UG headcount, 50 states)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S19\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 4\n        and kgn:ugHispanicSharePct some xsd:decimal[>= 25.0]\n        and kgn:stateAbbr some {\"AK\" \"AL\" \"AR\" \"AZ\" ... (51 values)}"
+    },
+    {
+      "id": "S20",
+      "label": "Graduate-only (INSTCAT=1)",
+      "n": 2,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S20\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:institutionCategoryCode value 1"
+    },
+    {
+      "id": "S21",
+      "label": "Predominantly online nonprofit/public (>=80% exclusively distance)",
+      "n": 2,
+      "distinct_region": true,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S21\n    EquivalentTo: kgn:EligibleInstitution\n        and (kgn:controlCode value 1 or kgn:controlCode value 2)\n        and kgn:exclusivelyDistanceSharePct some xsd:decimal[>= 80.0]"
+    },
+    {
+      "id": "S22",
+      "label": "Nursing/health special focus 4yr (Carnegie 26)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S22\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 26\n        and kgn:levelCode value 1"
+    },
+    {
+      "id": "S23",
+      "label": "Health special focus 2yr (Carnegie 10)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S23\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 10\n        and kgn:levelCode value 2"
+    },
+    {
+      "id": "S24",
+      "label": "Engineering/technology special focus (Carnegie 28)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S24\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 28"
+    },
+    {
+      "id": "S25",
+      "label": "Arts/music/design special focus (Carnegie 30)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S25\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:carnegieBasic2021Code value 30"
+    },
+    {
+      "id": "S26",
+      "label": "Rural public 2yr (LOCALE 41-43)",
+      "n": 1,
+      "distinct_region": false,
+      "distinct_affiliation": false,
+      "manchester": "Class: kgn:S26\n    EquivalentTo: kgn:EligibleInstitution\n        and kgn:sectorCode value 4\n        and kgn:localeCode some xsd:integer[>= 41, <= 43]"
+    }
+  ],
+  "eligible": {
+    "count": 45,
+    "missing": []
+  },
+  "subsumptions": [
+    [
+      "S19",
+      "S13"
+    ],
+    [
+      "S26",
+      "S13"
+    ]
+  ],
+  "reasoners_agree": true,
+  "defs": [
+    {
+      "id": "S01",
+      "n": 4,
+      "asserted": [
+        "104151",
+        "132903",
+        "204796",
+        "236948"
+      ],
+      "inferred": [
+        "104151",
+        "132903",
+        "204796",
+        "236948"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S02",
+      "n": 2,
+      "asserted": [
+        "110565",
+        "486840"
+      ],
+      "inferred": [
+        "110565",
+        "199102",
+        "486840"
+      ],
+      "extras": [
+        {
+          "unitid": "199102",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 2 picks by enrollment (14,311 vs. 43,662)"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S03",
+      "n": 3,
+      "asserted": [
+        "110608",
+        "190594",
+        "230737"
+      ],
+      "inferred": [
+        "110608",
+        "122755",
+        "190594",
+        "230737"
+      ],
+      "extras": [
+        {
+          "unitid": "122755",
+          "why": {
+            "type": "one-per-region",
+            "text": "Far West region already taken by California State University-Northridge"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S04",
+      "n": 2,
+      "asserted": [
+        "123961",
+        "193900"
+      ],
+      "inferred": [
+        "123961",
+        "193900",
+        "223232"
+      ],
+      "extras": [
+        {
+          "unitid": "223232",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 2 picks by enrollment (20,626 vs. 46,566)"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S05",
+      "n": 2,
+      "asserted": [
+        "135081",
+        "195809"
+      ],
+      "inferred": [
+        "135081",
+        "183026",
+        "195809",
+        "433387"
+      ],
+      "extras": [
+        {
+          "unitid": "433387",
+          "why": {
+            "type": "unexplained",
+            "text": "not explained by the written rule: 210,208 students would rank it above St. John's University-New York"
+          }
+        },
+        {
+          "unitid": "183026",
+          "why": {
+            "type": "unexplained",
+            "text": "not explained by the written rule: 189,531 students would rank it above St. John's University-New York"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S06",
+      "n": 3,
+      "asserted": [
+        "130697",
+        "211291",
+        "233374"
+      ],
+      "inferred": [
+        "130697",
+        "211291",
+        "233374"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S07",
+      "n": 2,
+      "asserted": [
+        "152567",
+        "195173"
+      ],
+      "inferred": [
+        "152567",
+        "195173"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S08",
+      "n": 3,
+      "asserted": [
+        "144740",
+        "223232",
+        "230038"
+      ],
+      "inferred": [
+        "144740",
+        "178208",
+        "195809",
+        "223232",
+        "230038",
+        "459736"
+      ],
+      "extras": [
+        {
+          "unitid": "195809",
+          "why": {
+            "type": "order",
+            "text": "already chosen by S05, which comes earlier"
+          }
+        },
+        {
+          "unitid": "178208",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 3 picks by enrollment (3,945 vs. 20,626)"
+          }
+        },
+        {
+          "unitid": "459736",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 3 picks by enrollment (1,144 vs. 20,626)"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S09",
+      "n": 1,
+      "asserted": [
+        "178208"
+      ],
+      "inferred": [
+        "178208"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S10",
+      "n": 2,
+      "asserted": [
+        "449339",
+        "484613"
+      ],
+      "inferred": [
+        "449339",
+        "454227",
+        "484613"
+      ],
+      "extras": [
+        {
+          "unitid": "454227",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 2 picks by enrollment (32,944 vs. 50,715)"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S11",
+      "n": 1,
+      "asserted": [
+        "242972"
+      ],
+      "inferred": [
+        "242972"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S12",
+      "n": 1,
+      "asserted": [
+        "454810"
+      ],
+      "inferred": [
+        "454810",
+        "455196"
+      ],
+      "extras": [
+        {
+          "unitid": "455196",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 1 pick by enrollment (4,478 vs. 8,504)"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S13",
+      "n": 4,
+      "asserted": [
+        "129367",
+        "150987",
+        "228547",
+        "232946"
+      ],
+      "inferred": [
+        "113193",
+        "113856",
+        "129367",
+        "150987",
+        "228547",
+        "232946"
+      ],
+      "extras": [
+        {
+          "unitid": "113856",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 4 picks by enrollment (33,677 vs. 36,315)"
+          }
+        },
+        {
+          "unitid": "113193",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 4 picks by enrollment (11,283 vs. 36,315)"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S14",
+      "n": 1,
+      "asserted": [
+        "441371"
+      ],
+      "inferred": [
+        "441371"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S15",
+      "n": 1,
+      "asserted": [
+        "199102"
+      ],
+      "inferred": [
+        "199102"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S16",
+      "n": 1,
+      "asserted": [
+        "131520"
+      ],
+      "inferred": [
+        "131520"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S17",
+      "n": 1,
+      "asserted": [
+        "380368"
+      ],
+      "inferred": [
+        "380368"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S18",
+      "n": 1,
+      "asserted": [
+        "122755"
+      ],
+      "inferred": [
+        "110608",
+        "122755",
+        "190594"
+      ],
+      "extras": [
+        {
+          "unitid": "110608",
+          "why": {
+            "type": "order",
+            "text": "already chosen by S03, which comes earlier"
+          }
+        },
+        {
+          "unitid": "190594",
+          "why": {
+            "type": "order",
+            "text": "already chosen by S03, which comes earlier"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S19",
+      "n": 1,
+      "asserted": [
+        "113856"
+      ],
+      "inferred": [
+        "113193",
+        "113856",
+        "129367",
+        "228547"
+      ],
+      "extras": [
+        {
+          "unitid": "228547",
+          "why": {
+            "type": "order",
+            "text": "already chosen by S13, which comes earlier"
+          }
+        },
+        {
+          "unitid": "129367",
+          "why": {
+            "type": "order",
+            "text": "already chosen by S13, which comes earlier"
+          }
+        },
+        {
+          "unitid": "113193",
+          "why": {
+            "type": "top-n",
+            "text": "ranks below the 1 pick by enrollment (11,283 vs. 33,677)"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S20",
+      "n": 2,
+      "asserted": [
+        "173957",
+        "459736"
+      ],
+      "inferred": [
+        "173957",
+        "459736"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S21",
+      "n": 2,
+      "asserted": [
+        "183026",
+        "433387"
+      ],
+      "inferred": [
+        "183026",
+        "433387",
+        "441371"
+      ],
+      "extras": [
+        {
+          "unitid": "441371",
+          "why": {
+            "type": "order",
+            "text": "already chosen by S14, which comes earlier"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S22",
+      "n": 1,
+      "asserted": [
+        "454227"
+      ],
+      "inferred": [
+        "454227"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S23",
+      "n": 1,
+      "asserted": [
+        "455196"
+      ],
+      "inferred": [
+        "441371",
+        "455196"
+      ],
+      "extras": [
+        {
+          "unitid": "441371",
+          "why": {
+            "type": "order",
+            "text": "already chosen by S14, which comes earlier"
+          }
+        }
+      ],
+      "misses": [],
+      "exact": false
+    },
+    {
+      "id": "S24",
+      "n": 1,
+      "asserted": [
+        "152318"
+      ],
+      "inferred": [
+        "152318"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S25",
+      "n": 1,
+      "asserted": [
+        "436429"
+      ],
+      "inferred": [
+        "436429"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    },
+    {
+      "id": "S26",
+      "n": 1,
+      "asserted": [
+        "113193"
+      ],
+      "inferred": [
+        "113193"
+      ],
+      "extras": [],
+      "misses": [],
+      "exact": true
+    }
+  ],
+  "ordered": {
+    "functional": [
+      {
+        "id": "S01",
+        "n": 4,
+        "asserted": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "inferred": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S02",
+        "n": 2,
+        "asserted": [
+          "110565",
+          "486840"
+        ],
+        "inferred": [
+          "110565",
+          "199102",
+          "486840"
+        ],
+        "extras": [
+          {
+            "unitid": "199102",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 2 picks by enrollment (14,311 vs. 43,662)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S03",
+        "n": 3,
+        "asserted": [
+          "110608",
+          "190594",
+          "230737"
+        ],
+        "inferred": [
+          "110608",
+          "122755",
+          "190594",
+          "230737"
+        ],
+        "extras": [
+          {
+            "unitid": "122755",
+            "why": {
+              "type": "one-per-region",
+              "text": "Far West region already taken by California State University-Northridge"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S04",
+        "n": 2,
+        "asserted": [
+          "123961",
+          "193900"
+        ],
+        "inferred": [
+          "123961",
+          "193900",
+          "223232"
+        ],
+        "extras": [
+          {
+            "unitid": "223232",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 2 picks by enrollment (20,626 vs. 46,566)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S05",
+        "n": 2,
+        "asserted": [
+          "135081",
+          "195809"
+        ],
+        "inferred": [
+          "135081",
+          "183026",
+          "195809",
+          "433387"
+        ],
+        "extras": [
+          {
+            "unitid": "433387",
+            "why": {
+              "type": "unexplained",
+              "text": "not explained by the written rule: 210,208 students would rank it above St. John's University-New York"
+            }
+          },
+          {
+            "unitid": "183026",
+            "why": {
+              "type": "unexplained",
+              "text": "not explained by the written rule: 189,531 students would rank it above St. John's University-New York"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S06",
+        "n": 3,
+        "asserted": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "inferred": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S07",
+        "n": 2,
+        "asserted": [
+          "152567",
+          "195173"
+        ],
+        "inferred": [
+          "152567",
+          "195173"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S08",
+        "n": 3,
+        "asserted": [
+          "144740",
+          "223232",
+          "230038"
+        ],
+        "inferred": [
+          "144740",
+          "178208",
+          "230038",
+          "459736"
+        ],
+        "extras": [
+          {
+            "unitid": "178208",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 3 picks by enrollment (3,945 vs. 20,626)"
+            }
+          },
+          {
+            "unitid": "459736",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 3 picks by enrollment (1,144 vs. 20,626)"
+            }
+          }
+        ],
+        "misses": [
+          {
+            "unitid": "223232",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S04, so 'not S04' removes it, though S04 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S09",
+        "n": 1,
+        "asserted": [
+          "178208"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "178208",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S10",
+        "n": 2,
+        "asserted": [
+          "449339",
+          "484613"
+        ],
+        "inferred": [
+          "449339",
+          "454227",
+          "484613"
+        ],
+        "extras": [
+          {
+            "unitid": "454227",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 2 picks by enrollment (32,944 vs. 50,715)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S11",
+        "n": 1,
+        "asserted": [
+          "242972"
+        ],
+        "inferred": [
+          "242972"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S12",
+        "n": 1,
+        "asserted": [
+          "454810"
+        ],
+        "inferred": [
+          "454810",
+          "455196"
+        ],
+        "extras": [
+          {
+            "unitid": "455196",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 1 pick by enrollment (4,478 vs. 8,504)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S13",
+        "n": 4,
+        "asserted": [
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "inferred": [
+          "113193",
+          "113856",
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "extras": [
+          {
+            "unitid": "113856",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 4 picks by enrollment (33,677 vs. 36,315)"
+            }
+          },
+          {
+            "unitid": "113193",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 4 picks by enrollment (11,283 vs. 36,315)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S14",
+        "n": 1,
+        "asserted": [
+          "441371"
+        ],
+        "inferred": [
+          "441371"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S15",
+        "n": 1,
+        "asserted": [
+          "199102"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "199102",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S02, so 'not S02' removes it, though S02 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S16",
+        "n": 1,
+        "asserted": [
+          "131520"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "131520",
+            "why": {
+              "type": "open-world",
+              "text": "can't prove it is outside S08: religiousAffiliationCode is blank, and a blank is not a 'no'"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S17",
+        "n": 1,
+        "asserted": [
+          "380368"
+        ],
+        "inferred": [
+          "380368"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S18",
+        "n": 1,
+        "asserted": [
+          "122755"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "122755",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S03, so 'not S03' removes it, though S03 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S19",
+        "n": 1,
+        "asserted": [
+          "113856"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "113856",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S13, so 'not S13' removes it, though S13 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S20",
+        "n": 2,
+        "asserted": [
+          "173957",
+          "459736"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "173957",
+            "why": {
+              "type": "open-world",
+              "text": "can't prove it is outside S08: exclusivelyDistanceSharePct and religiousAffiliationCode are blank, and a blank is not a 'no'"
+            }
+          },
+          {
+            "unitid": "459736",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S21",
+        "n": 2,
+        "asserted": [
+          "183026",
+          "433387"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "433387",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"
+            }
+          },
+          {
+            "unitid": "183026",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S22",
+        "n": 1,
+        "asserted": [
+          "454227"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "454227",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S10, so 'not S10' removes it, though S10 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S23",
+        "n": 1,
+        "asserted": [
+          "455196"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "455196",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S12, so 'not S12' removes it, though S12 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S24",
+        "n": 1,
+        "asserted": [
+          "152318"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "152318",
+            "why": {
+              "type": "open-world",
+              "text": "can't prove it is outside S08: religiousAffiliationCode is blank, and a blank is not a 'no'"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S25",
+        "n": 1,
+        "asserted": [
+          "436429"
+        ],
+        "inferred": [
+          "436429"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S26",
+        "n": 1,
+        "asserted": [
+          "113193"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "113193",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S13, S19, so 'not S13' removes it, though S13 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      }
+    ],
+    "not_functional": [
+      {
+        "id": "S01",
+        "n": 4,
+        "asserted": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "inferred": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S02",
+        "n": 2,
+        "asserted": [
+          "110565",
+          "486840"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "486840",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "110565",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S03",
+        "n": 3,
+        "asserted": [
+          "110608",
+          "190594",
+          "230737"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "230737",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "110608",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "190594",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S04",
+        "n": 2,
+        "asserted": [
+          "123961",
+          "193900"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "193900",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "123961",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S05",
+        "n": 2,
+        "asserted": [
+          "135081",
+          "195809"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "135081",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "195809",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S06",
+        "n": 3,
+        "asserted": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "130697",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "211291",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "233374",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S07",
+        "n": 2,
+        "asserted": [
+          "152567",
+          "195173"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "152567",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "195173",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S08",
+        "n": 3,
+        "asserted": [
+          "144740",
+          "223232",
+          "230038"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "230038",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "144740",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "223232",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S09",
+        "n": 1,
+        "asserted": [
+          "178208"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "178208",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S10",
+        "n": 2,
+        "asserted": [
+          "449339",
+          "484613"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "484613",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "449339",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S11",
+        "n": 1,
+        "asserted": [
+          "242972"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "242972",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S12",
+        "n": 1,
+        "asserted": [
+          "454810"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "454810",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S13",
+        "n": 4,
+        "asserted": [
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "150987",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "232946",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "228547",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "129367",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S14",
+        "n": 1,
+        "asserted": [
+          "441371"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "441371",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S15",
+        "n": 1,
+        "asserted": [
+          "199102"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "199102",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S16",
+        "n": 1,
+        "asserted": [
+          "131520"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "131520",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S17",
+        "n": 1,
+        "asserted": [
+          "380368"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "380368",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S18",
+        "n": 1,
+        "asserted": [
+          "122755"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "122755",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S19",
+        "n": 1,
+        "asserted": [
+          "113856"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "113856",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S20",
+        "n": 2,
+        "asserted": [
+          "173957",
+          "459736"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "173957",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "459736",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S21",
+        "n": 2,
+        "asserted": [
+          "183026",
+          "433387"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "433387",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          },
+          {
+            "unitid": "183026",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S22",
+        "n": 1,
+        "asserted": [
+          "454227"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "454227",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S23",
+        "n": 1,
+        "asserted": [
+          "455196"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "455196",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S24",
+        "n": 1,
+        "asserted": [
+          "152318"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "152318",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S25",
+        "n": 1,
+        "asserted": [
+          "436429"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "436429",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S26",
+        "n": 1,
+        "asserted": [
+          "113193"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "113193",
+            "why": {
+              "type": "open-world",
+              "text": "without functional properties, a school with sector 2 might also have sector 1, so no 'not Sxx' can be proven"
+            }
+          }
+        ],
+        "exact": false
+      }
+    ],
+    "closed_affiliation": [
+      {
+        "id": "S01",
+        "n": 4,
+        "asserted": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "inferred": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S02",
+        "n": 2,
+        "asserted": [
+          "110565",
+          "486840"
+        ],
+        "inferred": [
+          "110565",
+          "199102",
+          "486840"
+        ],
+        "extras": [
+          {
+            "unitid": "199102",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 2 picks by enrollment (14,311 vs. 43,662)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S03",
+        "n": 3,
+        "asserted": [
+          "110608",
+          "190594",
+          "230737"
+        ],
+        "inferred": [
+          "110608",
+          "122755",
+          "190594",
+          "230737"
+        ],
+        "extras": [
+          {
+            "unitid": "122755",
+            "why": {
+              "type": "one-per-region",
+              "text": "Far West region already taken by California State University-Northridge"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S04",
+        "n": 2,
+        "asserted": [
+          "123961",
+          "193900"
+        ],
+        "inferred": [
+          "123961",
+          "193900",
+          "223232"
+        ],
+        "extras": [
+          {
+            "unitid": "223232",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 2 picks by enrollment (20,626 vs. 46,566)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S05",
+        "n": 2,
+        "asserted": [
+          "135081",
+          "195809"
+        ],
+        "inferred": [
+          "135081",
+          "183026",
+          "195809",
+          "433387"
+        ],
+        "extras": [
+          {
+            "unitid": "433387",
+            "why": {
+              "type": "unexplained",
+              "text": "not explained by the written rule: 210,208 students would rank it above St. John's University-New York"
+            }
+          },
+          {
+            "unitid": "183026",
+            "why": {
+              "type": "unexplained",
+              "text": "not explained by the written rule: 189,531 students would rank it above St. John's University-New York"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S06",
+        "n": 3,
+        "asserted": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "inferred": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S07",
+        "n": 2,
+        "asserted": [
+          "152567",
+          "195173"
+        ],
+        "inferred": [
+          "152567",
+          "195173"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S08",
+        "n": 3,
+        "asserted": [
+          "144740",
+          "223232",
+          "230038"
+        ],
+        "inferred": [
+          "144740",
+          "178208",
+          "230038",
+          "459736"
+        ],
+        "extras": [
+          {
+            "unitid": "178208",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 3 picks by enrollment (3,945 vs. 20,626)"
+            }
+          },
+          {
+            "unitid": "459736",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 3 picks by enrollment (1,144 vs. 20,626)"
+            }
+          }
+        ],
+        "misses": [
+          {
+            "unitid": "223232",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S04, so 'not S04' removes it, though S04 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S09",
+        "n": 1,
+        "asserted": [
+          "178208"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "178208",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S10",
+        "n": 2,
+        "asserted": [
+          "449339",
+          "484613"
+        ],
+        "inferred": [
+          "449339",
+          "454227",
+          "484613"
+        ],
+        "extras": [
+          {
+            "unitid": "454227",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 2 picks by enrollment (32,944 vs. 50,715)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S11",
+        "n": 1,
+        "asserted": [
+          "242972"
+        ],
+        "inferred": [
+          "242972"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S12",
+        "n": 1,
+        "asserted": [
+          "454810"
+        ],
+        "inferred": [
+          "454810",
+          "455196"
+        ],
+        "extras": [
+          {
+            "unitid": "455196",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 1 pick by enrollment (4,478 vs. 8,504)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S13",
+        "n": 4,
+        "asserted": [
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "inferred": [
+          "113193",
+          "113856",
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "extras": [
+          {
+            "unitid": "113856",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 4 picks by enrollment (33,677 vs. 36,315)"
+            }
+          },
+          {
+            "unitid": "113193",
+            "why": {
+              "type": "top-n",
+              "text": "ranks below the 4 picks by enrollment (11,283 vs. 36,315)"
+            }
+          }
+        ],
+        "misses": [],
+        "exact": false
+      },
+      {
+        "id": "S14",
+        "n": 1,
+        "asserted": [
+          "441371"
+        ],
+        "inferred": [
+          "441371"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S15",
+        "n": 1,
+        "asserted": [
+          "199102"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "199102",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S02, so 'not S02' removes it, though S02 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S16",
+        "n": 1,
+        "asserted": [
+          "131520"
+        ],
+        "inferred": [
+          "131520"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S17",
+        "n": 1,
+        "asserted": [
+          "380368"
+        ],
+        "inferred": [
+          "380368"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S18",
+        "n": 1,
+        "asserted": [
+          "122755"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "122755",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S03, so 'not S03' removes it, though S03 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S19",
+        "n": 1,
+        "asserted": [
+          "113856"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "113856",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S13, so 'not S13' removes it, though S13 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S20",
+        "n": 2,
+        "asserted": [
+          "173957",
+          "459736"
+        ],
+        "inferred": [
+          "173957"
+        ],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "459736",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S08, so 'not S08' removes it, though S08 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S21",
+        "n": 2,
+        "asserted": [
+          "183026",
+          "433387"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "433387",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"
+            }
+          },
+          {
+            "unitid": "183026",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S05, so 'not S05' removes it, though S05 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S22",
+        "n": 1,
+        "asserted": [
+          "454227"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "454227",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S10, so 'not S10' removes it, though S10 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S23",
+        "n": 1,
+        "asserted": [
+          "455196"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "455196",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S12, so 'not S12' removes it, though S12 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      },
+      {
+        "id": "S24",
+        "n": 1,
+        "asserted": [
+          "152318"
+        ],
+        "inferred": [
+          "152318"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S25",
+        "n": 1,
+        "asserted": [
+          "436429"
+        ],
+        "inferred": [
+          "436429"
+        ],
+        "extras": [],
+        "misses": [],
+        "exact": true
+      },
+      {
+        "id": "S26",
+        "n": 1,
+        "asserted": [
+          "113193"
+        ],
+        "inferred": [],
+        "extras": [],
+        "misses": [
+          {
+            "unitid": "113193",
+            "why": {
+              "type": "complement",
+              "text": "also matches the definition of S13, S19, so 'not S13' removes it, though S13 never chose it"
+            }
+          }
+        ],
+        "exact": false
+      }
+    ]
+  },
+  "ordered_reasoners_agree": true,
+  "no_affiliation_stated": [
+    "123961",
+    "130697",
+    "131520",
+    "135081",
+    "152318",
+    "152567",
+    "173957",
+    "183026",
+    "193900",
+    "195173",
+    "211291",
+    "233374",
+    "433387",
+    "441371"
+  ],
+  "one_per_region_probe": {
+    "strata": [
+      "S02",
+      "S03",
+      "S13"
+    ],
+    "pairs": [
+      {
+        "stratum": "S02",
+        "a": "199102",
+        "b": "486840",
+        "region": "Southeast",
+        "same_region": true,
+        "entailed_same_as": true
+      },
+      {
+        "stratum": "S03",
+        "a": "110608",
+        "b": "122755",
+        "region": "Far West",
+        "same_region": true,
+        "entailed_same_as": true
+      },
+      {
+        "stratum": "S13",
+        "a": "113193",
+        "b": "113856",
+        "region": "Far West",
+        "same_region": true,
+        "entailed_same_as": true
+      },
+      {
+        "stratum": "S03",
+        "a": "230737",
+        "b": "110608",
+        "region": "Rocky Mountains",
+        "same_region": false,
+        "entailed_same_as": false
+      }
+    ],
+    "consistent_without_una": true,
+    "consistent_functional": false,
+    "consistent_with_all_different": false
+  },
+  "sparql_eligibility_matches_owl": true,
+  "selection": {
+    "as_written": {
+      "picked": {
+        "S01": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "S02": [
+          "110565",
+          "486840"
+        ],
+        "S03": [
+          "110608",
+          "190594",
+          "230737"
+        ],
+        "S04": [
+          "123961",
+          "193900"
+        ],
+        "S05": [
+          "183026",
+          "433387"
+        ],
+        "S06": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "S07": [
+          "152567",
+          "195173"
+        ],
+        "S08": [
+          "144740",
+          "223232",
+          "230038"
+        ],
+        "S09": [
+          "178208"
+        ],
+        "S10": [
+          "449339",
+          "484613"
+        ],
+        "S11": [
+          "242972"
+        ],
+        "S12": [
+          "454810"
+        ],
+        "S13": [
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "S14": [
+          "441371"
+        ],
+        "S15": [
+          "199102"
+        ],
+        "S16": [
+          "131520"
+        ],
+        "S17": [
+          "380368"
+        ],
+        "S18": [
+          "122755"
+        ],
+        "S19": [
+          "113856"
+        ],
+        "S20": [
+          "173957",
+          "459736"
+        ],
+        "S21": [],
+        "S22": [
+          "454227"
+        ],
+        "S23": [
+          "455196"
+        ],
+        "S24": [
+          "152318"
+        ],
+        "S25": [
+          "436429"
+        ],
+        "S26": [
+          "113193"
+        ]
+      },
+      "score": {
+        "in_asserted_stratum": 41,
+        "in_other_stratum": [
+          "183026",
+          "433387"
+        ],
+        "not_selected": [
+          "135081",
+          "195809"
+        ],
+        "strata_exact": 24
+      },
+      "strata": [
+        {
+          "id": "S01",
+          "n": 4,
+          "asserted": [
+            "104151",
+            "132903",
+            "204796",
+            "236948"
+          ],
+          "inferred": [
+            "104151",
+            "132903",
+            "204796",
+            "236948"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S02",
+          "n": 2,
+          "asserted": [
+            "110565",
+            "486840"
+          ],
+          "inferred": [
+            "110565",
+            "486840"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S03",
+          "n": 3,
+          "asserted": [
+            "110608",
+            "190594",
+            "230737"
+          ],
+          "inferred": [
+            "110608",
+            "190594",
+            "230737"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S04",
+          "n": 2,
+          "asserted": [
+            "123961",
+            "193900"
+          ],
+          "inferred": [
+            "123961",
+            "193900"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S05",
+          "n": 2,
+          "asserted": [
+            "135081",
+            "195809"
+          ],
+          "inferred": [
+            "183026",
+            "433387"
+          ],
+          "extras": [
+            {
+              "unitid": "433387",
+              "why": {
+                "type": "displaced",
+                "text": "asserted S21; the rule as run ranks it into S05"
+              }
+            },
+            {
+              "unitid": "183026",
+              "why": {
+                "type": "displaced",
+                "text": "asserted S21; the rule as run ranks it into S05"
+              }
+            }
+          ],
+          "misses": [
+            {
+              "unitid": "135081",
+              "why": {
+                "type": "outranked",
+                "text": "not picked anywhere: Southern New Hampshire University and Western Governors University took S05"
+              }
+            },
+            {
+              "unitid": "195809",
+              "why": {
+                "type": "outranked",
+                "text": "not picked anywhere: Southern New Hampshire University and Western Governors University took S05"
+              }
+            }
+          ],
+          "exact": false
+        },
+        {
+          "id": "S06",
+          "n": 3,
+          "asserted": [
+            "130697",
+            "211291",
+            "233374"
+          ],
+          "inferred": [
+            "130697",
+            "211291",
+            "233374"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S07",
+          "n": 2,
+          "asserted": [
+            "152567",
+            "195173"
+          ],
+          "inferred": [
+            "152567",
+            "195173"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S08",
+          "n": 3,
+          "asserted": [
+            "144740",
+            "223232",
+            "230038"
+          ],
+          "inferred": [
+            "144740",
+            "223232",
+            "230038"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S09",
+          "n": 1,
+          "asserted": [
+            "178208"
+          ],
+          "inferred": [
+            "178208"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S10",
+          "n": 2,
+          "asserted": [
+            "449339",
+            "484613"
+          ],
+          "inferred": [
+            "449339",
+            "484613"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S11",
+          "n": 1,
+          "asserted": [
+            "242972"
+          ],
+          "inferred": [
+            "242972"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S12",
+          "n": 1,
+          "asserted": [
+            "454810"
+          ],
+          "inferred": [
+            "454810"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S13",
+          "n": 4,
+          "asserted": [
+            "129367",
+            "150987",
+            "228547",
+            "232946"
+          ],
+          "inferred": [
+            "129367",
+            "150987",
+            "228547",
+            "232946"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S14",
+          "n": 1,
+          "asserted": [
+            "441371"
+          ],
+          "inferred": [
+            "441371"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S15",
+          "n": 1,
+          "asserted": [
+            "199102"
+          ],
+          "inferred": [
+            "199102"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S16",
+          "n": 1,
+          "asserted": [
+            "131520"
+          ],
+          "inferred": [
+            "131520"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S17",
+          "n": 1,
+          "asserted": [
+            "380368"
+          ],
+          "inferred": [
+            "380368"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S18",
+          "n": 1,
+          "asserted": [
+            "122755"
+          ],
+          "inferred": [
+            "122755"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S19",
+          "n": 1,
+          "asserted": [
+            "113856"
+          ],
+          "inferred": [
+            "113856"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S20",
+          "n": 2,
+          "asserted": [
+            "173957",
+            "459736"
+          ],
+          "inferred": [
+            "173957",
+            "459736"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S21",
+          "n": 2,
+          "asserted": [
+            "183026",
+            "433387"
+          ],
+          "inferred": [],
+          "extras": [],
+          "misses": [
+            {
+              "unitid": "433387",
+              "why": {
+                "type": "displaced",
+                "text": "picked for S05 instead"
+              }
+            },
+            {
+              "unitid": "183026",
+              "why": {
+                "type": "displaced",
+                "text": "picked for S05 instead"
+              }
+            }
+          ],
+          "exact": false
+        },
+        {
+          "id": "S22",
+          "n": 1,
+          "asserted": [
+            "454227"
+          ],
+          "inferred": [
+            "454227"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S23",
+          "n": 1,
+          "asserted": [
+            "455196"
+          ],
+          "inferred": [
+            "455196"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S24",
+          "n": 1,
+          "asserted": [
+            "152318"
+          ],
+          "inferred": [
+            "152318"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S25",
+          "n": 1,
+          "asserted": [
+            "436429"
+          ],
+          "inferred": [
+            "436429"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S26",
+          "n": 1,
+          "asserted": [
+            "113193"
+          ],
+          "inferred": [
+            "113193"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        }
+      ]
+    },
+    "no_region_rule": {
+      "picked": {
+        "S01": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "S02": [
+          "110565",
+          "486840"
+        ],
+        "S03": [
+          "110608",
+          "122755",
+          "230737"
+        ],
+        "S04": [
+          "123961",
+          "193900"
+        ],
+        "S05": [
+          "183026",
+          "433387"
+        ],
+        "S06": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "S07": [
+          "152567",
+          "195173"
+        ],
+        "S08": [
+          "144740",
+          "223232",
+          "230038"
+        ],
+        "S09": [
+          "178208"
+        ],
+        "S10": [
+          "449339",
+          "484613"
+        ],
+        "S11": [
+          "242972"
+        ],
+        "S12": [
+          "454810"
+        ],
+        "S13": [
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "S14": [
+          "441371"
+        ],
+        "S15": [
+          "199102"
+        ],
+        "S16": [
+          "131520"
+        ],
+        "S17": [
+          "380368"
+        ],
+        "S18": [
+          "190594"
+        ],
+        "S19": [
+          "113856"
+        ],
+        "S20": [
+          "173957",
+          "459736"
+        ],
+        "S21": [],
+        "S22": [
+          "454227"
+        ],
+        "S23": [
+          "455196"
+        ],
+        "S24": [
+          "152318"
+        ],
+        "S25": [
+          "436429"
+        ],
+        "S26": [
+          "113193"
+        ]
+      },
+      "score": {
+        "in_asserted_stratum": 39,
+        "in_other_stratum": [
+          "122755",
+          "183026",
+          "190594",
+          "433387"
+        ],
+        "not_selected": [
+          "135081",
+          "195809"
+        ],
+        "strata_exact": 22
+      },
+      "strata": [
+        {
+          "id": "S01",
+          "n": 4,
+          "asserted": [
+            "104151",
+            "132903",
+            "204796",
+            "236948"
+          ],
+          "inferred": [
+            "104151",
+            "132903",
+            "204796",
+            "236948"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S02",
+          "n": 2,
+          "asserted": [
+            "110565",
+            "486840"
+          ],
+          "inferred": [
+            "110565",
+            "486840"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S03",
+          "n": 3,
+          "asserted": [
+            "110608",
+            "190594",
+            "230737"
+          ],
+          "inferred": [
+            "110608",
+            "122755",
+            "230737"
+          ],
+          "extras": [
+            {
+              "unitid": "122755",
+              "why": {
+                "type": "displaced",
+                "text": "asserted S18; the rule as run ranks it into S03"
+              }
+            }
+          ],
+          "misses": [
+            {
+              "unitid": "190594",
+              "why": {
+                "type": "displaced",
+                "text": "picked for S18 instead"
+              }
+            }
+          ],
+          "exact": false
+        },
+        {
+          "id": "S04",
+          "n": 2,
+          "asserted": [
+            "123961",
+            "193900"
+          ],
+          "inferred": [
+            "123961",
+            "193900"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S05",
+          "n": 2,
+          "asserted": [
+            "135081",
+            "195809"
+          ],
+          "inferred": [
+            "183026",
+            "433387"
+          ],
+          "extras": [
+            {
+              "unitid": "433387",
+              "why": {
+                "type": "displaced",
+                "text": "asserted S21; the rule as run ranks it into S05"
+              }
+            },
+            {
+              "unitid": "183026",
+              "why": {
+                "type": "displaced",
+                "text": "asserted S21; the rule as run ranks it into S05"
+              }
+            }
+          ],
+          "misses": [
+            {
+              "unitid": "135081",
+              "why": {
+                "type": "outranked",
+                "text": "not picked anywhere: Southern New Hampshire University and Western Governors University took S05"
+              }
+            },
+            {
+              "unitid": "195809",
+              "why": {
+                "type": "outranked",
+                "text": "not picked anywhere: Southern New Hampshire University and Western Governors University took S05"
+              }
+            }
+          ],
+          "exact": false
+        },
+        {
+          "id": "S06",
+          "n": 3,
+          "asserted": [
+            "130697",
+            "211291",
+            "233374"
+          ],
+          "inferred": [
+            "130697",
+            "211291",
+            "233374"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S07",
+          "n": 2,
+          "asserted": [
+            "152567",
+            "195173"
+          ],
+          "inferred": [
+            "152567",
+            "195173"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S08",
+          "n": 3,
+          "asserted": [
+            "144740",
+            "223232",
+            "230038"
+          ],
+          "inferred": [
+            "144740",
+            "223232",
+            "230038"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S09",
+          "n": 1,
+          "asserted": [
+            "178208"
+          ],
+          "inferred": [
+            "178208"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S10",
+          "n": 2,
+          "asserted": [
+            "449339",
+            "484613"
+          ],
+          "inferred": [
+            "449339",
+            "484613"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S11",
+          "n": 1,
+          "asserted": [
+            "242972"
+          ],
+          "inferred": [
+            "242972"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S12",
+          "n": 1,
+          "asserted": [
+            "454810"
+          ],
+          "inferred": [
+            "454810"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S13",
+          "n": 4,
+          "asserted": [
+            "129367",
+            "150987",
+            "228547",
+            "232946"
+          ],
+          "inferred": [
+            "129367",
+            "150987",
+            "228547",
+            "232946"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S14",
+          "n": 1,
+          "asserted": [
+            "441371"
+          ],
+          "inferred": [
+            "441371"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S15",
+          "n": 1,
+          "asserted": [
+            "199102"
+          ],
+          "inferred": [
+            "199102"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S16",
+          "n": 1,
+          "asserted": [
+            "131520"
+          ],
+          "inferred": [
+            "131520"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S17",
+          "n": 1,
+          "asserted": [
+            "380368"
+          ],
+          "inferred": [
+            "380368"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S18",
+          "n": 1,
+          "asserted": [
+            "122755"
+          ],
+          "inferred": [
+            "190594"
+          ],
+          "extras": [
+            {
+              "unitid": "190594",
+              "why": {
+                "type": "displaced",
+                "text": "asserted S03; the rule as run ranks it into S18"
+              }
+            }
+          ],
+          "misses": [
+            {
+              "unitid": "122755",
+              "why": {
+                "type": "displaced",
+                "text": "picked for S03 instead"
+              }
+            }
+          ],
+          "exact": false
+        },
+        {
+          "id": "S19",
+          "n": 1,
+          "asserted": [
+            "113856"
+          ],
+          "inferred": [
+            "113856"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S20",
+          "n": 2,
+          "asserted": [
+            "173957",
+            "459736"
+          ],
+          "inferred": [
+            "173957",
+            "459736"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S21",
+          "n": 2,
+          "asserted": [
+            "183026",
+            "433387"
+          ],
+          "inferred": [],
+          "extras": [],
+          "misses": [
+            {
+              "unitid": "433387",
+              "why": {
+                "type": "displaced",
+                "text": "picked for S05 instead"
+              }
+            },
+            {
+              "unitid": "183026",
+              "why": {
+                "type": "displaced",
+                "text": "picked for S05 instead"
+              }
+            }
+          ],
+          "exact": false
+        },
+        {
+          "id": "S22",
+          "n": 1,
+          "asserted": [
+            "454227"
+          ],
+          "inferred": [
+            "454227"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S23",
+          "n": 1,
+          "asserted": [
+            "455196"
+          ],
+          "inferred": [
+            "455196"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S24",
+          "n": 1,
+          "asserted": [
+            "152318"
+          ],
+          "inferred": [
+            "152318"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S25",
+          "n": 1,
+          "asserted": [
+            "436429"
+          ],
+          "inferred": [
+            "436429"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S26",
+          "n": 1,
+          "asserted": [
+            "113193"
+          ],
+          "inferred": [
+            "113193"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        }
+      ]
+    },
+    "s05_campus": {
+      "picked": {
+        "S01": [
+          "104151",
+          "132903",
+          "204796",
+          "236948"
+        ],
+        "S02": [
+          "110565",
+          "486840"
+        ],
+        "S03": [
+          "110608",
+          "190594",
+          "230737"
+        ],
+        "S04": [
+          "123961",
+          "193900"
+        ],
+        "S05": [
+          "135081",
+          "195809"
+        ],
+        "S06": [
+          "130697",
+          "211291",
+          "233374"
+        ],
+        "S07": [
+          "152567",
+          "195173"
+        ],
+        "S08": [
+          "144740",
+          "223232",
+          "230038"
+        ],
+        "S09": [
+          "178208"
+        ],
+        "S10": [
+          "449339",
+          "484613"
+        ],
+        "S11": [
+          "242972"
+        ],
+        "S12": [
+          "454810"
+        ],
+        "S13": [
+          "129367",
+          "150987",
+          "228547",
+          "232946"
+        ],
+        "S14": [
+          "441371"
+        ],
+        "S15": [
+          "199102"
+        ],
+        "S16": [
+          "131520"
+        ],
+        "S17": [
+          "380368"
+        ],
+        "S18": [
+          "122755"
+        ],
+        "S19": [
+          "113856"
+        ],
+        "S20": [
+          "173957",
+          "459736"
+        ],
+        "S21": [
+          "183026",
+          "433387"
+        ],
+        "S22": [
+          "454227"
+        ],
+        "S23": [
+          "455196"
+        ],
+        "S24": [
+          "152318"
+        ],
+        "S25": [
+          "436429"
+        ],
+        "S26": [
+          "113193"
+        ]
+      },
+      "score": {
+        "in_asserted_stratum": 45,
+        "in_other_stratum": [],
+        "not_selected": [],
+        "strata_exact": 26
+      },
+      "strata": [
+        {
+          "id": "S01",
+          "n": 4,
+          "asserted": [
+            "104151",
+            "132903",
+            "204796",
+            "236948"
+          ],
+          "inferred": [
+            "104151",
+            "132903",
+            "204796",
+            "236948"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S02",
+          "n": 2,
+          "asserted": [
+            "110565",
+            "486840"
+          ],
+          "inferred": [
+            "110565",
+            "486840"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S03",
+          "n": 3,
+          "asserted": [
+            "110608",
+            "190594",
+            "230737"
+          ],
+          "inferred": [
+            "110608",
+            "190594",
+            "230737"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S04",
+          "n": 2,
+          "asserted": [
+            "123961",
+            "193900"
+          ],
+          "inferred": [
+            "123961",
+            "193900"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S05",
+          "n": 2,
+          "asserted": [
+            "135081",
+            "195809"
+          ],
+          "inferred": [
+            "135081",
+            "195809"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S06",
+          "n": 3,
+          "asserted": [
+            "130697",
+            "211291",
+            "233374"
+          ],
+          "inferred": [
+            "130697",
+            "211291",
+            "233374"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S07",
+          "n": 2,
+          "asserted": [
+            "152567",
+            "195173"
+          ],
+          "inferred": [
+            "152567",
+            "195173"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S08",
+          "n": 3,
+          "asserted": [
+            "144740",
+            "223232",
+            "230038"
+          ],
+          "inferred": [
+            "144740",
+            "223232",
+            "230038"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S09",
+          "n": 1,
+          "asserted": [
+            "178208"
+          ],
+          "inferred": [
+            "178208"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S10",
+          "n": 2,
+          "asserted": [
+            "449339",
+            "484613"
+          ],
+          "inferred": [
+            "449339",
+            "484613"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S11",
+          "n": 1,
+          "asserted": [
+            "242972"
+          ],
+          "inferred": [
+            "242972"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S12",
+          "n": 1,
+          "asserted": [
+            "454810"
+          ],
+          "inferred": [
+            "454810"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S13",
+          "n": 4,
+          "asserted": [
+            "129367",
+            "150987",
+            "228547",
+            "232946"
+          ],
+          "inferred": [
+            "129367",
+            "150987",
+            "228547",
+            "232946"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S14",
+          "n": 1,
+          "asserted": [
+            "441371"
+          ],
+          "inferred": [
+            "441371"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S15",
+          "n": 1,
+          "asserted": [
+            "199102"
+          ],
+          "inferred": [
+            "199102"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S16",
+          "n": 1,
+          "asserted": [
+            "131520"
+          ],
+          "inferred": [
+            "131520"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S17",
+          "n": 1,
+          "asserted": [
+            "380368"
+          ],
+          "inferred": [
+            "380368"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S18",
+          "n": 1,
+          "asserted": [
+            "122755"
+          ],
+          "inferred": [
+            "122755"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S19",
+          "n": 1,
+          "asserted": [
+            "113856"
+          ],
+          "inferred": [
+            "113856"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S20",
+          "n": 2,
+          "asserted": [
+            "173957",
+            "459736"
+          ],
+          "inferred": [
+            "173957",
+            "459736"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S21",
+          "n": 2,
+          "asserted": [
+            "183026",
+            "433387"
+          ],
+          "inferred": [
+            "183026",
+            "433387"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S22",
+          "n": 1,
+          "asserted": [
+            "454227"
+          ],
+          "inferred": [
+            "454227"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S23",
+          "n": 1,
+          "asserted": [
+            "455196"
+          ],
+          "inferred": [
+            "455196"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S24",
+          "n": 1,
+          "asserted": [
+            "152318"
+          ],
+          "inferred": [
+            "152318"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S25",
+          "n": 1,
+          "asserted": [
+            "436429"
+          ],
+          "inferred": [
+            "436429"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        },
+        {
+          "id": "S26",
+          "n": 1,
+          "asserted": [
+            "113193"
+          ],
+          "inferred": [
+            "113193"
+          ],
+          "extras": [],
+          "misses": [],
+          "exact": true
+        }
+      ]
+    }
+  },
+  "s05_cutoff": {
+    "above": 47.4,
+    "at_most": 97.0,
+    "blockers": [
+      "183026",
+      "433387"
+    ]
+  }
+}

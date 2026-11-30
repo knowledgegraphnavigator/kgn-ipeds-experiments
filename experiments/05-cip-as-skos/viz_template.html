@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programs as a Taxonomy</title>
+<meta name="description" content="CIP 2020 as a SKOS concept scheme: a zoomable sunburst of IPEDS 2023-24 completions by CIP family, series and code, with the scheme's integrity checks.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4; --info-bg: #eef2fb;
+  --code: #2a2a27; --other: #a9a9a1;
+  --s1: #257de0; --s2: #f47230; --s3: #00b894; --s4: #f2a600; --s5: #ee7fac; --s6: #008a17; --s7: #6a4ce2;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18; --info-bg: #222a3a;
+    --code: #e2e2dc; --other: #6b6b65;
+    --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18; --info-bg: #222a3a;
+  --code: #e2e2dc; --other: #6b6b65;
+  --s1: #338ced; --s2: #e76624; --s3: #00a888; --s4: #d28e05; --s5: #e24d8b; --s6: #0aac23; --s7: #9887ef;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; max-width: 960px; }
+.question { margin: 14px 0 0; font-size: 17px; font-weight: 600; max-width: 960px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.controls span { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+button.plain { font: inherit; font-size: 13px; padding: 7px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; }
+main { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; padding-top: 16px; padding-bottom: 8px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; padding: 14px 16px; }
+.card h2 { font-size: 15px; margin: 0 0 6px; }
+.chart { position: relative; }
+#sun { width: 100%; height: auto; display: block; max-width: 760px; margin: 0 auto; touch-action: manipulation; }
+#sun path { cursor: pointer; stroke: var(--surface); stroke-width: 1; }
+#sun path.sel { stroke: var(--text); stroke-width: 2; }
+#sun text { fill: var(--text); pointer-events: none; paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; }
+#sun .center-t { font-weight: 600; }
+#sun .center-s { fill: var(--muted); }
+#hole { fill: var(--surface); cursor: pointer; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.12); max-width: 280px; display: none; z-index: 2; }
+.tip b { display: block; }
+.tip .m { color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 0; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.hint { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.crumbs { display: flex; flex-wrap: wrap; gap: 4px; font-size: 12px; margin: 0 0 8px; }
+.crumbs button { font: inherit; font-size: 12px; border: 0; background: var(--surface-2); color: var(--accent); border-radius: 6px; padding: 2px 7px; cursor: pointer; }
+.crumbs button[disabled] { color: var(--text); cursor: default; }
+.d-title { font-size: 18px; font-weight: 600; margin: 0; }
+.d-alt { color: var(--muted); font-size: 13px; margin: 2px 0 0; }
+.chip { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 10px; background: var(--surface-2); color: var(--muted); margin-left: 6px; vertical-align: 2px; font-weight: 500; }
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.stat { background: var(--surface-2); border-radius: 8px; padding: 8px 10px; min-width: 0; }
+.stat b { display: block; font-size: 18px; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 12px; color: var(--muted); }
+.def { font-size: 14px; margin: 8px 0; }
+.lvl { width: 100%; border-collapse: collapse; font-size: 13px; margin: 6px 0 0; }
+.lvl td { padding: 3px 0; border: 0; vertical-align: middle; }
+.lvl td.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 8px; width: 1%; }
+.lvl td.lab { width: 46%; padding-right: 8px; }
+.bar { height: 10px; background: var(--accent); border-radius: 0 4px 4px 0; min-width: 1px; }
+.related { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; }
+.related button, .related span { font: inherit; font-size: 12px; text-align: left; border: 1px solid var(--border); background: var(--surface); color: var(--accent); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.related span { color: var(--muted); cursor: default; }
+h3 { font-size: 13px; margin: 14px 0 2px; color: var(--muted); font-weight: 600; }
+details { margin: 10px 0 0; font-size: 13px; }
+summary { cursor: pointer; color: var(--accent); }
+pre { margin: 6px 0 0; padding: 10px 12px; overflow: auto; background: var(--surface-2); border-radius: 8px;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); white-space: pre-wrap; word-break: break-word; }
+section.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.t th, table.t td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--border); vertical-align: top; }
+table.t thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+table.t td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.badge.ok { background: var(--ok-bg); color: var(--ok); }
+.badge.bad { background: var(--bad-bg); color: var(--bad); }
+.badge.info { background: var(--info-bg); color: var(--accent); }
+.facts { margin: 10px 0 0; padding-left: 18px; font-size: 13px; }
+.facts li { margin: 3px 0; }
+.wide { overflow-x: auto; }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1000px) { main, section.lower { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { padding: 12px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Programs as a Taxonomy: CIP in SKOS</h1>
+  <p class="sub">The Classification of Instructional Programs (CIP 2020) as a SKOS concept scheme: 2-digit families, 4-digit series and 6-digit codes linked with skos:broader. Each ring is sized by awards conferred in 2023-24 at the 45 schools in the IPEDS sample.</p>
+  <p class="question" id="question"></p>
+  <div class="controls">
+    <span>Size by:</span>
+    <div class="seg" id="metric">
+      <button data-m="v" aria-pressed="true">Completions</button>
+      <button data-m="o" aria-pressed="false">Offerings (school x code x award level)</button>
+    </div>
+    <button class="plain" id="reset">Back to all families</button>
+  </div>
+</header>
+<main>
+  <div class="card chart" id="chartcard">
+    <svg id="sun" viewBox="-300 -300 600 600" role="img" aria-label="Sunburst of CIP families, series and codes sized by completions"></svg>
+    <div class="tip" id="tip"></div>
+    <div class="legend" id="legend"></div>
+    <p class="hint">Click a ring to zoom in and see its details; click the center circle to zoom back out. Codes with zero completions appear only when sized by offerings.</p>
+  </div>
+  <div class="card" id="detail" aria-live="polite"></div>
+</main>
+<section class="lower">
+  <div class="card">
+    <h2>Integrity checks on the CIP 2020 scheme</h2>
+    <div class="wide"><table class="t"><thead><tr><th>Check</th><th class="num">Count</th><th>Result</th></tr></thead><tbody id="integ"></tbody></table></div>
+    <ul class="facts" id="facts"></ul>
+  </div>
+  <div class="card">
+    <h2>A taxonomy, not a class hierarchy</h2>
+    <p class="def" id="owltext"></p>
+    <div class="wide"><table class="t"><thead><tr><th>Same hierarchy, same OWL RL reasoner</th><th class="num">skos:broader</th><th class="num">rdfs:subClassOf</th></tr></thead><tbody id="owl"></tbody></table></div>
+    <details><summary>Show the SPARQL (skos:broader+ from family 51)</summary><pre id="query"></pre></details>
+    <details><summary>Show the offerings the class model puts in two families</summary><div class="wide"><table class="t"><thead><tr><th>School</th><th>CIP code</th><th>Award level</th><th class="num">Completions</th></tr></thead><tbody id="owlrows"></tbody></table></div></details>
+  </div>
+</section>
+<section>
+  <div class="card">
+    <details style="margin:0"><summary>Show all families as a table</summary>
+      <div class="wide"><table class="t"><thead><tr><th>Family</th><th>Title</th><th class="num">Offerings</th><th class="num">Codes</th><th class="num">Completions</th><th class="num">Share</th></tr></thead><tbody id="famtable"></tbody></table></div>
+    </details>
+  </div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection, completions file C2024_A (awards July 2023 to June 2024), 45-institution sample; CIP 2020 titles, definitions and cross-references from NCES CIPCode2020.csv.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/05-cip-as-skos">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const N = DATA.nodes, fmt = x => x.toLocaleString("en-US");
+const LEVEL = { 2: "family", 5: "series", 7: "code" };
+const R0 = 70, R = 292;
+let metric = "v", focus = null, selected = null, view = { x0: 0, x1: 1, d: 0 }, anim = null;
+
+// Tree: root > families > series > codes (only codes that appear in the dataset)
+const root = { code: "", t: "CIP 2020", children: [], depth: 0 };
+const byCode = { "": root };
+for (const code of Object.keys(N).sort()) {
+  const node = { code, ...N[code], children: [], depth: code.length === 2 ? 1 : code.length === 5 ? 2 : 3 };
+  byCode[code] = node;
+}
+for (const code of Object.keys(N).sort()) {
+  const node = byCode[code], p = code.length === 2 ? root : byCode[code.length === 5 ? code.slice(0, 2) : code.slice(0, 5)];
+  node.parent = p; p.children.push(node);
+}
+root.v = DATA.join.total; root.o = DATA.join.offerings;
+const fams = root.children.slice().sort((a, b) => b.v - a.v);
+fams.forEach((f, i) => f.color = i < 7 ? `var(--s${i + 1})` : "var(--other)");
+const all = Object.values(byCode).filter(n => n !== root);
+all.forEach(n => { let f = n; while (f.depth > 1) f = f.parent; n.fam = f; });
+
+function layout() {
+  (function part(n, x0, x1) {
+    n.x0 = x0; n.x1 = x1;
+    const kids = n.children.slice().sort((a, b) => b[metric] - a[metric] || a.code.localeCompare(b.code));
+    const tot = kids.reduce((s, k) => s + k[metric], 0);
+    let x = x0;
+    for (const k of kids) { const w = tot ? (x1 - x0) * k[metric] / tot : 0; part(k, x, x + w); x += w; }
+  })(root, 0, 1);
+}
+
+const svg = document.getElementById("sun");
+const gArcs = el("g", {}, svg), gText = el("g", {}, svg);
+const hole = el("circle", { id: "hole", r: R0 - 2 }, svg);
+const cT = el("text", { class: "center-t", "text-anchor": "middle", y: -6 }, svg);
+const cS = el("text", { class: "center-s", "text-anchor": "middle", y: 12 }, svg);
+const cS2 = el("text", { class: "center-s", "text-anchor": "middle", y: 28 }, svg);
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+for (const n of all) {
+  n.path = el("path", { fill: n.fam.color, "fill-opacity": n.depth === 1 ? 0.95 : n.depth === 2 ? 0.7 : 0.45 }, gArcs);
+  n.label = el("text", { "text-anchor": "middle", dy: "0.35em" }, gText);
+  n.path.addEventListener("click", ev => { ev.stopPropagation(); choose(n); });
+  n.path.addEventListener("mousemove", ev => tip(ev, n));
+  n.path.addEventListener("mouseleave", () => tipEl.style.display = "none");
+}
+hole.addEventListener("click", () => { if (focus && focus !== root) choose(focus.parent); });
+
+function arcPath(a0, a1, r0, r1) {
+  if (a1 - a0 >= 2 * Math.PI - 1e-6) a1 = a0 + 2 * Math.PI - 1e-4;
+  const p = (a, r) => `${(r * Math.sin(a)).toFixed(2)},${(-r * Math.cos(a)).toFixed(2)}`;
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  return `M${p(a0, r1)}A${r1},${r1} 0 ${large} 1 ${p(a1, r1)}L${p(a1, r0)}A${r0},${r0} 0 ${large} 0 ${p(a0, r0)}Z`;
+}
+function short(n) {
+  if (n.depth === 1) return n.code + " " + n.dl;
+  return n.code + " " + n.t;
+}
+function draw() {
+  const wpx = svg.getBoundingClientRect().width || 600, k = Math.max(1, Math.min(2, 600 / wpx));
+  gText.style.fontSize = (11 * k) + "px";
+  const kc = Math.min(k, 1.35);
+  for (const t of [cT, cS, cS2]) t.style.fontSize = ((t === cT ? 14 : 12) * kc) + "px";
+  cT.setAttribute("y", -10 * kc); cS.setAttribute("y", 8 * kc); cS2.setAttribute("y", 24 * kc);
+  const span = view.x1 - view.x0, rings = 3 - view.d, w = (R - R0) / rings;
+  for (const n of all) {
+    const rel = n.depth - view.d;
+    let a0 = (n.x0 - view.x0) / span * 2 * Math.PI, a1 = (n.x1 - view.x0) / span * 2 * Math.PI;
+    a0 = Math.max(0, Math.min(2 * Math.PI, a0)); a1 = Math.max(0, Math.min(2 * Math.PI, a1));
+    let r0 = R0 + (rel - 1) * w, r1 = R0 + rel * w - 1;
+    r0 = Math.max(R0, r0);
+    const visible = a1 - a0 > 0.0005 && r1 > r0 + 0.5 && n[metric] > 0;
+    if (!visible) { n.path.setAttribute("d", ""); n.label.textContent = ""; continue; }
+    n.path.setAttribute("d", arcPath(a0, a1, r0, r1));
+    n.path.classList.toggle("sel", n === selected);
+    const am = (a0 + a1) / 2, rm = (r0 + r1) / 2, len = (a1 - a0) * rm;
+    const maxChars = Math.floor((r1 - r0 - 8) / (6.1 * k));
+    if (len < 12 * k || maxChars < 4) { n.label.textContent = ""; continue; }
+    let s = short(n);
+    if (s.length > maxChars) s = s.slice(0, maxChars - 1).trimEnd() + "…";
+    n.label.textContent = s;
+    let deg = am * 180 / Math.PI - 90;
+    if (am > Math.PI) deg += 180;
+    n.label.setAttribute("transform", `rotate(${deg.toFixed(2)}) translate(${(am > Math.PI ? -rm : rm).toFixed(2)},0)`);
+  }
+  const f = focus || root;
+  cT.textContent = f === root ? "All families" : f.code;
+  const val = f[metric];
+  cS.textContent = fmt(val);
+  cS2.textContent = metric === "v" ? "completions" : "offerings";
+  hole.setAttribute("aria-label", f === root ? "" : "Zoom out");
+  if (!hole.querySelector("title")) el("title", {}, hole);
+  hole.querySelector("title").textContent = f === root ? "" : "Click to zoom out";
+}
+function zoomTo(target) {
+  const from = { ...view }, to = { x0: target.x0, x1: target.x1, d: target.depth };
+  if (anim) cancelAnimationFrame(anim);
+  const t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 550;
+  const step = now => {
+    const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    for (const k of ["x0", "x1", "d"]) view[k] = from[k] + (to[k] - from[k]) * e;
+    draw();
+    if (t < 1) anim = requestAnimationFrame(step); else anim = null;
+  };
+  anim = requestAnimationFrame(step);
+}
+function choose(n) {
+  selected = n;
+  const z = n.children.length ? n : n.parent;
+  if (z !== focus) { focus = z; zoomTo(z); } else draw();
+  detail(n);
+}
+
+const tipEl = document.getElementById("tip"), card = document.getElementById("chartcard");
+function tip(ev, n) {
+  const p = n.parent, share = p[metric] ? 100 * n[metric] / p[metric] : 0;
+  tipEl.innerHTML = "<b></b><div></div><div class='m'></div>";
+  tipEl.children[0].textContent = `${n.code} ${n.depth === 1 ? n.dl : n.t}`;
+  tipEl.children[1].textContent = `${fmt(n.v)} completions · ${fmt(n.o)} offerings · ${n.s} schools`;
+  tipEl.children[2].textContent = p === root ? `${share.toFixed(1)}% of all ${metric === "v" ? "completions" : "offerings"}`
+    : `${share.toFixed(1)}% of ${p.code} by ${metric === "v" ? "completions" : "offerings"}`;
+  const b = card.getBoundingClientRect();
+  tipEl.style.display = "block";
+  let x = ev.clientX - b.left + 14, y = ev.clientY - b.top + 14;
+  if (x + tipEl.offsetWidth > b.width - 4) x = ev.clientX - b.left - tipEl.offsetWidth - 14;
+  if (x < 4) x = 4;
+  tipEl.style.left = x + "px"; tipEl.style.top = y + "px";
+}
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+function ttl(s) { return s.replace(/\\/g, "\\\\").replace(/"/g, '\\"'); }
+function turtle(n) {
+  const L = [`cip:${n.code} a skos:Concept ;`, `    skos:inScheme scheme:cip2020 ;`, `    skos:notation "${n.code}" ;`,
+             `    skos:prefLabel "${ttl(n.t)}"@en ;`];
+  if (n.depth === 1) L.push(`    skos:altLabel "${ttl(n.dl)}"@en ;`, `    skos:topConceptOf scheme:cip2020 ;`);
+  else L.push(`    skos:broader cip:${n.parent.code} ;`);
+  if (n.r && n.r.length) L.push(`    skos:related ${n.r.map(c => "cip:" + c).join(", ")} ;`);
+  if (n.d) L.push(`    skos:definition "${ttl(n.d)}"@en ;`);
+  L[L.length - 1] = L[L.length - 1].replace(/ ;$/, " .");
+  return L.join("\n");
+}
+function detail(n) {
+  const box = document.getElementById("detail"), tot = DATA.join.total;
+  if (!n || n === root) {
+    box.innerHTML = `<h2>CIP 2020 in this dataset</h2>
+      <p class="def">${fmt(DATA.join.codes)} six-digit codes in ${fams.length} families carry ${fmt(DATA.join.offerings)} offerings and ${fmt(tot)} completions. Every one of the codes is in CIP 2020. The full scheme has ${fmt(DATA.scheme.concepts_cip2020)} concepts: ${DATA.concepts.family} families, ${fmt(DATA.concepts.series)} series and ${fmt(DATA.concepts.code)} codes.</p>
+      <h3>Largest families by completions</h3><table class="lvl" id="lv"></table>`;
+    const t = box.querySelector("#lv"), max = fams[0].v;
+    for (const f of fams.slice(0, 10)) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="lab"></td><td><div class="bar"></div></td><td class="n"></td>`;
+      tr.children[0].textContent = `${f.code} ${f.dl}`;
+      tr.querySelector(".bar").style.width = (100 * f.v / max) + "%";
+      tr.querySelector(".bar").style.background = f.color;
+      tr.children[2].textContent = fmt(f.v);
+      t.appendChild(tr);
+    }
+    return;
+  }
+  const chain = []; for (let p = n; p; p = p.parent) chain.unshift(p);
+  box.innerHTML = `<div class="crumbs"></div><p class="d-title"></p><p class="d-alt"></p>
+    <div class="stats"></div><p class="def"></p><div id="extra"></div>
+    <h3>By award level</h3><table class="lvl" id="lv"></table>
+    <details><summary>Show this concept in Turtle</summary><pre></pre></details>`;
+  const cr = box.querySelector(".crumbs");
+  chain.forEach((c, i) => {
+    const b = document.createElement("button");
+    b.textContent = c === root ? "CIP 2020" : c.code;
+    if (i === chain.length - 1) b.disabled = true; else b.onclick = () => c === root ? reset() : choose(c);
+    cr.appendChild(b);
+  });
+  box.querySelector(".d-title").innerHTML = `${esc(n.code)} ${esc(n.t)}<span class="chip">${LEVEL[n.code.length]}</span>`;
+  box.querySelector(".d-alt").textContent = n.depth === 1 ? `Display label (skos:altLabel): ${n.dl}` :
+    `skos:broader ${n.parent.code} ${n.parent.depth === 1 ? n.parent.dl : n.parent.t}`;
+  const st = box.querySelector(".stats");
+  for (const [v, l] of [[fmt(n.v), "completions"], [(100 * n.v / tot).toFixed(1) + "%", "of all completions"], [fmt(n.o), "offerings"], [fmt(n.s), "schools"]]) {
+    const d = document.createElement("div"); d.className = "stat"; d.innerHTML = "<b></b><span></span>";
+    d.children[0].textContent = v; d.children[1].textContent = l; st.appendChild(d);
+  }
+  box.querySelector(".def").textContent = n.d || (n.depth === 2 ? `A series of ${n.children.length} code${n.children.length > 1 ? "s" : ""} in this dataset.` : "");
+  const ex = box.querySelector("#extra");
+  if (n.x && n.x.length) {
+    ex.insertAdjacentHTML("beforeend", "<h3>skos:example</h3>");
+    const d = document.createElement("div"); d.className = "related";
+    n.x.slice(0, 8).forEach(x => { const s = document.createElement("span"); s.textContent = x; d.appendChild(s); });
+    ex.appendChild(d);
+  }
+  if (n.r && n.r.length) {
+    ex.insertAdjacentHTML("beforeend", "<h3>skos:related (CIP cross-references)</h3>");
+    const d = document.createElement("div"); d.className = "related";
+    for (const c of n.r) {
+      const target = byCode[c];
+      const b = document.createElement(target ? "button" : "span");
+      b.textContent = `${c} ${target ? target.t : DATA.extra[c]}${target ? "" : " (not offered here)"}`;
+      if (target) b.onclick = () => choose(target);
+      d.appendChild(b);
+    }
+    ex.appendChild(d);
+  }
+  const t = box.querySelector("#lv"), rows = Object.entries(n.a).sort((a, b) => b[1][1] - a[1][1] || b[1][0] - a[1][0]);
+  const max = Math.max(1, ...rows.map(r => r[1][1]));
+  for (const [lvl, [o, v]] of rows) {
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="lab"></td><td><div class="bar"></div></td><td class="n"></td>`;
+    tr.children[0].textContent = DATA.levels[lvl];
+    tr.querySelector(".bar").style.width = (100 * v / max) + "%";
+    tr.querySelector(".bar").style.background = n.fam.color;
+    tr.children[2].textContent = `${fmt(v)} (${o} offering${o > 1 ? "s" : ""})`;
+    t.appendChild(tr);
+  }
+  box.querySelector("pre").textContent = turtle(n);
+}
+function reset() { selected = null; focus = root; zoomTo(root); detail(null); }
+
+// Controls
+document.querySelectorAll("#metric button").forEach(b => b.onclick = () => {
+  metric = b.dataset.m;
+  document.querySelectorAll("#metric button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  layout();
+  const f = focus || root; view = { x0: f.x0, x1: f.x1, d: f.depth }; draw();
+});
+document.getElementById("reset").onclick = reset;
+
+// Legend
+const lg = document.getElementById("legend");
+fams.slice(0, 7).forEach(f => lg.insertAdjacentHTML("beforeend", `<span><i style="background:${f.color}"></i>${esc(f.code + " " + f.dl)}</span>`));
+lg.insertAdjacentHTML("beforeend", `<span><i style="background:var(--other)"></i>${fams.length - 7} other families</span>`);
+
+// Question line
+const h = byCode["51"];
+document.getElementById("question").textContent =
+  `Health Professions (CIP 51) accounts for ${fmt(h.o)} of the ${fmt(DATA.join.offerings)} offerings${fams.every(f => f.o <= h.o) ? ", more than any other family," : ""} and ${fmt(h.v)} of ${fmt(DATA.join.total)} completions` +
+  (fams[0] === h ? ", also the most." : `, second to ${fams[0].dl} (${fams[0].code}).`);
+
+// Integrity panel
+const ib = document.getElementById("integ");
+for (const i of DATA.integrity) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td></td><td class="num"></td><td><span class="badge"></span></td>`;
+  tr.children[0].textContent = i.label; tr.children[1].textContent = fmt(i.count);
+  const b = tr.querySelector(".badge");
+  if (i.ok === true) { b.className = "badge ok"; b.textContent = "pass"; }
+  else if (i.ok === false) { b.className = "badge bad"; b.textContent = "fail"; }
+  else { b.className = "badge info"; b.textContent = i.count ? "reported" : "none"; }
+  ib.appendChild(tr);
+}
+const S = DATA.source, sh = DATA.shared;
+const facts = [
+  `Source rows by Action: ${Object.entries(S.actions).map(([k, v]) => `${k} ${fmt(v)}`).join(", ")}. The ${fmt(S.actions["Moved from"] + S.actions["Deleted"])} moved-from and deleted rows are CIP 2010 codes; they go in a separate scheme as deprecated concepts.`,
+  `${fmt(S.refs)} cross-references parsed: ${S.to_missing} point to codes missing from the file and ${S.to_retired} to retired codes, so all ${fmt(S.related)} became skos:related.`,
+  `Shared prefLabels: ${fmt(sh.breakdown.reserved_placeholder || 0)} pairs among ${sh.reserved_concepts} "Reserved" placeholders, ${fmt(sh.breakdown.ancestor_descendant || 0)} where a series and its code share a title, and ${sh.unrelated.length} between unrelated concepts (${sh.unrelated.map(u => `${u.a}/${u.b} "${u.l}"`).join("; ")}).`,
+  `Families changed by CIP 2020 moves and deletions: ${Object.entries(S.cross_family).map(([k, v]) => `${k} (${v})`).join(", ")}.`,
+  `Dataset join: ${fmt(DATA.join.found)} of ${fmt(DATA.join.codes)} CIP codes found in CIP 2020, ${DATA.join.retired} retired, ${DATA.join.missing} missing. ${fmt(DATA.join.zero)} offerings report zero completions.`,
+];
+const fl = document.getElementById("facts");
+facts.forEach(f => { const li = document.createElement("li"); li.textContent = f; fl.appendChild(li); });
+
+// SKOS vs OWL panel
+const O = DATA.owl;
+document.getElementById("owltext").textContent =
+  `In CIP 2010, Veterinary Medicine was 51.2401, a Health Profession. CIP 2020 moved it to 01.8001, under Agriculture. Write the move as skos:exactMatch and each code keeps one place in the tree. Write the hierarchy as rdfs:subClassOf and the move as owl:equivalentClass, and the reasoner concludes that Ohio State's veterinary doctorate is an instance of ${O.example_types.join(", ")}: a kind of Health Professions program and a kind of Agriculture program at once.`;
+const ob = document.getElementById("owl");
+for (const [lab, a, b] of [
+  ["Offerings under family 51", fmt(O.skos51.offerings), fmt(O.owl51.offerings)],
+  ["Completions under family 51", fmt(O.skos51.completions), fmt(O.owl51.completions)],
+  ["Offerings placed in two families", O.skos_two, O.owl_two],
+  ["Reasoner inconsistencies (class model: families declared disjoint)", O.skos_errors, O.inconsistent],
+]) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td></td><td class="num"></td><td class="num"></td>`;
+  tr.children[0].textContent = lab; tr.children[1].textContent = a; tr.children[2].textContent = b;
+  if (String(a) !== String(b)) tr.children[2].innerHTML = `<span class="badge bad"></span>`, tr.children[2].firstChild.textContent = b;
+  ob.appendChild(tr);
+}
+document.getElementById("query").textContent = DATA.query;
+const orows = document.getElementById("owlrows");
+for (const r of O.owl_two_rows) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td></td><td></td><td></td><td class="num"></td>`;
+  tr.children[0].textContent = r.school; tr.children[1].textContent = `${r.cip} ${r.title}`;
+  tr.children[2].textContent = r.award_level; tr.children[3].textContent = fmt(r.completions);
+  orows.appendChild(tr);
+}
+
+// Family table (table view of the inner ring)
+const ft = document.getElementById("famtable");
+for (const f of fams) {
+  const tr = document.createElement("tr");
+  tr.innerHTML = `<td></td><td></td><td class="num"></td><td class="num"></td><td class="num"></td><td class="num"></td>`;
+  const codes = f.children.reduce((s, x) => s + x.children.length, 0);
+  [f.code, f.dl, fmt(f.o), codes, fmt(f.v), (100 * f.v / DATA.join.total).toFixed(1) + "%"].forEach((v, i) => tr.children[i].textContent = v);
+  ft.appendChild(tr);
+}
+
+layout(); focus = root; draw(); detail(null);
+let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(draw, 100); });
+</script>
+</body>
+</html>

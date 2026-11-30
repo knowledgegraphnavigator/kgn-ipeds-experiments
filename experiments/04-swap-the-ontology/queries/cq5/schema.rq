@@ -1,0 +1,14 @@
+# CQ5: for every figure, which IPEDS survey file and variable it comes from,
+# and which year it describes. The file and variable are packed into
+# propertyID by this markup's convention. The year exists only as prose in
+# the description. Offers (tuition) have no propertyID at all.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?file ?variable ?year WHERE {
+  ?school schema:additionalProperty ?pv .
+  ?pv schema:propertyID ?pid ;
+      schema:description ?desc .
+  BIND(STRBEFORE(?pid, " ") AS ?file)
+  BIND(STRAFTER(?pid, " ") AS ?variable)
+  BIND(?desc AS ?year)
+}

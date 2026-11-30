@@ -1,0 +1,2 @@
+owlready2==0.49
+rdflib==7.6.0

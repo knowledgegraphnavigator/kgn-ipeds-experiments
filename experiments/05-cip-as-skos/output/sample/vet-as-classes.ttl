@@ -1,0 +1,34 @@
+@prefix cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix offering: <https://knowledgegraphnavigator.com/id/ipeds/offering/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cip:51.2401 a owl:Class ;
+    rdfs:subClassOf cip:51.24 ;
+    owl:equivalentClass cip:01.8001 .
+
+offering:204796-01.8001-18 a cip:01.8001,
+        schema:EducationalOccupationalProgram ;
+    kgn:completions 168 .
+
+cip:01 a owl:Class ;
+    rdfs:label "AGRICULTURAL/ANIMAL/PLANT/VETERINARY SCIENCE AND RELATED FIELDS"@en .
+
+cip:51 a owl:Class ;
+    rdfs:label "HEALTH PROFESSIONS AND RELATED PROGRAMS"@en .
+
+cip:51.24 a owl:Class ;
+    rdfs:subClassOf cip:51 ;
+    owl:equivalentClass cip:01.80 .
+
+cip:01.80 a owl:Class ;
+    rdfs:label "Veterinary Medicine"@en ;
+    rdfs:subClassOf cip:01 .
+
+cip:01.8001 a owl:Class ;
+    rdfs:label "Veterinary Medicine"@en ;
+    rdfs:subClassOf cip:01.80 .
+

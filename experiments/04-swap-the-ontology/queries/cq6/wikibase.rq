@@ -1,0 +1,24 @@
+# CQ6: size of the 2018 bachelor's-seeking cohort, and the share that
+# graduated within 4, 5 and 6 years. There is no cohort node: the four
+# statements belong together only because their qualifiers repeat.
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kwd: <https://knowledgegraphnavigator.com/wikibase/entity/>
+PREFIX wdt: <https://knowledgegraphnavigator.com/wikibase/prop/direct/>
+PREFIX p: <https://knowledgegraphnavigator.com/wikibase/prop/>
+PREFIX ps: <https://knowledgegraphnavigator.com/wikibase/prop/statement/>
+PREFIX pq: <https://knowledgegraphnavigator.com/wikibase/prop/qualifier/>
+PREFIX pr: <https://knowledgegraphnavigator.com/wikibase/prop/reference/>
+
+SELECT ?school ?size ?r100 ?r125 ?r150 WHERE {
+  ?school p:cohortSize ?s ; p:graduationRate ?g1 , ?g2 , ?g3 .
+  ?s  ps:cohortSize ?size ;
+      pq:appliesToPart kwd:bachelorsSeekingCohort ; pq:cohortStartYear "2018"^^xsd:gYear .
+  ?g1 ps:graduationRate ?r100 ; pq:normalTimePercent 100 ;
+      pq:appliesToPart kwd:bachelorsSeekingCohort ; pq:cohortStartYear "2018"^^xsd:gYear .
+  ?g2 ps:graduationRate ?r125 ; pq:normalTimePercent 125 ;
+      pq:appliesToPart kwd:bachelorsSeekingCohort ; pq:cohortStartYear "2018"^^xsd:gYear .
+  ?g3 ps:graduationRate ?r150 ; pq:normalTimePercent 150 ;
+      pq:appliesToPart kwd:bachelorsSeekingCohort ; pq:cohortStartYear "2018"^^xsd:gYear .
+}

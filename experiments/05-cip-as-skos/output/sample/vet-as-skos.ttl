@@ -1,0 +1,19 @@
+@prefix cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix offering: <https://knowledgegraphnavigator.com/id/ipeds/offering/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+cip:51.2401 skos:broader cip:51.24 ;
+    skos:exactMatch cip:01.8001 .
+
+offering:204796-01.8001-18 kgn:cip cip:01.8001 ;
+    kgn:completions 168 .
+
+cip:51.24 skos:broader cip:51 ;
+    skos:exactMatch cip:01.80 .
+
+cip:01.80 skos:broader cip:01 .
+
+cip:01.8001 skos:broader cip:01.80 .
+

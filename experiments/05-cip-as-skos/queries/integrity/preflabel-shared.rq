@@ -1,0 +1,13 @@
+# Two concepts in the scheme with the same prefLabel. SKOS allows it, but a
+# label is no longer enough to tell them apart.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT ?a ?b ?l
+WHERE {
+  ?a skos:inScheme scheme:cip2020 ; skos:prefLabel ?l .
+  ?b skos:inScheme scheme:cip2020 ; skos:prefLabel ?l .
+  FILTER(STR(?a) < STR(?b))
+}

@@ -1,0 +1,11607 @@
+{
+ "engine": "pyoxigraph 0.5.13",
+ "institutions": 45,
+ "measures": 24,
+ "values": 808,
+ "sizes": {
+  "schema": {
+   "triples": 6717,
+   "file_bytes": 243797,
+   "example_triples": 179,
+   "values": 808
+  },
+  "wikibase": {
+   "triples": 10329,
+   "file_bytes": 398016,
+   "example_triples": 351,
+   "values": 808,
+   "statements": 1078,
+   "truthy": 827,
+   "qualifier_triples": 2997,
+   "property_declaration_triples": 200
+  },
+  "owl": {
+   "triples": 8952,
+   "file_bytes": 323555,
+   "example_triples": 274,
+   "values": 808,
+   "ontology_triples": 281,
+   "data_triples": 8671
+  }
+ },
+ "cqs": [
+  {
+   "id": "cq1",
+   "title": "Out-of-state undergraduate tuition and fees, 2024-25",
+   "expected": 41,
+   "models": {
+    "schema": {
+     "how": "convention",
+     "note": "Residency and level are not schema.org concepts. The query relies on this markup's choices: category \"Undergraduate\" and ineligibleRegion for out-of-state.",
+     "rows": 41,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 7,
+     "patterns": 5,
+     "string_tests": 1,
+     "filters": 0
+    },
+    "wikibase": {
+     "how": "direct",
+     "note": "Qualifiers for student group, residency and academic year.",
+     "rows": 41,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 7,
+     "patterns": 5,
+     "string_tests": 0,
+     "filters": 0
+    },
+    "owl": {
+     "how": "direct",
+     "note": "TuitionCharge has residency and student level by definition.",
+     "rows": 41,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 9,
+     "patterns": 7,
+     "string_tests": 0,
+     "filters": 0
+    }
+   },
+   "shortcuts": {
+    "schema": {
+     "rows": 225,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 65,
+     "schools_with_several_answers": 40,
+     "exact": false,
+     "lines": 4,
+     "patterns": 2,
+     "string_tests": 0,
+     "filters": 0,
+     "max_answers_per_school": 4
+    },
+    "wikibase": {
+     "rows": 60,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 19,
+     "schools_with_several_answers": 18,
+     "exact": false,
+     "lines": 3,
+     "patterns": 1,
+     "string_tests": 0,
+     "filters": 0,
+     "max_answers_per_school": 3
+    }
+   }
+  },
+  {
+   "id": "cq2",
+   "title": "Six-year graduation rate, 2018 bachelor's-seeking cohort",
+   "expected": 33,
+   "models": {
+    "schema": {
+     "how": "text",
+     "note": "No slot for cohort, student group or timeframe. The query matches \"bachelor\" and \"150%\" in the name and \"2018\" in the description.",
+     "rows": 33,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 8,
+     "patterns": 4,
+     "string_tests": 4,
+     "filters": 1
+    },
+    "wikibase": {
+     "how": "direct",
+     "note": "Qualifiers for cohort, start year and timeframe.",
+     "rows": 33,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 7,
+     "patterns": 5,
+     "string_tests": 0,
+     "filters": 0
+    },
+    "owl": {
+     "how": "direct",
+     "note": "The rate points to a Cohort with a type and an entry year.",
+     "rows": 33,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 10,
+     "patterns": 8,
+     "string_tests": 0,
+     "filters": 0
+    }
+   },
+   "shortcuts": {
+    "schema": {
+     "rows": 66,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 32,
+     "schools_with_several_answers": 32,
+     "exact": false,
+     "lines": 6,
+     "patterns": 3,
+     "string_tests": 3,
+     "filters": 1,
+     "max_answers_per_school": 2
+    },
+    "wikibase": {
+     "rows": 170,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 137,
+     "schools_with_several_answers": 33,
+     "exact": false,
+     "lines": 3,
+     "patterns": 1,
+     "string_tests": 0,
+     "filters": 0,
+     "max_answers_per_school": 6
+    }
+   }
+  },
+  {
+   "id": "cq3",
+   "title": "Admit rate below 50%, fall 2024",
+   "expected": 11,
+   "models": {
+    "schema": {
+     "how": "convention",
+     "note": "No admit-rate property. Found by an IPEDS code in propertyID.",
+     "rows": 11,
+     "expected": 11,
+     "correct": 11,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 6,
+     "patterns": 3,
+     "string_tests": 1,
+     "filters": 1
+    },
+    "wikibase": {
+     "how": "direct",
+     "note": "One admission-rate statement per school with a point in time.",
+     "rows": 11,
+     "expected": 11,
+     "correct": 11,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 6,
+     "patterns": 3,
+     "string_tests": 0,
+     "filters": 1
+    },
+    "owl": {
+     "how": "direct",
+     "note": "Observation of the admit-rate measure for the Fall 2024 term.",
+     "rows": 11,
+     "expected": 11,
+     "correct": 11,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 7,
+     "patterns": 4,
+     "string_tests": 0,
+     "filters": 1
+    }
+   },
+   "shortcuts": {
+    "wikibase": {
+     "rows": 11,
+     "expected": 11,
+     "correct": 11,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 4,
+     "patterns": 1,
+     "string_tests": 0,
+     "filters": 1,
+     "max_answers_per_school": 1
+    }
+   }
+  },
+  {
+   "id": "cq4",
+   "title": "Out-of-state minus in-state undergraduate tuition and fees",
+   "expected": 41,
+   "models": {
+    "schema": {
+     "how": "convention",
+     "note": "Pairs two offers using the same eligibleRegion / ineligibleRegion convention as CQ1.",
+     "rows": 41,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 6,
+     "patterns": 8,
+     "string_tests": 2,
+     "filters": 0
+    },
+    "wikibase": {
+     "how": "direct",
+     "note": "Two statements, matched on qualifiers.",
+     "rows": 41,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 12,
+     "patterns": 10,
+     "string_tests": 0,
+     "filters": 0
+    },
+    "owl": {
+     "how": "direct",
+     "note": "Two TuitionCharge observations.",
+     "rows": 41,
+     "expected": 41,
+     "correct": 41,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 9,
+     "patterns": 14,
+     "string_tests": 0,
+     "filters": 0
+    }
+   },
+   "shortcuts": {}
+  },
+  {
+   "id": "cq5",
+   "title": "Survey file, variable and year behind every figure",
+   "expected": 808,
+   "models": {
+    "schema": {
+     "how": "partial",
+     "note": "File and variable only by splitting this markup's propertyID string. The year is prose in description. Tuition offers carry no source at all.",
+     "rows": 583,
+     "expected": 808,
+     "correct": 0,
+     "missing": 808,
+     "extra": 583,
+     "schools_with_several_answers": 0,
+     "file_and_variable_correct": 583,
+     "year_as_data": 0,
+     "exact": false,
+     "lines": 8,
+     "patterns": 3,
+     "string_tests": 2,
+     "filters": 0
+    },
+    "wikibase": {
+     "how": "direct",
+     "note": "Every statement has a reference (stated in) and time qualifiers. The year needs a three-way COALESCE over qualifiers.",
+     "rows": 808,
+     "expected": 808,
+     "correct": 808,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "file_and_variable_correct": 808,
+     "year_as_data": 808,
+     "exact": true,
+     "lines": 11,
+     "patterns": 8,
+     "string_tests": 2,
+     "filters": 0
+    },
+    "owl": {
+     "how": "direct",
+     "note": "fromSurvey on every observation; year from the cohort or the period.",
+     "rows": 808,
+     "expected": 808,
+     "correct": 808,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "file_and_variable_correct": 808,
+     "year_as_data": 808,
+     "exact": true,
+     "lines": 9,
+     "patterns": 6,
+     "string_tests": 0,
+     "filters": 0
+    }
+   },
+   "shortcuts": {}
+  },
+  {
+   "id": "cq6",
+   "title": "2018 bachelor's cohort: size and 4-, 5-, 6-year rates",
+   "expected": 33,
+   "models": {
+    "schema": {
+     "how": "convention",
+     "note": "Nothing links a rate to its cohort. Four IPEDS codes in propertyID; only the shared \"8\" in them says they describe one cohort.",
+     "rows": 33,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 7,
+     "patterns": 12,
+     "string_tests": 4,
+     "filters": 0
+    },
+    "wikibase": {
+     "how": "direct",
+     "note": "No cohort node: four statements are matched by repeating the same qualifiers on each.",
+     "rows": 33,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 11,
+     "patterns": 19,
+     "string_tests": 0,
+     "filters": 0
+    },
+    "owl": {
+     "how": "direct",
+     "note": "The count and the three rates share one Cohort node.",
+     "rows": 33,
+     "expected": 33,
+     "correct": 33,
+     "missing": 0,
+     "extra": 0,
+     "schools_with_several_answers": 0,
+     "exact": true,
+     "lines": 10,
+     "patterns": 16,
+     "string_tests": 0,
+     "filters": 0
+    }
+   },
+   "shortcuts": {}
+  }
+ ],
+ "answers": {
+  "104151": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       33139.0
+      ]
+     ],
+     "expected": [
+      [
+       33139.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       33139.0
+      ]
+     ],
+     "expected": [
+      [
+       33139.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       33139.0
+      ]
+     ],
+     "expected": [
+      [
+       33139.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       12223.0
+      ],
+      [
+       12562.0
+      ],
+      [
+       26496.0
+      ],
+      [
+       33139.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       12223.0
+      ],
+      [
+       33139.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       68.0
+      ]
+     ],
+     "expected": [
+      [
+       68.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       68.0
+      ]
+     ],
+     "expected": [
+      [
+       68.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       68.0
+      ]
+     ],
+     "expected": [
+      [
+       68.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       67.0
+      ],
+      [
+       68.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       55.6
+      ],
+      [
+       65.6
+      ],
+      [
+       67.0
+      ],
+      [
+       68.0
+      ],
+      [
+       69.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       20916.0
+      ]
+     ],
+     "expected": [
+      [
+       20916.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       20916.0
+      ]
+     ],
+     "expected": [
+      [
+       20916.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       20916.0
+      ]
+     ],
+     "expected": [
+      [
+       20916.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       12429.0,
+       55.6,
+       65.6,
+       68.0
+      ]
+     ],
+     "expected": [
+      [
+       12429.0,
+       55.6,
+       65.6,
+       68.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       12429.0,
+       55.6,
+       65.6,
+       68.0
+      ]
+     ],
+     "expected": [
+      [
+       12429.0,
+       55.6,
+       65.6,
+       68.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       12429.0,
+       55.6,
+       65.6,
+       68.0
+      ]
+     ],
+     "expected": [
+      [
+       12429.0,
+       55.6,
+       65.6,
+       68.0
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "132903": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       22467.0
+      ]
+     ],
+     "expected": [
+      [
+       22467.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       22467.0
+      ]
+     ],
+     "expected": [
+      [
+       22467.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       22467.0
+      ]
+     ],
+     "expected": [
+      [
+       22467.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       6368.0
+      ],
+      [
+       6916.0
+      ],
+      [
+       22467.0
+      ],
+      [
+       25759.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       6368.0
+      ],
+      [
+       22467.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       78.0
+      ]
+     ],
+     "expected": [
+      [
+       78.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       78.0
+      ]
+     ],
+     "expected": [
+      [
+       78.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       78.0
+      ]
+     ],
+     "expected": [
+      [
+       78.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       76.0
+      ],
+      [
+       78.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       54.8
+      ],
+      [
+       73.6
+      ],
+      [
+       76.0
+      ],
+      [
+       78.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       40.1
+      ]
+     ],
+     "expected": [
+      [
+       40.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       40.1
+      ]
+     ],
+     "expected": [
+      [
+       40.1
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       40.1
+      ]
+     ],
+     "expected": [
+      [
+       40.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       40.1
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       16099.0
+      ]
+     ],
+     "expected": [
+      [
+       16099.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       16099.0
+      ]
+     ],
+     "expected": [
+      [
+       16099.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       16099.0
+      ]
+     ],
+     "expected": [
+      [
+       16099.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       7052.0,
+       54.8,
+       73.6,
+       78.0
+      ]
+     ],
+     "expected": [
+      [
+       7052.0,
+       54.8,
+       73.6,
+       78.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       7052.0,
+       54.8,
+       73.6,
+       78.0
+      ]
+     ],
+     "expected": [
+      [
+       7052.0,
+       54.8,
+       73.6,
+       78.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       7052.0,
+       54.8,
+       73.6,
+       78.0
+      ]
+     ],
+     "expected": [
+      [
+       7052.0,
+       54.8,
+       73.6,
+       78.0
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "204796": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       40022.0
+      ]
+     ],
+     "expected": [
+      [
+       40022.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       40022.0
+      ]
+     ],
+     "expected": [
+      [
+       40022.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       40022.0
+      ]
+     ],
+     "expected": [
+      [
+       40022.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       12890.0
+      ],
+      [
+       13244.0
+      ],
+      [
+       40022.0
+      ],
+      [
+       41729.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       13244.0
+      ],
+      [
+       40022.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       87.7
+      ]
+     ],
+     "expected": [
+      [
+       87.7
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       87.7
+      ]
+     ],
+     "expected": [
+      [
+       87.7
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       87.7
+      ]
+     ],
+     "expected": [
+      [
+       87.7
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       87.7
+      ],
+      [
+       88.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       72.3
+      ],
+      [
+       86.0
+      ],
+      [
+       87.7
+      ],
+      [
+       88.0
+      ],
+      [
+       89.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       26778.0
+      ]
+     ],
+     "expected": [
+      [
+       26778.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       26778.0
+      ]
+     ],
+     "expected": [
+      [
+       26778.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       26778.0
+      ]
+     ],
+     "expected": [
+      [
+       26778.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       7930.0,
+       72.3,
+       86.0,
+       87.7
+      ]
+     ],
+     "expected": [
+      [
+       7930.0,
+       72.3,
+       86.0,
+       87.7
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       7930.0,
+       72.3,
+       86.0,
+       87.7
+      ]
+     ],
+     "expected": [
+      [
+       7930.0,
+       72.3,
+       86.0,
+       87.7
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       7930.0,
+       72.3,
+       86.0,
+       87.7
+      ]
+     ],
+     "expected": [
+      [
+       7930.0,
+       72.3,
+       86.0,
+       87.7
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "236948": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       43209.0
+      ]
+     ],
+     "expected": [
+      [
+       43209.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       43209.0
+      ]
+     ],
+     "expected": [
+      [
+       43209.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       43209.0
+      ]
+     ],
+     "expected": [
+      [
+       43209.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       12973.0
+      ],
+      [
+       17688.0
+      ],
+      [
+       31707.0
+      ],
+      [
+       43209.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       12973.0
+      ],
+      [
+       43209.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       84.0
+      ],
+      [
+       85.2
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       73.8
+      ],
+      [
+       83.9
+      ],
+      [
+       84.0
+      ],
+      [
+       85.0
+      ],
+      [
+       85.2
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       39.1
+      ]
+     ],
+     "expected": [
+      [
+       39.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       39.1
+      ]
+     ],
+     "expected": [
+      [
+       39.1
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       39.1
+      ]
+     ],
+     "expected": [
+      [
+       39.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       39.1
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       30236.0
+      ]
+     ],
+     "expected": [
+      [
+       30236.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       30236.0
+      ]
+     ],
+     "expected": [
+      [
+       30236.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       30236.0
+      ]
+     ],
+     "expected": [
+      [
+       30236.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       7091.0,
+       73.8,
+       83.9,
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       7091.0,
+       73.8,
+       83.9,
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       7091.0,
+       73.8,
+       83.9,
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       7091.0,
+       73.8,
+       83.9,
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       7091.0,
+       73.8,
+       83.9,
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       7091.0,
+       73.8,
+       83.9,
+       85.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "486840": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       17736.0
+      ]
+     ],
+     "expected": [
+      [
+       17736.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       17736.0
+      ]
+     ],
+     "expected": [
+      [
+       17736.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       17736.0
+      ]
+     ],
+     "expected": [
+      [
+       17736.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       5454.0
+      ],
+      [
+       5808.0
+      ],
+      [
+       17736.0
+      ],
+      [
+       20142.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       5808.0
+      ],
+      [
+       17736.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       52.2
+      ]
+     ],
+     "expected": [
+      [
+       52.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       52.2
+      ]
+     ],
+     "expected": [
+      [
+       52.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       52.2
+      ]
+     ],
+     "expected": [
+      [
+       52.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       46.0
+      ],
+      [
+       52.2
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       24.2
+      ],
+      [
+       44.0
+      ],
+      [
+       46.0
+      ],
+      [
+       50.0
+      ],
+      [
+       52.2
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       11928.0
+      ]
+     ],
+     "expected": [
+      [
+       11928.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       11928.0
+      ]
+     ],
+     "expected": [
+      [
+       11928.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       11928.0
+      ]
+     ],
+     "expected": [
+      [
+       11928.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       4653.0,
+       24.2,
+       44.0,
+       52.2
+      ]
+     ],
+     "expected": [
+      [
+       4653.0,
+       24.2,
+       44.0,
+       52.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       4653.0,
+       24.2,
+       44.0,
+       52.2
+      ]
+     ],
+     "expected": [
+      [
+       4653.0,
+       24.2,
+       44.0,
+       52.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       4653.0,
+       24.2,
+       44.0,
+       52.2
+      ]
+     ],
+     "expected": [
+      [
+       4653.0,
+       24.2,
+       44.0,
+       52.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "110565": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       20070.0
+      ]
+     ],
+     "expected": [
+      [
+       20070.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       20070.0
+      ]
+     ],
+     "expected": [
+      [
+       20070.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       20070.0
+      ]
+     ],
+     "expected": [
+      [
+       20070.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       7470.0
+      ],
+      [
+       7608.0
+      ],
+      [
+       17688.0
+      ],
+      [
+       20070.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       7470.0
+      ],
+      [
+       20070.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       70.2
+      ]
+     ],
+     "expected": [
+      [
+       70.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       70.2
+      ]
+     ],
+     "expected": [
+      [
+       70.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       70.2
+      ]
+     ],
+     "expected": [
+      [
+       70.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       69.0
+      ],
+      [
+       70.2
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       39.0
+      ],
+      [
+       62.7
+      ],
+      [
+       69.0
+      ],
+      [
+       70.2
+      ],
+      [
+       73.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       4303.0,
+       39.0,
+       62.7,
+       70.2
+      ]
+     ],
+     "expected": [
+      [
+       4303.0,
+       39.0,
+       62.7,
+       70.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       4303.0,
+       39.0,
+       62.7,
+       70.2
+      ]
+     ],
+     "expected": [
+      [
+       4303.0,
+       39.0,
+       62.7,
+       70.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       4303.0,
+       39.0,
+       62.7,
+       70.2
+      ]
+     ],
+     "expected": [
+      [
+       4303.0,
+       39.0,
+       62.7,
+       70.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "230737": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       18489.0
+      ]
+     ],
+     "expected": [
+      [
+       18489.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       18489.0
+      ]
+     ],
+     "expected": [
+      [
+       18489.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       18489.0
+      ]
+     ],
+     "expected": [
+      [
+       18489.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       6507.0
+      ],
+      [
+       9612.0
+      ],
+      [
+       18489.0
+      ],
+      [
+       22222.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       6507.0
+      ],
+      [
+       18489.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       46.8
+      ]
+     ],
+     "expected": [
+      [
+       46.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       46.8
+      ]
+     ],
+     "expected": [
+      [
+       46.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       46.8
+      ]
+     ],
+     "expected": [
+      [
+       46.8
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       35.0
+      ],
+      [
+       46.8
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       17.2
+      ],
+      [
+       31.4
+      ],
+      [
+       35.0
+      ],
+      [
+       41.0
+      ],
+      [
+       45.1
+      ],
+      [
+       46.8
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       11982.0
+      ]
+     ],
+     "expected": [
+      [
+       11982.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       11982.0
+      ]
+     ],
+     "expected": [
+      [
+       11982.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       11982.0
+      ]
+     ],
+     "expected": [
+      [
+       11982.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 19,
+     "file_ok": 13
+    },
+    "wikibase": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    },
+    "owl": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       1889.0,
+       17.2,
+       31.4,
+       46.8
+      ]
+     ],
+     "expected": [
+      [
+       1889.0,
+       17.2,
+       31.4,
+       46.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       1889.0,
+       17.2,
+       31.4,
+       46.8
+      ]
+     ],
+     "expected": [
+      [
+       1889.0,
+       17.2,
+       31.4,
+       46.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       1889.0,
+       17.2,
+       31.4,
+       46.8
+      ]
+     ],
+     "expected": [
+      [
+       1889.0,
+       17.2,
+       31.4,
+       46.8
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "110608": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       20058.0
+      ]
+     ],
+     "expected": [
+      [
+       20058.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       20058.0
+      ]
+     ],
+     "expected": [
+      [
+       20058.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       20058.0
+      ]
+     ],
+     "expected": [
+      [
+       20058.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       7458.0
+      ],
+      [
+       7608.0
+      ],
+      [
+       17688.0
+      ],
+      [
+       20058.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       7458.0
+      ],
+      [
+       20058.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       56.0
+      ],
+      [
+       56.9
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       27.8
+      ],
+      [
+       48.7
+      ],
+      [
+       56.0
+      ],
+      [
+       56.9
+      ],
+      [
+       61.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       4764.0,
+       27.8,
+       48.7,
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       4764.0,
+       27.8,
+       48.7,
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       4764.0,
+       27.8,
+       48.7,
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       4764.0,
+       27.8,
+       48.7,
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       4764.0,
+       27.8,
+       48.7,
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       4764.0,
+       27.8,
+       48.7,
+       56.9
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "190594": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       15332.0
+      ]
+     ],
+     "expected": [
+      [
+       15332.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       15332.0
+      ]
+     ],
+     "expected": [
+      [
+       15332.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       15332.0
+      ]
+     ],
+     "expected": [
+      [
+       15332.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       7382.0
+      ],
+      [
+       11090.0
+      ],
+      [
+       15332.0
+      ],
+      [
+       20520.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       7382.0
+      ],
+      [
+       15332.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       56.0
+      ],
+      [
+       56.9
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       37.9
+      ],
+      [
+       53.1
+      ],
+      [
+       56.0
+      ],
+      [
+       56.9
+      ],
+      [
+       59.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       7950.0
+      ]
+     ],
+     "expected": [
+      [
+       7950.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       7950.0
+      ]
+     ],
+     "expected": [
+      [
+       7950.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       7950.0
+      ]
+     ],
+     "expected": [
+      [
+       7950.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       2589.0,
+       37.9,
+       53.1,
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       2589.0,
+       37.9,
+       53.1,
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       2589.0,
+       37.9,
+       53.1,
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       2589.0,
+       37.9,
+       53.1,
+       56.9
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       2589.0,
+       37.9,
+       53.1,
+       56.9
+      ]
+     ],
+     "expected": [
+      [
+       2589.0,
+       37.9,
+       53.1,
+       56.9
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "193900": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       62796.0
+      ]
+     ],
+     "expected": [
+      [
+       62796.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       62796.0
+      ]
+     ],
+     "expected": [
+      [
+       62796.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       62796.0
+      ]
+     ],
+     "expected": [
+      [
+       62796.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       40374.0
+      ],
+      [
+       62796.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       62796.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       87.8
+      ]
+     ],
+     "expected": [
+      [
+       87.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       87.8
+      ]
+     ],
+     "expected": [
+      [
+       87.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       87.8
+      ]
+     ],
+     "expected": [
+      [
+       87.8
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       87.0
+      ],
+      [
+       87.8
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       73.7
+      ],
+      [
+       85.3
+      ],
+      [
+       87.0
+      ],
+      [
+       87.6
+      ],
+      [
+       87.8
+      ],
+      [
+       88.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       9.2
+      ]
+     ],
+     "expected": [
+      [
+       9.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       9.2
+      ]
+     ],
+     "expected": [
+      [
+       9.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       9.2
+      ]
+     ],
+     "expected": [
+      [
+       9.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       9.2
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       6098.0,
+       73.7,
+       85.3,
+       87.8
+      ]
+     ],
+     "expected": [
+      [
+       6098.0,
+       73.7,
+       85.3,
+       87.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       6098.0,
+       73.7,
+       85.3,
+       87.8
+      ]
+     ],
+     "expected": [
+      [
+       6098.0,
+       73.7,
+       85.3,
+       87.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       6098.0,
+       73.7,
+       85.3,
+       87.8
+      ]
+     ],
+     "expected": [
+      [
+       6098.0,
+       73.7,
+       85.3,
+       87.8
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "123961": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       72097.0
+      ]
+     ],
+     "expected": [
+      [
+       72097.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       72097.0
+      ]
+     ],
+     "expected": [
+      [
+       72097.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       72097.0
+      ]
+     ],
+     "expected": [
+      [
+       72097.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       69904.0
+      ],
+      [
+       72097.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       72097.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       91.8
+      ]
+     ],
+     "expected": [
+      [
+       91.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       91.8
+      ]
+     ],
+     "expected": [
+      [
+       91.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       91.8
+      ]
+     ],
+     "expected": [
+      [
+       91.8
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       91.8
+      ],
+      [
+       92.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       74.5
+      ],
+      [
+       89.6
+      ],
+      [
+       91.8
+      ],
+      [
+       92.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       9.8
+      ]
+     ],
+     "expected": [
+      [
+       9.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       9.8
+      ]
+     ],
+     "expected": [
+      [
+       9.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       9.8
+      ]
+     ],
+     "expected": [
+      [
+       9.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       9.8
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       3390.0,
+       74.5,
+       89.6,
+       91.8
+      ]
+     ],
+     "expected": [
+      [
+       3390.0,
+       74.5,
+       89.6,
+       91.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       3390.0,
+       74.5,
+       89.6,
+       91.8
+      ]
+     ],
+     "expected": [
+      [
+       3390.0,
+       74.5,
+       89.6,
+       91.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       3390.0,
+       74.5,
+       89.6,
+       91.8
+      ]
+     ],
+     "expected": [
+      [
+       3390.0,
+       74.5,
+       89.6,
+       91.8
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "135081": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       25056.0
+      ]
+     ],
+     "expected": [
+      [
+       25056.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       25056.0
+      ]
+     ],
+     "expected": [
+      [
+       25056.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       25056.0
+      ]
+     ],
+     "expected": [
+      [
+       25056.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       25056.0
+      ],
+      [
+       34730.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       25056.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       57.7
+      ]
+     ],
+     "expected": [
+      [
+       57.7
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       57.7
+      ]
+     ],
+     "expected": [
+      [
+       57.7
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       57.7
+      ]
+     ],
+     "expected": [
+      [
+       57.7
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       53.0
+      ],
+      [
+       57.7
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       52.7
+      ],
+      [
+       53.0
+      ],
+      [
+       56.3
+      ],
+      [
+       57.7
+      ],
+      [
+       61.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       364.0,
+       52.7,
+       56.3,
+       57.7
+      ]
+     ],
+     "expected": [
+      [
+       364.0,
+       52.7,
+       56.3,
+       57.7
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       364.0,
+       52.7,
+       56.3,
+       57.7
+      ]
+     ],
+     "expected": [
+      [
+       364.0,
+       52.7,
+       56.3,
+       57.7
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       364.0,
+       52.7,
+       56.3,
+       57.7
+      ]
+     ],
+     "expected": [
+      [
+       364.0,
+       52.7,
+       56.3,
+       57.7
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "195809": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       53020.0
+      ]
+     ],
+     "expected": [
+      [
+       53020.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       53020.0
+      ]
+     ],
+     "expected": [
+      [
+       53020.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       53020.0
+      ]
+     ],
+     "expected": [
+      [
+       53020.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       35377.0
+      ],
+      [
+       53020.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       53020.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       66.1
+      ]
+     ],
+     "expected": [
+      [
+       66.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       66.1
+      ]
+     ],
+     "expected": [
+      [
+       66.1
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       66.1
+      ]
+     ],
+     "expected": [
+      [
+       66.1
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       66.1
+      ],
+      [
+       69.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       51.9
+      ],
+      [
+       58.3
+      ],
+      [
+       66.1
+      ],
+      [
+       69.0
+      ],
+      [
+       71.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       3051.0,
+       51.9,
+       58.3,
+       66.1
+      ]
+     ],
+     "expected": [
+      [
+       3051.0,
+       51.9,
+       58.3,
+       66.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       3051.0,
+       51.9,
+       58.3,
+       66.1
+      ]
+     ],
+     "expected": [
+      [
+       3051.0,
+       51.9,
+       58.3,
+       66.1
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       3051.0,
+       51.9,
+       58.3,
+       66.1
+      ]
+     ],
+     "expected": [
+      [
+       3051.0,
+       51.9,
+       58.3,
+       66.1
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "130697": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       70342.0
+      ]
+     ],
+     "expected": [
+      [
+       70342.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       70342.0
+      ]
+     ],
+     "expected": [
+      [
+       70342.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       70342.0
+      ]
+     ],
+     "expected": [
+      [
+       70342.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       69652.0
+      ],
+      [
+       70342.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       70342.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       92.6
+      ]
+     ],
+     "expected": [
+      [
+       92.6
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       92.6
+      ]
+     ],
+     "expected": [
+      [
+       92.6
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       92.6
+      ]
+     ],
+     "expected": [
+      [
+       92.6
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       92.6
+      ],
+      [
+       93.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       80.9
+      ],
+      [
+       91.8
+      ],
+      [
+       92.6
+      ],
+      [
+       93.0
+      ],
+      [
+       94.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       16.5
+      ]
+     ],
+     "expected": [
+      [
+       16.5
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       16.5
+      ]
+     ],
+     "expected": [
+      [
+       16.5
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       16.5
+      ]
+     ],
+     "expected": [
+      [
+       16.5
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       16.5
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       802.0,
+       80.9,
+       91.8,
+       92.6
+      ]
+     ],
+     "expected": [
+      [
+       802.0,
+       80.9,
+       91.8,
+       92.6
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       802.0,
+       80.9,
+       91.8,
+       92.6
+      ]
+     ],
+     "expected": [
+      [
+       802.0,
+       80.9,
+       91.8,
+       92.6
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       802.0,
+       80.9,
+       91.8,
+       92.6
+      ]
+     ],
+     "expected": [
+      [
+       802.0,
+       80.9,
+       91.8,
+       92.6
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "211291": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       67812.0
+      ]
+     ],
+     "expected": [
+      [
+       67812.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       67812.0
+      ]
+     ],
+     "expected": [
+      [
+       67812.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       67812.0
+      ]
+     ],
+     "expected": [
+      [
+       67812.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       29616.0
+      ],
+      [
+       67812.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       67812.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       86.3
+      ]
+     ],
+     "expected": [
+      [
+       86.3
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       86.3
+      ]
+     ],
+     "expected": [
+      [
+       86.3
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       86.3
+      ]
+     ],
+     "expected": [
+      [
+       86.3
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       86.3
+      ],
+      [
+       87.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       82.0
+      ],
+      [
+       85.7
+      ],
+      [
+       86.3
+      ],
+      [
+       87.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       28.9
+      ]
+     ],
+     "expected": [
+      [
+       28.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       28.9
+      ]
+     ],
+     "expected": [
+      [
+       28.9
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       28.9
+      ]
+     ],
+     "expected": [
+      [
+       28.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       28.9
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       972.0,
+       82.0,
+       85.7,
+       86.3
+      ]
+     ],
+     "expected": [
+      [
+       972.0,
+       82.0,
+       85.7,
+       86.3
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       972.0,
+       82.0,
+       85.7,
+       86.3
+      ]
+     ],
+     "expected": [
+      [
+       972.0,
+       82.0,
+       85.7,
+       86.3
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       972.0,
+       82.0,
+       85.7,
+       86.3
+      ]
+     ],
+     "expected": [
+      [
+       972.0,
+       82.0,
+       85.7,
+       86.3
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "233374": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       65230.0
+      ]
+     ],
+     "expected": [
+      [
+       65230.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       65230.0
+      ]
+     ],
+     "expected": [
+      [
+       65230.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       65230.0
+      ]
+     ],
+     "expected": [
+      [
+       65230.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       31079.0
+      ],
+      [
+       65230.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       65230.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       85.2
+      ],
+      [
+       88.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       77.9
+      ],
+      [
+       84.7
+      ],
+      [
+       85.2
+      ],
+      [
+       88.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       22.2
+      ]
+     ],
+     "expected": [
+      [
+       22.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       22.2
+      ]
+     ],
+     "expected": [
+      [
+       22.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       22.2
+      ]
+     ],
+     "expected": [
+      [
+       22.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       22.2
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       831.0,
+       77.9,
+       84.7,
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       831.0,
+       77.9,
+       84.7,
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       831.0,
+       77.9,
+       84.7,
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       831.0,
+       77.9,
+       84.7,
+       85.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       831.0,
+       77.9,
+       84.7,
+       85.2
+      ]
+     ],
+     "expected": [
+      [
+       831.0,
+       77.9,
+       84.7,
+       85.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "152567": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       36560.0
+      ]
+     ],
+     "expected": [
+      [
+       36560.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       36560.0
+      ]
+     ],
+     "expected": [
+      [
+       36560.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       36560.0
+      ]
+     ],
+     "expected": [
+      [
+       36560.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       36560.0
+      ],
+      [
+       47850.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       36560.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       64.4
+      ]
+     ],
+     "expected": [
+      [
+       64.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       64.4
+      ]
+     ],
+     "expected": [
+      [
+       64.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       64.4
+      ]
+     ],
+     "expected": [
+      [
+       64.4
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       64.4
+      ],
+      [
+       65.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       52.3
+      ],
+      [
+       62.3
+      ],
+      [
+       64.4
+      ],
+      [
+       65.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       640.0,
+       52.3,
+       62.3,
+       64.4
+      ]
+     ],
+     "expected": [
+      [
+       640.0,
+       52.3,
+       62.3,
+       64.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       640.0,
+       52.3,
+       62.3,
+       64.4
+      ]
+     ],
+     "expected": [
+      [
+       640.0,
+       52.3,
+       62.3,
+       64.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       640.0,
+       52.3,
+       62.3,
+       64.4
+      ]
+     ],
+     "expected": [
+      [
+       640.0,
+       52.3,
+       62.3,
+       64.4
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "195173": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       28775.0
+      ]
+     ],
+     "expected": [
+      [
+       28775.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       28775.0
+      ]
+     ],
+     "expected": [
+      [
+       28775.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       28775.0
+      ]
+     ],
+     "expected": [
+      [
+       28775.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       16000.0
+      ],
+      [
+       28775.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       28775.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       55.1
+      ]
+     ],
+     "expected": [
+      [
+       55.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       55.1
+      ]
+     ],
+     "expected": [
+      [
+       55.1
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       55.1
+      ]
+     ],
+     "expected": [
+      [
+       55.1
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       54.0
+      ],
+      [
+       55.1
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       36.6
+      ],
+      [
+       48.0
+      ],
+      [
+       54.0
+      ],
+      [
+       54.6
+      ],
+      [
+       55.0
+      ],
+      [
+       55.1
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 19,
+     "file_ok": 13
+    },
+    "wikibase": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    },
+    "owl": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       535.0,
+       36.6,
+       48.0,
+       55.1
+      ]
+     ],
+     "expected": [
+      [
+       535.0,
+       36.6,
+       48.0,
+       55.1
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       535.0,
+       36.6,
+       48.0,
+       55.1
+      ]
+     ],
+     "expected": [
+      [
+       535.0,
+       36.6,
+       48.0,
+       55.1
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       535.0,
+       36.6,
+       48.0,
+       55.1
+      ]
+     ],
+     "expected": [
+      [
+       535.0,
+       36.6,
+       48.0,
+       55.1
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "230038": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       6688.0
+      ]
+     ],
+     "expected": [
+      [
+       6688.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       6688.0
+      ]
+     ],
+     "expected": [
+      [
+       6688.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       6688.0
+      ]
+     ],
+     "expected": [
+      [
+       6688.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       6688.0
+      ],
+      [
+       8416.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       6688.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       81.0
+      ]
+     ],
+     "expected": [
+      [
+       81.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       81.0
+      ]
+     ],
+     "expected": [
+      [
+       81.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       81.0
+      ]
+     ],
+     "expected": [
+      [
+       81.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       79.0
+      ],
+      [
+       81.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       27.3
+      ],
+      [
+       55.4
+      ],
+      [
+       79.0
+      ],
+      [
+       81.0
+      ],
+      [
+       84.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       4448.0,
+       27.3,
+       55.4,
+       81.0
+      ]
+     ],
+     "expected": [
+      [
+       4448.0,
+       27.3,
+       55.4,
+       81.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       4448.0,
+       27.3,
+       55.4,
+       81.0
+      ]
+     ],
+     "expected": [
+      [
+       4448.0,
+       27.3,
+       55.4,
+       81.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       4448.0,
+       27.3,
+       55.4,
+       81.0
+      ]
+     ],
+     "expected": [
+      [
+       4448.0,
+       27.3,
+       55.4,
+       81.0
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "144740": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       45999.0
+      ]
+     ],
+     "expected": [
+      [
+       45999.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       45999.0
+      ]
+     ],
+     "expected": [
+      [
+       45999.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       45999.0
+      ]
+     ],
+     "expected": [
+      [
+       45999.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       22959.0
+      ],
+      [
+       45999.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       45999.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       67.8
+      ]
+     ],
+     "expected": [
+      [
+       67.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       67.8
+      ]
+     ],
+     "expected": [
+      [
+       67.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       67.8
+      ]
+     ],
+     "expected": [
+      [
+       67.8
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       67.8
+      ],
+      [
+       69.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       55.0
+      ],
+      [
+       65.8
+      ],
+      [
+       67.8
+      ],
+      [
+       69.0
+      ],
+      [
+       71.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       2565.0,
+       55.0,
+       65.8,
+       67.8
+      ]
+     ],
+     "expected": [
+      [
+       2565.0,
+       55.0,
+       65.8,
+       67.8
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       2565.0,
+       55.0,
+       65.8,
+       67.8
+      ]
+     ],
+     "expected": [
+      [
+       2565.0,
+       55.0,
+       65.8,
+       67.8
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       2565.0,
+       55.0,
+       65.8,
+       67.8
+      ]
+     ],
+     "expected": [
+      [
+       2565.0,
+       55.0,
+       65.8,
+       67.8
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "223232": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       58100.0
+      ]
+     ],
+     "expected": [
+      [
+       58100.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       58100.0
+      ]
+     ],
+     "expected": [
+      [
+       58100.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       58100.0
+      ]
+     ],
+     "expected": [
+      [
+       58100.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       43578.0
+      ],
+      [
+       58100.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       58100.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       80.0
+      ]
+     ],
+     "expected": [
+      [
+       80.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       80.0
+      ]
+     ],
+     "expected": [
+      [
+       80.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       80.0
+      ]
+     ],
+     "expected": [
+      [
+       80.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       80.0
+      ],
+      [
+       81.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       68.1
+      ],
+      [
+       79.0
+      ],
+      [
+       80.0
+      ],
+      [
+       81.0
+      ],
+      [
+       82.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       3363.0,
+       68.1,
+       79.0,
+       80.0
+      ]
+     ],
+     "expected": [
+      [
+       3363.0,
+       68.1,
+       79.0,
+       80.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       3363.0,
+       68.1,
+       79.0,
+       80.0
+      ]
+     ],
+     "expected": [
+      [
+       3363.0,
+       68.1,
+       79.0,
+       80.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       3363.0,
+       68.1,
+       79.0,
+       80.0
+      ]
+     ],
+     "expected": [
+      [
+       3363.0,
+       68.1,
+       79.0,
+       80.0
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "178208": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       10120.0
+      ]
+     ],
+     "expected": [
+      [
+       10120.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       10120.0
+      ]
+     ],
+     "expected": [
+      [
+       10120.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       10120.0
+      ]
+     ],
+     "expected": [
+      [
+       10120.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       7357.0
+      ],
+      [
+       10120.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       10120.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       63.6
+      ]
+     ],
+     "expected": [
+      [
+       63.6
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       63.6
+      ]
+     ],
+     "expected": [
+      [
+       63.6
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       63.6
+      ]
+     ],
+     "expected": [
+      [
+       63.6
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       36.0
+      ],
+      [
+       63.6
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       22.7
+      ],
+      [
+       36.0
+      ],
+      [
+       48.3
+      ],
+      [
+       54.5
+      ],
+      [
+       63.6
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       22.0,
+       22.7,
+       54.5,
+       63.6
+      ]
+     ],
+     "expected": [
+      [
+       22.0,
+       22.7,
+       54.5,
+       63.6
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       22.0,
+       22.7,
+       54.5,
+       63.6
+      ]
+     ],
+     "expected": [
+      [
+       22.0,
+       22.7,
+       54.5,
+       63.6
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       22.0,
+       22.7,
+       54.5,
+       63.6
+      ]
+     ],
+     "expected": [
+      [
+       22.0,
+       22.7,
+       54.5,
+       63.6
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "484613": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       9552.0
+      ]
+     ],
+     "expected": [
+      [
+       9552.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       9552.0
+      ]
+     ],
+     "expected": [
+      [
+       9552.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       9552.0
+      ]
+     ],
+     "expected": [
+      [
+       9552.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       9552.0
+      ],
+      [
+       15208.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       9552.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       16.4
+      ]
+     ],
+     "expected": [
+      [
+       16.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       16.4
+      ]
+     ],
+     "expected": [
+      [
+       16.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       16.4
+      ]
+     ],
+     "expected": [
+      [
+       16.4
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       12.0
+      ],
+      [
+       16.4
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       1.9
+      ],
+      [
+       11.7
+      ],
+      [
+       12.0
+      ],
+      [
+       15.0
+      ],
+      [
+       16.4
+      ],
+      [
+       20.8
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 19,
+     "file_ok": 13
+    },
+    "wikibase": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    },
+    "owl": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       2937.0,
+       1.9,
+       11.7,
+       16.4
+      ]
+     ],
+     "expected": [
+      [
+       2937.0,
+       1.9,
+       11.7,
+       16.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       2937.0,
+       1.9,
+       11.7,
+       16.4
+      ]
+     ],
+     "expected": [
+      [
+       2937.0,
+       1.9,
+       11.7,
+       16.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       2937.0,
+       1.9,
+       11.7,
+       16.4
+      ]
+     ],
+     "expected": [
+      [
+       2937.0,
+       1.9,
+       11.7,
+       16.4
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "449339": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       8400.0
+      ]
+     ],
+     "expected": [
+      [
+       8400.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       8400.0
+      ]
+     ],
+     "expected": [
+      [
+       8400.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       8400.0
+      ]
+     ],
+     "expected": [
+      [
+       8400.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       8190.0
+      ],
+      [
+       8400.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       8400.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       50.3
+      ]
+     ],
+     "expected": [
+      [
+       50.3
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       50.3
+      ]
+     ],
+     "expected": [
+      [
+       50.3
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       50.3
+      ]
+     ],
+     "expected": [
+      [
+       50.3
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       41.0
+      ],
+      [
+       50.3
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       35.0
+      ],
+      [
+       41.0
+      ],
+      [
+       44.3
+      ],
+      [
+       47.0
+      ],
+      [
+       50.3
+      ],
+      [
+       57.2
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 19,
+     "file_ok": 13
+    },
+    "wikibase": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    },
+    "owl": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       497.0,
+       35.0,
+       44.3,
+       50.3
+      ]
+     ],
+     "expected": [
+      [
+       497.0,
+       35.0,
+       44.3,
+       50.3
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       497.0,
+       35.0,
+       44.3,
+       50.3
+      ]
+     ],
+     "expected": [
+      [
+       497.0,
+       35.0,
+       44.3,
+       50.3
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       497.0,
+       35.0,
+       44.3,
+       50.3
+      ]
+     ],
+     "expected": [
+      [
+       497.0,
+       35.0,
+       44.3,
+       50.3
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "242972": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       13853.0
+      ]
+     ],
+     "expected": [
+      [
+       13853.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       13853.0
+      ]
+     ],
+     "expected": [
+      [
+       13853.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       13853.0
+      ]
+     ],
+     "expected": [
+      [
+       13853.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       8500.0
+      ],
+      [
+       10560.0
+      ],
+      [
+       12698.0
+      ],
+      [
+       13853.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       12698.0
+      ],
+      [
+       13853.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       26.6
+      ]
+     ],
+     "expected": [
+      [
+       26.6
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       26.6
+      ]
+     ],
+     "expected": [
+      [
+       26.6
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       26.6
+      ]
+     ],
+     "expected": [
+      [
+       26.6
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       26.6
+      ],
+      [
+       36.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       25.5
+      ],
+      [
+       26.3
+      ],
+      [
+       26.6
+      ],
+      [
+       36.0
+      ],
+      [
+       54.4
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       1155.0
+      ]
+     ],
+     "expected": [
+      [
+       1155.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       1155.0
+      ]
+     ],
+     "expected": [
+      [
+       1155.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       1155.0
+      ]
+     ],
+     "expected": [
+      [
+       1155.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 19,
+     "file_ok": 13
+    },
+    "wikibase": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    },
+    "owl": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       744.0,
+       25.5,
+       26.3,
+       26.6
+      ]
+     ],
+     "expected": [
+      [
+       744.0,
+       25.5,
+       26.3,
+       26.6
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       744.0,
+       25.5,
+       26.3,
+       26.6
+      ]
+     ],
+     "expected": [
+      [
+       744.0,
+       25.5,
+       26.3,
+       26.6
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       744.0,
+       25.5,
+       26.3,
+       26.6
+      ]
+     ],
+     "expected": [
+      [
+       744.0,
+       25.5,
+       26.3,
+       26.6
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "454810": {
+   "cq1": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       47.5
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 6,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 6,
+     "expected": 6,
+     "file_ok": 6
+    },
+    "owl": {
+     "correct": 6,
+     "expected": 6,
+     "file_ok": 6
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "150987": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       9935.0
+      ]
+     ],
+     "expected": [
+      [
+       9935.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       9935.0
+      ]
+     ],
+     "expected": [
+      [
+       9935.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       9935.0
+      ]
+     ],
+     "expected": [
+      [
+       9935.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       5154.0
+      ],
+      [
+       9935.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       5154.0
+      ],
+      [
+       9935.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       40.5
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       4781.0
+      ]
+     ],
+     "expected": [
+      [
+       4781.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       4781.0
+      ]
+     ],
+     "expected": [
+      [
+       4781.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       4781.0
+      ]
+     ],
+     "expected": [
+      [
+       4781.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "232946": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       12409.0
+      ]
+     ],
+     "expected": [
+      [
+       12409.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       12409.0
+      ]
+     ],
+     "expected": [
+      [
+       12409.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       12409.0
+      ]
+     ],
+     "expected": [
+      [
+       12409.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       5891.0
+      ],
+      [
+       12409.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       5891.0
+      ],
+      [
+       12409.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       33.1
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       6518.0
+      ]
+     ],
+     "expected": [
+      [
+       6518.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       6518.0
+      ]
+     ],
+     "expected": [
+      [
+       6518.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       6518.0
+      ]
+     ],
+     "expected": [
+      [
+       6518.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "228547": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       8370.0
+      ]
+     ],
+     "expected": [
+      [
+       8370.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       8370.0
+      ]
+     ],
+     "expected": [
+      [
+       8370.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       8370.0
+      ]
+     ],
+     "expected": [
+      [
+       8370.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       1863.0
+      ],
+      [
+       3537.0
+      ],
+      [
+       8370.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       1863.0
+      ],
+      [
+       3537.0
+      ],
+      [
+       8370.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       34.3
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       4833.0
+      ]
+     ],
+     "expected": [
+      [
+       4833.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       4833.0
+      ]
+     ],
+     "expected": [
+      [
+       4833.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       4833.0
+      ]
+     ],
+     "expected": [
+      [
+       4833.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "129367": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       15596.0
+      ]
+     ],
+     "expected": [
+      [
+       15596.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       15596.0
+      ]
+     ],
+     "expected": [
+      [
+       15596.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       15596.0
+      ]
+     ],
+     "expected": [
+      [
+       15596.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       5338.0
+      ],
+      [
+       15596.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       5338.0
+      ],
+      [
+       15596.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       24.1
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       10258.0
+      ]
+     ],
+     "expected": [
+      [
+       10258.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       10258.0
+      ]
+     ],
+     "expected": [
+      [
+       10258.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       10258.0
+      ]
+     ],
+     "expected": [
+      [
+       10258.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "441371": {
+   "cq1": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       54.9
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 6,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 6,
+     "expected": 6,
+     "file_ok": 6
+    },
+    "owl": {
+     "correct": 6,
+     "expected": 6,
+     "file_ok": 6
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "199102": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       20673.0
+      ]
+     ],
+     "expected": [
+      [
+       20673.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       20673.0
+      ]
+     ],
+     "expected": [
+      [
+       20673.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       20673.0
+      ]
+     ],
+     "expected": [
+      [
+       20673.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       5095.0
+      ],
+      [
+       6813.0
+      ],
+      [
+       17895.0
+      ],
+      [
+       20673.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       6813.0
+      ],
+      [
+       20673.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       57.2
+      ]
+     ],
+     "expected": [
+      [
+       57.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       57.2
+      ]
+     ],
+     "expected": [
+      [
+       57.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       57.2
+      ]
+     ],
+     "expected": [
+      [
+       57.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       57.0
+      ],
+      [
+       57.2
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       36.3
+      ],
+      [
+       52.5
+      ],
+      [
+       57.0
+      ],
+      [
+       57.2
+      ],
+      [
+       59.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       49.9
+      ]
+     ],
+     "expected": [
+      [
+       49.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       49.9
+      ]
+     ],
+     "expected": [
+      [
+       49.9
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       49.9
+      ]
+     ],
+     "expected": [
+      [
+       49.9
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       49.9
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       13860.0
+      ]
+     ],
+     "expected": [
+      [
+       13860.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       13860.0
+      ]
+     ],
+     "expected": [
+      [
+       13860.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       13860.0
+      ]
+     ],
+     "expected": [
+      [
+       13860.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       2181.0,
+       36.3,
+       52.5,
+       57.2
+      ]
+     ],
+     "expected": [
+      [
+       2181.0,
+       36.3,
+       52.5,
+       57.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       2181.0,
+       36.3,
+       52.5,
+       57.2
+      ]
+     ],
+     "expected": [
+      [
+       2181.0,
+       36.3,
+       52.5,
+       57.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       2181.0,
+       36.3,
+       52.5,
+       57.2
+      ]
+     ],
+     "expected": [
+      [
+       2181.0,
+       36.3,
+       52.5,
+       57.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "131520": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       35810.0
+      ]
+     ],
+     "expected": [
+      [
+       35810.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       35810.0
+      ]
+     ],
+     "expected": [
+      [
+       35810.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       35810.0
+      ]
+     ],
+     "expected": [
+      [
+       35810.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       35810.0
+      ],
+      [
+       38454.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       35810.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       70.0
+      ]
+     ],
+     "expected": [
+      [
+       70.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       70.0
+      ]
+     ],
+     "expected": [
+      [
+       70.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       70.0
+      ]
+     ],
+     "expected": [
+      [
+       70.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       70.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       59.5
+      ],
+      [
+       68.6
+      ],
+      [
+       70.0
+      ],
+      [
+       71.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       41.3
+      ]
+     ],
+     "expected": [
+      [
+       41.3
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       41.3
+      ]
+     ],
+     "expected": [
+      [
+       41.3
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       41.3
+      ]
+     ],
+     "expected": [
+      [
+       41.3
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       41.3
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       1498.0,
+       59.5,
+       68.6,
+       70.0
+      ]
+     ],
+     "expected": [
+      [
+       1498.0,
+       59.5,
+       68.6,
+       70.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       1498.0,
+       59.5,
+       68.6,
+       70.0
+      ]
+     ],
+     "expected": [
+      [
+       1498.0,
+       59.5,
+       68.6,
+       70.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       1498.0,
+       59.5,
+       68.6,
+       70.0
+      ]
+     ],
+     "expected": [
+      [
+       1498.0,
+       59.5,
+       68.6,
+       70.0
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "380368": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       6006.0
+      ]
+     ],
+     "expected": [
+      [
+       6006.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       6006.0
+      ]
+     ],
+     "expected": [
+      [
+       6006.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       6006.0
+      ]
+     ],
+     "expected": [
+      [
+       6006.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       6006.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       6006.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       25.7
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "122755": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       21010.0
+      ]
+     ],
+     "expected": [
+      [
+       21010.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       21010.0
+      ]
+     ],
+     "expected": [
+      [
+       21010.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       21010.0
+      ]
+     ],
+     "expected": [
+      [
+       21010.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       7608.0
+      ],
+      [
+       8410.0
+      ],
+      [
+       17688.0
+      ],
+      [
+       21010.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       8410.0
+      ],
+      [
+       21010.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       69.2
+      ]
+     ],
+     "expected": [
+      [
+       69.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       69.2
+      ]
+     ],
+     "expected": [
+      [
+       69.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       69.2
+      ]
+     ],
+     "expected": [
+      [
+       69.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       68.0
+      ],
+      [
+       69.2
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       37.0
+      ],
+      [
+       63.2
+      ],
+      [
+       68.0
+      ],
+      [
+       69.2
+      ],
+      [
+       72.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       12600.0
+      ]
+     ],
+     "expected": [
+      [
+       12600.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       3704.0,
+       37.0,
+       63.2,
+       69.2
+      ]
+     ],
+     "expected": [
+      [
+       3704.0,
+       37.0,
+       63.2,
+       69.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       3704.0,
+       37.0,
+       63.2,
+       69.2
+      ]
+     ],
+     "expected": [
+      [
+       3704.0,
+       37.0,
+       63.2,
+       69.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       3704.0,
+       37.0,
+       63.2,
+       69.2
+      ]
+     ],
+     "expected": [
+      [
+       3704.0,
+       37.0,
+       63.2,
+       69.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "113856": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       10572.0
+      ]
+     ],
+     "expected": [
+      [
+       10572.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       10572.0
+      ]
+     ],
+     "expected": [
+      [
+       10572.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       10572.0
+      ]
+     ],
+     "expected": [
+      [
+       10572.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       1238.0
+      ],
+      [
+       10572.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       1238.0
+      ],
+      [
+       10572.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       36.8
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       9334.0
+      ]
+     ],
+     "expected": [
+      [
+       9334.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       9334.0
+      ]
+     ],
+     "expected": [
+      [
+       9334.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       9334.0
+      ]
+     ],
+     "expected": [
+      [
+       9334.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "173957": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       3257.0
+      ]
+     ],
+     "expected": [
+      [
+       3257.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       3257.0
+      ]
+     ],
+     "expected": [
+      [
+       3257.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       3257.0
+      ]
+     ],
+     "expected": [
+      [
+       3257.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       3257.0
+      ],
+      [
+       23880.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       3257.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       39.0
+      ]
+     ],
+     "expected": [
+      [
+       39.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       39.0
+      ]
+     ],
+     "expected": [
+      [
+       39.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       39.0
+      ]
+     ],
+     "expected": [
+      [
+       39.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       39.0
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 13,
+     "file_ok": 7
+    },
+    "wikibase": {
+     "correct": 13,
+     "expected": 13,
+     "file_ok": 13
+    },
+    "owl": {
+     "correct": 13,
+     "expected": 13,
+     "file_ok": 13
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "459736": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       20005.0
+      ]
+     ],
+     "expected": [
+      [
+       20005.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       20005.0
+      ]
+     ],
+     "expected": [
+      [
+       20005.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       20005.0
+      ]
+     ],
+     "expected": [
+      [
+       20005.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       20005.0
+      ],
+      [
+       33467.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       20005.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       0.0
+      ]
+     ]
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 13,
+     "file_ok": 7
+    },
+    "wikibase": {
+     "correct": 13,
+     "expected": 13,
+     "file_ok": 13
+    },
+    "owl": {
+     "correct": 13,
+     "expected": 13,
+     "file_ok": 13
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "433387": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       8658.0
+      ]
+     ],
+     "expected": [
+      [
+       8658.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       8658.0
+      ]
+     ],
+     "expected": [
+      [
+       8658.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       8658.0
+      ]
+     ],
+     "expected": [
+      [
+       8658.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       8658.0
+      ],
+      [
+       8842.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       8658.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       46.2
+      ]
+     ],
+     "expected": [
+      [
+       46.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       46.2
+      ]
+     ],
+     "expected": [
+      [
+       46.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       46.2
+      ]
+     ],
+     "expected": [
+      [
+       46.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       46.2
+      ],
+      [
+       49.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       33.1
+      ],
+      [
+       40.9
+      ],
+      [
+       46.2
+      ],
+      [
+       49.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 19,
+     "file_ok": 13
+    },
+    "wikibase": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    },
+    "owl": {
+     "correct": 19,
+     "expected": 19,
+     "file_ok": 19
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       1258.0,
+       33.1,
+       40.9,
+       46.2
+      ]
+     ],
+     "expected": [
+      [
+       1258.0,
+       33.1,
+       40.9,
+       46.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       1258.0,
+       33.1,
+       40.9,
+       46.2
+      ]
+     ],
+     "expected": [
+      [
+       1258.0,
+       33.1,
+       40.9,
+       46.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       1258.0,
+       33.1,
+       40.9,
+       46.2
+      ]
+     ],
+     "expected": [
+      [
+       1258.0,
+       33.1,
+       40.9,
+       46.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "183026": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       17200.0
+      ]
+     ],
+     "expected": [
+      [
+       17200.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       17200.0
+      ]
+     ],
+     "expected": [
+      [
+       17200.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       17200.0
+      ]
+     ],
+     "expected": [
+      [
+       17200.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       17200.0
+      ],
+      [
+       20385.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       17200.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       45.4
+      ]
+     ],
+     "expected": [
+      [
+       45.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       45.4
+      ]
+     ],
+     "expected": [
+      [
+       45.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       45.4
+      ]
+     ],
+     "expected": [
+      [
+       45.4
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       38.0
+      ],
+      [
+       45.4
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       34.4
+      ],
+      [
+       38.0
+      ],
+      [
+       39.0
+      ],
+      [
+       41.5
+      ],
+      [
+       42.8
+      ],
+      [
+       45.4
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       1985.0,
+       34.4,
+       41.5,
+       45.4
+      ]
+     ],
+     "expected": [
+      [
+       1985.0,
+       34.4,
+       41.5,
+       45.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       1985.0,
+       34.4,
+       41.5,
+       45.4
+      ]
+     ],
+     "expected": [
+      [
+       1985.0,
+       34.4,
+       41.5,
+       45.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       1985.0,
+       34.4,
+       41.5,
+       45.4
+      ]
+     ],
+     "expected": [
+      [
+       1985.0,
+       34.4,
+       41.5,
+       45.4
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "454227": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       21536.0
+      ]
+     ],
+     "expected": [
+      [
+       21536.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       21536.0
+      ]
+     ],
+     "expected": [
+      [
+       21536.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       21536.0
+      ]
+     ],
+     "expected": [
+      [
+       21536.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       14050.0
+      ],
+      [
+       21536.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       21536.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       41.7
+      ]
+     ],
+     "expected": [
+      [
+       41.7
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       41.7
+      ]
+     ],
+     "expected": [
+      [
+       41.7
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       41.7
+      ]
+     ],
+     "expected": [
+      [
+       41.7
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       38.0
+      ],
+      [
+       41.7
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       38.0
+      ],
+      [
+       41.7
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       24.0,
+       41.7,
+       41.7,
+       41.7
+      ]
+     ],
+     "expected": [
+      [
+       24.0,
+       41.7,
+       41.7,
+       41.7
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       24.0,
+       41.7,
+       41.7,
+       41.7
+      ]
+     ],
+     "expected": [
+      [
+       24.0,
+       41.7,
+       41.7,
+       41.7
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       24.0,
+       41.7,
+       41.7,
+       41.7
+      ]
+     ],
+     "expected": [
+      [
+       24.0,
+       41.7,
+       41.7,
+       41.7
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "455196": {
+   "cq1": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       44.8
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  },
+  "152318": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       58649.0
+      ]
+     ],
+     "expected": [
+      [
+       58649.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       58649.0
+      ]
+     ],
+     "expected": [
+      [
+       58649.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       58649.0
+      ]
+     ],
+     "expected": [
+      [
+       58649.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       54720.0
+      ],
+      [
+       58649.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       58649.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       78.2
+      ]
+     ],
+     "expected": [
+      [
+       78.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       78.2
+      ]
+     ],
+     "expected": [
+      [
+       78.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       78.2
+      ]
+     ],
+     "expected": [
+      [
+       78.2
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       78.2
+      ],
+      [
+       81.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       63.9
+      ],
+      [
+       76.4
+      ],
+      [
+       78.2
+      ],
+      [
+       81.0
+      ],
+      [
+       82.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       0.0
+      ]
+     ],
+     "expected": [
+      [
+       0.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 22,
+     "file_ok": 16
+    },
+    "wikibase": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    },
+    "owl": {
+     "correct": 22,
+     "expected": 22,
+     "file_ok": 22
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       499.0,
+       63.9,
+       76.4,
+       78.2
+      ]
+     ],
+     "expected": [
+      [
+       499.0,
+       63.9,
+       76.4,
+       78.2
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       499.0,
+       63.9,
+       76.4,
+       78.2
+      ]
+     ],
+     "expected": [
+      [
+       499.0,
+       63.9,
+       76.4,
+       78.2
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       499.0,
+       63.9,
+       76.4,
+       78.2
+      ]
+     ],
+     "expected": [
+      [
+       499.0,
+       63.9,
+       76.4,
+       78.2
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "436429": {
+   "cq1": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [
+      [
+       34.4
+      ]
+     ],
+     "expected": [
+      [
+       34.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       34.4
+      ]
+     ],
+     "expected": [
+      [
+       34.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       34.4
+      ]
+     ],
+     "expected": [
+      [
+       34.4
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       34.4
+      ],
+      [
+       43.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       33.1
+      ],
+      [
+       34.4
+      ],
+      [
+       41.3
+      ],
+      [
+       43.0
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 12,
+     "file_ok": 12
+    },
+    "wikibase": {
+     "correct": 12,
+     "expected": 12,
+     "file_ok": 12
+    },
+    "owl": {
+     "correct": 12,
+     "expected": 12,
+     "file_ok": 12
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [
+      [
+       1253.0,
+       33.1,
+       34.4,
+       34.4
+      ]
+     ],
+     "expected": [
+      [
+       1253.0,
+       33.1,
+       34.4,
+       34.4
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       1253.0,
+       33.1,
+       34.4,
+       34.4
+      ]
+     ],
+     "expected": [
+      [
+       1253.0,
+       33.1,
+       34.4,
+       34.4
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       1253.0,
+       33.1,
+       34.4,
+       34.4
+      ]
+     ],
+     "expected": [
+      [
+       1253.0,
+       33.1,
+       34.4,
+       34.4
+      ]
+     ],
+     "ok": true
+    }
+   }
+  },
+  "113193": {
+   "cq1": {
+    "schema": {
+     "got": [
+      [
+       11010.0
+      ]
+     ],
+     "expected": [
+      [
+       11010.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       11010.0
+      ]
+     ],
+     "expected": [
+      [
+       11010.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       11010.0
+      ]
+     ],
+     "expected": [
+      [
+       11010.0
+      ]
+     ],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": [
+      [
+       1350.0
+      ],
+      [
+       11010.0
+      ]
+     ]
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       1350.0
+      ],
+      [
+       11010.0
+      ]
+     ]
+    }
+   },
+   "cq2": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "schema-shortcut": {
+     "got": []
+    },
+    "wikibase-shortcut": {
+     "got": [
+      [
+       48.3
+      ]
+     ]
+    }
+   },
+   "cq3": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase-shortcut": {
+     "got": []
+    }
+   },
+   "cq4": {
+    "schema": {
+     "got": [
+      [
+       9660.0
+      ]
+     ],
+     "expected": [
+      [
+       9660.0
+      ]
+     ],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [
+      [
+       9660.0
+      ]
+     ],
+     "expected": [
+      [
+       9660.0
+      ]
+     ],
+     "ok": true
+    },
+    "owl": {
+     "got": [
+      [
+       9660.0
+      ]
+     ],
+     "expected": [
+      [
+       9660.0
+      ]
+     ],
+     "ok": true
+    }
+   },
+   "cq5": {
+    "schema": {
+     "correct": 0,
+     "expected": 9,
+     "file_ok": 6
+    },
+    "wikibase": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    },
+    "owl": {
+     "correct": 9,
+     "expected": 9,
+     "file_ok": 9
+    }
+   },
+   "cq6": {
+    "schema": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "wikibase": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    },
+    "owl": {
+     "got": [],
+     "expected": [],
+     "ok": true
+    }
+   }
+  }
+ },
+ "owl_cardinality": {
+  "instance_checks": 7236,
+  "violations": 0
+ }
+}

@@ -1,0 +1,13 @@
+# S14: each concept has exactly one skos:prefLabel per language (here: exactly one).
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT ?c (COUNT(?l) AS ?labels)
+WHERE {
+  ?c skos:inScheme scheme:cip2020 .
+  OPTIONAL { ?c skos:prefLabel ?l }
+}
+GROUP BY ?c
+HAVING (COUNT(?l) != 1)

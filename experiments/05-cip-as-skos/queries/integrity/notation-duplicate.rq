@@ -1,0 +1,10 @@
+# Two concepts in the scheme with the same notation.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT ?n (COUNT(?c) AS ?concepts)
+WHERE { ?c skos:inScheme scheme:cip2020 ; skos:notation ?n . }
+GROUP BY ?n
+HAVING (COUNT(?c) > 1)

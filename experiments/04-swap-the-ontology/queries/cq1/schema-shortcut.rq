@@ -1,0 +1,8 @@
+# CQ1 shortcut: every price the school offers, without the residency and
+# level conditions.
+PREFIX schema: <https://schema.org/>
+
+SELECT ?school ?value WHERE {
+  ?school schema:makesOffer ?offer .
+  ?offer schema:price ?value .
+}

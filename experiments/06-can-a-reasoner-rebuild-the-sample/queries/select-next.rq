@@ -1,0 +1,34 @@
+# Pick the next institution for one stratum: the selection rule that OWL can't express.
+# run.py runs this SPARQL 1.1 Update once per pick, for S01 to S26 in order, replacing
+# kgn:STRATUM with the stratum's class. Lines tagged #?name are dropped when that part
+# of the rule is off for the stratum.
+#
+# Eligibility comes from the reasoner: "?pick a kgn:STRATUM" matches the class
+# memberships HermiT inferred from the OWL definitions.
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+
+INSERT { ?pick kgn:selectedFor kgn:STRATUM }
+WHERE {
+  SELECT ?pick WHERE {
+    ?pick a kgn:STRATUM ;
+          kgn:enrollmentTotal ?enrollment ;
+          kgn:regionCode ?region .
+
+    # Not already chosen by an earlier stratum (negation as failure).
+    FILTER NOT EXISTS { ?pick kgn:selectedFor ?earlier }
+
+    # At most one per BEA region within the stratum.
+    FILTER NOT EXISTS { ?other kgn:selectedFor kgn:STRATUM ; kgn:regionCode ?region }    #?distinct-region
+
+    # At most one per religious affiliation code (S08).
+    ?pick kgn:religiousAffiliationCode ?affiliation .                                    #?distinct-affiliation
+    FILTER NOT EXISTS { ?other2 kgn:selectedFor kgn:STRATUM ;                            #?distinct-affiliation
+                                kgn:religiousAffiliationCode ?affiliation }              #?distinct-affiliation
+
+    # Hypothesis, not in the README: S05 only takes campus-based schools.
+    ?pick kgn:exclusivelyDistanceSharePct ?online . FILTER(?online < CUTOFF)             #?campus-only
+  }
+  # Largest fall 2024 enrollment first; ties by UNITID. Take one.
+  ORDER BY DESC(?enrollment) STR(?pick)
+  LIMIT 1
+}

@@ -1,0 +1,15 @@
+# CQ4: out-of-state minus in-state undergraduate tuition and fees, 2024-25.
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX measure: <https://knowledgegraphnavigator.com/id/ipeds/measure/>
+PREFIX period: <https://knowledgegraphnavigator.com/id/ipeds/period/>
+
+SELECT ?school ?value WHERE {
+  ?in  a kgn:TuitionCharge ; kgn:institution ?school ;
+       kgn:measure measure:tuition-and-fees ; kgn:studentLevel kgn:Undergraduate ;
+       kgn:residency kgn:InState ; kgn:period period:AY2024-25 ; kgn:value ?inPrice .
+  ?out a kgn:TuitionCharge ; kgn:institution ?school ;
+       kgn:measure measure:tuition-and-fees ; kgn:studentLevel kgn:Undergraduate ;
+       kgn:residency kgn:OutOfState ; kgn:period period:AY2024-25 ; kgn:value ?outPrice .
+  BIND(?outPrice - ?inPrice AS ?value)
+}

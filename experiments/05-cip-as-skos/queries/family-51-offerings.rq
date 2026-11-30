@@ -1,0 +1,13 @@
+# Program rows (school x CIP code x award level) whose CIP code sits anywhere
+# under family 51. The offering points at a concept; it is not an instance of one.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/>
+PREFIX scheme: <https://knowledgegraphnavigator.com/id/ipeds/scheme/>
+
+SELECT (COUNT(?o) AS ?offerings) (COUNT(DISTINCT ?code) AS ?codes) (SUM(?n) AS ?completions)
+WHERE {
+  ?o kgn:cip ?code ;
+     kgn:completions ?n .
+  ?code skos:broader+ cip:51 .
+}

@@ -1,0 +1,39 @@
+# The part of the SKOS vocabulary's own OWL axioms that matters here, written
+# out by hand from the SKOS Reference (W3C Recommendation, 18 August 2009,
+# section 8 "Semantic Relations" and section 10 "Mapping Properties"). The
+# published schema (http://www.w3.org/2004/02/skos/core) could not be
+# downloaded from this sandbox, so only these axioms are loaded.
+
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+skos:semanticRelation a owl:ObjectProperty ;
+    rdfs:domain skos:Concept ; rdfs:range skos:Concept .
+
+skos:broaderTransitive a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf skos:semanticRelation ;
+    owl:inverseOf skos:narrowerTransitive .
+skos:narrowerTransitive a owl:ObjectProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf skos:semanticRelation .
+
+skos:broader a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:broaderTransitive ;
+    owl:inverseOf skos:narrower .
+skos:narrower a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:narrowerTransitive .
+
+skos:related a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:subPropertyOf skos:semanticRelation .
+
+skos:mappingRelation a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:semanticRelation .
+skos:closeMatch a owl:ObjectProperty, owl:SymmetricProperty ;
+    rdfs:subPropertyOf skos:mappingRelation .
+skos:exactMatch a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
+    rdfs:subPropertyOf skos:closeMatch .
+skos:broadMatch a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:mappingRelation, skos:broader ;
+    owl:inverseOf skos:narrowMatch .
+skos:narrowMatch a owl:ObjectProperty ;
+    rdfs:subPropertyOf skos:mappingRelation, skos:narrower .

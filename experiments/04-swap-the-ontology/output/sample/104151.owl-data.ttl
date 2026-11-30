@@ -1,0 +1,244 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix obs: <https://knowledgegraphnavigator.com/id/ipeds/obs/> .
+@prefix cohort: <https://knowledgegraphnavigator.com/id/ipeds/cohort/> .
+@prefix survey: <https://knowledgegraphnavigator.com/id/ipeds/survey/> .
+@prefix period: <https://knowledgegraphnavigator.com/id/ipeds/period/> .
+@prefix measure: <https://knowledgegraphnavigator.com/id/ipeds/measure/> .
+
+survey:COST1_2024 a kgn:SurveyFile ; kgn:fileName "COST1_2024" ; kgn:coverage "2024-25 academic year charges" .
+survey:ADM2024 a kgn:SurveyFile ; kgn:fileName "ADM2024" ; kgn:coverage "Fall 2024 admissions" .
+survey:EF2024A a kgn:SurveyFile ; kgn:fileName "EF2024A" ; kgn:coverage "Fall 2024 enrollment" .
+survey:EF2024D a kgn:SurveyFile ; kgn:fileName "EF2024D" ; kgn:coverage "Fall 2024 (retention: fall 2023 cohort returning fall 2024)" .
+survey:GR2024 a kgn:SurveyFile ; kgn:fileName "GR2024" ; kgn:coverage "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)" .
+survey:GR200_24 a kgn:SurveyFile ; kgn:fileName "GR200_24" ; kgn:coverage "GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort" .
+measure:admissions a kgn:Measure ; rdfs:label "admissions" .
+measure:admit-rate a kgn:Measure ; rdfs:label "admit rate" .
+measure:applicants a kgn:Measure ; rdfs:label "applicants" .
+measure:cohort-size a kgn:Measure ; rdfs:label "cohort size" .
+measure:enrollment a kgn:Measure ; rdfs:label "enrollment" .
+measure:graduation-rate a kgn:Measure ; rdfs:label "graduation rate" .
+measure:retention-rate a kgn:Measure ; rdfs:label "retention rate" .
+measure:tuition a kgn:Measure ; rdfs:label "tuition" .
+measure:tuition-and-fees a kgn:Measure ; rdfs:label "tuition and fees" .
+period:AY2024-25 a kgn:AcademicYear ; rdfs:label "2024-25" ; kgn:startYear "2024"^^xsd:gYear .
+period:Fall2024 a kgn:Term ; rdfs:label "Fall 2024" ; kgn:startYear "2024"^^xsd:gYear .
+
+ipeds:104151 a kgn:Institution ; rdfs:label "Arizona State University Campus Immersion" ; kgn:unitid "104151" ;
+    kgn:website <https://www.asu.edu/> ; kgn:streetAddress "University Drive and Mill Avenue" ; kgn:city "Tempe" ;
+    kgn:state "AZ" ; kgn:postalCode "85287" ;
+    kgn:latitude "33.417721"^^xsd:decimal ; kgn:longitude "-111.934383"^^xsd:decimal ;
+    kgn:sector "Public, 4-year or above" .
+obs:104151-ug_tuition_fees_in_district a kgn:TuitionCharge ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:tuition-and-fees ;
+    kgn:value "12223"^^xsd:decimal ;
+    kgn:unit kgn:USD ;
+    kgn:fromSurvey survey:COST1_2024 ;
+    kgn:ipedsVariable "CHG1AY3" ;
+    kgn:studentLevel kgn:Undergraduate ;
+    kgn:residency kgn:InDistrict ;
+    kgn:period period:AY2024-25 .
+obs:104151-ug_tuition_fees_in_state a kgn:TuitionCharge ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:tuition-and-fees ;
+    kgn:value "12223"^^xsd:decimal ;
+    kgn:unit kgn:USD ;
+    kgn:fromSurvey survey:COST1_2024 ;
+    kgn:ipedsVariable "CHG2AY3" ;
+    kgn:studentLevel kgn:Undergraduate ;
+    kgn:residency kgn:InState ;
+    kgn:period period:AY2024-25 .
+obs:104151-ug_tuition_fees_out_of_state a kgn:TuitionCharge ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:tuition-and-fees ;
+    kgn:value "33139"^^xsd:decimal ;
+    kgn:unit kgn:USD ;
+    kgn:fromSurvey survey:COST1_2024 ;
+    kgn:ipedsVariable "CHG3AY3" ;
+    kgn:studentLevel kgn:Undergraduate ;
+    kgn:residency kgn:OutOfState ;
+    kgn:period period:AY2024-25 .
+obs:104151-grad_tuition_in_district a kgn:TuitionCharge ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:tuition ;
+    kgn:value "12562"^^xsd:decimal ;
+    kgn:unit kgn:USD ;
+    kgn:fromSurvey survey:COST1_2024 ;
+    kgn:ipedsVariable "TUITION5" ;
+    kgn:studentLevel kgn:Graduate ;
+    kgn:residency kgn:InDistrict ;
+    kgn:period period:AY2024-25 .
+obs:104151-grad_tuition_in_state a kgn:TuitionCharge ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:tuition ;
+    kgn:value "12562"^^xsd:decimal ;
+    kgn:unit kgn:USD ;
+    kgn:fromSurvey survey:COST1_2024 ;
+    kgn:ipedsVariable "TUITION6" ;
+    kgn:studentLevel kgn:Graduate ;
+    kgn:residency kgn:InState ;
+    kgn:period period:AY2024-25 .
+obs:104151-grad_tuition_out_of_state a kgn:TuitionCharge ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:tuition ;
+    kgn:value "26496"^^xsd:decimal ;
+    kgn:unit kgn:USD ;
+    kgn:fromSurvey survey:COST1_2024 ;
+    kgn:ipedsVariable "TUITION7" ;
+    kgn:studentLevel kgn:Graduate ;
+    kgn:residency kgn:OutOfState ;
+    kgn:period period:AY2024-25 .
+obs:104151-applicants a kgn:Observation ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:applicants ;
+    kgn:value "70928"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:ADM2024 ;
+    kgn:ipedsVariable "APPLCN" ;
+    kgn:studentLevel kgn:FirstTimeUndergraduate ;
+    kgn:period period:Fall2024 .
+obs:104151-admits a kgn:Observation ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:admissions ;
+    kgn:value "63756"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:ADM2024 ;
+    kgn:ipedsVariable "ADMSSN" ;
+    kgn:studentLevel kgn:FirstTimeUndergraduate ;
+    kgn:period period:Fall2024 .
+obs:104151-admit_rate_pct a kgn:Observation ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:admit-rate ;
+    kgn:value "89.9"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:ADM2024 ;
+    kgn:ipedsVariable "ADMSSN/APPLCN" ;
+    kgn:studentLevel kgn:FirstTimeUndergraduate ;
+    kgn:period period:Fall2024 .
+obs:104151-enroll_total a kgn:Observation ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:enrollment ;
+    kgn:value "79818"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:EF2024A ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=1" ;
+    kgn:studentLevel kgn:AllStudents ;
+    kgn:period period:Fall2024 .
+obs:104151-enroll_ug a kgn:Observation ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:enrollment ;
+    kgn:value "65450"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:EF2024A ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=2" ;
+    kgn:studentLevel kgn:Undergraduate ;
+    kgn:period period:Fall2024 .
+obs:104151-enroll_grad a kgn:Observation ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:enrollment ;
+    kgn:value "14368"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:EF2024A ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=12" ;
+    kgn:studentLevel kgn:Graduate ;
+    kgn:period period:Fall2024 .
+cohort:104151-ftft-2023 a kgn:Cohort ; kgn:institution ipeds:104151 ; kgn:cohortType kgn:FullTimeFirstTime ; kgn:entryYear "2023"^^xsd:gYear .
+obs:104151-retention_cohort_ft_adj a kgn:CohortCount ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:cohort-size ;
+    kgn:value "13867"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:EF2024D ;
+    kgn:ipedsVariable "RRFTCTA" ;
+    kgn:cohort cohort:104151-ftft-2023 .
+obs:104151-retention_rate_ft_pct a kgn:CohortRate ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:retention-rate ;
+    kgn:value "87"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:EF2024D ;
+    kgn:ipedsVariable "RET_PCF" ;
+    kgn:cohort cohort:104151-ftft-2023 ;
+    kgn:statusYear "2024"^^xsd:gYear .
+cohort:104151-all4-2018 a kgn:Cohort ; kgn:institution ipeds:104151 ; kgn:cohortType kgn:AllDegreeSeeking4yr ; kgn:entryYear "2018"^^xsd:gYear .
+obs:104151-gr4_cohort_all a kgn:CohortCount ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:cohort-size ;
+    kgn:value "12429"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:GR2024 ;
+    kgn:ipedsVariable "GRTYPE=2" ;
+    kgn:cohort cohort:104151-all4-2018 .
+obs:104151-gr4_rate_150_all_pct a kgn:CohortRate ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:graduation-rate ;
+    kgn:value "68"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:GR2024 ;
+    kgn:ipedsVariable "GRTYPE 3/2" ;
+    kgn:cohort cohort:104151-all4-2018 ;
+    kgn:normalTimePercent 150 ;
+    kgn:statusDate "2024-08-31"^^xsd:date .
+cohort:104151-bach-2018 a kgn:Cohort ; kgn:institution ipeds:104151 ; kgn:cohortType kgn:BachelorsSeeking ; kgn:entryYear "2018"^^xsd:gYear .
+obs:104151-gr4_cohort_bach a kgn:CohortCount ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:cohort-size ;
+    kgn:value "12429"^^xsd:decimal ;
+    kgn:unit kgn:Students ;
+    kgn:fromSurvey survey:GR2024 ;
+    kgn:ipedsVariable "GRTYPE=8" ;
+    kgn:cohort cohort:104151-bach-2018 .
+obs:104151-gr4_rate_100_bach_pct a kgn:CohortRate ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:graduation-rate ;
+    kgn:value "55.6"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:GR2024 ;
+    kgn:ipedsVariable "GRTYPE 13/8" ;
+    kgn:cohort cohort:104151-bach-2018 ;
+    kgn:normalTimePercent 100 ;
+    kgn:statusDate "2024-08-31"^^xsd:date .
+obs:104151-gr4_rate_125_bach_pct a kgn:CohortRate ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:graduation-rate ;
+    kgn:value "65.6"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:GR2024 ;
+    kgn:ipedsVariable "GRTYPE (13+14)/8" ;
+    kgn:cohort cohort:104151-bach-2018 ;
+    kgn:normalTimePercent 125 ;
+    kgn:statusDate "2024-08-31"^^xsd:date .
+obs:104151-gr4_rate_150_bach_pct a kgn:CohortRate ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:graduation-rate ;
+    kgn:value "68"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:GR2024 ;
+    kgn:ipedsVariable "GRTYPE 9/8" ;
+    kgn:cohort cohort:104151-bach-2018 ;
+    kgn:normalTimePercent 150 ;
+    kgn:statusDate "2024-08-31"^^xsd:date .
+cohort:104151-bach-2016 a kgn:Cohort ; kgn:institution ipeds:104151 ; kgn:cohortType kgn:BachelorsSeeking ; kgn:entryYear "2016"^^xsd:gYear .
+obs:104151-gr200_bach_rate_150_pct a kgn:CohortRate ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:graduation-rate ;
+    kgn:value "67"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:GR200_24 ;
+    kgn:ipedsVariable "BAGR150" ;
+    kgn:cohort cohort:104151-bach-2016 ;
+    kgn:normalTimePercent 150 .
+obs:104151-gr200_bach_rate_200_pct a kgn:CohortRate ;
+    kgn:institution ipeds:104151 ;
+    kgn:measure measure:graduation-rate ;
+    kgn:value "69"^^xsd:decimal ;
+    kgn:unit kgn:Percent ;
+    kgn:fromSurvey survey:GR200_24 ;
+    kgn:ipedsVariable "BAGR200" ;
+    kgn:cohort cohort:104151-bach-2016 ;
+    kgn:normalTimePercent 200 .
+
