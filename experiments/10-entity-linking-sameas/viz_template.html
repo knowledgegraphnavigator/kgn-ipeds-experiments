@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>From Local IDs to Global Entities</title>
+<meta name="description" content="45 IPEDS institutions reconciled to Wikidata by IPEDS ID (P1771): UNITIDs and OPE IDs on one side, Wikidata items, Google Knowledge Graph IDs and websites on the other, with sameAs links colored by match status.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4;
+  --node: #2457c5; --node-2: #c2572b; --lit: #6d6d66; --edge: #a8a8a0; --code: #2a2a27;
+  --st-clean: #1f7a3d; --st-needs_review: #a15c00; --st-campus_system: #2457c5;
+  --st-conflict: #b42318; --st-one_to_many: #7a3fb0; --st-none: #8a8a82;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+    --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+    --st-clean: #7fd49a; --st-needs_review: #f0b35a; --st-campus_system: #7aa2ff;
+    --st-conflict: #ff8a7a; --st-one_to_many: #c39bf0; --st-none: #8f8f88;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+  --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+  --st-clean: #7fd49a; --st-needs_review: #f0b35a; --st-campus_system: #7aa2ff;
+  --st-conflict: #ff8a7a; --st-one_to_many: #c39bf0; --st-none: #8f8f88;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.question { margin: 14px 0 0; font-size: 17px; font-weight: 600; max-width: 960px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 0; }
+.controls > span { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button:disabled { color: var(--muted); cursor: default; }
+.seg button:disabled[aria-pressed="true"] { background: var(--surface-2); color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; }
+.chip { font: inherit; font-size: 13px; display: inline-flex; align-items: center; gap: 7px; padding: 6px 10px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); cursor: pointer; }
+.chip b { font-variant-numeric: tabular-nums; }
+.chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.summary { margin: 12px 0 0; max-width: 960px; }
+main { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; padding-top: 16px; padding-bottom: 8px; align-items: start; }
+.side { display: grid; gap: 16px; min-width: 0; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.card .head { padding: 12px 14px 8px; }
+.card h2 { font-size: 15px; margin: 0; }
+.card p { margin: 6px 14px 10px; font-size: 13px; color: var(--muted); }
+.card p strong { color: var(--text); }
+.bp-head { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); gap: 0 8px; padding: 10px 14px 8px;
+  border-bottom: 1px solid var(--border); font-size: 12px; color: var(--muted); font-weight: 600; }
+.bp-head div:nth-child(2) { text-align: center; }
+.row { border-top: 1px solid var(--border); padding: 9px 14px 8px; }
+.row:first-of-type { border-top: 0; }
+.pair { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); gap: 0 8px; }
+.local { align-self: center; min-width: 0; }
+.nm { font-weight: 600; font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.ids { font-size: 12px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); }
+.bridge { width: 100%; height: 100%; min-height: 40px; display: block; overflow: visible; }
+.global { display: flex; flex-direction: column; justify-content: space-around; gap: 6px; min-width: 0; }
+.item { border-left: 3px solid var(--edge); padding: 2px 0 2px 8px; min-width: 0; }
+.item .lab { font-size: 14px; line-height: 1.3; overflow-wrap: anywhere; }
+.item .lab.missing { color: var(--bad); font-style: italic; }
+.item a { color: var(--accent); text-decoration: none; }
+.item a:hover { text-decoration: underline; }
+.item.empty { color: var(--muted); font-size: 13px; font-style: italic; }
+.kg { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 4px; background: var(--ok-bg); color: var(--ok); }
+.held { display: inline-block; font-size: 11px; padding: 0 6px; border-radius: 4px; background: var(--bad-bg); color: var(--bad); }
+.notes { margin: 6px 0 0; font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.tag { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; color: var(--surface); white-space: nowrap; }
+.guess { font-size: 12px; margin-top: 4px; }
+.guess .g-correct { color: var(--ok); font-weight: 600; }
+.guess .g-wrong, .guess .g-tie { color: var(--bad); font-weight: 600; }
+.guess .g-missed, .guess .g-correctly_rejected { color: var(--muted); font-weight: 600; }
+details { margin: 6px 0 0; font-size: 12px; }
+summary { cursor: pointer; color: var(--accent); }
+pre { margin: 6px 0 0; padding: 10px 12px; overflow: auto; background: var(--surface-2); border-radius: 8px;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); white-space: pre; max-width: 100%; }
+.empty-list { padding: 18px 14px; color: var(--muted); font-size: 14px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 0 14px 10px; font-size: 12px; color: var(--muted); }
+.legend svg { vertical-align: middle; margin-right: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 14px; border-top: 1px solid var(--border); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+tr.on td { background: var(--surface-2); font-weight: 600; }
+.wrap { overflow-x: auto; }
+ul.facts { margin: 0 14px 12px; padding-left: 18px; font-size: 13px; color: var(--muted); }
+ul.facts li { margin: 3px 0; }
+ul.facts strong, ul.facts code { color: var(--text); }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1100px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, main, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .pair, .bp-head { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 0 6px; }
+  .row, .bp-head { padding-left: 10px; padding-right: 10px; }
+  .nm, .item .lab { font-size: 13px; }
+  th, td { padding: 6px 8px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>From Local IDs to Global Entities</h1>
+  <p class="sub">The 45 IPEDS institutions in this dataset, reconciled to Wikidata by IPEDS ID (property P1771). Local identifiers on the left, global entities on the right, sameAs links between them. Wikidata snapshot taken <span id="snapdate"></span>.</p>
+  <p class="question" id="question"></p>
+  <div class="chips" id="chips"></div>
+  <div class="controls">
+    <span>Show:</span>
+    <div class="seg" id="filter"></div>
+  </div>
+  <div class="controls">
+    <span>Name-only baseline:</span>
+    <div class="seg" id="scorer"></div>
+    <span>accept at score &ge;</span>
+    <div class="seg" id="threshold"></div>
+  </div>
+  <p class="summary" id="summary"></p>
+</header>
+<main>
+  <section class="card" aria-label="Local identifiers linked to global entities">
+    <div class="legend" id="legend" style="padding-top:12px"></div>
+    <div class="bp-head"><div>Local identifiers (IPEDS)</div><div>link</div><div>Global entities (Wikidata, Google KG)</div></div>
+    <div id="rows"></div>
+  </section>
+  <div class="side">
+    <section class="card">
+      <div class="head"><h2>How each match is classified</h2></div>
+      <ul class="facts">
+        <li><strong>Cardinality:</strong> how many Wikidata items carry the UNITID in P1771: none, one, or more than one.</li>
+        <li><strong>Name:</strong> IPEDS name or alias vs. the item's English label, after normalizing case, accents and punctuation. A qualifier with "campus" or "region" in it marks a <strong>campus vs. whole institution</strong> match.</li>
+        <li><strong>Website:</strong> the IPEDS web address vs. the item's official website (P856), comparing hosts without scheme, <code>www.</code> or path.</li>
+        <li><strong>Link rule:</strong> emit <code>schema:sameAs</code> unless the item's website disagrees or the item is narrower than the IPEDS record (a campus or region item for a whole college). Those are kept as <code>kgn:heldCandidate</code>.</li>
+      </ul>
+    </section>
+    <section class="card">
+      <div class="head"><h2>Name-only baseline</h2></div>
+      <p id="base-intro"></p>
+      <div class="wrap"><table>
+        <thead><tr><th>Score &ge;</th><th class="num">Right</th><th class="num">Wrong</th><th class="num">Tie</th><th class="num">Missed</th><th class="num">Rightly none</th></tr></thead>
+        <tbody id="base-table"></tbody>
+      </table></div>
+      <p id="base-note"></p>
+    </section>
+    <section class="card">
+      <div class="head"><h2>Why schema:sameAs, not owl:sameAs</h2></div>
+      <p id="owl-intro"></p>
+      <div class="wrap"><table>
+        <thead><tr><th>Graph</th><th class="num">Triples</th><th class="num">After OWL RL</th><th>Items merged</th></tr></thead>
+        <tbody id="owl-table"></tbody>
+      </table></div>
+      <ul class="facts" id="owl-held" style="margin-top:10px"></ul>
+    </section>
+    <section class="card">
+      <div class="head"><h2>Where the right side comes from</h2></div>
+      <ul class="facts" id="prov"></ul>
+    </section>
+  </div>
+</main>
+<footer>
+  Data: NCES IPEDS 2024 collection, directory file HD2024 (UNITID, OPE ID, name, alias, web address), 45-institution sample. Wikidata: one SPARQL query run at query.wikidata.org on 2026-11-29, saved as a snapshot.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/10-entity-linking-sameas">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const ST = DATA.status_order, LAB = DATA.status_labels, CNT = DATA.status_counts;
+const SHORT = { clean: "Clean", needs_review: "Needs review", campus_system: "Campus vs. whole",
+  conflict: "Website disagrees", one_to_many: "One-to-many", none: "No match" };
+const THRESHOLDS = Object.keys(DATA.baseline.ratio.outcomes);
+let filter = "all", scorer = "off", threshold = "90";
+
+const fmt = n => n.toLocaleString("en-US");
+const col = s => `var(--st-${s})`;
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function svgEl(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function isProblem(r) { return r.status !== "clean"; }
+const nProblem = DATA.institutions.filter(isProblem).length;
+
+function grade(b, t) {
+  if (b.best_score < t) return b.truth.length ? "missed" : "correctly_rejected";
+  if (b.tie) return "tie";
+  if (!b.truth.length) return "wrong";
+  return b.best_is_id_match ? "correct" : "wrong";
+}
+const GRADE_TEXT = { correct: "same item as the ID", wrong: "wrong item", tie: "tie, can't pick",
+  missed: "below threshold, no link", correctly_rejected: "below threshold, rightly no link" };
+
+function bridge(r) {
+  const svg = svgEl("svg", { class: "bridge", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true" });
+  const n = r.matches.length, c = col(r.status);
+  if (!n) {
+    svgEl("path", { d: "M0,50 L62,50", fill: "none", stroke: c, "stroke-width": 2, "stroke-dasharray": "3 4", "vector-effect": "non-scaling-stroke" }, svg);
+    svgEl("path", { d: "M70,40 L88,60 M88,40 L70,60", fill: "none", stroke: c, "stroke-width": 2, "vector-effect": "non-scaling-stroke" }, svg);
+    return svg;
+  }
+  r.matches.forEach((m, i) => {
+    const y = (i + 0.5) / n * 100;
+    svgEl("path", { d: `M0,50 C50,50 50,${y} 100,${y}`, fill: "none", stroke: c, "stroke-width": m.link === "held" ? 2 : 3,
+      "stroke-dasharray": m.link === "held" ? "5 4" : "none", "vector-effect": "non-scaling-stroke" }, svg);
+  });
+  return svg;
+}
+
+function itemBox(r, m) {
+  const d = h("div", "item"); d.style.borderLeftColor = col(r.status);
+  const top = h("div", "lab" + (m.label_missing ? " missing" : ""));
+  const a = h("a", null, m.qid); a.href = "https://www.wikidata.org/wiki/" + m.qid; a.target = "_blank"; a.rel = "noopener";
+  top.append(a, document.createTextNode(" "));
+  top.append(document.createTextNode(m.label_missing ? "(no English label returned)" : m.label));
+  d.appendChild(top);
+  const ids = h("div", "ids");
+  const bits = [];
+  if (m.hosts.length) bits.push(m.hosts.join(" + ")); else bits.push("no official website");
+  if (m.inceptions.length) bits.push("inception " + m.inceptions.map(x => x.slice(0, 4)).join(", "));
+  ids.textContent = bits.join(" · ");
+  if (m.kg_ids.length) { ids.append(" "); ids.appendChild(h("span", "kg", "Google KG " + m.kg_ids.join(", "))); }
+  if (m.link === "held") { ids.append(" "); ids.appendChild(h("span", "held", "held: " + m.hold_reason.join(", "))); }
+  d.appendChild(ids);
+  return d;
+}
+
+function row(r) {
+  const el = h("div", "row"); el.dataset.status = r.status;
+  const pair = h("div", "pair");
+  const L = h("div", "local");
+  L.appendChild(h("div", "nm", r.name));
+  const ids = h("div", "ids");
+  ids.innerHTML = "UNITID <code></code> · OPE ID <code></code>";
+  ids.children[0].textContent = r.unitid; ids.children[1].textContent = r.opeid;
+  L.appendChild(ids);
+  L.appendChild(h("div", "ids", r.host + (r.alias_raw ? " · alias: " + r.alias_raw : "")));
+  const G = h("div", "global");
+  if (!r.matches.length) G.appendChild(h("div", "item empty", "No Wikidata item carries this UNITID"));
+  r.matches.forEach(m => G.appendChild(itemBox(r, m)));
+  if (!r.matches.length) G.style.justifyContent = "center";
+  pair.append(L, bridge(r), G);
+  el.appendChild(pair);
+  const notes = h("div", "notes");
+  const tag = h("span", "tag", SHORT[r.status]); tag.style.background = col(r.status);
+  notes.appendChild(tag);
+  r.flags.forEach(f => notes.appendChild(h("span", null, f.replace(/^Q\d+: /, ""))));
+  el.appendChild(notes);
+  if (scorer !== "off") {
+    const b = DATA.baseline[scorer].rows[r.unitid], g = grade(b, +threshold);
+    const gd = h("div", "guess");
+    gd.append(`Name-only (${scorer}): best label "${b.best_label}", ${b.best_score}` +
+      (b.tie ? ` (tied with "${b.second_label}")` : "") + ". ");
+    gd.appendChild(h("span", "g-" + g, GRADE_TEXT[g]));
+    el.appendChild(gd);
+  }
+  const det = h("details");
+  det.appendChild(h("summary", null, "JSON-LD for this institution"));
+  det.appendChild(h("pre", null, r.jsonld));
+  el.appendChild(det);
+  return el;
+}
+
+function render() {
+  [...document.querySelectorAll("#filter button")].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === filter));
+  [...document.querySelectorAll("#chips .chip")].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === filter));
+  [...document.querySelectorAll("#scorer button")].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === scorer));
+  [...document.querySelectorAll("#threshold button")].forEach(b => { b.setAttribute("aria-pressed", b.dataset.k === threshold); b.disabled = scorer === "off"; });
+  const list = DATA.institutions.filter(r => filter === "all" || (filter === "problems" ? isProblem(r) : r.status === filter));
+  const box = document.getElementById("rows"); box.innerHTML = "";
+  list.forEach(r => box.appendChild(row(r)));
+  if (!list.length) box.appendChild(h("div", "empty-list", "No institutions in this group."));
+  const S = document.getElementById("summary");
+  if (scorer === "off") {
+    S.textContent = `${CNT.clean} of 45 are clean one-to-one matches. ${nProblem} need a closer look: ${CNT.none} have no Wikidata item, ${CNT.one_to_many} UNITID points to two items, ${CNT.campus_system} pair a campus with a whole institution or system, ${CNT.conflict} item's website disagrees with IPEDS, and ${CNT.needs_review} have a label or website that can't confirm the match. ${DATA.graph.sameAs} schema:sameAs links were emitted and ${DATA.graph.held} held back.`;
+  } else {
+    const o = DATA.baseline[scorer].outcomes[threshold];
+    S.textContent = `Matching by name alone (${scorer}, score ≥ ${threshold}) against the ${DATA.baseline[scorer].candidates} labels in the snapshot: ${o.correct} pick the same item as the ID, ${o.wrong} pick a wrong item, ${o.tie} tie, ${o.missed} fall below the threshold, and ${o.correctly_rejected} rightly find nothing. The ID needed no threshold.`;
+  }
+  const bt = document.getElementById("base-table"); bt.innerHTML = "";
+  const sc = scorer === "off" ? "WRatio" : scorer;
+  document.getElementById("base-intro").innerHTML = "";
+  document.getElementById("base-intro").append(`Each IPEDS name scored against all ${DATA.baseline[sc].candidates} labels in the snapshot with rapidfuzz `,
+    Object.assign(h("code", null, sc)), ". The best label is accepted at or above the threshold unless it ties. Graded against the ID match.");
+  for (const t of THRESHOLDS) {
+    const o = DATA.baseline[sc].outcomes[t], tr = h("tr");
+    if (scorer !== "off" && t === threshold) tr.className = "on";
+    [t, o.correct, o.wrong, o.tie, o.missed, o.correctly_rejected].forEach((v, i) => tr.appendChild(h("td", i ? "num" : null, String(v))));
+    bt.appendChild(tr);
+  }
+}
+
+function setup() {
+  document.getElementById("snapdate").textContent = DATA.snapshot.date;
+  document.getElementById("question").textContent =
+    "Inside IPEDS, Ohio State is 204796. Its OPE ID, the key College Scorecard uses, is 00309000. In Wikidata it's Q309331. How many of the 45 schools link up cleanly?";
+  const chips = document.getElementById("chips");
+  ST.forEach(s => {
+    const b = h("button", "chip"); b.dataset.k = s;
+    const dot = h("span", "dot"); dot.style.background = col(s);
+    b.append(dot, h("span", null, LAB[s]), h("b", null, String(CNT[s])));
+    b.onclick = () => { filter = filter === s ? "all" : s; render(); };
+    chips.appendChild(b);
+  });
+  const f = document.getElementById("filter");
+  [["all", `All 45`], ["problems", `Problem cases (${nProblem})`]].forEach(([k, t]) => {
+    const b = h("button", null, t); b.dataset.k = k; b.onclick = () => { filter = k; render(); }; f.appendChild(b);
+  });
+  const s = document.getElementById("scorer");
+  [["off", "Off"], ["ratio", "ratio"], ["WRatio", "WRatio"]].forEach(([k, t]) => {
+    const b = h("button", null, t); b.dataset.k = k; b.onclick = () => { scorer = k; render(); }; s.appendChild(b);
+  });
+  const th = document.getElementById("threshold");
+  THRESHOLDS.forEach(t => { const b = h("button", null, t); b.dataset.k = t; b.onclick = () => { threshold = t; render(); }; th.appendChild(b); });
+  const lg = document.getElementById("legend");
+  for (const [dash, text] of [["none", "schema:sameAs emitted"], ["5 4", "held back (kgn:heldCandidate)"]]) {
+    const sp = h("span"), sv = svgEl("svg", { width: 28, height: 8 });
+    svgEl("line", { x1: 0, y1: 4, x2: 28, y2: 4, stroke: "var(--muted)", "stroke-width": dash === "none" ? 3 : 2, "stroke-dasharray": dash }, sv);
+    sp.append(sv, text); lg.appendChild(sp);
+  }
+  lg.appendChild(h("span", null, "Color = match status. Click a row's JSON-LD to see what was emitted."));
+  const o = DATA.owl, ot = document.getElementById("owl-table");
+  document.getElementById("owl-intro").textContent =
+    "owl:sameAs says two IRIs name the same thing, so a reasoner copies every fact across and the identity is transitive. The same links were written both ways and run through an OWL RL reasoner (owlrl " + DATA.engines.owlrl + ").";
+  for (const [k, t] of [["owl", "owl:sameAs on every P1771 match"], ["schema", "schema:sameAs, held links kept out"]]) {
+    const v = o[k], tr = h("tr");
+    [t, fmt(v.triples_before), fmt(v.triples_after), v.merged_items.map(p => p.join(" = ")).join(", ") || "none"]
+      .forEach((x, i) => tr.appendChild(h("td", i === 1 || i === 2 ? "num" : null, x)));
+    ot.appendChild(tr);
+  }
+  const oh = document.getElementById("owl-held");
+  o.owl.conflicting.forEach(c => oh.appendChild(h("li", null,
+    `${c.name} ends up with ${c.inceptions} inception dates (${c.dates.join(", ")}) and ${c.labels.length} labels: the college and its Annandale Campus become one thing.`)));
+  o.held_inherited.filter(x => x.reason.includes("website differs")).forEach(x => oh.appendChild(h("li", null,
+    `${x.name} would inherit ${x.qid}'s label "${x.after_reasoning.label.join(", ")}", inception ${x.after_reasoning.inception.map(d => d.slice(0, 4)).join(", ")} and website ${x.after_reasoning.url.join(", ")}.`)));
+  oh.appendChild(h("li", null, "schema:sameAs carries no OWL semantics, so the reasoner merges nothing. It is also the property schema.org markup uses for this."));
+  const p = document.getElementById("prov"), sn = DATA.snapshot;
+  [`One SPARQL query (${sn.query}) run at ${sn.endpoint} on ${sn.date}: ${sn.rows} result rows, ${sn.unitid_item_pairs} UNITID-item pairs, ${sn.distinct_items} distinct items.`,
+   `Official websites (P856): ${DATA.p856.values} values, ${DATA.p856.http} still http. ${DATA.p856.items_without} items have none.`,
+   `Google Knowledge Graph ID (P2671): on one item only. Wikidata is the only source of KG IDs here; Google's API was not queried.`,
+   `OPE IDs are carried as 8-character strings for the planned College Scorecard join. That join was not run.`,
+   `No institution website was crawled, so this page says nothing about the sameAs markup on their own sites.`]
+    .forEach(t => p.appendChild(h("li", null, t)));
+}
+setup(); render();
+</script>
+</body>
+</html>

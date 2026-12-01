@@ -1,0 +1,19 @@
+# Q3. Which state polygon contains each campus point? Compare with the
+# state in the institution's postal address (the CSV state column).
+PREFIX schema: <https://schema.org/>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?school ?name ?csvState ?state
+WHERE {
+  ?school schema:name ?name ; schema:location ?campus .
+  ?campus schema:address/schema:addressRegion ?csvState ;
+          geo:hasGeometry/geo:asWKT ?pt .
+  OPTIONAL {
+    ?area schema:identifier ?state ; geo:hasGeometry/geo:asWKT ?poly .
+    FILTER(geof:sfWithin(?pt, ?poly))
+  }
+}
+ORDER BY ?name

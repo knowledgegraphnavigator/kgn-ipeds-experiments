@@ -1,0 +1,17 @@
+# Q2a. Pairs of institutions within {{KM}} km of each other.
+# geof:distance on the two WKT points; geodesic metres on WGS84.
+PREFIX schema: <https://schema.org/>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?a ?nameA ?b ?nameB ?km
+WHERE {
+  ?a schema:name ?nameA ; schema:location/geo:hasGeometry/geo:asWKT ?wa .
+  ?b schema:name ?nameB ; schema:location/geo:hasGeometry/geo:asWKT ?wb .
+  FILTER(STR(?a) < STR(?b))
+  BIND(geof:distance(?wa, ?wb, uom:metre) / 1000 AS ?km)
+  FILTER(?km <= {{KM}})
+}
+ORDER BY ?km

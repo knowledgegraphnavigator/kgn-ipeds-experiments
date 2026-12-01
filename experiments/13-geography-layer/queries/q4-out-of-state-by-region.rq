@@ -1,0 +1,23 @@
+# Q4. Where do exclusively-distance students live, by the institution's home
+# BEA region? In-state and out-of-state are EF2024A_DIST EFDEEX1 and EFDEEX2
+# (labels from the prior-year dictionary; see the dataset README). Students
+# with an unknown state or outside the US are left out of the share.
+PREFIX schema: <https://schema.org/>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?region ?regionName (COUNT(?school) AS ?schools) (SUM(?ex) AS ?exclusive)
+       (SUM(?in) AS ?inState) (SUM(?out) AS ?outOfState)
+       (SUM(?out) / (SUM(?in) + SUM(?out)) AS ?outShare)
+WHERE {
+  ?school kgn:beaRegion ?region ;
+          kgn:distanceExclusive ?ex ;
+          kgn:distanceExclusiveInState ?in ;
+          kgn:distanceExclusiveOutOfState ?out .
+  ?region schema:name ?regionName .
+  FILTER(?in + ?out > 0)
+}
+GROUP BY ?region ?regionName
+ORDER BY DESC(?outShare)

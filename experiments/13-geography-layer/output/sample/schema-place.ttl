@@ -1,0 +1,35 @@
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix region: <https://knowledgegraphnavigator.com/id/geo/bea-region/> .
+@prefix schema: <https://schema.org/> .
+@prefix state: <https://knowledgegraphnavigator.com/id/geo/state/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ipeds:113193 a schema:CollegeOrUniversity ;
+    kgn:beaRegion region:8 ;
+    kgn:locale "Rural: Fringe" ;
+    kgn:localeCategory "Rural" ;
+    kgn:localeCode 41 ;
+    schema:location <https://knowledgegraphnavigator.com/id/ipeds/113193/campus> ;
+    schema:name "Cuesta College" .
+
+<https://knowledgegraphnavigator.com/id/geo/county/CA/san-luis-obispo-county> a schema:AdministrativeArea ;
+    schema:containedInPlace state:CA ;
+    schema:name "San Luis Obispo County" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/113193/address> a schema:PostalAddress ;
+    schema:addressCountry "US" ;
+    schema:addressLocality "San Luis Obispo" ;
+    schema:addressRegion "CA" ;
+    schema:postalCode "93403-8106" ;
+    schema:streetAddress "Highway 1" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/113193/campus> a schema:Place ;
+    schema:address <https://knowledgegraphnavigator.com/id/ipeds/113193/address> ;
+    schema:containedInPlace <https://knowledgegraphnavigator.com/id/geo/county/CA/san-luis-obispo-county> ;
+    schema:geo <https://knowledgegraphnavigator.com/id/ipeds/113193/geo> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/113193/geo> a schema:GeoCoordinates ;
+    schema:latitude 35.331276 ;
+    schema:longitude -120.742235 .
+

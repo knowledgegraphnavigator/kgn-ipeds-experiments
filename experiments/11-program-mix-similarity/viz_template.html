@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Program Portfolios and Carnegie</title>
+<meta name="description" content="45 IPEDS institutions linked by the programs they share, clustered with Louvain and compared with the Carnegie 2021 basic classes.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4;
+  --edge: #a8a8a0; --code: #2a2a27;
+  --c1: #257de0; --c2: #f47230; --c3: #00b894; --c4: #f2a600; --c5: #ee7fac; --c6: #008a17; --c7: #6a4ce2;
+  --c8: #ec4647; --c9: #8c6d46; --c10: #5b6b7a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+    --edge: #5c5c56; --code: #e2e2dc;
+    --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef;
+    --c8: #eb6263; --c9: #b08f63; --c10: #8a9aaa;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+  --edge: #5c5c56; --code: #e2e2dc;
+  --c1: #338ced; --c2: #e76624; --c3: #00a888; --c4: #d28e05; --c5: #e24d8b; --c6: #0aac23; --c7: #9887ef;
+  --c8: #eb6263; --c9: #b08f63; --c10: #8a9aaa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.controls span { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.summary { margin: 12px 0 0; max-width: 960px; }
+main { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 16px; padding-top: 16px; padding-bottom: 8px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.card .head { padding: 12px 14px 4px; }
+.card h2 { font-size: 15px; margin: 0; }
+.card .engine { font-size: 12px; color: var(--muted); }
+#net { width: 100%; height: auto; display: block; touch-action: manipulation; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 14px 12px; font-size: 12px; color: var(--muted); }
+.legend .row { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; width: 100%; }
+.legend b { color: var(--text); font-weight: 600; }
+.chip { display: inline-flex; align-items: center; gap: 5px; color: var(--text); }
+.dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; flex: none; }
+.ring { width: 12px; height: 12px; border-radius: 50%; display: inline-block; flex: none; border: 3px solid; background: var(--surface); }
+.nlabel { font-size: 11px; fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+.node { cursor: pointer; }
+.dim { opacity: 0.15; }
+#detail { padding: 12px 14px 14px; font-size: 13px; }
+#detail h3 { font-size: 15px; margin: 0 0 2px; }
+#detail .meta { color: var(--muted); margin: 0 0 8px; }
+#detail ol, #detail ul { margin: 4px 0 8px; padding-left: 18px; }
+#detail li { margin: 0 0 6px; }
+#detail .why { color: var(--muted); }
+#detail .tag { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 12px; }
+.tag.ok { background: var(--ok-bg); color: var(--ok); }
+.tag.bad { background: var(--bad-bg); color: var(--bad); }
+.hint { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+section.tables { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 10px; border-top: 1px solid var(--border); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; font-size: 12px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.cell { text-align: center; font-variant-numeric: tabular-nums; min-width: 34px; }
+tr.cur td { background: var(--surface-2); }
+.note { padding: 8px 14px 12px; font-size: 12px; color: var(--muted); margin: 0; }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1100px) { main, section.tables { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .nlabel { font-size: 15px; stroke-width: 4px; }
+  .nlabel.minor { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Do Program Portfolios Recover the Carnegie Classes?</h1>
+  <p class="sub">45 institutions, linked to the 5 schools whose program lists look most like their own. Colors show the communities Louvain finds in that network; rings show each school's Carnegie 2021 class. Where the two agree, fill and ring match.</p>
+  <div class="controls">
+    <span>Similarity:</span>
+    <div class="seg" id="variants"></div>
+    <span>Fill:</span>
+    <div class="seg" id="color">
+      <button data-c="community" aria-pressed="true">Detected community</button>
+      <button data-c="carnegie" aria-pressed="false">Carnegie group</button>
+    </div>
+  </div>
+  <p class="summary" id="summary"></p>
+</header>
+<main>
+  <div class="card">
+    <div class="head"><h2 id="nettitle"></h2><div class="engine" id="netsub"></div></div>
+    <svg id="net" viewBox="0 0 1000 700" role="img" aria-label="Network of institutions linked by program similarity"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="card"><div id="detail"></div></div>
+</main>
+<section class="tables">
+  <div class="card">
+    <div class="head"><h2>Communities vs. Carnegie groups</h2><div class="engine" id="ctsub"></div></div>
+    <div class="scroll"><table id="ct"></table></div>
+    <p class="note">Carnegie groups are the 2021 basic classification's own top-level families. Codes and full class names are in the hover details.</p>
+  </div>
+  <div class="card">
+    <div class="head"><h2>Agreement, every variant</h2><div class="engine">Adjusted Rand index (ARI) and normalized mutual information (NMI). ARI 1 = identical groupings, about 0 = chance.</div></div>
+    <div class="scroll"><table id="scores"></table></div>
+    <p class="note">Louvain was run with 100 seeds; each variant shows the partition found most often. "Seeds" is how many of the 100 found exactly that partition.</p>
+  </div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection, completions file C2024_A (awards July 2023 to June 2024) and HD2024 (Carnegie 2021 basic classification), 45-institution sample.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/11-program-mix-similarity">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const I = DATA.institutions, IDS = Object.keys(I), GROUPS = DATA.groups;
+const GCOL = Object.fromEntries(GROUPS.map((g, i) => [g, `var(--c${i + 1})`]));
+const EXTRA = ["var(--c8)", "var(--c9)", "var(--c10)"];
+let cur = DATA.meta.main, colorBy = "community", pinned = null;
+
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+const fmt = x => x.toFixed(3);
+const mname = V => V.metric === "jaccard" ? "Jaccard" : "cosine";
+
+// A community takes the color of its plurality Carnegie group when that color is free,
+// so a school whose fill matches its ring sits with the schools Carnegie would put it with.
+function communityColors(V) {
+  const used = new Set(), out = {}; let extra = 0;
+  for (const c of V.communities) {
+    const g = GCOL[c.plurality];
+    if (!used.has(g)) { out[c.id] = g; used.add(g); } else { out[c.id] = EXTRA[extra++ % EXTRA.length]; }
+  }
+  return out;
+}
+
+function feat(f) {
+  const x = DATA.features[cur + ":" + f.f];
+  const lvl = x.level ? `, ${x.level}` : "";
+  return `${x.title} (${x.code}${lvl})`;
+}
+function driverText(V, d) {
+  return V.metric === "jaccard"
+    ? d.drivers.map(x => `${feat(x)}, ${x.schools} of 45 schools`).join("; ")
+    : d.drivers.map(x => `${feat(x)}, ${Math.round(x.share * 100)}% of the score`).join("; ");
+}
+
+function draw() {
+  const V = DATA.variants[cur], svg = document.getElementById("net");
+  svg.innerHTML = "";
+  const ccol = communityColors(V);
+  const fill = u => colorBy === "community" ? ccol[V.partition[u]] : GCOL[I[u].group];
+  const ring = u => colorBy === "community" ? GCOL[I[u].group] : ccol[V.partition[u]];
+  const W = 1000, H = 700, P = 60;
+  const xy = u => [P + 30 + V.pos[u][0] * (W - 2 * P - 60), P + V.pos[u][1] * (H - 2 * P)];
+  const r = u => 5 + Math.sqrt(DATA.programs[u]) / 2.4;
+  const bg = el("rect", { x: 0, y: 0, width: W, height: H, fill: "transparent" }, svg);
+  bg.addEventListener("click", () => { pinned = null; focus(null); });
+  const eg = el("g", {}, svg), ng = el("g", {}, svg), lg = el("g", {}, svg);
+  const maxw = Math.max(...V.edges.map(e => e[2]));
+  const edgeEls = V.edges.map(([a, b, w]) => {
+    const [x1, y1] = xy(a), [x2, y2] = xy(b);
+    const ln = el("line", { x1, y1, x2, y2, stroke: "var(--edge)", "stroke-width": 0.6 + 3 * w / maxw, "stroke-opacity": 0.35 + 0.5 * w / maxw }, eg);
+    return { a, b, ln };
+  });
+  const big = new Set([...IDS].sort((a, b) => DATA.programs[b] - DATA.programs[a]).slice(0, 14));
+  const nodeEls = {}, labels = [];
+  for (const u of IDS) {
+    const [x, y] = xy(u), g = el("g", { class: "node", tabindex: 0, role: "button", "aria-label": I[u].name }, ng);
+    el("circle", { cx: x, cy: y, r: r(u) + 4, fill: ring(u) }, g);
+    el("circle", { cx: x, cy: y, r: r(u) + 1.5, fill: "var(--surface)" }, g);
+    el("circle", { cx: x, cy: y, r: r(u), fill: fill(u) }, g);
+    el("circle", { cx: x, cy: y, r: Math.max(r(u) + 8, 14), fill: "transparent" }, g);
+    const t = el("text", { x: x + r(u) + 6, y: y + 4, class: "nlabel" + (big.has(u) || V.outside_plurality.includes(u) ? "" : " minor") }, lg, I[u].short);
+    labels.push({ u, t, x, y, r: r(u) });
+    g.addEventListener("pointerenter", () => { if (!pinned) focus(u); });
+    g.addEventListener("pointerleave", () => { if (!pinned) focus(null); });
+    g.addEventListener("click", ev => { ev.stopPropagation(); pinned = pinned === u ? null : u; focus(pinned); });
+    g.addEventListener("keydown", ev => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pinned = pinned === u ? null : u; focus(pinned); } });
+    nodeEls[u] = { g, t };
+  }
+  // greedy label placement: biggest schools first; try right, left, above, below
+  const boxes = IDS.map(u => { const [x, y] = xy(u), rr = r(u) + 4; return [x - rr, y - rr, x + rr, y + rr]; });
+  const hit = (b, list) => list.reduce((s, o) => s + Math.max(0, Math.min(b[2], o[2]) - Math.max(b[0], o[0])) * Math.max(0, Math.min(b[3], o[3]) - Math.max(b[1], o[1])), 0);
+  const placed = [];
+  labels.sort((a, b) => DATA.programs[b.u] - DATA.programs[a.u]).forEach(L => {
+    const w = L.t.getComputedTextLength ? L.t.getComputedTextLength() || 7 * I[L.u].short.length : 7 * I[L.u].short.length, hgt = 13;
+    const opts = [[L.x + L.r + 6, L.y + 4, "start"], [L.x - L.r - 6, L.y + 4, "end"], [L.x, L.y - L.r - 7, "middle"], [L.x, L.y + L.r + 15, "middle"]];
+    let best = null, bestScore = Infinity;
+    for (const [tx, ty, anchor] of opts) {
+      const x0 = anchor === "start" ? tx : anchor === "end" ? tx - w : tx - w / 2;
+      const b = [x0, ty - hgt + 3, x0 + w, ty + 3];
+      const out = (b[0] < 0 || b[2] > W) ? 1e6 : 0;
+      const sc = hit(b, placed) * 3 + hit(b, boxes) + out;
+      if (sc < bestScore) { bestScore = sc; best = [tx, ty, anchor, b]; }
+    }
+    L.t.setAttribute("x", best[0]); L.t.setAttribute("y", best[1]); L.t.setAttribute("text-anchor", best[2]);
+    placed.push(best[3]);
+  });
+  function focus(u) {
+    const near = new Set(u ? [u] : []);
+    if (u) edgeEls.forEach(e => { if (e.a === u) near.add(e.b); if (e.b === u) near.add(e.a); });
+    for (const v of IDS) {
+      const on = !u || near.has(v);
+      nodeEls[v].g.classList.toggle("dim", !on);
+      nodeEls[v].t.classList.toggle("dim", !on);
+      nodeEls[v].t.classList.toggle("minor", !(on && u) && !(big.has(v) || V.outside_plurality.includes(v)));
+    }
+    edgeEls.forEach(e => {
+      const on = !u || e.a === u || e.b === u;
+      e.ln.classList.toggle("dim", !on);
+      e.ln.setAttribute("stroke", u && on ? "var(--text)" : "var(--edge)");
+    });
+    detail(u);
+  }
+  focus(pinned);
+  // legend
+  const lgd = document.getElementById("legend"); lgd.innerHTML = "";
+  const comms = V.communities.map(c => [`${c.id} (${c.size})`, ccol[c.id]]);
+  const grps = GROUPS.filter(g => IDS.some(u => I[u].group === g)).map(g => [g, GCOL[g]]);
+  const rows = colorBy === "community" ? [["Fill: community", comms], ["Ring: Carnegie group", grps]]
+                                       : [["Fill: Carnegie group", grps], ["Ring: community", comms]];
+  rows.forEach(([lab, items], i) => {
+    const row = h("div", "row"); row.appendChild(h("b", "", lab));
+    items.forEach(([t, c]) => {
+      const s = h("span", "chip"), d = h("span", i === 0 ? "dot" : "ring");
+      if (i === 0) d.style.background = c; else d.style.borderColor = c;
+      s.appendChild(d); s.appendChild(document.createTextNode(t)); row.appendChild(s);
+    });
+    lgd.appendChild(row);
+  });
+  const note = h("div", "row", "Circle size: programs offered (CIP code x award level). Line width: similarity. Hover or tap a school for details.");
+  lgd.appendChild(note);
+}
+
+function detail(u) {
+  const V = DATA.variants[cur], box = document.getElementById("detail"), ccol = communityColors(V);
+  box.innerHTML = "";
+  if (!u) {
+    box.appendChild(h("h3", "", "Communities"));
+    box.appendChild(h("p", "hint", "Hover or tap a school to see the schools most like it and the shared programs behind the score."));
+    for (const c of V.communities) {
+      const p = h("p", ""); p.style.margin = "0 0 10px";
+      const d = h("span", "dot"); d.style.background = ccol[c.id]; d.style.marginRight = "6px";
+      p.appendChild(d);
+      p.appendChild(h("b", "", `${c.id}: ${c.plurality} plurality (${c.plurality_n} of ${c.size}). `));
+      p.appendChild(document.createTextNode(c.members.map(m => I[m].short).join(", ") + ". "));
+      const w = h("span", "why", "Most typical programs: " + c.characteristic.slice(0, 2).map(x => feat(x) + ` (${Math.round(x.in * 100)}% of members)`).join("; ") + ".");
+      p.appendChild(w);
+      box.appendChild(p);
+    }
+    return;
+  }
+  const x = I[u], cid = V.partition[u], c = V.communities.find(c => c.id === cid);
+  box.appendChild(h("h3", "", x.name));
+  box.appendChild(h("p", "meta", `Carnegie: ${x.carnegie} (code ${x.carnegie_code}, ${x.group}). Stratum ${x.stratum_id}: ${x.stratum}. ${DATA.programs[u].toLocaleString()} programs offered.`));
+  const p = h("p", "");
+  const ok = c.plurality === x.group;
+  p.appendChild(document.createTextNode(`In ${cid}, where ${c.plurality} schools are the plurality. `));
+  p.appendChild(h("span", "tag " + (ok ? "ok" : "bad"), ok ? "Matches its Carnegie group" : "Outside its Carnegie group"));
+  box.appendChild(p);
+  box.appendChild(h("b", "", "Most similar schools"));
+  const ol = h("ol", "");
+  for (const n of V.neighbors[u]) {
+    const li = h("li", "");
+    li.appendChild(h("span", "", `${I[n.u].short} (${V.partition[n.u]}): ${mname(V)} ${fmt(n.sim)}, ${n.shared} shared ${V.short.includes("family") ? "families" : "programs"}. `));
+    li.appendChild(h("span", "why", (V.metric === "jaccard" ? "Rarest shared: " : "Biggest contributors: ") + driverText(V, n) + "."));
+    ol.appendChild(li);
+  }
+  box.appendChild(ol);
+  const a = V.anchors[u];
+  if (a && !V.neighbors[u].some(n => n.u === a.u)) {
+    box.appendChild(h("b", "", `Closest school inside ${cid}`));
+    const q = h("p", ""); q.style.margin = "4px 0 0";
+    q.appendChild(h("span", "", `${I[a.u].short}: ${mname(V)} ${fmt(a.sim)}, ${a.shared} shared. `));
+    q.appendChild(h("span", "why", driverText(V, a) + "."));
+    box.appendChild(q);
+  }
+}
+
+function tables() {
+  const V = DATA.variants[cur], ccol = communityColors(V);
+  const present = GROUPS.filter(g => IDS.some(u => I[u].group === g));
+  const ct = document.getElementById("ct"); ct.innerHTML = "";
+  const thead = h("thead", ""), hr = h("tr", "");
+  hr.appendChild(h("th", "", "Community"));
+  present.forEach(g => { const th = h("th", "num", g); hr.appendChild(th); });
+  hr.appendChild(h("th", "num", "Total"));
+  thead.appendChild(hr); ct.appendChild(thead);
+  const tb = h("tbody", "");
+  const max = Math.max(...V.communities.flatMap(c => Object.values(c.groups)));
+  for (const c of V.communities) {
+    const tr = h("tr", ""), td = h("td", "");
+    const d = h("span", "dot"); d.style.background = ccol[c.id]; d.style.marginRight = "6px";
+    td.appendChild(d); td.appendChild(document.createTextNode(c.id)); tr.appendChild(td);
+    present.forEach(g => {
+      const n = c.groups[g] || 0, cell = h("td", "cell", n ? String(n) : "");
+      if (n) cell.style.background = `color-mix(in srgb, var(--accent) ${Math.round(8 + 42 * n / max)}%, transparent)`;
+      cell.title = n ? `${n} ${g} in ${c.id}: ` + c.members.filter(m => I[m].group === g).map(m => I[m].short).join(", ") : "";
+      tr.appendChild(cell);
+    });
+    tr.appendChild(h("td", "num", String(c.size)));
+    tb.appendChild(tr);
+  }
+  const tr = h("tr", ""); tr.appendChild(h("td", "", "Total"));
+  present.forEach(g => tr.appendChild(h("td", "cell", String(IDS.filter(u => I[u].group === g).length))));
+  tr.appendChild(h("td", "num", String(IDS.length))); tb.appendChild(tr);
+  ct.appendChild(tb);
+  document.getElementById("ctsub").textContent = `${V.short}. Each cell counts schools; hover a cell for names.`;
+  const st = document.getElementById("scores"); st.innerHTML = "";
+  st.innerHTML = `<thead><tr><th>Variant</th><th class="num">Comm.</th><th class="num">ARI basic</th><th class="num">ARI group</th><th class="num">NMI group</th><th class="num">ARI strata</th><th class="num">Seeds</th></tr></thead>`;
+  const sb = h("tbody", "");
+  for (const [k, W] of Object.entries(DATA.variants)) {
+    const r = h("tr", k === cur ? "cur" : ""), s = W.scores;
+    [W.short, W.communities.length, fmt(s.carnegie_basic.ari), fmt(s.carnegie_group.ari), fmt(s.carnegie_group.nmi), fmt(s.stratum.ari), W.stability.reported_partition_seeds]
+      .forEach((v, i) => r.appendChild(h("td", i ? "num" : "", String(v))));
+    sb.appendChild(r);
+  }
+  st.appendChild(sb);
+}
+
+function render() {
+  const V = DATA.variants[cur], s = V.scores, st = V.stability;
+  [...document.querySelectorAll("#variants button")].forEach(b => b.setAttribute("aria-pressed", b.dataset.v === cur));
+  [...document.querySelectorAll("#color button")].forEach(b => b.setAttribute("aria-pressed", b.dataset.c === colorBy));
+  document.getElementById("nettitle").textContent = V.label;
+  document.getElementById("netsub").textContent = `kNN graph, k = ${DATA.meta.k}: ${V.graph.edges} links. Louvain, seed ${st.seed}. Layout precomputed (spring layout, seed ${DATA.meta.rng_seed}).`;
+  document.getElementById("summary").textContent =
+    `${V.communities.length} communities. Agreement with the Carnegie groups: ARI ${fmt(s.carnegie_group.ari)}, NMI ${fmt(s.carnegie_group.nmi)}; ` +
+    `with the 26 sample strata: ARI ${fmt(s.stratum.ari)}. ${V.outside_plurality.length} of 45 schools sit in a community where another Carnegie group is the plurality. ` +
+    `This exact partition came up in ${st.reported_partition_seeds} of ${DATA.meta.seeds_checked} Louvain seeds.`;
+  draw(); tables();
+}
+
+const vb = document.getElementById("variants");
+for (const [k, V] of Object.entries(DATA.variants)) {
+  const b = document.createElement("button"); b.textContent = V.short + (k === DATA.meta.main ? " (main)" : ""); b.dataset.v = k;
+  b.onclick = () => { cur = k; pinned = null; render(); };
+  vb.appendChild(b);
+}
+document.querySelectorAll("#color button").forEach(b => b.onclick = () => { colorBy = b.dataset.c; render(); });
+render();
+</script>
+</body>
+</html>

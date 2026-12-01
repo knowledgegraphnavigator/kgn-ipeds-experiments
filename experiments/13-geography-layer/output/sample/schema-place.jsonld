@@ -1,0 +1,27 @@
+{
+  "@context": "https://schema.org",
+  "@type": "CollegeOrUniversity",
+  "@id": "https://knowledgegraphnavigator.com/id/ipeds/113193",
+  "name": "Cuesta College",
+  "url": "https://www.cuesta.edu/",
+  "location": {
+    "@type": "Place",
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 35.331276,
+      "longitude": -120.742235
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Highway 1",
+      "addressLocality": "San Luis Obispo",
+      "addressRegion": "CA",
+      "postalCode": "93403-8106",
+      "addressCountry": "US"
+    },
+    "containedInPlace": {
+      "@type": "AdministrativeArea",
+      "name": "San Luis Obispo County"
+    }
+  }
+}

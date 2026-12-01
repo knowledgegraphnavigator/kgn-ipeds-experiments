@@ -1,0 +1,2595 @@
+{
+  "engine": {
+    "rdflib": "7.6.0",
+    "shapely": "2.1.2",
+    "pyproj": "3.7.1",
+    "functions": [
+      "distance",
+      "sfContains",
+      "sfIntersects",
+      "sfWithin"
+    ]
+  },
+  "sizes": {
+    "full_graph_triples": 49936,
+    "schema_layer_triples": 1017,
+    "geosparql_layer_triples": 589,
+    "institutions": 45,
+    "programs": 8034,
+    "state_features": 52,
+    "region_features": 9
+  },
+  "locales": {
+    "City": 31,
+    "Suburb": 9,
+    "Town": 4,
+    "Rural": 1
+  },
+  "q1": {
+    "answer": [
+      {
+        "unitid": "449339",
+        "name": "American Public University System",
+        "locale": "Town: Fringe",
+        "fully_online_programs": 200
+      },
+      {
+        "unitid": "380368",
+        "name": "Fond du Lac Tribal and Community College",
+        "locale": "Town: Fringe",
+        "fully_online_programs": 4
+      },
+      {
+        "unitid": "113193",
+        "name": "Cuesta College",
+        "locale": "Rural: Fringe",
+        "fully_online_programs": 1
+      }
+    ],
+    "ok": true,
+    "rural_town_all": [
+      {
+        "unitid": "211291",
+        "name": "Bucknell University",
+        "locale": "Town: Distant",
+        "fully_online_programs": 0
+      },
+      {
+        "unitid": "152567",
+        "name": "Trine University",
+        "locale": "Town: Distant",
+        "fully_online_programs": 0
+      },
+      {
+        "unitid": "449339",
+        "name": "American Public University System",
+        "locale": "Town: Fringe",
+        "fully_online_programs": 200
+      },
+      {
+        "unitid": "380368",
+        "name": "Fond du Lac Tribal and Community College",
+        "locale": "Town: Fringe",
+        "fully_online_programs": 4
+      },
+      {
+        "unitid": "113193",
+        "name": "Cuesta College",
+        "locale": "Rural: Fringe",
+        "fully_online_programs": 1
+      }
+    ],
+    "rural": 1,
+    "town": 4
+  },
+  "q2": {
+    "pairs": {
+      "10": {
+        "ok": true,
+        "pairs": [
+          {
+            "a": "193900",
+            "b": "195173",
+            "km": 4.448,
+            "names": [
+              "New York University",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "193900",
+            "km": 5.146,
+            "names": [
+              "CUNY Hunter College",
+              "New York University"
+            ]
+          },
+          {
+            "a": "230038",
+            "b": "230737",
+            "km": 6.627,
+            "names": [
+              "Brigham Young University",
+              "Utah Valley University"
+            ]
+          },
+          {
+            "a": "104151",
+            "b": "484613",
+            "km": 7.325,
+            "names": [
+              "Arizona State University Campus Immersion",
+              "University of Phoenix-Arizona"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "195173",
+            "km": 8.902,
+            "names": [
+              "CUNY Hunter College",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "123961",
+            "b": "436429",
+            "km": 9.473,
+            "names": [
+              "University of Southern California",
+              "Los Angeles Film School"
+            ]
+          }
+        ]
+      },
+      "25": {
+        "ok": true,
+        "pairs": [
+          {
+            "a": "193900",
+            "b": "195173",
+            "km": 4.448,
+            "names": [
+              "New York University",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "193900",
+            "km": 5.146,
+            "names": [
+              "CUNY Hunter College",
+              "New York University"
+            ]
+          },
+          {
+            "a": "230038",
+            "b": "230737",
+            "km": 6.627,
+            "names": [
+              "Brigham Young University",
+              "Utah Valley University"
+            ]
+          },
+          {
+            "a": "104151",
+            "b": "484613",
+            "km": 7.325,
+            "names": [
+              "Arizona State University Campus Immersion",
+              "University of Phoenix-Arizona"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "195173",
+            "km": 8.902,
+            "names": [
+              "CUNY Hunter College",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "123961",
+            "b": "436429",
+            "km": 9.473,
+            "names": [
+              "University of Southern California",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "113856",
+            "b": "123961",
+            "km": 12.684,
+            "names": [
+              "East Los Angeles College",
+              "University of Southern California"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "455196",
+            "km": 13.019,
+            "names": [
+              "CUNY Hunter College",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "195809",
+            "km": 15.141,
+            "names": [
+              "CUNY Hunter College",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "193900",
+            "b": "455196",
+            "km": 15.599,
+            "names": [
+              "New York University",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "195173",
+            "b": "195809",
+            "km": 16.489,
+            "names": [
+              "St. Francis College",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "193900",
+            "b": "195809",
+            "km": 17.012,
+            "names": [
+              "New York University",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "113856",
+            "b": "436429",
+            "km": 17.777,
+            "names": [
+              "East Los Angeles College",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "195173",
+            "b": "455196",
+            "km": 20.018,
+            "names": [
+              "St. Francis College",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "131520",
+            "b": "232946",
+            "km": 21.324,
+            "names": [
+              "Howard University",
+              "Northern Virginia Community College"
+            ]
+          },
+          {
+            "a": "129367",
+            "b": "130697",
+            "km": 23.774,
+            "names": [
+              "Connecticut State Community College",
+              "Wesleyan University"
+            ]
+          },
+          {
+            "a": "110608",
+            "b": "436429",
+            "km": 24.301,
+            "names": [
+              "California State University-Northridge",
+              "Los Angeles Film School"
+            ]
+          }
+        ]
+      },
+      "50": {
+        "ok": true,
+        "pairs": [
+          {
+            "a": "193900",
+            "b": "195173",
+            "km": 4.448,
+            "names": [
+              "New York University",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "193900",
+            "km": 5.146,
+            "names": [
+              "CUNY Hunter College",
+              "New York University"
+            ]
+          },
+          {
+            "a": "230038",
+            "b": "230737",
+            "km": 6.627,
+            "names": [
+              "Brigham Young University",
+              "Utah Valley University"
+            ]
+          },
+          {
+            "a": "104151",
+            "b": "484613",
+            "km": 7.325,
+            "names": [
+              "Arizona State University Campus Immersion",
+              "University of Phoenix-Arizona"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "195173",
+            "km": 8.902,
+            "names": [
+              "CUNY Hunter College",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "123961",
+            "b": "436429",
+            "km": 9.473,
+            "names": [
+              "University of Southern California",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "113856",
+            "b": "123961",
+            "km": 12.684,
+            "names": [
+              "East Los Angeles College",
+              "University of Southern California"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "455196",
+            "km": 13.019,
+            "names": [
+              "CUNY Hunter College",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "195809",
+            "km": 15.141,
+            "names": [
+              "CUNY Hunter College",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "193900",
+            "b": "455196",
+            "km": 15.599,
+            "names": [
+              "New York University",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "195173",
+            "b": "195809",
+            "km": 16.489,
+            "names": [
+              "St. Francis College",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "193900",
+            "b": "195809",
+            "km": 17.012,
+            "names": [
+              "New York University",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "113856",
+            "b": "436429",
+            "km": 17.777,
+            "names": [
+              "East Los Angeles College",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "195173",
+            "b": "455196",
+            "km": 20.018,
+            "names": [
+              "St. Francis College",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "131520",
+            "b": "232946",
+            "km": 21.324,
+            "names": [
+              "Howard University",
+              "Northern Virginia Community College"
+            ]
+          },
+          {
+            "a": "129367",
+            "b": "130697",
+            "km": 23.774,
+            "names": [
+              "Connecticut State Community College",
+              "Wesleyan University"
+            ]
+          },
+          {
+            "a": "110608",
+            "b": "436429",
+            "km": 24.301,
+            "names": [
+              "California State University-Northridge",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "195809",
+            "b": "455196",
+            "km": 26.995,
+            "names": [
+              "St. John's University-New York",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "110565",
+            "b": "113856",
+            "km": 30.059,
+            "names": [
+              "California State University-Fullerton",
+              "East Los Angeles College"
+            ]
+          },
+          {
+            "a": "110608",
+            "b": "123961",
+            "km": 33.176,
+            "names": [
+              "California State University-Northridge",
+              "University of Southern California"
+            ]
+          },
+          {
+            "a": "144740",
+            "b": "454227",
+            "km": 35.051,
+            "names": [
+              "DePaul University",
+              "Chamberlain University-Illinois"
+            ]
+          },
+          {
+            "a": "110565",
+            "b": "123961",
+            "km": 39.985,
+            "names": [
+              "California State University-Fullerton",
+              "University of Southern California"
+            ]
+          },
+          {
+            "a": "110608",
+            "b": "113856",
+            "km": 41.497,
+            "names": [
+              "California State University-Northridge",
+              "East Los Angeles College"
+            ]
+          },
+          {
+            "a": "230737",
+            "b": "433387",
+            "km": 46.678,
+            "names": [
+              "Utah Valley University",
+              "Western Governors University"
+            ]
+          },
+          {
+            "a": "110565",
+            "b": "436429",
+            "km": 47.471,
+            "names": [
+              "California State University-Fullerton",
+              "Los Angeles Film School"
+            ]
+          }
+        ]
+      },
+      "100": {
+        "ok": true,
+        "pairs": [
+          {
+            "a": "193900",
+            "b": "195173",
+            "km": 4.448,
+            "names": [
+              "New York University",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "193900",
+            "km": 5.146,
+            "names": [
+              "CUNY Hunter College",
+              "New York University"
+            ]
+          },
+          {
+            "a": "230038",
+            "b": "230737",
+            "km": 6.627,
+            "names": [
+              "Brigham Young University",
+              "Utah Valley University"
+            ]
+          },
+          {
+            "a": "104151",
+            "b": "484613",
+            "km": 7.325,
+            "names": [
+              "Arizona State University Campus Immersion",
+              "University of Phoenix-Arizona"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "195173",
+            "km": 8.902,
+            "names": [
+              "CUNY Hunter College",
+              "St. Francis College"
+            ]
+          },
+          {
+            "a": "123961",
+            "b": "436429",
+            "km": 9.473,
+            "names": [
+              "University of Southern California",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "113856",
+            "b": "123961",
+            "km": 12.684,
+            "names": [
+              "East Los Angeles College",
+              "University of Southern California"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "455196",
+            "km": 13.019,
+            "names": [
+              "CUNY Hunter College",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "190594",
+            "b": "195809",
+            "km": 15.141,
+            "names": [
+              "CUNY Hunter College",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "193900",
+            "b": "455196",
+            "km": 15.599,
+            "names": [
+              "New York University",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "195173",
+            "b": "195809",
+            "km": 16.489,
+            "names": [
+              "St. Francis College",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "193900",
+            "b": "195809",
+            "km": 17.012,
+            "names": [
+              "New York University",
+              "St. John's University-New York"
+            ]
+          },
+          {
+            "a": "113856",
+            "b": "436429",
+            "km": 17.777,
+            "names": [
+              "East Los Angeles College",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "195173",
+            "b": "455196",
+            "km": 20.018,
+            "names": [
+              "St. Francis College",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "131520",
+            "b": "232946",
+            "km": 21.324,
+            "names": [
+              "Howard University",
+              "Northern Virginia Community College"
+            ]
+          },
+          {
+            "a": "129367",
+            "b": "130697",
+            "km": 23.774,
+            "names": [
+              "Connecticut State Community College",
+              "Wesleyan University"
+            ]
+          },
+          {
+            "a": "110608",
+            "b": "436429",
+            "km": 24.301,
+            "names": [
+              "California State University-Northridge",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "195809",
+            "b": "455196",
+            "km": 26.995,
+            "names": [
+              "St. John's University-New York",
+              "Jersey College"
+            ]
+          },
+          {
+            "a": "110565",
+            "b": "113856",
+            "km": 30.059,
+            "names": [
+              "California State University-Fullerton",
+              "East Los Angeles College"
+            ]
+          },
+          {
+            "a": "110608",
+            "b": "123961",
+            "km": 33.176,
+            "names": [
+              "California State University-Northridge",
+              "University of Southern California"
+            ]
+          },
+          {
+            "a": "144740",
+            "b": "454227",
+            "km": 35.051,
+            "names": [
+              "DePaul University",
+              "Chamberlain University-Illinois"
+            ]
+          },
+          {
+            "a": "110565",
+            "b": "123961",
+            "km": 39.985,
+            "names": [
+              "California State University-Fullerton",
+              "University of Southern California"
+            ]
+          },
+          {
+            "a": "110608",
+            "b": "113856",
+            "km": 41.497,
+            "names": [
+              "California State University-Northridge",
+              "East Los Angeles College"
+            ]
+          },
+          {
+            "a": "230737",
+            "b": "433387",
+            "km": 46.678,
+            "names": [
+              "Utah Valley University",
+              "Western Governors University"
+            ]
+          },
+          {
+            "a": "110565",
+            "b": "436429",
+            "km": 47.471,
+            "names": [
+              "California State University-Fullerton",
+              "Los Angeles Film School"
+            ]
+          },
+          {
+            "a": "230038",
+            "b": "433387",
+            "km": 51.689,
+            "names": [
+              "Brigham Young University",
+              "Western Governors University"
+            ]
+          },
+          {
+            "a": "110565",
+            "b": "110608",
+            "km": 71.524,
+            "names": [
+              "California State University-Fullerton",
+              "California State University-Northridge"
+            ]
+          },
+          {
+            "a": "232946",
+            "b": "449339",
+            "km": 73.87,
+            "names": [
+              "Northern Virginia Community College",
+              "American Public University System"
+            ]
+          },
+          {
+            "a": "131520",
+            "b": "449339",
+            "km": 83.304,
+            "names": [
+              "Howard University",
+              "American Public University System"
+            ]
+          },
+          {
+            "a": "122755",
+            "b": "459736",
+            "km": 89.731,
+            "names": [
+              "San Jose State University",
+              "Touro University California"
+            ]
+          }
+        ]
+      }
+    },
+    "points": [
+      {
+        "point": "Times Square, New York",
+        "lat": 40.758,
+        "lon": -73.9855,
+        "km": 10,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "190594",
+            "name": "CUNY Hunter College",
+            "km": 2.112
+          },
+          {
+            "unitid": "193900",
+            "name": "New York University",
+            "km": 3.322
+          },
+          {
+            "unitid": "195173",
+            "name": "St. Francis College",
+            "km": 7.526
+          }
+        ],
+        "bbox": [
+          "190594",
+          "193900",
+          "195173"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Times Square, New York",
+        "lat": 40.758,
+        "lon": -73.9855,
+        "km": 25,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "190594",
+            "name": "CUNY Hunter College",
+            "km": 2.112
+          },
+          {
+            "unitid": "193900",
+            "name": "New York University",
+            "km": 3.322
+          },
+          {
+            "unitid": "195173",
+            "name": "St. Francis College",
+            "km": 7.526
+          },
+          {
+            "unitid": "455196",
+            "name": "Jersey College",
+            "km": 13.08
+          },
+          {
+            "unitid": "195809",
+            "name": "St. John's University-New York",
+            "km": 16.475
+          }
+        ],
+        "bbox": [
+          "190594",
+          "193900",
+          "195173",
+          "195809",
+          "455196"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Times Square, New York",
+        "lat": 40.758,
+        "lon": -73.9855,
+        "km": 50,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "190594",
+            "name": "CUNY Hunter College",
+            "km": 2.112
+          },
+          {
+            "unitid": "193900",
+            "name": "New York University",
+            "km": 3.322
+          },
+          {
+            "unitid": "195173",
+            "name": "St. Francis College",
+            "km": 7.526
+          },
+          {
+            "unitid": "455196",
+            "name": "Jersey College",
+            "km": 13.08
+          },
+          {
+            "unitid": "195809",
+            "name": "St. John's University-New York",
+            "km": 16.475
+          }
+        ],
+        "bbox": [
+          "190594",
+          "193900",
+          "195173",
+          "195809",
+          "455196"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Times Square, New York",
+        "lat": 40.758,
+        "lon": -73.9855,
+        "km": 100,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "190594",
+            "name": "CUNY Hunter College",
+            "km": 2.112
+          },
+          {
+            "unitid": "193900",
+            "name": "New York University",
+            "km": 3.322
+          },
+          {
+            "unitid": "195173",
+            "name": "St. Francis College",
+            "km": 7.526
+          },
+          {
+            "unitid": "455196",
+            "name": "Jersey College",
+            "km": 13.08
+          },
+          {
+            "unitid": "195809",
+            "name": "St. John's University-New York",
+            "km": 16.475
+          }
+        ],
+        "bbox": [
+          "190594",
+          "193900",
+          "195173",
+          "195809",
+          "455196"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Times Square, New York",
+        "lat": 40.758,
+        "lon": -73.9855,
+        "km": 150,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "190594",
+            "name": "CUNY Hunter College",
+            "km": 2.112
+          },
+          {
+            "unitid": "193900",
+            "name": "New York University",
+            "km": 3.322
+          },
+          {
+            "unitid": "195173",
+            "name": "St. Francis College",
+            "km": 7.526
+          },
+          {
+            "unitid": "455196",
+            "name": "Jersey College",
+            "km": 13.08
+          },
+          {
+            "unitid": "195809",
+            "name": "St. John's University-New York",
+            "km": 16.475
+          },
+          {
+            "unitid": "130697",
+            "name": "Wesleyan University",
+            "km": 142.332
+          }
+        ],
+        "bbox": [
+          "129367",
+          "130697",
+          "190594",
+          "193900",
+          "195173",
+          "195809",
+          "455196"
+        ],
+        "bbox_extra": [
+          {
+            "unitid": "129367",
+            "name": "Connecticut State Community College",
+            "km": 157.139
+          }
+        ],
+        "bbox_missed": []
+      },
+      {
+        "point": "Times Square, New York",
+        "lat": 40.758,
+        "lon": -73.9855,
+        "km": 300,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "190594",
+            "name": "CUNY Hunter College",
+            "km": 2.112
+          },
+          {
+            "unitid": "193900",
+            "name": "New York University",
+            "km": 3.322
+          },
+          {
+            "unitid": "195173",
+            "name": "St. Francis College",
+            "km": 7.526
+          },
+          {
+            "unitid": "455196",
+            "name": "Jersey College",
+            "km": 13.08
+          },
+          {
+            "unitid": "195809",
+            "name": "St. John's University-New York",
+            "km": 16.475
+          },
+          {
+            "unitid": "130697",
+            "name": "Wesleyan University",
+            "km": 142.332
+          },
+          {
+            "unitid": "129367",
+            "name": "Connecticut State Community College",
+            "km": 157.139
+          },
+          {
+            "unitid": "211291",
+            "name": "Bucknell University",
+            "km": 245.238
+          }
+        ],
+        "bbox": [
+          "129367",
+          "130697",
+          "131520",
+          "183026",
+          "190594",
+          "193900",
+          "195173",
+          "195809",
+          "211291",
+          "232946",
+          "455196"
+        ],
+        "bbox_extra": [
+          {
+            "unitid": "131520",
+            "name": "Howard University",
+            "km": 330.043
+          },
+          {
+            "unitid": "183026",
+            "name": "Southern New Hampshire University",
+            "km": 329.189
+          },
+          {
+            "unitid": "232946",
+            "name": "Northern Virginia Community College",
+            "km": 350.961
+          }
+        ],
+        "bbox_missed": []
+      },
+      {
+        "point": "Los Angeles City Hall",
+        "lat": 34.0537,
+        "lon": -118.2428,
+        "km": 10,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "123961",
+            "name": "University of Southern California",
+            "km": 5.246
+          },
+          {
+            "unitid": "113856",
+            "name": "East Los Angeles College",
+            "km": 8.803
+          },
+          {
+            "unitid": "436429",
+            "name": "Los Angeles Film School",
+            "km": 9.324
+          }
+        ],
+        "bbox": [
+          "113856",
+          "123961",
+          "436429"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Los Angeles City Hall",
+        "lat": 34.0537,
+        "lon": -118.2428,
+        "km": 25,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "123961",
+            "name": "University of Southern California",
+            "km": 5.246
+          },
+          {
+            "unitid": "113856",
+            "name": "East Los Angeles College",
+            "km": 8.803
+          },
+          {
+            "unitid": "436429",
+            "name": "Los Angeles Film School",
+            "km": 9.324
+          }
+        ],
+        "bbox": [
+          "113856",
+          "123961",
+          "436429"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Los Angeles City Hall",
+        "lat": 34.0537,
+        "lon": -118.2428,
+        "km": 50,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "123961",
+            "name": "University of Southern California",
+            "km": 5.246
+          },
+          {
+            "unitid": "113856",
+            "name": "East Los Angeles College",
+            "km": 8.803
+          },
+          {
+            "unitid": "436429",
+            "name": "Los Angeles Film School",
+            "km": 9.324
+          },
+          {
+            "unitid": "110608",
+            "name": "California State University-Northridge",
+            "km": 33.554
+          },
+          {
+            "unitid": "110565",
+            "name": "California State University-Fullerton",
+            "km": 38.152
+          }
+        ],
+        "bbox": [
+          "110565",
+          "110608",
+          "113856",
+          "123961",
+          "436429"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Los Angeles City Hall",
+        "lat": 34.0537,
+        "lon": -118.2428,
+        "km": 100,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "123961",
+            "name": "University of Southern California",
+            "km": 5.246
+          },
+          {
+            "unitid": "113856",
+            "name": "East Los Angeles College",
+            "km": 8.803
+          },
+          {
+            "unitid": "436429",
+            "name": "Los Angeles Film School",
+            "km": 9.324
+          },
+          {
+            "unitid": "110608",
+            "name": "California State University-Northridge",
+            "km": 33.554
+          },
+          {
+            "unitid": "110565",
+            "name": "California State University-Fullerton",
+            "km": 38.152
+          }
+        ],
+        "bbox": [
+          "110565",
+          "110608",
+          "113856",
+          "123961",
+          "436429"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Los Angeles City Hall",
+        "lat": 34.0537,
+        "lon": -118.2428,
+        "km": 150,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "123961",
+            "name": "University of Southern California",
+            "km": 5.246
+          },
+          {
+            "unitid": "113856",
+            "name": "East Los Angeles College",
+            "km": 8.803
+          },
+          {
+            "unitid": "436429",
+            "name": "Los Angeles Film School",
+            "km": 9.324
+          },
+          {
+            "unitid": "110608",
+            "name": "California State University-Northridge",
+            "km": 33.554
+          },
+          {
+            "unitid": "110565",
+            "name": "California State University-Fullerton",
+            "km": 38.152
+          }
+        ],
+        "bbox": [
+          "110565",
+          "110608",
+          "113856",
+          "123961",
+          "436429"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      },
+      {
+        "point": "Los Angeles City Hall",
+        "lat": 34.0537,
+        "lon": -118.2428,
+        "km": 300,
+        "ok": true,
+        "geosparql": [
+          {
+            "unitid": "123961",
+            "name": "University of Southern California",
+            "km": 5.246
+          },
+          {
+            "unitid": "113856",
+            "name": "East Los Angeles College",
+            "km": 8.803
+          },
+          {
+            "unitid": "436429",
+            "name": "Los Angeles Film School",
+            "km": 9.324
+          },
+          {
+            "unitid": "110608",
+            "name": "California State University-Northridge",
+            "km": 33.554
+          },
+          {
+            "unitid": "110565",
+            "name": "California State University-Fullerton",
+            "km": 38.152
+          },
+          {
+            "unitid": "113193",
+            "name": "Cuesta College",
+            "km": 269.311
+          }
+        ],
+        "bbox": [
+          "110565",
+          "110608",
+          "113193",
+          "113856",
+          "123961",
+          "436429"
+        ],
+        "bbox_extra": [],
+        "bbox_missed": []
+      }
+    ],
+    "ok": true
+  },
+  "q3": {
+    "ok": true,
+    "per_school": [
+      {
+        "unitid": "104151",
+        "name": "Arizona State University Campus Immersion",
+        "csv_state": "AZ",
+        "polygon_states": [
+          "AZ"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "132903",
+        "name": "University of Central Florida",
+        "csv_state": "FL",
+        "polygon_states": [
+          "FL"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "204796",
+        "name": "Ohio State University-Main Campus",
+        "csv_state": "OH",
+        "polygon_states": [
+          "OH"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "236948",
+        "name": "University of Washington-Seattle Campus",
+        "csv_state": "WA",
+        "polygon_states": [
+          "WA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "486840",
+        "name": "Kennesaw State University",
+        "csv_state": "GA",
+        "polygon_states": [
+          "GA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "110565",
+        "name": "California State University-Fullerton",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "230737",
+        "name": "Utah Valley University",
+        "csv_state": "UT",
+        "polygon_states": [
+          "UT"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "110608",
+        "name": "California State University-Northridge",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "190594",
+        "name": "CUNY Hunter College",
+        "csv_state": "NY",
+        "polygon_states": [
+          "NY"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "193900",
+        "name": "New York University",
+        "csv_state": "NY",
+        "polygon_states": [
+          "NY"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "123961",
+        "name": "University of Southern California",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "135081",
+        "name": "Keiser University-Ft Lauderdale",
+        "csv_state": "FL",
+        "polygon_states": [
+          "FL"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "195809",
+        "name": "St. John's University-New York",
+        "csv_state": "NY",
+        "polygon_states": [
+          "NY"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "130697",
+        "name": "Wesleyan University",
+        "csv_state": "CT",
+        "polygon_states": [
+          "CT"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "211291",
+        "name": "Bucknell University",
+        "csv_state": "PA",
+        "polygon_states": [
+          "PA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "233374",
+        "name": "University of Richmond",
+        "csv_state": "VA",
+        "polygon_states": [
+          "VA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "152567",
+        "name": "Trine University",
+        "csv_state": "IN",
+        "polygon_states": [
+          "IN"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "195173",
+        "name": "St. Francis College",
+        "csv_state": "NY",
+        "polygon_states": [],
+        "agrees": false
+      },
+      {
+        "unitid": "230038",
+        "name": "Brigham Young University",
+        "csv_state": "UT",
+        "polygon_states": [
+          "UT"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "144740",
+        "name": "DePaul University",
+        "csv_state": "IL",
+        "polygon_states": [
+          "IL"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "223232",
+        "name": "Baylor University",
+        "csv_state": "TX",
+        "polygon_states": [
+          "TX"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "178208",
+        "name": "Midwestern Baptist Theological Seminary",
+        "csv_state": "MO",
+        "polygon_states": [
+          "MO"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "484613",
+        "name": "University of Phoenix-Arizona",
+        "csv_state": "AZ",
+        "polygon_states": [
+          "AZ"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "449339",
+        "name": "American Public University System",
+        "csv_state": "WV",
+        "polygon_states": [
+          "WV"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "242972",
+        "name": "NUC University",
+        "csv_state": "PR",
+        "polygon_states": [
+          "PR"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "454810",
+        "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+        "csv_state": "CO",
+        "polygon_states": [
+          "CO"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "150987",
+        "name": "Ivy Tech Community College",
+        "csv_state": "IN",
+        "polygon_states": [
+          "IN"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "232946",
+        "name": "Northern Virginia Community College",
+        "csv_state": "VA",
+        "polygon_states": [
+          "VA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "228547",
+        "name": "Tarrant County College District",
+        "csv_state": "TX",
+        "polygon_states": [
+          "TX"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "129367",
+        "name": "Connecticut State Community College",
+        "csv_state": "CT",
+        "polygon_states": [
+          "CT"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "441371",
+        "name": "Ultimate Medical Academy",
+        "csv_state": "FL",
+        "polygon_states": [
+          "FL"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "199102",
+        "name": "North Carolina A & T State University",
+        "csv_state": "NC",
+        "polygon_states": [
+          "NC"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "131520",
+        "name": "Howard University",
+        "csv_state": "DC",
+        "polygon_states": [
+          "DC"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "380368",
+        "name": "Fond du Lac Tribal and Community College",
+        "csv_state": "MN",
+        "polygon_states": [
+          "MN"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "122755",
+        "name": "San Jose State University",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "113856",
+        "name": "East Los Angeles College",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "173957",
+        "name": "Mayo Clinic College of Medicine and Science",
+        "csv_state": "MN",
+        "polygon_states": [
+          "MN"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "459736",
+        "name": "Touro University California",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "433387",
+        "name": "Western Governors University",
+        "csv_state": "UT",
+        "polygon_states": [
+          "UT"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "183026",
+        "name": "Southern New Hampshire University",
+        "csv_state": "NH",
+        "polygon_states": [
+          "NH"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "454227",
+        "name": "Chamberlain University-Illinois",
+        "csv_state": "IL",
+        "polygon_states": [
+          "IL"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "455196",
+        "name": "Jersey College",
+        "csv_state": "NJ",
+        "polygon_states": [
+          "NJ"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "152318",
+        "name": "Rose-Hulman Institute of Technology",
+        "csv_state": "IN",
+        "polygon_states": [
+          "IN"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "436429",
+        "name": "Los Angeles Film School",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      },
+      {
+        "unitid": "113193",
+        "name": "Cuesta College",
+        "csv_state": "CA",
+        "polygon_states": [
+          "CA"
+        ],
+        "agrees": true
+      }
+    ],
+    "agree": 44,
+    "no_state": [
+      "St. Francis College"
+    ],
+    "several_states": [],
+    "other_state": [],
+    "regions": {
+      "agree": 44,
+      "rows": [
+        {
+          "unitid": "104151",
+          "ipeds_region": 6,
+          "polygon_regions": [
+            6
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "110565",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "110608",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "113193",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "113856",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "122755",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "123961",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "129367",
+          "ipeds_region": 1,
+          "polygon_regions": [
+            1
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "130697",
+          "ipeds_region": 1,
+          "polygon_regions": [
+            1
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "131520",
+          "ipeds_region": 2,
+          "polygon_regions": [
+            2
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "132903",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "135081",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "144740",
+          "ipeds_region": 3,
+          "polygon_regions": [
+            3
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "150987",
+          "ipeds_region": 3,
+          "polygon_regions": [
+            3
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "152318",
+          "ipeds_region": 3,
+          "polygon_regions": [
+            3
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "152567",
+          "ipeds_region": 3,
+          "polygon_regions": [
+            3
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "173957",
+          "ipeds_region": 4,
+          "polygon_regions": [
+            4
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "178208",
+          "ipeds_region": 4,
+          "polygon_regions": [
+            4
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "183026",
+          "ipeds_region": 1,
+          "polygon_regions": [
+            1
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "190594",
+          "ipeds_region": 2,
+          "polygon_regions": [
+            2
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "193900",
+          "ipeds_region": 2,
+          "polygon_regions": [
+            2
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "195173",
+          "ipeds_region": 2,
+          "polygon_regions": [],
+          "agrees": false
+        },
+        {
+          "unitid": "195809",
+          "ipeds_region": 2,
+          "polygon_regions": [
+            2
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "199102",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "204796",
+          "ipeds_region": 3,
+          "polygon_regions": [
+            3
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "211291",
+          "ipeds_region": 2,
+          "polygon_regions": [
+            2
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "223232",
+          "ipeds_region": 6,
+          "polygon_regions": [
+            6
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "228547",
+          "ipeds_region": 6,
+          "polygon_regions": [
+            6
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "230038",
+          "ipeds_region": 7,
+          "polygon_regions": [
+            7
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "230737",
+          "ipeds_region": 7,
+          "polygon_regions": [
+            7
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "232946",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "233374",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "236948",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "242972",
+          "ipeds_region": 9,
+          "polygon_regions": [
+            9
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "380368",
+          "ipeds_region": 4,
+          "polygon_regions": [
+            4
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "433387",
+          "ipeds_region": 7,
+          "polygon_regions": [
+            7
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "436429",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "441371",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "449339",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "454227",
+          "ipeds_region": 3,
+          "polygon_regions": [
+            3
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "454810",
+          "ipeds_region": 7,
+          "polygon_regions": [
+            7
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "455196",
+          "ipeds_region": 2,
+          "polygon_regions": [
+            2
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "459736",
+          "ipeds_region": 8,
+          "polygon_regions": [
+            8
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "484613",
+          "ipeds_region": 6,
+          "polygon_regions": [
+            6
+          ],
+          "agrees": true
+        },
+        {
+          "unitid": "486840",
+          "ipeds_region": 5,
+          "polygon_regions": [
+            5
+          ],
+          "agrees": true
+        }
+      ],
+      "no_region": [
+        "195173"
+      ]
+    }
+  },
+  "q4": {
+    "ok": true,
+    "regions": [
+      {
+        "region_code": 1,
+        "region": "New England",
+        "schools": 3,
+        "exclusive": 192874,
+        "in_state": 14665,
+        "out_of_state": 175645,
+        "out_share_pct": 92.3
+      },
+      {
+        "region_code": 7,
+        "region": "Rocky Mountains",
+        "schools": 3,
+        "exclusive": 217761,
+        "in_state": 17198,
+        "out_of_state": 200498,
+        "out_share_pct": 92.1
+      },
+      {
+        "region_code": 6,
+        "region": "Southwest",
+        "schools": 4,
+        "exclusive": 125920,
+        "in_state": 20974,
+        "out_of_state": 104320,
+        "out_share_pct": 83.3
+      },
+      {
+        "region_code": 4,
+        "region": "Plains",
+        "schools": 2,
+        "exclusive": 1987,
+        "in_state": 352,
+        "out_of_state": 1384,
+        "out_share_pct": 79.7
+      },
+      {
+        "region_code": 5,
+        "region": "Southeast",
+        "schools": 8,
+        "exclusive": 107147,
+        "in_state": 43871,
+        "out_of_state": 60031,
+        "out_share_pct": 57.8
+      },
+      {
+        "region_code": 3,
+        "region": "Great Lakes",
+        "schools": 6,
+        "exclusive": 53455,
+        "in_state": 23425,
+        "out_of_state": 29892,
+        "out_share_pct": 56.1
+      },
+      {
+        "region_code": 9,
+        "region": "Outlying areas",
+        "schools": 1,
+        "exclusive": 9040,
+        "in_state": 4063,
+        "out_of_state": 4977,
+        "out_share_pct": 55.1
+      },
+      {
+        "region_code": 2,
+        "region": "Mid East",
+        "schools": 5,
+        "exclusive": 6744,
+        "in_state": 3184,
+        "out_of_state": 3150,
+        "out_share_pct": 49.7
+      },
+      {
+        "region_code": 8,
+        "region": "Far West",
+        "schools": 9,
+        "exclusive": 41039,
+        "in_state": 33957,
+        "out_of_state": 6463,
+        "out_share_pct": 16.0
+      }
+    ],
+    "per_school": [
+      {
+        "unitid": "104151",
+        "exclusive": 3837,
+        "in_state": 3361,
+        "out_of_state": 368,
+        "out_share_pct": 9.9
+      },
+      {
+        "unitid": "132903",
+        "exclusive": 12508,
+        "in_state": 11900,
+        "out_of_state": 604,
+        "out_share_pct": 4.8
+      },
+      {
+        "unitid": "204796",
+        "exclusive": 3975,
+        "in_state": 3183,
+        "out_of_state": 702,
+        "out_share_pct": 18.1
+      },
+      {
+        "unitid": "236948",
+        "exclusive": 1656,
+        "in_state": 921,
+        "out_of_state": 652,
+        "out_share_pct": 41.4
+      },
+      {
+        "unitid": "486840",
+        "exclusive": 10435,
+        "in_state": 9646,
+        "out_of_state": 194,
+        "out_share_pct": 2.0
+      },
+      {
+        "unitid": "110565",
+        "exclusive": 3776,
+        "in_state": 3752,
+        "out_of_state": 19,
+        "out_share_pct": 0.5
+      },
+      {
+        "unitid": "230737",
+        "exclusive": 6655,
+        "in_state": 6030,
+        "out_of_state": 581,
+        "out_share_pct": 8.8
+      },
+      {
+        "unitid": "110608",
+        "exclusive": 2866,
+        "in_state": 2781,
+        "out_of_state": 65,
+        "out_share_pct": 2.3
+      },
+      {
+        "unitid": "190594",
+        "exclusive": 735,
+        "in_state": 718,
+        "out_of_state": 0,
+        "out_share_pct": 0.0
+      },
+      {
+        "unitid": "193900",
+        "exclusive": 3493,
+        "in_state": 1603,
+        "out_of_state": 1661,
+        "out_share_pct": 50.9
+      },
+      {
+        "unitid": "123961",
+        "exclusive": 6077,
+        "in_state": 4270,
+        "out_of_state": 1596,
+        "out_share_pct": 27.2
+      },
+      {
+        "unitid": "135081",
+        "exclusive": 9910,
+        "in_state": 7779,
+        "out_of_state": 1880,
+        "out_share_pct": 19.5
+      },
+      {
+        "unitid": "195809",
+        "exclusive": 981,
+        "in_state": 698,
+        "out_of_state": 281,
+        "out_share_pct": 28.7
+      },
+      {
+        "unitid": "130697",
+        "exclusive": 694,
+        "in_state": 23,
+        "out_of_state": 671,
+        "out_share_pct": 96.7
+      },
+      {
+        "unitid": "211291",
+        "out_share_pct": null,
+        "exclusive": 0
+      },
+      {
+        "unitid": "233374",
+        "exclusive": 110,
+        "in_state": 98,
+        "out_of_state": 12,
+        "out_share_pct": 10.9
+      },
+      {
+        "unitid": "152567",
+        "exclusive": 279,
+        "in_state": 240,
+        "out_of_state": 39,
+        "out_share_pct": 14.0
+      },
+      {
+        "unitid": "195173",
+        "exclusive": 53,
+        "in_state": 37,
+        "out_of_state": 3,
+        "out_share_pct": 7.5
+      },
+      {
+        "unitid": "230038",
+        "exclusive": 898,
+        "in_state": 574,
+        "out_of_state": 303,
+        "out_share_pct": 34.5
+      },
+      {
+        "unitid": "144740",
+        "exclusive": 2424,
+        "in_state": 1996,
+        "out_of_state": 410,
+        "out_share_pct": 17.0
+      },
+      {
+        "unitid": "223232",
+        "exclusive": 3066,
+        "in_state": 1630,
+        "out_of_state": 1400,
+        "out_share_pct": 46.2
+      },
+      {
+        "unitid": "178208",
+        "exclusive": 1830,
+        "in_state": 205,
+        "out_of_state": 1374,
+        "out_share_pct": 87.0
+      },
+      {
+        "unitid": "484613",
+        "exclusive": 111075,
+        "in_state": 8136,
+        "out_of_state": 102513,
+        "out_share_pct": 92.6
+      },
+      {
+        "unitid": "449339",
+        "exclusive": 50715,
+        "in_state": 443,
+        "out_of_state": 48214,
+        "out_share_pct": 99.1
+      },
+      {
+        "unitid": "242972",
+        "exclusive": 9040,
+        "in_state": 4063,
+        "out_of_state": 4977,
+        "out_share_pct": 55.1
+      },
+      {
+        "unitid": "454810",
+        "out_share_pct": null,
+        "exclusive": 0
+      },
+      {
+        "unitid": "150987",
+        "exclusive": 16515,
+        "in_state": 15336,
+        "out_of_state": 1173,
+        "out_share_pct": 7.1
+      },
+      {
+        "unitid": "232946",
+        "exclusive": 12964,
+        "in_state": 12139,
+        "out_of_state": 536,
+        "out_share_pct": 4.2
+      },
+      {
+        "unitid": "228547",
+        "exclusive": 7942,
+        "in_state": 7847,
+        "out_of_state": 39,
+        "out_share_pct": 0.5
+      },
+      {
+        "unitid": "129367",
+        "exclusive": 8288,
+        "in_state": 8201,
+        "out_of_state": 85,
+        "out_share_pct": 1.0
+      },
+      {
+        "unitid": "441371",
+        "exclusive": 8849,
+        "in_state": 547,
+        "out_of_state": 8302,
+        "out_share_pct": 93.8
+      },
+      {
+        "unitid": "199102",
+        "exclusive": 1656,
+        "in_state": 1319,
+        "out_of_state": 289,
+        "out_share_pct": 18.0
+      },
+      {
+        "unitid": "131520",
+        "exclusive": 1482,
+        "in_state": 128,
+        "out_of_state": 1205,
+        "out_share_pct": 90.4
+      },
+      {
+        "unitid": "380368",
+        "exclusive": 157,
+        "in_state": 147,
+        "out_of_state": 10,
+        "out_share_pct": 6.4
+      },
+      {
+        "unitid": "122755",
+        "exclusive": 6027,
+        "in_state": 5082,
+        "out_of_state": 804,
+        "out_share_pct": 13.7
+      },
+      {
+        "unitid": "113856",
+        "exclusive": 12938,
+        "in_state": 12828,
+        "out_of_state": 0,
+        "out_share_pct": 0.0
+      },
+      {
+        "unitid": "173957",
+        "out_share_pct": null,
+        "exclusive": null
+      },
+      {
+        "unitid": "459736",
+        "exclusive": 165,
+        "in_state": 153,
+        "out_of_state": 12,
+        "out_share_pct": 7.3
+      },
+      {
+        "unitid": "433387",
+        "exclusive": 210208,
+        "in_state": 10594,
+        "out_of_state": 199614,
+        "out_share_pct": 95.0
+      },
+      {
+        "unitid": "183026",
+        "exclusive": 183892,
+        "in_state": 6441,
+        "out_of_state": 174889,
+        "out_share_pct": 96.4
+      },
+      {
+        "unitid": "454227",
+        "exclusive": 30257,
+        "in_state": 2667,
+        "out_of_state": 27566,
+        "out_share_pct": 91.2
+      },
+      {
+        "unitid": "455196",
+        "out_share_pct": null,
+        "exclusive": 0
+      },
+      {
+        "unitid": "152318",
+        "exclusive": 5,
+        "in_state": 3,
+        "out_of_state": 2,
+        "out_share_pct": 40.0
+      },
+      {
+        "unitid": "436429",
+        "exclusive": 4243,
+        "in_state": 915,
+        "out_of_state": 3314,
+        "out_share_pct": 78.4
+      },
+      {
+        "unitid": "113193",
+        "exclusive": 3291,
+        "in_state": 3255,
+        "out_of_state": 1,
+        "out_share_pct": 0.0
+      }
+    ],
+    "schools_counted": 41,
+    "schools_left_out": [
+      "Bucknell University",
+      "Auguste Escoffier School of Culinary Arts-Boulder",
+      "Mayo Clinic College of Medicine and Science",
+      "Jersey College"
+    ],
+    "overall_out_share_pct": 78.4,
+    "top4_out_of_state": [
+      {
+        "unitid": "433387",
+        "name": "Western Governors University",
+        "out_of_state": 199614
+      },
+      {
+        "unitid": "183026",
+        "name": "Southern New Hampshire University",
+        "out_of_state": 174889
+      },
+      {
+        "unitid": "484613",
+        "name": "University of Phoenix-Arizona",
+        "out_of_state": 102513
+      },
+      {
+        "unitid": "449339",
+        "name": "American Public University System",
+        "out_of_state": 48214
+      }
+    ],
+    "top4_share_of_all_out_of_state_pct": 89.6,
+    "without_top4_out_share_pct": 31.0,
+    "median_school_out_share_pct": 18.0
+  },
+  "slip_swapped_axes": {
+    "points_in_some_state": 0,
+    "points_in_csv_state": 0,
+    "pairs_within_50km": 15,
+    "pairs_within_50km_also_true": 13,
+    "pairs_within_50km_true": 25,
+    "pairs_within_50km_missing": 12,
+    "pairs_within_50km_spurious": [
+      "DePaul University / Rose-Hulman Institute of Technology (267.1 km)",
+      "Northern Virginia Community College / University of Richmond (141.9 km)"
+    ],
+    "near_times_square_25km": 0,
+    "latitude_out_of_range": 20
+  },
+  "fullres": {
+    "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson",
+    "tolerance_deg": 0.02,
+    "vertices_full": 53655,
+    "vertices_simplified": 10059,
+    "bytes_full": 40726851,
+    "bytes_simplified": 182038,
+    "agree_full": 45,
+    "agree_simplified": 44,
+    "institutions": 45,
+    "disagreements": [
+      {
+        "unitid": "195173",
+        "name": "St. Francis College",
+        "csv_state": "NY",
+        "full": [
+          "NY"
+        ],
+        "simplified": []
+      }
+    ]
+  },
+  "all_checks_pass": true
+}

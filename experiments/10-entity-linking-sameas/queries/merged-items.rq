@@ -1,0 +1,11 @@
+# After OWL RL reasoning: pairs of distinct Wikidata items that the reasoner
+# now says are the same thing. Any row here is two items merged into one.
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+
+SELECT DISTINCT ?a ?b WHERE {
+  ?a owl:sameAs ?b .
+  FILTER(STRSTARTS(STR(?a), "http://www.wikidata.org/entity/"))
+  FILTER(STRSTARTS(STR(?b), "http://www.wikidata.org/entity/"))
+  FILTER(STR(?a) < STR(?b))
+}
+ORDER BY ?a ?b

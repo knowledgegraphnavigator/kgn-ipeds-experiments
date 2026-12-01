@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Putting the Graph on a Map</title>
+<meta name="description" content="45 IPEDS institutions on a map and in a graph: schema.org Place and GeoCoordinates beside GeoSPARQL geometries, with distance and containment queries, locale and BEA region filters.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4;
+  --node: #2457c5; --node-2: #c2572b; --lit: #6d6d66; --edge: #a8a8a0; --code: #2a2a27;
+  --land: #e4e3dc; --land-on: #d5e0f7; --land-line: #bdbcb3;
+  --city: #2457c5; --suburb: #7d4fc0; --town: #c2572b; --rural: #1f7a3d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+    --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+    --land: #2a2a27; --land-on: #26324d; --land-line: #45453f;
+    --city: #7aa2ff; --suburb: #b996f0; --town: #f08a5d; --rural: #7fd49a;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+  --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+  --land: #2a2a27; --land-on: #26324d; --land-line: #45453f;
+  --city: #7aa2ff; --suburb: #b996f0; --town: #f08a5d; --rural: #7fd49a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; max-width: 960px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.controls > span { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); max-width: 100%; }
+.seg button { font: inherit; font-size: 13px; padding: 7px 11px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.summary { margin: 12px 0 0; max-width: 960px; }
+main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; padding-top: 16px; padding-bottom: 8px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; display: flex; flex-direction: column; }
+.card .head { padding: 12px 14px 8px; }
+.card h2 { font-size: 15px; margin: 0; }
+.card .engine { font-size: 12px; color: var(--muted); }
+.card .desc { margin: 6px 0 0; font-size: 13px; color: var(--muted); }
+.card .body { padding: 0 14px 14px; font-size: 14px; }
+.card svg { width: 100%; height: auto; display: block; }
+#graph { overflow: visible; }
+#geo { white-space: pre-wrap; word-break: break-all; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 4px 14px 12px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.state { fill: var(--land); stroke: var(--land-line); stroke-width: 0.8; vector-effect: non-scaling-stroke; cursor: pointer; }
+.state.on { fill: var(--land-on); }
+.state.off { opacity: 0.35; }
+.inset-frame { fill: none; stroke: var(--border); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.pt { stroke: var(--surface); stroke-width: 1.2; vector-effect: non-scaling-stroke; cursor: pointer; }
+.pt.sel { stroke: var(--text); stroke-width: 2.4; }
+.pair { stroke: var(--text); stroke-opacity: 0.55; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+.maplabel { font-size: 12px; fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; pointer-events: none; }
+.nlabel { font-size: 12px; fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.small { font-size: 11px; }
+.muted { fill: var(--muted); }
+.gnode { cursor: pointer; }
+.gedge { stroke: var(--edge); stroke-width: 1.2; fill: none; }
+.gedge.bad { stroke: var(--bad); stroke-dasharray: 4 3; }
+.grow.sel text { font-weight: 700; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.grid2 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding-top: 8px; padding-bottom: 8px; }
+pre { margin: 6px 0 0; padding: 10px 12px; overflow: auto; background: var(--surface-2); border-radius: 8px; max-height: 360px;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); white-space: pre; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.two h3 { font-size: 13px; margin: 8px 0 0; }
+.two p { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+.facts { margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; }
+.facts li { padding: 3px 0; }
+.tag { display: inline-block; padding: 1px 7px; border-radius: 6px; font-size: 12px; }
+.tag.ok { background: var(--ok-bg); color: var(--ok); }
+.tag.bad { background: var(--bad-bg); color: var(--bad); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-top: 1px solid var(--border); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.wide { overflow-x: auto; }
+.bar { cursor: pointer; }
+.bar rect.bg { fill: var(--surface-2); }
+.bar rect.fg { fill: var(--accent); }
+.bar.dim rect.fg { opacity: 0.3; }
+.note { font-size: 13px; color: var(--muted); margin: 8px 0 0; }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1100px) {
+  main, .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .col { display: contents; }
+  #mapcard { order: 1; } #graphcard { order: 2; } #selcard { order: 3; }
+}
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .two { grid-template-columns: minmax(0, 1fr); }
+  .seg button { padding: 6px 9px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Putting the Graph on a Map</h1>
+  <p class="sub">The 45 institutions in the IPEDS sample, each with a schema.org Place (latitude and longitude as numbers) and a GeoSPARQL geometry (a WKT point that queries can measure and test against state polygons). Filter by BEA region or NCES locale; both panels follow. Click a campus to see how each model writes it.</p>
+  <div class="controls"><span>Region:</span><div class="seg" id="regions"></div></div>
+  <div class="controls"><span>Locale:</span><div class="seg" id="locales"></div>
+    <span>Draw pairs within:</span><div class="seg" id="kms"></div></div>
+  <p class="summary" id="summary"></p>
+</header>
+<main>
+  <div class="col">
+  <article class="card" id="mapcard">
+    <div class="head"><h2>Map</h2><div class="engine">Campus points and Natural Earth state polygons, Albers equal-area projection; Alaska, Hawaii and Puerto Rico inset at their own scales</div></div>
+    <svg id="map" role="img" aria-label="Map of the 45 campuses"></svg>
+    <div class="legend" id="legend"></div>
+  </article>
+  <article class="card" id="selcard">
+    <div class="head"><h2 id="selname"></h2><div class="engine" id="selmeta"></div>
+      <p class="desc">schema.org describes the location: numbers a reader or a search engine can display. GeoSPARQL makes it a geometry a query can reason with.</p></div>
+    <div class="body">
+      <div class="two">
+        <div><h3>schema.org (JSON-LD)</h3><p>Place, GeoCoordinates, PostalAddress</p><pre id="jsonld"></pre></div>
+        <div><h3>GeoSPARQL (Turtle, prefixes omitted)</h3><p>Feature, Geometry, WKT: longitude first</p><pre id="geo"></pre></div>
+      </div>
+      <ul class="facts" id="facts"></ul>
+    </div>
+  </article>
+  </div>
+  <article class="card" id="graphcard">
+    <div class="head"><h2>Graph</h2><div class="engine">BEA region &larr; state &larr; campus, with each campus linked to the state polygon that geof:sfWithin finds</div></div>
+    <svg id="graph" role="img" aria-label="Graph of regions, states and campuses"></svg>
+  </article>
+</main>
+<section class="grid2">
+  <article class="card">
+    <div class="head"><h2>Where exclusively-distance students live</h2>
+      <div class="engine">Out-of-state share by home BEA region (EF2024A_DIST, fall 2024). Click a bar to filter.</div></div>
+    <div class="body"><svg id="bars" role="img" aria-label="Out-of-state share by region"></svg><p class="note" id="q4note"></p><div class="wide" id="q4table"></div></div>
+  </article>
+  <article class="card">
+    <div class="head"><h2>Rural and town campuses with fully online programs</h2>
+      <div class="engine">NCES locale 31-43 x C2024DEP programs offered completely via distance education</div></div>
+    <div class="body wide"><table><thead><tr><th>Institution</th><th>Locale</th><th class="num">Fully online programs</th></tr></thead><tbody id="q1"></tbody></table><p class="note" id="q1note"></p></div>
+  </article>
+  <article class="card">
+    <div class="head"><h2>What the geometry adds, and where it slips</h2>
+      <div class="engine" id="engine"></div></div>
+    <div class="body"><ul class="facts" id="adds"></ul>
+      <div class="wide"><table><thead><tr><th>Within</th><th class="num">Times Sq.: GeoSPARQL</th><th class="num">box</th><th class="num">LA City Hall: GeoSPARQL</th><th class="num">box</th></tr></thead><tbody id="bbox"></tbody></table></div><p class="note" id="bboxnote"></p></div>
+  </article>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection, HD2024 (location, county, NCES locale, BEA region), EF2024A_DIST (fall 2024 distance-education enrollment) and C2024DEP (programs offered by distance education); 45-institution sample. State boundaries: Natural Earth 1:10m v5.1.2 (public domain), simplified.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/13-geography-layer">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const CATS = ["City", "Suburb", "Town", "Rural"];
+const COLOR = { City: "var(--city)", Suburb: "var(--suburb)", Town: "var(--town)", Rural: "var(--rural)" };
+const REG = Object.fromEntries(DATA.regions.map(r => [r.code, r]));
+const BY = Object.fromEntries(DATA.schools.map(s => [s.id, s]));
+let region = 0, cat = "", kmSel = "", sel = "113193";
+
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+const fmt = n => n.toLocaleString("en-US");
+const visible = s => (!region || s.region === region) && (!cat || s.cat === cat);
+
+function seg(id, items, get, set) {
+  const box = document.getElementById(id);
+  for (const [val, lab] of items) {
+    const b = h("button", lab); b.dataset.v = val;
+    b.onclick = () => { set(val); render(); };
+    box.appendChild(b);
+  }
+  return () => box.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === String(get()))));
+}
+const segs = [
+  seg("regions", [[0, "All"], ...DATA.regions.map(r => [r.code, r.name])], () => region, v => { region = +v; keepSel(); }),
+  seg("locales", [["", "All"], ...CATS.map(c => [c, c])], () => cat, v => { cat = v; keepSel(); }),
+  seg("kms", [["", "Off"], ...Object.keys(DATA.pairs).map(k => [k, k + " km"])], () => kmSel, v => { kmSel = v; }),
+];
+function keepSel() {
+  if (!visible(BY[sel])) { const f = DATA.schools.find(visible); if (f) sel = f.id; }
+}
+
+// ---------- map ----------
+const map = document.getElementById("map");
+const gStates = el("g", {}, map), gPairs = el("g", {}, map), gPts = el("g", {}, map), gLab = el("g", {}, map);
+for (const st of DATA.states) if (st.inset) {
+  const b = st.box; el("rect", { class: "inset-frame", x: b[0] - 8, y: b[1] - 8, width: b[2] - b[0] + 16, height: b[3] - b[1] + 16, rx: 6 }, gStates);
+}
+const statePaths = DATA.states.map(st => {
+  const p = el("path", { d: st.d, class: "state" }, gStates);
+  el("title", {}, p, st.name);
+  p.onclick = () => { region = region === st.region ? 0 : st.region; keepSel(); render(); };
+  return [st, p];
+});
+const ptEls = DATA.schools.map(s => {
+  const c = el("circle", { cx: s.x, cy: s.y, r: 5, class: "pt", fill: COLOR[s.cat] }, gPts);
+  el("title", {}, c, `${s.name} (${s.city}, ${s.state}) · ${s.locale}`);
+  c.onclick = () => { sel = s.id; render(); };
+  return [s, c];
+});
+
+function drawMap() {
+  let vb = [0, 0, DATA.W, DATA.H];
+  if (region) {
+    const b = REG[region].box, pad = 24;
+    let w = b[2] - b[0] + 2 * pad, hh = b[3] - b[1] + 2 * pad;
+    const aspect = DATA.W / DATA.H;
+    if (w / hh < aspect) w = hh * aspect; else hh = w / aspect;
+    const cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2;
+    vb = [cx - w / 2, cy - hh / 2, w, hh];
+  }
+  map.setAttribute("viewBox", vb.map(v => v.toFixed(1)).join(" "));
+  const k = vb[2] / DATA.W;
+  for (const [st, p] of statePaths) {
+    p.classList.toggle("on", !!region && st.region === region);
+    p.classList.toggle("off", !!region && st.region !== region);
+  }
+  for (const [s, c] of ptEls) {
+    c.style.display = visible(s) ? "" : "none";
+    c.setAttribute("r", (s.id === sel ? 7 : 5) * k);
+    c.classList.toggle("sel", s.id === sel);
+  }
+  gPts.appendChild(ptEls.find(([s]) => s.id === sel)[1]);
+  gPairs.innerHTML = "";
+  if (kmSel) for (const p of DATA.pairs[kmSel]) {
+    const a = BY[p.a], b = BY[p.b];
+    if (!visible(a) || !visible(b) || a.state === "PR" || b.state === "PR") continue;
+    el("title", {}, el("line", { x1: a.x, y1: a.y, x2: b.x, y2: b.y, class: "pair" }, gPairs), `${a.short} / ${b.short}: ${p.km.toFixed(1)} km`);
+  }
+  gLab.innerHTML = "";
+  const s = BY[sel];
+  if (visible(s)) {
+    const t = el("text", { x: s.x + 9 * k, y: s.y - 9 * k, class: "maplabel", "font-size": 13 * k }, gLab, s.short);
+    t.style.fontSize = (13 * k) + "px"; t.style.strokeWidth = (4 * k) + "px";
+    if (s.x > vb[0] + vb[2] * 0.75) { t.setAttribute("text-anchor", "end"); t.setAttribute("x", s.x - 9 * k); }
+  }
+}
+const lg = document.getElementById("legend");
+for (const c of CATS) { const sp = h("span"); const i = h("i"); i.style.background = COLOR[c]; sp.append(i, c + " (" + DATA.schools.filter(s => s.cat === c).length + ")"); lg.appendChild(sp); }
+
+// ---------- graph ----------
+const graph = document.getElementById("graph");
+function drawGraph() {
+  graph.innerHTML = "";
+  const W = Math.max(300, graph.getBoundingClientRect().width || 560);
+  const rows = DATA.schools.filter(visible).sort((a, b) => a.region - b.region || a.state.localeCompare(b.state) || a.short.localeCompare(b.short));
+  const rowH = 20, top = 30, H = top + Math.max(rows.length, 1) * rowH + 12;
+  graph.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  graph.style.height = H + "px";
+  const xR = Math.min(118, W * 0.27), xS = xR + Math.max(46, (W - xR) * 0.2), xI = xS + Math.max(40, (W - xS) * 0.18);
+  for (const [x, t, a] of [[xR, "BEA region", "end"], [xS, "state", "middle"], [xI, "campus", "start"]])
+    el("text", { x: a === "end" ? x + 6 : x, y: 18, "text-anchor": a, class: "nlabel small muted" }, graph, t);
+  if (!rows.length) { el("text", { x: 12, y: top + 14, class: "nlabel muted" }, graph, "No campuses match these filters."); return; }
+  const yI = {}, st = {}, rg = {};
+  rows.forEach((s, i) => { yI[s.id] = top + i * rowH + rowH / 2; });
+  for (const s of rows) {
+    const key = s.state;
+    (st[key] = st[key] || { ys: [], region: s.region }).ys.push(yI[s.id]);
+  }
+  for (const [k, v] of Object.entries(st)) { v.y = v.ys.reduce((a, b) => a + b) / v.ys.length; (rg[v.region] = rg[v.region] || []).push(v.y); }
+  const gE = el("g", {}, graph), gN = el("g", {}, graph);
+  for (const [c, ys] of Object.entries(rg)) {
+    const y = ys.reduce((a, b) => a + b) / ys.length; rg[c] = { y };
+    for (const sy of ys) el("path", { class: "gedge", d: `M${xR},${y} C${(xR + xS) / 2},${y} ${(xR + xS) / 2},${sy} ${xS},${sy}` }, gE);
+  }
+  for (const s of rows) {
+    const found = s.poly.length === 1 && s.poly[0] === s.state;
+    const sy = st[s.state].y, y = yI[s.id];
+    const e = el("path", { class: "gedge" + (found ? "" : " bad"), d: `M${xS},${sy} C${(xS + xI) / 2},${sy} ${(xS + xI) / 2},${y} ${xI},${y}` }, gE);
+    if (!found) el("title", {}, e, `Address says ${s.state}; the point falls in ${s.poly.length ? s.poly.join(", ") : "no state polygon"} (simplified boundaries)`);
+  }
+  for (const [c, v] of Object.entries(rg)) {
+    const g = el("g", { class: "gnode" }, gN);
+    el("rect", { x: xR - 6, y: v.y - 6, width: 12, height: 12, rx: 2, fill: "var(--muted)" }, g);
+    el("text", { x: xR - 11, y: v.y + 4, "text-anchor": "end", class: "nlabel" }, g, W < 480 ? REG[c].name.replace("Mountains", "Mtns").replace("Outlying areas", "Outlying") : REG[c].name);
+    g.onclick = () => { region = region === +c ? 0 : +c; keepSel(); render(); };
+  }
+  for (const [k, v] of Object.entries(st)) {
+    const g = el("g", { class: "gnode" }, gN);
+    el("circle", { cx: xS, cy: v.y, r: 12, fill: "var(--surface)", stroke: "var(--node)", "stroke-width": 1.6 }, g);
+    el("text", { x: xS, y: v.y + 4, "text-anchor": "middle", class: "small", fill: "var(--text)" }, g, k);
+    g.onclick = () => { region = region === v.region ? 0 : v.region; keepSel(); render(); };
+  }
+  const maxChars = Math.max(8, Math.floor((W - xI - 16) / 6.6));
+  for (const s of rows) {
+    const g = el("g", { class: "gnode grow" + (s.id === sel ? " sel" : "") }, gN), y = yI[s.id];
+    el("circle", { cx: xI, cy: y, r: s.id === sel ? 6.5 : 5, fill: COLOR[s.cat], stroke: s.id === sel ? "var(--text)" : "var(--surface)", "stroke-width": s.id === sel ? 2 : 1 }, g);
+    const name = s.short.length > maxChars ? s.short.slice(0, maxChars - 1) + "…" : s.short;
+    el("text", { x: xI + 10, y: y + 4, class: "nlabel" }, g, name);
+    el("title", {}, g, `${s.name} · ${s.locale}`);
+    g.onclick = () => { sel = s.id; render(); };
+  }
+}
+
+// ---------- selected campus ----------
+function drawSelected() {
+  const s = BY[sel];
+  document.getElementById("selname").textContent = s.name;
+  document.getElementById("selmeta").textContent = `${s.city}, ${s.county}, ${s.state} · ${s.locale} · ${REG[s.region].name}`;
+  document.getElementById("jsonld").textContent = s.jsonld;
+  document.getElementById("geo").textContent = s.geo;
+  const f = document.getElementById("facts"); f.innerHTML = "";
+  const ok = s.poly.length === 1 && s.poly[0] === s.state;
+  const li1 = h("li"); li1.append("geof:sfWithin against the state polygons: ", h("span", s.poly.length ? s.poly.join(", ") : "no state", "tag " + (ok ? "ok" : "bad")),
+    ok ? ` matches the address (${s.state}).` : ` but the address says ${s.state}. The simplified coastline cuts the point off; full-resolution polygons put it in ${s.state}.`);
+  f.appendChild(li1);
+  const near = DATA.pairs["100"].filter(p => p.a === s.id || p.b === s.id).map(p => [BY[p.a === s.id ? p.b : p.a], p.km]).sort((a, b) => a[1] - b[1]);
+  f.appendChild(h("li", near.length ? "geof:distance, other campuses within 100 km: " + near.map(([o, k]) => `${o.short} (${k.toFixed(1)} km)`).join(", ") + "."
+    : "geof:distance: no other campus in the sample within 100 km."));
+  const d = s.de;
+  f.appendChild(h("li", d.out_share_pct == null ? "Exclusively-distance students: " + (d.exclusive ? fmt(d.exclusive) + ", no in-state breakdown." : "none reported.")
+    : `Exclusively-distance students: ${fmt(d.exclusive)}; ${fmt(d.in_state)} in ${s.state}, ${fmt(d.out_of_state)} in other states (${d.out_share_pct}% out of state).`));
+  f.appendChild(h("li", `Programs offered fully online (C2024DEP): ${fmt(s.online)}.`));
+}
+
+// ---------- Q4 bars ----------
+function drawBars() {
+  const svg = document.getElementById("bars"); svg.innerHTML = "";
+  const rows = DATA.q4.regions, W = 420, rh = 26, lw = 122, H = rows.length * rh + 6;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  rows.forEach((r, i) => {
+    const g = el("g", { class: "bar" + (region && region !== r.region_code ? " dim" : "") }, svg), y = i * rh + 3;
+    el("text", { x: lw - 8, y: y + 15, "text-anchor": "end", class: "nlabel" }, g, r.region);
+    el("rect", { class: "bg", x: lw, y: y + 3, width: W - lw - 60, height: 16, rx: 3 }, g);
+    el("rect", { class: "fg", x: lw, y: y + 3, width: (W - lw - 60) * r.out_share_pct / 100, height: 16, rx: 3 }, g);
+    el("text", { x: W - 54, y: y + 15, class: "nlabel" }, g, r.out_share_pct + "%");
+    el("title", {}, g, `${r.region}: ${fmt(r.out_of_state)} of ${fmt(r.in_state + r.out_of_state)} students with a known US state live outside the institution's state (${r.schools} schools)`);
+    g.onclick = () => { region = region === r.region_code ? 0 : r.region_code; keepSel(); render(); };
+  });
+  const q = DATA.q4;
+  document.getElementById("q4note").textContent =
+    `All ${q.schools_counted} schools with a breakdown: ${q.overall_out_share_pct}% out of state. ${q.top4_out_of_state.map(t => BY[t.unitid].short).join(", ")} account for ${q.top4_share_of_all_out_of_state_pct}% of all out-of-state students; without them the share is ${q.without_top4_out_share_pct}%. The median school: ${q.median_school_out_share_pct}%.`;
+  const box = document.getElementById("q4table"); box.innerHTML = "";
+  if (!region) return;
+  const list = DATA.schools.filter(s => s.region === region && (!cat || s.cat === cat)).sort((a, b) => (b.de.out_of_state || 0) - (a.de.out_of_state || 0));
+  const t = h("table"); t.innerHTML = `<thead><tr><th>${REG[region].name}</th><th class="num">Excl. distance</th><th class="num">Out of state</th></tr></thead>`;
+  const tb = h("tbody");
+  for (const s of list) {
+    const tr = h("tr"); tr.append(h("td", s.short), h("td", s.de.exclusive == null ? "n/a" : fmt(s.de.exclusive), "num"),
+      h("td", s.de.out_share_pct == null ? "n/a" : s.de.out_share_pct + "%", "num"));
+    tb.appendChild(tr);
+  }
+  t.appendChild(tb); box.appendChild(t);
+}
+
+// ---------- static cards ----------
+function staticCards() {
+  const tb = document.getElementById("q1");
+  for (const r of DATA.q1.rural_town_all) {
+    const tr = h("tr"); tr.append(h("td", r.name), h("td", r.locale), h("td", fmt(r.fully_online_programs), "num"));
+    tr.style.cursor = "pointer"; tr.onclick = () => { sel = r.unitid; region = 0; cat = ""; render(); };
+    tb.appendChild(tr);
+  }
+  const yes = DATA.q1.answer;
+  document.getElementById("q1note").textContent = `${DATA.q1.rural} rural and ${DATA.q1.town} town institutions in the sample; ${yes.length} offer at least one program fully online: ${yes.map(r => BY[r.unitid].short).join(", ")}.`;
+  const e = DATA.engine;
+  document.getElementById("engine").textContent = `rdflib ${e.rdflib} SPARQL + custom geof: functions (shapely ${e.shapely}, pyproj ${e.pyproj}); a subset, not a conformant GeoSPARQL engine`;
+  const a = document.getElementById("adds"), q3 = DATA.q3, fr = DATA.fullres, sl = DATA.slip;
+  a.appendChild(h("li", `State containment: ${q3.agree} of 45 points fall in the state their address names, using the simplified boundaries this page draws. The miss is ${q3.no_state.join(", ")}: the simplified East River shoreline leaves it in the water.` + (fr ? ` With full-resolution polygons, ${fr.agree_full} of ${fr.institutions} agree.` : "")));
+  a.appendChild(h("li", `Swap the axes (WKT written latitude first) and ${sl.points_in_some_state} of 45 points land in any state. Pairs within 50 km drop from ${sl.pairs_within_50km_true} to ${sl.pairs_within_50km}, and ${sl.pairs_within_50km_spurious.length} of those are wrong. No query raised an error.`));
+  a.appendChild(h("li", "With schema.org coordinates alone, SPARQL 1.1 can only draw a latitude/longitude box (it has no trigonometry) and can't test a point against a polygon at all."));
+  const bb = document.getElementById("bbox"), kms = [...new Set(DATA.points.map(p => p.km))], extras = [];
+  for (const k of kms) {
+    const tr = h("tr"); tr.appendChild(h("td", k + " km"));
+    for (const p of DATA.points.filter(p => p.km === k)) {
+      tr.append(h("td", String(p.geosparql.length), "num"), h("td", String(p.bbox.length), "num"));
+      for (const x of p.bbox_extra) extras.push(`${BY[x.unitid].short} (${x.km.toFixed(0)} km from ${p.point.split(",")[0]}, radius ${k} km)`);
+    }
+    bb.appendChild(tr);
+  }
+  document.getElementById("bboxnote").textContent = "Campuses within N km of each point, by geodesic distance and by a schema.org latitude/longitude box. " +
+    (extras.length ? "The box adds: " + extras.join("; ") + "." : "The box never differs.");
+}
+
+function render() {
+  segs.forEach(f => f());
+  const vis = DATA.schools.filter(visible);
+  const parts = [`${vis.length} of 45 campuses`];
+  if (region) parts.push(`in ${REG[region].name}`);
+  if (cat) parts.push(`with a ${cat.toLowerCase()} locale`);
+  let txt = parts.join(" ") + ".";
+  if (kmSel) {
+    const n = DATA.pairs[kmSel].filter(p => visible(BY[p.a]) && visible(BY[p.b])).length;
+    txt += ` ${n} pair${n === 1 ? "" : "s"} within ${kmSel} km of each other (geof:distance, geodesic).`;
+  }
+  document.getElementById("summary").textContent = txt;
+  drawMap(); drawGraph(); drawSelected(); drawBars();
+}
+staticCards();
+render();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawGraph, 120); });
+</script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Links in output/linked-graph.ttl, counted by match status.
+# sameAs = schema:sameAs links emitted; held = Wikidata items that carry the
+# UNITID but were held back (kgn:heldCandidate).
+PREFIX schema: <https://schema.org/>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+
+SELECT ?status (COUNT(DISTINCT ?inst) AS ?institutions)
+       (COUNT(DISTINCT ?same) AS ?sameAs) (COUNT(DISTINCT ?held) AS ?held)
+WHERE {
+  ?inst a schema:CollegeOrUniversity ; kgn:matchStatus ?status .
+  OPTIONAL { ?inst schema:sameAs ?same }
+  OPTIONAL { ?inst kgn:heldCandidate ?held }
+}
+GROUP BY ?status
+ORDER BY DESC(?institutions)

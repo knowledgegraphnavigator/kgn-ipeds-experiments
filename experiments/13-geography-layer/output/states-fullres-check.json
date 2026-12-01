@@ -1,0 +1,508 @@
+{
+  "source": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson",
+  "sha256": "22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5",
+  "states": 52,
+  "tolerance_deg": 0.02,
+  "vertices_full": 53655,
+  "vertices_simplified": 10059,
+  "bytes_full": 40726851,
+  "bytes_simplified": 182038,
+  "agree_full": 45,
+  "agree_simplified": 44,
+  "institutions": 45,
+  "points": [
+    {
+      "unitid": "104151",
+      "name": "Arizona State University Campus Immersion",
+      "csv_state": "AZ",
+      "full": [
+        "AZ"
+      ],
+      "simplified": [
+        "AZ"
+      ]
+    },
+    {
+      "unitid": "132903",
+      "name": "University of Central Florida",
+      "csv_state": "FL",
+      "full": [
+        "FL"
+      ],
+      "simplified": [
+        "FL"
+      ]
+    },
+    {
+      "unitid": "204796",
+      "name": "Ohio State University-Main Campus",
+      "csv_state": "OH",
+      "full": [
+        "OH"
+      ],
+      "simplified": [
+        "OH"
+      ]
+    },
+    {
+      "unitid": "236948",
+      "name": "University of Washington-Seattle Campus",
+      "csv_state": "WA",
+      "full": [
+        "WA"
+      ],
+      "simplified": [
+        "WA"
+      ]
+    },
+    {
+      "unitid": "486840",
+      "name": "Kennesaw State University",
+      "csv_state": "GA",
+      "full": [
+        "GA"
+      ],
+      "simplified": [
+        "GA"
+      ]
+    },
+    {
+      "unitid": "110565",
+      "name": "California State University-Fullerton",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    },
+    {
+      "unitid": "230737",
+      "name": "Utah Valley University",
+      "csv_state": "UT",
+      "full": [
+        "UT"
+      ],
+      "simplified": [
+        "UT"
+      ]
+    },
+    {
+      "unitid": "110608",
+      "name": "California State University-Northridge",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    },
+    {
+      "unitid": "190594",
+      "name": "CUNY Hunter College",
+      "csv_state": "NY",
+      "full": [
+        "NY"
+      ],
+      "simplified": [
+        "NY"
+      ]
+    },
+    {
+      "unitid": "193900",
+      "name": "New York University",
+      "csv_state": "NY",
+      "full": [
+        "NY"
+      ],
+      "simplified": [
+        "NY"
+      ]
+    },
+    {
+      "unitid": "123961",
+      "name": "University of Southern California",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    },
+    {
+      "unitid": "135081",
+      "name": "Keiser University-Ft Lauderdale",
+      "csv_state": "FL",
+      "full": [
+        "FL"
+      ],
+      "simplified": [
+        "FL"
+      ]
+    },
+    {
+      "unitid": "195809",
+      "name": "St. John's University-New York",
+      "csv_state": "NY",
+      "full": [
+        "NY"
+      ],
+      "simplified": [
+        "NY"
+      ]
+    },
+    {
+      "unitid": "130697",
+      "name": "Wesleyan University",
+      "csv_state": "CT",
+      "full": [
+        "CT"
+      ],
+      "simplified": [
+        "CT"
+      ]
+    },
+    {
+      "unitid": "211291",
+      "name": "Bucknell University",
+      "csv_state": "PA",
+      "full": [
+        "PA"
+      ],
+      "simplified": [
+        "PA"
+      ]
+    },
+    {
+      "unitid": "233374",
+      "name": "University of Richmond",
+      "csv_state": "VA",
+      "full": [
+        "VA"
+      ],
+      "simplified": [
+        "VA"
+      ]
+    },
+    {
+      "unitid": "152567",
+      "name": "Trine University",
+      "csv_state": "IN",
+      "full": [
+        "IN"
+      ],
+      "simplified": [
+        "IN"
+      ]
+    },
+    {
+      "unitid": "195173",
+      "name": "St. Francis College",
+      "csv_state": "NY",
+      "full": [
+        "NY"
+      ],
+      "simplified": []
+    },
+    {
+      "unitid": "230038",
+      "name": "Brigham Young University",
+      "csv_state": "UT",
+      "full": [
+        "UT"
+      ],
+      "simplified": [
+        "UT"
+      ]
+    },
+    {
+      "unitid": "144740",
+      "name": "DePaul University",
+      "csv_state": "IL",
+      "full": [
+        "IL"
+      ],
+      "simplified": [
+        "IL"
+      ]
+    },
+    {
+      "unitid": "223232",
+      "name": "Baylor University",
+      "csv_state": "TX",
+      "full": [
+        "TX"
+      ],
+      "simplified": [
+        "TX"
+      ]
+    },
+    {
+      "unitid": "178208",
+      "name": "Midwestern Baptist Theological Seminary",
+      "csv_state": "MO",
+      "full": [
+        "MO"
+      ],
+      "simplified": [
+        "MO"
+      ]
+    },
+    {
+      "unitid": "484613",
+      "name": "University of Phoenix-Arizona",
+      "csv_state": "AZ",
+      "full": [
+        "AZ"
+      ],
+      "simplified": [
+        "AZ"
+      ]
+    },
+    {
+      "unitid": "449339",
+      "name": "American Public University System",
+      "csv_state": "WV",
+      "full": [
+        "WV"
+      ],
+      "simplified": [
+        "WV"
+      ]
+    },
+    {
+      "unitid": "242972",
+      "name": "NUC University",
+      "csv_state": "PR",
+      "full": [
+        "PR"
+      ],
+      "simplified": [
+        "PR"
+      ]
+    },
+    {
+      "unitid": "454810",
+      "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+      "csv_state": "CO",
+      "full": [
+        "CO"
+      ],
+      "simplified": [
+        "CO"
+      ]
+    },
+    {
+      "unitid": "150987",
+      "name": "Ivy Tech Community College",
+      "csv_state": "IN",
+      "full": [
+        "IN"
+      ],
+      "simplified": [
+        "IN"
+      ]
+    },
+    {
+      "unitid": "232946",
+      "name": "Northern Virginia Community College",
+      "csv_state": "VA",
+      "full": [
+        "VA"
+      ],
+      "simplified": [
+        "VA"
+      ]
+    },
+    {
+      "unitid": "228547",
+      "name": "Tarrant County College District",
+      "csv_state": "TX",
+      "full": [
+        "TX"
+      ],
+      "simplified": [
+        "TX"
+      ]
+    },
+    {
+      "unitid": "129367",
+      "name": "Connecticut State Community College",
+      "csv_state": "CT",
+      "full": [
+        "CT"
+      ],
+      "simplified": [
+        "CT"
+      ]
+    },
+    {
+      "unitid": "441371",
+      "name": "Ultimate Medical Academy",
+      "csv_state": "FL",
+      "full": [
+        "FL"
+      ],
+      "simplified": [
+        "FL"
+      ]
+    },
+    {
+      "unitid": "199102",
+      "name": "North Carolina A & T State University",
+      "csv_state": "NC",
+      "full": [
+        "NC"
+      ],
+      "simplified": [
+        "NC"
+      ]
+    },
+    {
+      "unitid": "131520",
+      "name": "Howard University",
+      "csv_state": "DC",
+      "full": [
+        "DC"
+      ],
+      "simplified": [
+        "DC"
+      ]
+    },
+    {
+      "unitid": "380368",
+      "name": "Fond du Lac Tribal and Community College",
+      "csv_state": "MN",
+      "full": [
+        "MN"
+      ],
+      "simplified": [
+        "MN"
+      ]
+    },
+    {
+      "unitid": "122755",
+      "name": "San Jose State University",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    },
+    {
+      "unitid": "113856",
+      "name": "East Los Angeles College",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    },
+    {
+      "unitid": "173957",
+      "name": "Mayo Clinic College of Medicine and Science",
+      "csv_state": "MN",
+      "full": [
+        "MN"
+      ],
+      "simplified": [
+        "MN"
+      ]
+    },
+    {
+      "unitid": "459736",
+      "name": "Touro University California",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    },
+    {
+      "unitid": "433387",
+      "name": "Western Governors University",
+      "csv_state": "UT",
+      "full": [
+        "UT"
+      ],
+      "simplified": [
+        "UT"
+      ]
+    },
+    {
+      "unitid": "183026",
+      "name": "Southern New Hampshire University",
+      "csv_state": "NH",
+      "full": [
+        "NH"
+      ],
+      "simplified": [
+        "NH"
+      ]
+    },
+    {
+      "unitid": "454227",
+      "name": "Chamberlain University-Illinois",
+      "csv_state": "IL",
+      "full": [
+        "IL"
+      ],
+      "simplified": [
+        "IL"
+      ]
+    },
+    {
+      "unitid": "455196",
+      "name": "Jersey College",
+      "csv_state": "NJ",
+      "full": [
+        "NJ"
+      ],
+      "simplified": [
+        "NJ"
+      ]
+    },
+    {
+      "unitid": "152318",
+      "name": "Rose-Hulman Institute of Technology",
+      "csv_state": "IN",
+      "full": [
+        "IN"
+      ],
+      "simplified": [
+        "IN"
+      ]
+    },
+    {
+      "unitid": "436429",
+      "name": "Los Angeles Film School",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    },
+    {
+      "unitid": "113193",
+      "name": "Cuesta College",
+      "csv_state": "CA",
+      "full": [
+        "CA"
+      ],
+      "simplified": [
+        "CA"
+      ]
+    }
+  ]
+}

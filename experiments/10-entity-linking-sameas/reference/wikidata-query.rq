@@ -1,0 +1,10 @@
+# Run against https://query.wikidata.org/sparql on 2026-11-29.
+# P1771 = IPEDS ID, P856 = official website, P2671 = Google Knowledge Graph ID, P571 = inception.
+SELECT ?ipeds ?item ?itemLabel ?web ?kg ?inception WHERE {
+  VALUES ?ipeds { "104151" "132903" "204796" "236948" "486840" "110565" "230737" "110608" "190594" "193900" "123961" "135081" "195809" "130697" "211291" "233374" "152567" "195173" "230038" "144740" "223232" "178208" "484613" "449339" "242972" "454810" "150987" "232946" "228547" "129367" "441371" "199102" "131520" "380368" "122755" "113856" "173957" "459736" "433387" "183026" "454227" "455196" "152318" "436429" "113193" }
+  ?item wdt:P1771 ?ipeds .
+  OPTIONAL { ?item wdt:P856 ?web }
+  OPTIONAL { ?item wdt:P2671 ?kg }
+  OPTIONAL { ?item wdt:P571 ?inception }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
+}

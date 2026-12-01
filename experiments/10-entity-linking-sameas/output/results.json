@@ -1,0 +1,3244 @@
+{
+  "snapshot": {
+    "date": "2026-11-29",
+    "file": "reference/wikidata-snapshot-2026-11-29.tsv",
+    "query": "reference/wikidata-query.rq",
+    "endpoint": "https://query.wikidata.org/sparql",
+    "rows": 45,
+    "unitid_item_pairs": 44,
+    "distinct_items": 44
+  },
+  "engines": {
+    "rdflib": "7.6.0",
+    "owlrl": "7.1.4",
+    "rapidfuzz": "3.14.3"
+  },
+  "checks": [
+    {
+      "check": "43 of 45 UNITIDs match a Wikidata item via P1771",
+      "pass": true,
+      "detail": "43 of 45"
+    },
+    {
+      "check": "Unmatched: 242972 (NUC University) and 441371 (Ultimate Medical Academy)",
+      "pass": true,
+      "detail": "242972 (NUC University), 441371 (Ultimate Medical Academy)"
+    },
+    {
+      "check": "232946 (Northern Virginia Community College) maps to two items",
+      "pass": true,
+      "detail": "232946: Q7059119 (Northern Virginia Community College), Q14712981 (Northern Virginia Community College (Annandale Campus))"
+    },
+    {
+      "check": "123961 (USC) has two official websites, .edu and .cn",
+      "pass": true,
+      "detail": "https://usc.cn, https://usc.edu"
+    },
+    {
+      "check": "104151 is 'Arizona State University Campus Immersion' in IPEDS; the item is 'Arizona State University'",
+      "pass": true,
+      "detail": "Arizona State University Campus Immersion -> Arizona State University"
+    },
+    {
+      "check": "Only one item (UW, Q219563) has a Google KG ID, and its label is the bare QID",
+      "pass": true,
+      "detail": "Q219563 label=Q219563 kg=/g/1tdkxdnn"
+    },
+    {
+      "check": "The query's VALUES list is exactly the 45 UNITIDs",
+      "pass": true,
+      "detail": "45 values"
+    },
+    {
+      "check": "Every snapshot UNITID is one of the 45",
+      "pass": true,
+      "detail": "45 rows"
+    },
+    {
+      "check": "Every OPE ID is an 8-character digit string (leading zeros kept)",
+      "pass": true,
+      "detail": "45 start with 0"
+    },
+    {
+      "check": "OPE IDs are unique",
+      "pass": true,
+      "detail": "45 distinct"
+    },
+    {
+      "check": "JSON-LD and Turtle files hold isomorphic graphs",
+      "pass": true,
+      "detail": "807 triples"
+    },
+    {
+      "check": "SPARQL link counts match the Python classification",
+      "pass": true,
+      "detail": "41 sameAs, 3 held"
+    }
+  ],
+  "status_counts": {
+    "clean": 33,
+    "needs_review": 5,
+    "campus_system": 3,
+    "conflict": 1,
+    "one_to_many": 1,
+    "none": 2
+  },
+  "status_labels": {
+    "clean": "Clean one-to-one",
+    "needs_review": "One-to-one, a check can't confirm it",
+    "campus_system": "One-to-one, campus vs. whole institution",
+    "conflict": "One-to-one, website disagrees",
+    "one_to_many": "One-to-many",
+    "none": "No match"
+  },
+  "pairs": {
+    "name_relation": {
+      "ipeds_qualifier": 5,
+      "exact": 31,
+      "label_missing": 1,
+      "alias": 2,
+      "wikidata_qualifier": 2,
+      "different": 3
+    },
+    "scope": {
+      "ipeds_narrower": 2,
+      "none": 40,
+      "item_narrower": 2
+    },
+    "domain": {
+      "match": 41,
+      "missing": 2,
+      "differs": 1
+    },
+    "link": {
+      "sameAs": 41,
+      "held": 3
+    }
+  },
+  "p856": {
+    "values": 43,
+    "http": 18,
+    "https": 25,
+    "items_without": 2
+  },
+  "kg_ids": [
+    {
+      "qid": "Q219563",
+      "kg_id": "/g/1tdkxdnn"
+    }
+  ],
+  "graph": {
+    "triples": 807,
+    "sameAs": 41,
+    "held": 3,
+    "links_by_status": [
+      {
+        "status": "clean",
+        "institutions": 33,
+        "sameAs": 33,
+        "held": 0
+      },
+      {
+        "status": "needs_review",
+        "institutions": 5,
+        "sameAs": 5,
+        "held": 0
+      },
+      {
+        "status": "campus_system",
+        "institutions": 3,
+        "sameAs": 2,
+        "held": 1
+      },
+      {
+        "status": "none",
+        "institutions": 2,
+        "sameAs": 0,
+        "held": 0
+      },
+      {
+        "status": "conflict",
+        "institutions": 1,
+        "sameAs": 0,
+        "held": 1
+      },
+      {
+        "status": "one_to_many",
+        "institutions": 1,
+        "sameAs": 1,
+        "held": 1
+      }
+    ]
+  },
+  "baseline": {
+    "ratio": {
+      "candidates": 44,
+      "outcomes": {
+        "80": {
+          "correct": 36,
+          "wrong": 1,
+          "tie": 0,
+          "missed": 7,
+          "correctly_rejected": 1
+        },
+        "85": {
+          "correct": 32,
+          "wrong": 0,
+          "tie": 0,
+          "missed": 11,
+          "correctly_rejected": 2
+        },
+        "90": {
+          "correct": 32,
+          "wrong": 0,
+          "tie": 0,
+          "missed": 11,
+          "correctly_rejected": 2
+        },
+        "95": {
+          "correct": 31,
+          "wrong": 0,
+          "tie": 0,
+          "missed": 12,
+          "correctly_rejected": 2
+        }
+      },
+      "rows": [
+        {
+          "unitid": "104151",
+          "name": "Arizona State University Campus Immersion",
+          "truth": [
+            "Q670897"
+          ],
+          "best_qid": "Q670897",
+          "best_label": "Arizona State University",
+          "best_score": 73.8,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 71.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "132903",
+          "name": "University of Central Florida",
+          "truth": [
+            "Q143451"
+          ],
+          "best_qid": "Q143451",
+          "best_label": "University of Central Florida",
+          "best_score": 100.0,
+          "second_qid": "Q4614",
+          "second_label": "University of Southern California",
+          "second_score": 74.2,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "204796",
+          "name": "Ohio State University-Main Campus",
+          "truth": [
+            "Q309331"
+          ],
+          "best_qid": "Q309331",
+          "best_label": "Ohio State University",
+          "best_score": 77.8,
+          "second_qid": "Q670897",
+          "second_label": "Arizona State University",
+          "second_score": 66.7,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "236948",
+          "name": "University of Washington-Seattle Campus",
+          "truth": [
+            "Q219563"
+          ],
+          "best_qid": "Q114339971",
+          "best_label": "University of Phoenix-Arizona",
+          "best_score": 58.8,
+          "second_qid": "Q143451",
+          "second_label": "University of Central Florida",
+          "second_score": 58.8,
+          "tie": true,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "486840",
+          "name": "Kennesaw State University",
+          "truth": [
+            "Q1532470"
+          ],
+          "best_qid": "Q1532470",
+          "best_label": "Kennesaw State University",
+          "best_score": 100.0,
+          "second_qid": "Q670897",
+          "second_label": "Arizona State University",
+          "second_score": 77.6,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "110565",
+          "name": "California State University-Fullerton",
+          "truth": [
+            "Q1026925"
+          ],
+          "best_qid": "Q1026925",
+          "best_label": "California State University, Fullerton",
+          "best_score": 100.0,
+          "second_qid": "Q1026939",
+          "second_label": "California State University, Northridge",
+          "second_score": 80.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "230737",
+          "name": "Utah Valley University",
+          "truth": [
+            "Q940919"
+          ],
+          "best_qid": "Q940919",
+          "best_label": "Utah Valley University",
+          "best_score": 100.0,
+          "second_qid": "Q309331",
+          "second_label": "Ohio State University",
+          "second_score": 69.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "110608",
+          "name": "California State University-Northridge",
+          "truth": [
+            "Q1026939"
+          ],
+          "best_qid": "Q1026939",
+          "best_label": "California State University, Northridge",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 80.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "190594",
+          "name": "CUNY Hunter College",
+          "truth": [
+            "Q1446181"
+          ],
+          "best_qid": "Q1446181",
+          "best_label": "Hunter College",
+          "best_score": 84.8,
+          "second_qid": "Q5192620",
+          "second_label": "Cuesta College",
+          "second_score": 66.7,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "193900",
+          "name": "New York University",
+          "truth": [
+            "Q49210"
+          ],
+          "best_qid": "Q49210",
+          "best_label": "New York University",
+          "best_score": 100.0,
+          "second_qid": "Q812573",
+          "second_label": "Baylor University",
+          "second_score": 77.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "123961",
+          "name": "University of Southern California",
+          "truth": [
+            "Q4614"
+          ],
+          "best_qid": "Q4614",
+          "best_label": "University of Southern California",
+          "best_score": 100.0,
+          "second_qid": "Q114339971",
+          "second_label": "University of Phoenix-Arizona",
+          "second_score": 74.2,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "135081",
+          "name": "Keiser University-Ft Lauderdale",
+          "truth": [
+            "Q6383859"
+          ],
+          "best_qid": "Q6383859",
+          "best_label": "Keiser University",
+          "best_score": 70.8,
+          "second_qid": "Q143451",
+          "second_label": "University of Central Florida",
+          "second_score": 60.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "195809",
+          "name": "St. John's University-New York",
+          "truth": [
+            "Q1138374"
+          ],
+          "best_qid": "Q1138374",
+          "best_label": "St. John's University",
+          "best_score": 80.9,
+          "second_qid": "Q7987876",
+          "second_label": "Western Governors University",
+          "second_score": 60.7,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "130697",
+          "name": "Wesleyan University",
+          "truth": [
+            "Q49167"
+          ],
+          "best_qid": "Q49167",
+          "best_label": "Wesleyan University",
+          "best_score": 100.0,
+          "second_qid": "Q6383859",
+          "second_label": "Keiser University",
+          "second_score": 77.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "211291",
+          "name": "Bucknell University",
+          "truth": [
+            "Q3444679"
+          ],
+          "best_qid": "Q3444679",
+          "best_label": "Bucknell University",
+          "best_score": 100.0,
+          "second_qid": "Q7842344",
+          "second_label": "Trine University",
+          "second_score": 74.3,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "233374",
+          "name": "University of Richmond",
+          "truth": [
+            "Q1115878"
+          ],
+          "best_qid": "Q1115878",
+          "best_label": "University of Richmond",
+          "best_score": 100.0,
+          "second_qid": "Q114339971",
+          "second_label": "University of Phoenix-Arizona",
+          "second_score": 70.6,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "152567",
+          "name": "Trine University",
+          "truth": [
+            "Q7842344"
+          ],
+          "best_qid": "Q7842344",
+          "best_label": "Trine University",
+          "best_score": 100.0,
+          "second_qid": "Q6383859",
+          "second_label": "Keiser University",
+          "second_score": 78.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "195173",
+          "name": "St. Francis College",
+          "truth": [
+            "Q530424"
+          ],
+          "best_qid": "Q530424",
+          "best_label": "St. Francis College",
+          "best_score": 100.0,
+          "second_qid": "Q5192620",
+          "second_label": "Cuesta College",
+          "second_score": 68.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "230038",
+          "name": "Brigham Young University",
+          "truth": [
+            "Q332498"
+          ],
+          "best_qid": "Q332498",
+          "best_label": "Brigham Young University",
+          "best_score": 100.0,
+          "second_qid": "Q812573",
+          "second_label": "Baylor University",
+          "second_score": 73.2,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "144740",
+          "name": "DePaul University",
+          "truth": [
+            "Q1179603"
+          ],
+          "best_qid": "Q1179603",
+          "best_label": "DePaul University",
+          "best_score": 100.0,
+          "second_qid": "Q812573",
+          "second_label": "Baylor University",
+          "second_score": 76.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "223232",
+          "name": "Baylor University",
+          "truth": [
+            "Q812573"
+          ],
+          "best_qid": "Q812573",
+          "best_label": "Baylor University",
+          "best_score": 100.0,
+          "second_qid": "Q49210",
+          "second_label": "New York University",
+          "second_score": 77.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "178208",
+          "name": "Midwestern Baptist Theological Seminary",
+          "truth": [
+            "Q6843458"
+          ],
+          "best_qid": "Q6843458",
+          "best_label": "Midwestern Baptist Theological Seminary",
+          "best_score": 100.0,
+          "second_qid": "Q5192952",
+          "second_label": "Auguste Escoffier School of Culinary Arts",
+          "second_score": 42.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "484613",
+          "name": "University of Phoenix-Arizona",
+          "truth": [
+            "Q114339971"
+          ],
+          "best_qid": "Q114339971",
+          "best_label": "University of Phoenix-Arizona",
+          "best_score": 100.0,
+          "second_qid": "Q4614",
+          "second_label": "University of Southern California",
+          "second_score": 74.2,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "449339",
+          "name": "American Public University System",
+          "truth": [
+            "Q646842"
+          ],
+          "best_qid": "Q646842",
+          "best_label": "American Public University System",
+          "best_score": 100.0,
+          "second_qid": "Q1179603",
+          "second_label": "DePaul University",
+          "second_score": 60.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "242972",
+          "name": "NUC University",
+          "truth": [],
+          "best_qid": "Q7842344",
+          "best_label": "Trine University",
+          "best_score": 80.0,
+          "second_qid": "Q3444679",
+          "second_label": "Bucknell University",
+          "second_score": 78.8,
+          "tie": false,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "454810",
+          "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+          "truth": [
+            "Q5192952"
+          ],
+          "best_qid": "Q5192952",
+          "best_label": "Auguste Escoffier School of Culinary Arts",
+          "best_score": 91.1,
+          "second_qid": "Q143451",
+          "second_label": "University of Central Florida",
+          "second_score": 41.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "150987",
+          "name": "Ivy Tech Community College",
+          "truth": [
+            "Q6099948"
+          ],
+          "best_qid": "Q5035532",
+          "best_label": "Capital Community College",
+          "best_score": 78.4,
+          "second_qid": "Q6099948",
+          "second_label": "Ivy Tech Community College, Central Indiana Region",
+          "second_score": 69.3,
+          "tie": false,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "232946",
+          "name": "Northern Virginia Community College",
+          "truth": [
+            "Q7059119",
+            "Q14712981"
+          ],
+          "best_qid": "Q7059119",
+          "best_label": "Northern Virginia Community College",
+          "best_score": 100.0,
+          "second_qid": "Q14712981",
+          "second_label": "Northern Virginia Community College (Annandale Campus)",
+          "second_score": 80.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "228547",
+          "name": "Tarrant County College District",
+          "truth": [
+            "Q7686664"
+          ],
+          "best_qid": "Q7686664",
+          "best_label": "Tarrant County College",
+          "best_score": 83.0,
+          "second_qid": "Q5035532",
+          "second_label": "Capital Community College",
+          "second_score": 60.7,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "129367",
+          "name": "Connecticut State Community College",
+          "truth": [
+            "Q5035532"
+          ],
+          "best_qid": "Q5035532",
+          "best_label": "Capital Community College",
+          "best_score": 73.3,
+          "second_qid": "Q8564259",
+          "second_label": "Fond du Lac Tribal and Community College",
+          "second_score": 66.7,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "441371",
+          "name": "Ultimate Medical Academy",
+          "truth": [],
+          "best_qid": "Q6797536",
+          "best_label": "Mayo Medical School",
+          "best_score": 55.8,
+          "second_qid": "Q6843458",
+          "second_label": "Midwestern Baptist Theological Seminary",
+          "second_score": 41.3,
+          "tie": false,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "199102",
+          "name": "North Carolina A & T State University",
+          "truth": [
+            "Q1476484"
+          ],
+          "best_qid": "Q1476484",
+          "best_label": "North Carolina Agricultural and Technical State University",
+          "best_score": 80.4,
+          "second_qid": "Q670897",
+          "second_label": "Arizona State University",
+          "second_score": 69.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "131520",
+          "name": "Howard University",
+          "truth": [
+            "Q1068752"
+          ],
+          "best_qid": "Q1068752",
+          "best_label": "Howard University",
+          "best_score": 100.0,
+          "second_qid": "Q812573",
+          "second_label": "Baylor University",
+          "second_score": 76.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "380368",
+          "name": "Fond du Lac Tribal and Community College",
+          "truth": [
+            "Q8564259"
+          ],
+          "best_qid": "Q8564259",
+          "best_label": "Fond du Lac Tribal and Community College",
+          "best_score": 100.0,
+          "second_qid": "Q5035532",
+          "second_label": "Capital Community College",
+          "second_score": 67.7,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "122755",
+          "name": "San Jose State University",
+          "truth": [
+            "Q498526"
+          ],
+          "best_qid": "Q498526",
+          "best_label": "San José State University",
+          "best_score": 100.0,
+          "second_qid": "Q309331",
+          "second_label": "Ohio State University",
+          "second_score": 78.3,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "113856",
+          "name": "East Los Angeles College",
+          "truth": [
+            "Q5328880"
+          ],
+          "best_qid": "Q5328880",
+          "best_label": "East Los Angeles College",
+          "best_score": 100.0,
+          "second_qid": "Q530424",
+          "second_label": "St. Francis College",
+          "second_score": 66.7,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "173957",
+          "name": "Mayo Clinic College of Medicine and Science",
+          "truth": [
+            "Q6797536"
+          ],
+          "best_qid": "Q6099948",
+          "best_label": "Ivy Tech Community College, Central Indiana Region",
+          "best_score": 47.8,
+          "second_qid": "Q6797536",
+          "second_label": "Mayo Medical School",
+          "second_score": 45.2,
+          "tie": false,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "459736",
+          "name": "Touro University California",
+          "truth": [
+            "Q7829362"
+          ],
+          "best_qid": "Q7829362",
+          "best_label": "Touro University California",
+          "best_score": 100.0,
+          "second_qid": "Q4614",
+          "second_label": "University of Southern California",
+          "second_score": 70.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "433387",
+          "name": "Western Governors University",
+          "truth": [
+            "Q7987876"
+          ],
+          "best_qid": "Q7987876",
+          "best_label": "Western Governors University",
+          "best_score": 100.0,
+          "second_qid": "Q1138374",
+          "second_label": "St. John's University",
+          "second_score": 72.3,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "183026",
+          "name": "Southern New Hampshire University",
+          "truth": [
+            "Q3445256"
+          ],
+          "best_qid": "Q3445256",
+          "best_label": "Southern New Hampshire University",
+          "best_score": 100.0,
+          "second_qid": "Q1532470",
+          "second_label": "Kennesaw State University",
+          "second_score": 65.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "454227",
+          "name": "Chamberlain University-Illinois",
+          "truth": [
+            "Q114339870"
+          ],
+          "best_qid": "Q114339870",
+          "best_label": "Chamberlain University-Illinois",
+          "best_score": 100.0,
+          "second_qid": "Q49167",
+          "second_label": "Wesleyan University",
+          "second_score": 60.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "455196",
+          "name": "Jersey College",
+          "truth": [
+            "Q17183153"
+          ],
+          "best_qid": "Q17183153",
+          "best_label": "Jersey College",
+          "best_score": 100.0,
+          "second_qid": "Q1446181",
+          "second_label": "Hunter College",
+          "second_score": 71.4,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "152318",
+          "name": "Rose-Hulman Institute of Technology",
+          "truth": [
+            "Q2166712"
+          ],
+          "best_qid": "Q2166712",
+          "best_label": "Rose–Hulman Institute of Technology",
+          "best_score": 100.0,
+          "second_qid": "Q1115878",
+          "second_label": "University of Richmond",
+          "second_score": 45.6,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "436429",
+          "name": "Los Angeles Film School",
+          "truth": [
+            "Q6682225"
+          ],
+          "best_qid": "Q6682225",
+          "best_label": "Los Angeles Film School",
+          "best_score": 100.0,
+          "second_qid": "Q5328880",
+          "second_label": "East Los Angeles College",
+          "second_score": 63.8,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "113193",
+          "name": "Cuesta College",
+          "truth": [
+            "Q5192620"
+          ],
+          "best_qid": "Q5192620",
+          "best_label": "Cuesta College",
+          "best_score": 100.0,
+          "second_qid": "Q1446181",
+          "second_label": "Hunter College",
+          "second_score": 71.4,
+          "tie": false,
+          "best_is_id_match": true
+        }
+      ]
+    },
+    "WRatio": {
+      "candidates": 44,
+      "outcomes": {
+        "80": {
+          "correct": 39,
+          "wrong": 0,
+          "tie": 5,
+          "missed": 0,
+          "correctly_rejected": 1
+        },
+        "85": {
+          "correct": 39,
+          "wrong": 0,
+          "tie": 5,
+          "missed": 0,
+          "correctly_rejected": 1
+        },
+        "90": {
+          "correct": 38,
+          "wrong": 0,
+          "tie": 1,
+          "missed": 4,
+          "correctly_rejected": 2
+        },
+        "95": {
+          "correct": 34,
+          "wrong": 0,
+          "tie": 1,
+          "missed": 8,
+          "correctly_rejected": 2
+        }
+      },
+      "rows": [
+        {
+          "unitid": "104151",
+          "name": "Arizona State University Campus Immersion",
+          "truth": [
+            "Q670897"
+          ],
+          "best_qid": "Q670897",
+          "best_label": "Arizona State University",
+          "best_score": 90.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "132903",
+          "name": "University of Central Florida",
+          "truth": [
+            "Q143451"
+          ],
+          "best_qid": "Q143451",
+          "best_label": "University of Central Florida",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "204796",
+          "name": "Ohio State University-Main Campus",
+          "truth": [
+            "Q309331"
+          ],
+          "best_qid": "Q309331",
+          "best_label": "Ohio State University",
+          "best_score": 90.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "236948",
+          "name": "University of Washington-Seattle Campus",
+          "truth": [
+            "Q219563"
+          ],
+          "best_qid": "Q1068752",
+          "best_label": "Howard University",
+          "best_score": 85.5,
+          "second_qid": "Q1115878",
+          "second_label": "University of Richmond",
+          "second_score": 85.5,
+          "tie": true,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "486840",
+          "name": "Kennesaw State University",
+          "truth": [
+            "Q1532470"
+          ],
+          "best_qid": "Q1532470",
+          "best_label": "Kennesaw State University",
+          "best_score": 100.0,
+          "second_qid": "Q1026939",
+          "second_label": "California State University, Northridge",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "110565",
+          "name": "California State University-Fullerton",
+          "truth": [
+            "Q1026925"
+          ],
+          "best_qid": "Q1026925",
+          "best_label": "California State University, Fullerton",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "230737",
+          "name": "Utah Valley University",
+          "truth": [
+            "Q940919"
+          ],
+          "best_qid": "Q940919",
+          "best_label": "Utah Valley University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "110608",
+          "name": "California State University-Northridge",
+          "truth": [
+            "Q1026939"
+          ],
+          "best_qid": "Q1026939",
+          "best_label": "California State University, Northridge",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "190594",
+          "name": "CUNY Hunter College",
+          "truth": [
+            "Q1446181"
+          ],
+          "best_qid": "Q1446181",
+          "best_label": "Hunter College",
+          "best_score": 95.0,
+          "second_qid": "Q14712981",
+          "second_label": "Northern Virginia Community College (Annandale Campus)",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "193900",
+          "name": "New York University",
+          "truth": [
+            "Q49210"
+          ],
+          "best_qid": "Q49210",
+          "best_label": "New York University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "123961",
+          "name": "University of Southern California",
+          "truth": [
+            "Q4614"
+          ],
+          "best_qid": "Q4614",
+          "best_label": "University of Southern California",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "135081",
+          "name": "Keiser University-Ft Lauderdale",
+          "truth": [
+            "Q6383859"
+          ],
+          "best_qid": "Q6383859",
+          "best_label": "Keiser University",
+          "best_score": 90.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "195809",
+          "name": "St. John's University-New York",
+          "truth": [
+            "Q1138374"
+          ],
+          "best_qid": "Q1138374",
+          "best_label": "St. John's University",
+          "best_score": 95.0,
+          "second_qid": "Q49210",
+          "second_label": "New York University",
+          "second_score": 95.0,
+          "tie": true,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "130697",
+          "name": "Wesleyan University",
+          "truth": [
+            "Q49167"
+          ],
+          "best_qid": "Q49167",
+          "best_label": "Wesleyan University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "211291",
+          "name": "Bucknell University",
+          "truth": [
+            "Q3444679"
+          ],
+          "best_qid": "Q3444679",
+          "best_label": "Bucknell University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "233374",
+          "name": "University of Richmond",
+          "truth": [
+            "Q1115878"
+          ],
+          "best_qid": "Q1115878",
+          "best_label": "University of Richmond",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "152567",
+          "name": "Trine University",
+          "truth": [
+            "Q7842344"
+          ],
+          "best_qid": "Q7842344",
+          "best_label": "Trine University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "195173",
+          "name": "St. Francis College",
+          "truth": [
+            "Q530424"
+          ],
+          "best_qid": "Q530424",
+          "best_label": "St. Francis College",
+          "best_score": 100.0,
+          "second_qid": "Q14712981",
+          "second_label": "Northern Virginia Community College (Annandale Campus)",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "230038",
+          "name": "Brigham Young University",
+          "truth": [
+            "Q332498"
+          ],
+          "best_qid": "Q332498",
+          "best_label": "Brigham Young University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "144740",
+          "name": "DePaul University",
+          "truth": [
+            "Q1179603"
+          ],
+          "best_qid": "Q1179603",
+          "best_label": "DePaul University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "223232",
+          "name": "Baylor University",
+          "truth": [
+            "Q812573"
+          ],
+          "best_qid": "Q812573",
+          "best_label": "Baylor University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "178208",
+          "name": "Midwestern Baptist Theological Seminary",
+          "truth": [
+            "Q6843458"
+          ],
+          "best_qid": "Q6843458",
+          "best_label": "Midwestern Baptist Theological Seminary",
+          "best_score": 100.0,
+          "second_qid": "Q5192952",
+          "second_label": "Auguste Escoffier School of Culinary Arts",
+          "second_score": 45.1,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "484613",
+          "name": "University of Phoenix-Arizona",
+          "truth": [
+            "Q114339971"
+          ],
+          "best_qid": "Q114339971",
+          "best_label": "University of Phoenix-Arizona",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "449339",
+          "name": "American Public University System",
+          "truth": [
+            "Q646842"
+          ],
+          "best_qid": "Q646842",
+          "best_label": "American Public University System",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "242972",
+          "name": "NUC University",
+          "truth": [],
+          "best_qid": "Q1026925",
+          "best_label": "California State University, Fullerton",
+          "best_score": 85.5,
+          "second_qid": "Q1026939",
+          "second_label": "California State University, Northridge",
+          "second_score": 85.5,
+          "tie": true,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "454810",
+          "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+          "truth": [
+            "Q5192952"
+          ],
+          "best_qid": "Q5192952",
+          "best_label": "Auguste Escoffier School of Culinary Arts",
+          "best_score": 95.0,
+          "second_qid": "Q1115878",
+          "second_label": "University of Richmond",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "150987",
+          "name": "Ivy Tech Community College",
+          "truth": [
+            "Q6099948"
+          ],
+          "best_qid": "Q6099948",
+          "best_label": "Ivy Tech Community College, Central Indiana Region",
+          "best_score": 90.0,
+          "second_qid": "Q1446181",
+          "second_label": "Hunter College",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "232946",
+          "name": "Northern Virginia Community College",
+          "truth": [
+            "Q7059119",
+            "Q14712981"
+          ],
+          "best_qid": "Q7059119",
+          "best_label": "Northern Virginia Community College",
+          "best_score": 100.0,
+          "second_qid": "Q14712981",
+          "second_label": "Northern Virginia Community College (Annandale Campus)",
+          "second_score": 95.0,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "228547",
+          "name": "Tarrant County College District",
+          "truth": [
+            "Q7686664"
+          ],
+          "best_qid": "Q7686664",
+          "best_label": "Tarrant County College",
+          "best_score": 95.0,
+          "second_qid": "Q1446181",
+          "second_label": "Hunter College",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "129367",
+          "name": "Connecticut State Community College",
+          "truth": [
+            "Q5035532"
+          ],
+          "best_qid": "Q1446181",
+          "best_label": "Hunter College",
+          "best_score": 85.5,
+          "second_qid": "Q1476484",
+          "second_label": "North Carolina Agricultural and Technical State University",
+          "second_score": 85.5,
+          "tie": true,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "441371",
+          "name": "Ultimate Medical Academy",
+          "truth": [],
+          "best_qid": "Q6797536",
+          "best_label": "Mayo Medical School",
+          "best_score": 55.8,
+          "second_qid": "Q1476484",
+          "second_label": "North Carolina Agricultural and Technical State University",
+          "second_score": 45.0,
+          "tie": false,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "199102",
+          "name": "North Carolina A & T State University",
+          "truth": [
+            "Q1476484"
+          ],
+          "best_qid": "Q1476484",
+          "best_label": "North Carolina Agricultural and Technical State University",
+          "best_score": 89.9,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "131520",
+          "name": "Howard University",
+          "truth": [
+            "Q1068752"
+          ],
+          "best_qid": "Q1068752",
+          "best_label": "Howard University",
+          "best_score": 100.0,
+          "second_qid": "Q1026925",
+          "second_label": "California State University, Fullerton",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "380368",
+          "name": "Fond du Lac Tribal and Community College",
+          "truth": [
+            "Q8564259"
+          ],
+          "best_qid": "Q8564259",
+          "best_label": "Fond du Lac Tribal and Community College",
+          "best_score": 100.0,
+          "second_qid": "Q1446181",
+          "second_label": "Hunter College",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "122755",
+          "name": "San Jose State University",
+          "truth": [
+            "Q498526"
+          ],
+          "best_qid": "Q498526",
+          "best_label": "San José State University",
+          "best_score": 100.0,
+          "second_qid": "Q1026939",
+          "second_label": "California State University, Northridge",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "113856",
+          "name": "East Los Angeles College",
+          "truth": [
+            "Q5328880"
+          ],
+          "best_qid": "Q5328880",
+          "best_label": "East Los Angeles College",
+          "best_score": 100.0,
+          "second_qid": "Q1446181",
+          "second_label": "Hunter College",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "173957",
+          "name": "Mayo Clinic College of Medicine and Science",
+          "truth": [
+            "Q6797536"
+          ],
+          "best_qid": "Q1115878",
+          "best_label": "University of Richmond",
+          "best_score": 85.5,
+          "second_qid": "Q1446181",
+          "second_label": "Hunter College",
+          "second_score": 85.5,
+          "tie": true,
+          "best_is_id_match": false
+        },
+        {
+          "unitid": "459736",
+          "name": "Touro University California",
+          "truth": [
+            "Q7829362"
+          ],
+          "best_qid": "Q7829362",
+          "best_label": "Touro University California",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "433387",
+          "name": "Western Governors University",
+          "truth": [
+            "Q7987876"
+          ],
+          "best_qid": "Q7987876",
+          "best_label": "Western Governors University",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "183026",
+          "name": "Southern New Hampshire University",
+          "truth": [
+            "Q3445256"
+          ],
+          "best_qid": "Q3445256",
+          "best_label": "Southern New Hampshire University",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "454227",
+          "name": "Chamberlain University-Illinois",
+          "truth": [
+            "Q114339870"
+          ],
+          "best_qid": "Q114339870",
+          "best_label": "Chamberlain University-Illinois",
+          "best_score": 100.0,
+          "second_qid": "Q1068752",
+          "second_label": "Howard University",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "455196",
+          "name": "Jersey College",
+          "truth": [
+            "Q17183153"
+          ],
+          "best_qid": "Q17183153",
+          "best_label": "Jersey College",
+          "best_score": 100.0,
+          "second_qid": "Q14712981",
+          "second_label": "Northern Virginia Community College (Annandale Campus)",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "152318",
+          "name": "Rose-Hulman Institute of Technology",
+          "truth": [
+            "Q2166712"
+          ],
+          "best_qid": "Q2166712",
+          "best_label": "Rose–Hulman Institute of Technology",
+          "best_score": 100.0,
+          "second_qid": "Q1115878",
+          "second_label": "University of Richmond",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "436429",
+          "name": "Los Angeles Film School",
+          "truth": [
+            "Q6682225"
+          ],
+          "best_qid": "Q6682225",
+          "best_label": "Los Angeles Film School",
+          "best_score": 100.0,
+          "second_qid": "Q5192952",
+          "second_label": "Auguste Escoffier School of Culinary Arts",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        },
+        {
+          "unitid": "113193",
+          "name": "Cuesta College",
+          "truth": [
+            "Q5192620"
+          ],
+          "best_qid": "Q5192620",
+          "best_label": "Cuesta College",
+          "best_score": 100.0,
+          "second_qid": "Q14712981",
+          "second_label": "Northern Virginia Community College (Annandale Campus)",
+          "second_score": 85.5,
+          "tie": false,
+          "best_is_id_match": true
+        }
+      ]
+    }
+  },
+  "owl_test": {
+    "owl": {
+      "triples_before": 807,
+      "triples_after": 1955,
+      "merged_items": [
+        [
+          "Q14712981",
+          "Q7059119"
+        ]
+      ],
+      "conflicting": [
+        {
+          "unitid": "232946",
+          "name": "Northern Virginia Community College",
+          "inceptions": 2,
+          "dates": [
+            "1964-01-01",
+            "1965-01-01"
+          ],
+          "labels": [
+            "Northern Virginia Community College",
+            "Northern Virginia Community College (Annandale Campus)"
+          ]
+        }
+      ]
+    },
+    "schema": {
+      "triples_before": 807,
+      "triples_after": 1423,
+      "merged_items": [],
+      "conflicting": []
+    },
+    "held_inherited": [
+      {
+        "unitid": "150987",
+        "name": "Ivy Tech Community College",
+        "qid": "Q6099948",
+        "label": "Ivy Tech Community College, Central Indiana Region",
+        "reason": [
+          "item is a campus or region"
+        ],
+        "after_reasoning": {
+          "label": [
+            "Ivy Tech Community College, Central Indiana Region"
+          ],
+          "inception": [
+            "1963-01-01"
+          ],
+          "url": [
+            "http://www.ivytech.edu"
+          ]
+        }
+      },
+      {
+        "unitid": "232946",
+        "name": "Northern Virginia Community College",
+        "qid": "Q14712981",
+        "label": "Northern Virginia Community College (Annandale Campus)",
+        "reason": [
+          "item is a campus or region"
+        ],
+        "after_reasoning": {
+          "label": [
+            "Northern Virginia Community College",
+            "Northern Virginia Community College (Annandale Campus)"
+          ],
+          "inception": [
+            "1964-01-01",
+            "1965-01-01"
+          ],
+          "url": [
+            "http://www.nvcc.edu",
+            "https://www.nvcc.edu"
+          ]
+        }
+      },
+      {
+        "unitid": "129367",
+        "name": "Connecticut State Community College",
+        "qid": "Q5035532",
+        "label": "Capital Community College",
+        "reason": [
+          "website differs"
+        ],
+        "after_reasoning": {
+          "label": [
+            "Capital Community College"
+          ],
+          "inception": [
+            "1992-01-01"
+          ],
+          "url": [
+            "http://www.ccc.commnet.edu"
+          ]
+        }
+      }
+    ]
+  },
+  "institutions": [
+    {
+      "unitid": "104151",
+      "opeid": "00108100",
+      "name": "Arizona State University Campus Immersion",
+      "alias_raw": "ASU Tempe",
+      "web_url": "www.asu.edu/",
+      "host": "asu.edu",
+      "state": "AZ",
+      "status": "campus_system",
+      "flags": [
+        "Q670897: IPEDS record is a campus; the item is the whole institution"
+      ],
+      "matches": [
+        {
+          "qid": "Q670897",
+          "label": "Arizona State University",
+          "websites": [
+            "https://www.asu.edu/"
+          ],
+          "hosts": [
+            "asu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1885-01-01"
+          ],
+          "name_relation": "ipeds_qualifier",
+          "qualifier": [
+            "campus",
+            "immersion"
+          ],
+          "scope": "ipeds_narrower",
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "132903",
+      "opeid": "00395400",
+      "name": "University of Central Florida",
+      "alias_raw": "UCF",
+      "web_url": "https://www.ucf.edu/",
+      "host": "ucf.edu",
+      "state": "FL",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q143451",
+          "label": "University of Central Florida",
+          "websites": [
+            "http://www.ucf.edu"
+          ],
+          "hosts": [
+            "ucf.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1963-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "204796",
+      "opeid": "00309000",
+      "name": "Ohio State University-Main Campus",
+      "alias_raw": "",
+      "web_url": "www.osu.edu/",
+      "host": "osu.edu",
+      "state": "OH",
+      "status": "campus_system",
+      "flags": [
+        "Q309331: IPEDS record is a campus; the item is the whole institution"
+      ],
+      "matches": [
+        {
+          "qid": "Q309331",
+          "label": "Ohio State University",
+          "websites": [
+            "https://osu.edu"
+          ],
+          "hosts": [
+            "osu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1870-01-01"
+          ],
+          "name_relation": "ipeds_qualifier",
+          "qualifier": [
+            "main",
+            "campus"
+          ],
+          "scope": "ipeds_narrower",
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "236948",
+      "opeid": "00379800",
+      "name": "University of Washington-Seattle Campus",
+      "alias_raw": "UW-Seattle, UDub, UW, Washington",
+      "web_url": "https://www.washington.edu/",
+      "host": "washington.edu",
+      "state": "WA",
+      "status": "needs_review",
+      "flags": [
+        "Q219563: English label came back as the bare QID"
+      ],
+      "matches": [
+        {
+          "qid": "Q219563",
+          "label": "Q219563",
+          "websites": [
+            "https://washington.edu"
+          ],
+          "hosts": [
+            "washington.edu"
+          ],
+          "kg_ids": [
+            "/g/1tdkxdnn"
+          ],
+          "inceptions": [
+            "1861-11-04"
+          ],
+          "name_relation": "label_missing",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": true
+        }
+      ]
+    },
+    {
+      "unitid": "486840",
+      "opeid": "00157700",
+      "name": "Kennesaw State University",
+      "alias_raw": "KSU",
+      "web_url": "www.kennesaw.edu/",
+      "host": "kennesaw.edu",
+      "state": "GA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q1532470",
+          "label": "Kennesaw State University",
+          "websites": [
+            "https://www.kennesaw.edu/"
+          ],
+          "hosts": [
+            "kennesaw.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1963-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "110565",
+      "opeid": "00113700",
+      "name": "California State University-Fullerton",
+      "alias_raw": "Cal State Fullerton",
+      "web_url": "www.fullerton.edu/",
+      "host": "fullerton.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q1026925",
+          "label": "California State University, Fullerton",
+          "websites": [
+            "https://www.fullerton.edu/"
+          ],
+          "hosts": [
+            "fullerton.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1957-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "230737",
+      "opeid": "00402700",
+      "name": "Utah Valley University",
+      "alias_raw": "UVU",
+      "web_url": "www.uvu.edu/",
+      "host": "uvu.edu",
+      "state": "UT",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q940919",
+          "label": "Utah Valley University",
+          "websites": [
+            "https://www.uvu.edu"
+          ],
+          "hosts": [
+            "uvu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1941-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "110608",
+      "opeid": "00115300",
+      "name": "California State University-Northridge",
+      "alias_raw": "CSUN",
+      "web_url": "https://www.csun.edu/",
+      "host": "csun.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q1026939",
+          "label": "California State University, Northridge",
+          "websites": [
+            "https://www.csun.edu/"
+          ],
+          "hosts": [
+            "csun.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1958-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "190594",
+      "opeid": "00268900",
+      "name": "CUNY Hunter College",
+      "alias_raw": "Hunter | Hunter College",
+      "web_url": "www.hunter.cuny.edu/",
+      "host": "hunter.cuny.edu",
+      "state": "NY",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q1446181",
+          "label": "Hunter College",
+          "websites": [
+            "https://hunter.cuny.edu/"
+          ],
+          "hosts": [
+            "hunter.cuny.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1870-01-01"
+          ],
+          "name_relation": "alias",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "193900",
+      "opeid": "00278500",
+      "name": "New York University",
+      "alias_raw": "",
+      "web_url": "https://www.nyu.edu/",
+      "host": "nyu.edu",
+      "state": "NY",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q49210",
+          "label": "New York University",
+          "websites": [
+            "https://nyu.edu"
+          ],
+          "hosts": [
+            "nyu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1831-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "123961",
+      "opeid": "00132800",
+      "name": "University of Southern California",
+      "alias_raw": "USC",
+      "web_url": "www.usc.edu/",
+      "host": "usc.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [
+        "Q4614: 2 official websites (usc.cn, usc.edu)"
+      ],
+      "matches": [
+        {
+          "qid": "Q4614",
+          "label": "University of Southern California",
+          "websites": [
+            "https://usc.cn",
+            "https://usc.edu"
+          ],
+          "hosts": [
+            "usc.cn",
+            "usc.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1880-10-06"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "135081",
+      "opeid": "02151900",
+      "name": "Keiser University-Ft Lauderdale",
+      "alias_raw": "",
+      "web_url": "www.keiseruniversity.edu/",
+      "host": "keiseruniversity.edu",
+      "state": "FL",
+      "status": "clean",
+      "flags": [
+        "Q6383859: IPEDS name adds a location (ft lauderdale)"
+      ],
+      "matches": [
+        {
+          "qid": "Q6383859",
+          "label": "Keiser University",
+          "websites": [
+            "http://www.keiseruniversity.edu"
+          ],
+          "hosts": [
+            "keiseruniversity.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1977-01-01"
+          ],
+          "name_relation": "ipeds_qualifier",
+          "qualifier": [
+            "ft",
+            "lauderdale"
+          ],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "195809",
+      "opeid": "00282300",
+      "name": "St. John's University-New York",
+      "alias_raw": "St. John's University-New York",
+      "web_url": "www.stjohns.edu/",
+      "host": "stjohns.edu",
+      "state": "NY",
+      "status": "clean",
+      "flags": [
+        "Q1138374: IPEDS name adds a location (new york)"
+      ],
+      "matches": [
+        {
+          "qid": "Q1138374",
+          "label": "St. John's University",
+          "websites": [
+            "http://www.stjohns.edu"
+          ],
+          "hosts": [
+            "stjohns.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1870-01-01"
+          ],
+          "name_relation": "ipeds_qualifier",
+          "qualifier": [
+            "new",
+            "york"
+          ],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "130697",
+      "opeid": "00142400",
+      "name": "Wesleyan University",
+      "alias_raw": "",
+      "web_url": "https://www.wesleyan.edu/",
+      "host": "wesleyan.edu",
+      "state": "CT",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q49167",
+          "label": "Wesleyan University",
+          "websites": [
+            "https://www.wesleyan.edu/"
+          ],
+          "hosts": [
+            "wesleyan.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1831-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "211291",
+      "opeid": "00323800",
+      "name": "Bucknell University",
+      "alias_raw": "",
+      "web_url": "www.bucknell.edu/",
+      "host": "bucknell.edu",
+      "state": "PA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q3444679",
+          "label": "Bucknell University",
+          "websites": [
+            "http://www.bucknell.edu"
+          ],
+          "hosts": [
+            "bucknell.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1846-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "233374",
+      "opeid": "00374400",
+      "name": "University of Richmond",
+      "alias_raw": "UR/U of Richmond/Richmond",
+      "web_url": "https://www.richmond.edu/",
+      "host": "richmond.edu",
+      "state": "VA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q1115878",
+          "label": "University of Richmond",
+          "websites": [
+            "http://www.richmond.edu"
+          ],
+          "hosts": [
+            "richmond.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1830-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "152567",
+      "opeid": "00183900",
+      "name": "Trine University",
+      "alias_raw": "",
+      "web_url": "www.trine.edu/",
+      "host": "trine.edu",
+      "state": "IN",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q7842344",
+          "label": "Trine University",
+          "websites": [
+            "https://www.trine.edu/"
+          ],
+          "hosts": [
+            "trine.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1884-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "195173",
+      "opeid": "00282000",
+      "name": "St. Francis College",
+      "alias_raw": "SFC",
+      "web_url": "https://www.sfc.edu/",
+      "host": "sfc.edu",
+      "state": "NY",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q530424",
+          "label": "St. Francis College",
+          "websites": [
+            "http://www.sfc.edu"
+          ],
+          "hosts": [
+            "sfc.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1859-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "230038",
+      "opeid": "00367000",
+      "name": "Brigham Young University",
+      "alias_raw": "BYU",
+      "web_url": "https://byu.edu/",
+      "host": "byu.edu",
+      "state": "UT",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q332498",
+          "label": "Brigham Young University",
+          "websites": [
+            "https://www.byu.edu/"
+          ],
+          "hosts": [
+            "byu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1875-10-10"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "144740",
+      "opeid": "00167100",
+      "name": "DePaul University",
+      "alias_raw": "",
+      "web_url": "https://www.depaul.edu/",
+      "host": "depaul.edu",
+      "state": "IL",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q1179603",
+          "label": "DePaul University",
+          "websites": [
+            "http://www.depaul.edu"
+          ],
+          "hosts": [
+            "depaul.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1898-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "223232",
+      "opeid": "00354500",
+      "name": "Baylor University",
+      "alias_raw": "",
+      "web_url": "www.baylor.edu/",
+      "host": "baylor.edu",
+      "state": "TX",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q812573",
+          "label": "Baylor University",
+          "websites": [
+            "https://www.baylor.edu/"
+          ],
+          "hosts": [
+            "baylor.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1845-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "178208",
+      "opeid": "00248500",
+      "name": "Midwestern Baptist Theological Seminary",
+      "alias_raw": "MBTS|MBC|MBC,SBC|Midwestern Baptist Seminary|Midwestern|Midwestern Baptist College, SBC|Midwestern Baptist College|MBCSBC, Spurgeon College",
+      "web_url": "https://www.mbts.edu/",
+      "host": "mbts.edu",
+      "state": "MO",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q6843458",
+          "label": "Midwestern Baptist Theological Seminary",
+          "websites": [
+            "https://www.mbts.edu"
+          ],
+          "hosts": [
+            "mbts.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1957-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "484613",
+      "opeid": "02098800",
+      "name": "University of Phoenix-Arizona",
+      "alias_raw": "",
+      "web_url": "https://www.phoenix.edu/",
+      "host": "phoenix.edu",
+      "state": "AZ",
+      "status": "needs_review",
+      "flags": [
+        "Q114339971: item has no official website"
+      ],
+      "matches": [
+        {
+          "qid": "Q114339971",
+          "label": "University of Phoenix-Arizona",
+          "websites": [],
+          "hosts": [],
+          "kg_ids": [],
+          "inceptions": [],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "missing",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "449339",
+      "opeid": "03819300",
+      "name": "American Public University System",
+      "alias_raw": "American Military University  American Public University",
+      "web_url": "https://www.apus.edu/",
+      "host": "apus.edu",
+      "state": "WV",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q646842",
+          "label": "American Public University System",
+          "websites": [
+            "https://www.apus.edu"
+          ],
+          "hosts": [
+            "apus.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1991-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "242972",
+      "opeid": "02260600",
+      "name": "NUC University",
+      "alias_raw": "",
+      "web_url": "www.nuc.edu/",
+      "host": "nuc.edu",
+      "state": "PR",
+      "status": "none",
+      "flags": [],
+      "matches": []
+    },
+    {
+      "unitid": "454810",
+      "opeid": "03776300",
+      "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+      "alias_raw": "AESCA - Boulder",
+      "web_url": "www.escoffier.edu/",
+      "host": "escoffier.edu",
+      "state": "CO",
+      "status": "clean",
+      "flags": [
+        "Q5192952: IPEDS name adds a location (boulder)"
+      ],
+      "matches": [
+        {
+          "qid": "Q5192952",
+          "label": "Auguste Escoffier School of Culinary Arts",
+          "websites": [
+            "https://www.escoffier.edu"
+          ],
+          "hosts": [
+            "escoffier.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "2010-01-01"
+          ],
+          "name_relation": "ipeds_qualifier",
+          "qualifier": [
+            "boulder"
+          ],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "150987",
+      "opeid": "00991700",
+      "name": "Ivy Tech Community College",
+      "alias_raw": "",
+      "web_url": "www.ivytech.edu/",
+      "host": "ivytech.edu",
+      "state": "IN",
+      "status": "campus_system",
+      "flags": [
+        "Q6099948: item is a campus or region of the IPEDS institution"
+      ],
+      "matches": [
+        {
+          "qid": "Q6099948",
+          "label": "Ivy Tech Community College, Central Indiana Region",
+          "websites": [
+            "http://www.ivytech.edu"
+          ],
+          "hosts": [
+            "ivytech.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1963-01-01"
+          ],
+          "name_relation": "wikidata_qualifier",
+          "qualifier": [
+            "central",
+            "indiana",
+            "region"
+          ],
+          "scope": "item_narrower",
+          "domain": "match",
+          "link": "held",
+          "hold_reason": [
+            "item is a campus or region"
+          ],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "232946",
+      "opeid": "00372700",
+      "name": "Northern Virginia Community College",
+      "alias_raw": "",
+      "web_url": "https://www.nvcc.edu/",
+      "host": "nvcc.edu",
+      "state": "VA",
+      "status": "one_to_many",
+      "flags": [
+        "Q14712981: item is a campus or region of the IPEDS institution"
+      ],
+      "matches": [
+        {
+          "qid": "Q7059119",
+          "label": "Northern Virginia Community College",
+          "websites": [
+            "https://www.nvcc.edu"
+          ],
+          "hosts": [
+            "nvcc.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1964-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        },
+        {
+          "qid": "Q14712981",
+          "label": "Northern Virginia Community College (Annandale Campus)",
+          "websites": [
+            "http://www.nvcc.edu"
+          ],
+          "hosts": [
+            "nvcc.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1965-01-01"
+          ],
+          "name_relation": "wikidata_qualifier",
+          "qualifier": [
+            "annandale",
+            "campus"
+          ],
+          "scope": "item_narrower",
+          "domain": "match",
+          "link": "held",
+          "hold_reason": [
+            "item is a campus or region"
+          ],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "228547",
+      "opeid": "00362600",
+      "name": "Tarrant County College District",
+      "alias_raw": "Tarrant County College",
+      "web_url": "www.tccd.edu/",
+      "host": "tccd.edu",
+      "state": "TX",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q7686664",
+          "label": "Tarrant County College",
+          "websites": [
+            "https://www.tccd.edu"
+          ],
+          "hosts": [
+            "tccd.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1965-01-01"
+          ],
+          "name_relation": "alias",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "129367",
+      "opeid": "00763500",
+      "name": "Connecticut State Community College",
+      "alias_raw": "CT State",
+      "web_url": "https://ctstate.edu/",
+      "host": "ctstate.edu",
+      "state": "CT",
+      "status": "conflict",
+      "flags": [
+        "Q5035532: label differs from the IPEDS name and aliases",
+        "Q5035532: official website (ccc.commnet.edu) differs from IPEDS (ctstate.edu)"
+      ],
+      "matches": [
+        {
+          "qid": "Q5035532",
+          "label": "Capital Community College",
+          "websites": [
+            "http://www.ccc.commnet.edu"
+          ],
+          "hosts": [
+            "ccc.commnet.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1992-01-01"
+          ],
+          "name_relation": "different",
+          "qualifier": [],
+          "scope": null,
+          "domain": "differs",
+          "link": "held",
+          "hold_reason": [
+            "website differs"
+          ],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "441371",
+      "opeid": "03549300",
+      "name": "Ultimate Medical Academy",
+      "alias_raw": "",
+      "web_url": "https://www.ultimatemedical.edu/",
+      "host": "ultimatemedical.edu",
+      "state": "FL",
+      "status": "none",
+      "flags": [],
+      "matches": []
+    },
+    {
+      "unitid": "199102",
+      "opeid": "00290500",
+      "name": "North Carolina A & T State University",
+      "alias_raw": "NCAT",
+      "web_url": "www.ncat.edu/",
+      "host": "ncat.edu",
+      "state": "NC",
+      "status": "needs_review",
+      "flags": [
+        "Q1476484: label differs from the IPEDS name and aliases"
+      ],
+      "matches": [
+        {
+          "qid": "Q1476484",
+          "label": "North Carolina Agricultural and Technical State University",
+          "websites": [
+            "https://ncat.edu"
+          ],
+          "hosts": [
+            "ncat.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1891-01-01"
+          ],
+          "name_relation": "different",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "131520",
+      "opeid": "00144800",
+      "name": "Howard University",
+      "alias_raw": "HU",
+      "web_url": "www.howard.edu/",
+      "host": "howard.edu",
+      "state": "DC",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q1068752",
+          "label": "Howard University",
+          "websites": [
+            "https://howard.edu"
+          ],
+          "hosts": [
+            "howard.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1867-03-02"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "380368",
+      "opeid": "03129100",
+      "name": "Fond du Lac Tribal and Community College",
+      "alias_raw": "",
+      "web_url": "www.fdltcc.edu/",
+      "host": "fdltcc.edu",
+      "state": "MN",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q8564259",
+          "label": "Fond du Lac Tribal and Community College",
+          "websites": [
+            "http://www.fdltcc.edu"
+          ],
+          "hosts": [
+            "fdltcc.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1987-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "122755",
+      "opeid": "00115500",
+      "name": "San Jose State University",
+      "alias_raw": "",
+      "web_url": "www.sjsu.edu/",
+      "host": "sjsu.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q498526",
+          "label": "San José State University",
+          "websites": [
+            "https://www.sjsu.edu/"
+          ],
+          "hosts": [
+            "sjsu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1857-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "113856",
+      "opeid": "02226000",
+      "name": "East Los Angeles College",
+      "alias_raw": "",
+      "web_url": "www.elac.edu/",
+      "host": "elac.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q5328880",
+          "label": "East Los Angeles College",
+          "websites": [
+            "http://www.elac.edu/index.htm"
+          ],
+          "hosts": [
+            "elac.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1945-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "173957",
+      "opeid": "01173200",
+      "name": "Mayo Clinic College of Medicine and Science",
+      "alias_raw": "",
+      "web_url": "https://college.mayo.edu/",
+      "host": "college.mayo.edu",
+      "state": "MN",
+      "status": "needs_review",
+      "flags": [
+        "Q6797536: label differs from the IPEDS name and aliases"
+      ],
+      "matches": [
+        {
+          "qid": "Q6797536",
+          "label": "Mayo Medical School",
+          "websites": [
+            "https://college.mayo.edu"
+          ],
+          "hosts": [
+            "college.mayo.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1972-01-01"
+          ],
+          "name_relation": "different",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "459736",
+      "opeid": "04142600",
+      "name": "Touro University California",
+      "alias_raw": "TUC",
+      "web_url": "www.tu.edu/",
+      "host": "tu.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q7829362",
+          "label": "Touro University California",
+          "websites": [
+            "http://www.tu.edu/"
+          ],
+          "hosts": [
+            "tu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1997-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "433387",
+      "opeid": "03339400",
+      "name": "Western Governors University",
+      "alias_raw": "WGU Western Governors",
+      "web_url": "www.wgu.edu/",
+      "host": "wgu.edu",
+      "state": "UT",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q7987876",
+          "label": "Western Governors University",
+          "websites": [
+            "http://www.wgu.edu"
+          ],
+          "hosts": [
+            "wgu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1997-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "183026",
+      "opeid": "00258000",
+      "name": "Southern New Hampshire University",
+      "alias_raw": "SNHU",
+      "web_url": "www.snhu.edu/",
+      "host": "snhu.edu",
+      "state": "NH",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q3445256",
+          "label": "Southern New Hampshire University",
+          "websites": [
+            "http://www.snhu.edu"
+          ],
+          "hosts": [
+            "snhu.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1932-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "454227",
+      "opeid": "00638500",
+      "name": "Chamberlain University-Illinois",
+      "alias_raw": "Chamberlain College of Nursing-Addison Chamberlain College of Nursing-Chicago Chamberlain College of Nursing-Tinley Park",
+      "web_url": "https://www.chamberlain.edu/",
+      "host": "chamberlain.edu",
+      "state": "IL",
+      "status": "needs_review",
+      "flags": [
+        "Q114339870: item has no official website"
+      ],
+      "matches": [
+        {
+          "qid": "Q114339870",
+          "label": "Chamberlain University-Illinois",
+          "websites": [],
+          "hosts": [],
+          "kg_ids": [],
+          "inceptions": [],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "missing",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "455196",
+      "opeid": "04134100",
+      "name": "Jersey College",
+      "alias_raw": "",
+      "web_url": "https://www.jerseycollege.edu/",
+      "host": "jerseycollege.edu",
+      "state": "NJ",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q17183153",
+          "label": "Jersey College",
+          "websites": [
+            "http://www.jerseycollege.edu/"
+          ],
+          "hosts": [
+            "jerseycollege.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "2003-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "152318",
+      "opeid": "00183000",
+      "name": "Rose-Hulman Institute of Technology",
+      "alias_raw": "R-HIT|RHIT|Rose Polytechnic|Rose Polytechnic Institute|RP|RPI|Rose-Hulman|Rose Hulman|Rose-Hulman Institute|Rose Hulman Institute|Rose",
+      "web_url": "https://www.rose-hulman.edu/",
+      "host": "rose-hulman.edu",
+      "state": "IN",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q2166712",
+          "label": "Rose–Hulman Institute of Technology",
+          "websites": [
+            "https://rose-hulman.edu"
+          ],
+          "hosts": [
+            "rose-hulman.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1874-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "436429",
+      "opeid": "04037300",
+      "name": "Los Angeles Film School",
+      "alias_raw": "LA Film School",
+      "web_url": "www.lafilm.edu/",
+      "host": "lafilm.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q6682225",
+          "label": "Los Angeles Film School",
+          "websites": [
+            "http://www.lafilm.edu"
+          ],
+          "hosts": [
+            "lafilm.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1999-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    },
+    {
+      "unitid": "113193",
+      "opeid": "00119200",
+      "name": "Cuesta College",
+      "alias_raw": "",
+      "web_url": "https://www.cuesta.edu/",
+      "host": "cuesta.edu",
+      "state": "CA",
+      "status": "clean",
+      "flags": [],
+      "matches": [
+        {
+          "qid": "Q5192620",
+          "label": "Cuesta College",
+          "websites": [
+            "http://www.cuesta.edu"
+          ],
+          "hosts": [
+            "cuesta.edu"
+          ],
+          "kg_ids": [],
+          "inceptions": [
+            "1963-01-01"
+          ],
+          "name_relation": "exact",
+          "qualifier": [],
+          "scope": null,
+          "domain": "match",
+          "link": "sameAs",
+          "hold_reason": [],
+          "label_missing": false
+        }
+      ]
+    }
+  ]
+}

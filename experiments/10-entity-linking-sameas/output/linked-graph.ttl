@@ -1,0 +1,994 @@
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ipeds:104151 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "campus_system" ;
+    kgn:opeid "00108100" ;
+    kgn:unitid "104151" ;
+    kgn:webAddress "www.asu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/104151/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/104151/identifier/unitid> ;
+    schema:name "Arizona State University Campus Immersion" ;
+    schema:sameAs wd:Q670897 .
+
+ipeds:110565 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00113700" ;
+    kgn:unitid "110565" ;
+    kgn:webAddress "www.fullerton.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/110565/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/110565/identifier/unitid> ;
+    schema:name "California State University-Fullerton" ;
+    schema:sameAs wd:Q1026925 .
+
+ipeds:110608 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00115300" ;
+    kgn:unitid "110608" ;
+    kgn:webAddress "https://www.csun.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/110608/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/110608/identifier/unitid> ;
+    schema:name "California State University-Northridge" ;
+    schema:sameAs wd:Q1026939 .
+
+ipeds:113193 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00119200" ;
+    kgn:unitid "113193" ;
+    kgn:webAddress "https://www.cuesta.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/113193/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/113193/identifier/unitid> ;
+    schema:name "Cuesta College" ;
+    schema:sameAs wd:Q5192620 .
+
+ipeds:113856 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "02226000" ;
+    kgn:unitid "113856" ;
+    kgn:webAddress "www.elac.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/113856/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/113856/identifier/unitid> ;
+    schema:name "East Los Angeles College" ;
+    schema:sameAs wd:Q5328880 .
+
+ipeds:122755 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00115500" ;
+    kgn:unitid "122755" ;
+    kgn:webAddress "www.sjsu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/122755/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/122755/identifier/unitid> ;
+    schema:name "San Jose State University" ;
+    schema:sameAs wd:Q498526 .
+
+ipeds:123961 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00132800" ;
+    kgn:unitid "123961" ;
+    kgn:webAddress "www.usc.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/123961/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/123961/identifier/unitid> ;
+    schema:name "University of Southern California" ;
+    schema:sameAs wd:Q4614 .
+
+ipeds:129367 a schema:CollegeOrUniversity ;
+    kgn:heldCandidate wd:Q5035532 ;
+    kgn:matchStatus "conflict" ;
+    kgn:opeid "00763500" ;
+    kgn:unitid "129367" ;
+    kgn:webAddress "https://ctstate.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/129367/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/129367/identifier/unitid> ;
+    schema:name "Connecticut State Community College" .
+
+ipeds:130697 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00142400" ;
+    kgn:unitid "130697" ;
+    kgn:webAddress "https://www.wesleyan.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/130697/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/130697/identifier/unitid> ;
+    schema:name "Wesleyan University" ;
+    schema:sameAs wd:Q49167 .
+
+ipeds:131520 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00144800" ;
+    kgn:unitid "131520" ;
+    kgn:webAddress "www.howard.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/131520/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/131520/identifier/unitid> ;
+    schema:name "Howard University" ;
+    schema:sameAs wd:Q1068752 .
+
+ipeds:132903 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00395400" ;
+    kgn:unitid "132903" ;
+    kgn:webAddress "https://www.ucf.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/132903/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/132903/identifier/unitid> ;
+    schema:name "University of Central Florida" ;
+    schema:sameAs wd:Q143451 .
+
+ipeds:135081 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "02151900" ;
+    kgn:unitid "135081" ;
+    kgn:webAddress "www.keiseruniversity.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/135081/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/135081/identifier/unitid> ;
+    schema:name "Keiser University-Ft Lauderdale" ;
+    schema:sameAs wd:Q6383859 .
+
+ipeds:144740 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00167100" ;
+    kgn:unitid "144740" ;
+    kgn:webAddress "https://www.depaul.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/144740/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/144740/identifier/unitid> ;
+    schema:name "DePaul University" ;
+    schema:sameAs wd:Q1179603 .
+
+ipeds:150987 a schema:CollegeOrUniversity ;
+    kgn:heldCandidate wd:Q6099948 ;
+    kgn:matchStatus "campus_system" ;
+    kgn:opeid "00991700" ;
+    kgn:unitid "150987" ;
+    kgn:webAddress "www.ivytech.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/150987/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/150987/identifier/unitid> ;
+    schema:name "Ivy Tech Community College" .
+
+ipeds:152318 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00183000" ;
+    kgn:unitid "152318" ;
+    kgn:webAddress "https://www.rose-hulman.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/152318/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/152318/identifier/unitid> ;
+    schema:name "Rose-Hulman Institute of Technology" ;
+    schema:sameAs wd:Q2166712 .
+
+ipeds:152567 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00183900" ;
+    kgn:unitid "152567" ;
+    kgn:webAddress "www.trine.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/152567/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/152567/identifier/unitid> ;
+    schema:name "Trine University" ;
+    schema:sameAs wd:Q7842344 .
+
+ipeds:173957 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "needs_review" ;
+    kgn:opeid "01173200" ;
+    kgn:unitid "173957" ;
+    kgn:webAddress "https://college.mayo.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/173957/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/173957/identifier/unitid> ;
+    schema:name "Mayo Clinic College of Medicine and Science" ;
+    schema:sameAs wd:Q6797536 .
+
+ipeds:178208 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00248500" ;
+    kgn:unitid "178208" ;
+    kgn:webAddress "https://www.mbts.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/178208/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/178208/identifier/unitid> ;
+    schema:name "Midwestern Baptist Theological Seminary" ;
+    schema:sameAs wd:Q6843458 .
+
+ipeds:183026 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00258000" ;
+    kgn:unitid "183026" ;
+    kgn:webAddress "www.snhu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/183026/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/183026/identifier/unitid> ;
+    schema:name "Southern New Hampshire University" ;
+    schema:sameAs wd:Q3445256 .
+
+ipeds:190594 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00268900" ;
+    kgn:unitid "190594" ;
+    kgn:webAddress "www.hunter.cuny.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/190594/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/190594/identifier/unitid> ;
+    schema:name "CUNY Hunter College" ;
+    schema:sameAs wd:Q1446181 .
+
+ipeds:193900 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00278500" ;
+    kgn:unitid "193900" ;
+    kgn:webAddress "https://www.nyu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/193900/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/193900/identifier/unitid> ;
+    schema:name "New York University" ;
+    schema:sameAs wd:Q49210 .
+
+ipeds:195173 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00282000" ;
+    kgn:unitid "195173" ;
+    kgn:webAddress "https://www.sfc.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/195173/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/195173/identifier/unitid> ;
+    schema:name "St. Francis College" ;
+    schema:sameAs wd:Q530424 .
+
+ipeds:195809 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00282300" ;
+    kgn:unitid "195809" ;
+    kgn:webAddress "www.stjohns.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/195809/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/195809/identifier/unitid> ;
+    schema:name "St. John's University-New York" ;
+    schema:sameAs wd:Q1138374 .
+
+ipeds:199102 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "needs_review" ;
+    kgn:opeid "00290500" ;
+    kgn:unitid "199102" ;
+    kgn:webAddress "www.ncat.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/199102/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/199102/identifier/unitid> ;
+    schema:name "North Carolina A & T State University" ;
+    schema:sameAs wd:Q1476484 .
+
+ipeds:204796 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "campus_system" ;
+    kgn:opeid "00309000" ;
+    kgn:unitid "204796" ;
+    kgn:webAddress "www.osu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/204796/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/204796/identifier/unitid> ;
+    schema:name "Ohio State University-Main Campus" ;
+    schema:sameAs wd:Q309331 .
+
+ipeds:211291 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00323800" ;
+    kgn:unitid "211291" ;
+    kgn:webAddress "www.bucknell.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/211291/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/211291/identifier/unitid> ;
+    schema:name "Bucknell University" ;
+    schema:sameAs wd:Q3444679 .
+
+ipeds:223232 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00354500" ;
+    kgn:unitid "223232" ;
+    kgn:webAddress "www.baylor.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/223232/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/223232/identifier/unitid> ;
+    schema:name "Baylor University" ;
+    schema:sameAs wd:Q812573 .
+
+ipeds:228547 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00362600" ;
+    kgn:unitid "228547" ;
+    kgn:webAddress "www.tccd.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/228547/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/228547/identifier/unitid> ;
+    schema:name "Tarrant County College District" ;
+    schema:sameAs wd:Q7686664 .
+
+ipeds:230038 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00367000" ;
+    kgn:unitid "230038" ;
+    kgn:webAddress "https://byu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/230038/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/230038/identifier/unitid> ;
+    schema:name "Brigham Young University" ;
+    schema:sameAs wd:Q332498 .
+
+ipeds:230737 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00402700" ;
+    kgn:unitid "230737" ;
+    kgn:webAddress "www.uvu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/230737/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/230737/identifier/unitid> ;
+    schema:name "Utah Valley University" ;
+    schema:sameAs wd:Q940919 .
+
+ipeds:232946 a schema:CollegeOrUniversity ;
+    kgn:heldCandidate wd:Q14712981 ;
+    kgn:matchStatus "one_to_many" ;
+    kgn:opeid "00372700" ;
+    kgn:unitid "232946" ;
+    kgn:webAddress "https://www.nvcc.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/232946/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/232946/identifier/unitid> ;
+    schema:name "Northern Virginia Community College" ;
+    schema:sameAs wd:Q7059119 .
+
+ipeds:233374 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00374400" ;
+    kgn:unitid "233374" ;
+    kgn:webAddress "https://www.richmond.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/233374/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/233374/identifier/unitid> ;
+    schema:name "University of Richmond" ;
+    schema:sameAs wd:Q1115878 .
+
+ipeds:236948 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "needs_review" ;
+    kgn:opeid "00379800" ;
+    kgn:unitid "236948" ;
+    kgn:webAddress "https://www.washington.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/236948/identifier/google-kg>,
+        <https://knowledgegraphnavigator.com/id/ipeds/236948/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/236948/identifier/unitid> ;
+    schema:name "University of Washington-Seattle Campus" ;
+    schema:sameAs wd:Q219563 .
+
+ipeds:242972 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "none" ;
+    kgn:opeid "02260600" ;
+    kgn:unitid "242972" ;
+    kgn:webAddress "www.nuc.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/242972/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/242972/identifier/unitid> ;
+    schema:name "NUC University" .
+
+ipeds:380368 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "03129100" ;
+    kgn:unitid "380368" ;
+    kgn:webAddress "www.fdltcc.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/380368/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/380368/identifier/unitid> ;
+    schema:name "Fond du Lac Tribal and Community College" ;
+    schema:sameAs wd:Q8564259 .
+
+ipeds:433387 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "03339400" ;
+    kgn:unitid "433387" ;
+    kgn:webAddress "www.wgu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/433387/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/433387/identifier/unitid> ;
+    schema:name "Western Governors University" ;
+    schema:sameAs wd:Q7987876 .
+
+ipeds:436429 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "04037300" ;
+    kgn:unitid "436429" ;
+    kgn:webAddress "www.lafilm.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/436429/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/436429/identifier/unitid> ;
+    schema:name "Los Angeles Film School" ;
+    schema:sameAs wd:Q6682225 .
+
+ipeds:441371 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "none" ;
+    kgn:opeid "03549300" ;
+    kgn:unitid "441371" ;
+    kgn:webAddress "https://www.ultimatemedical.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/441371/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/441371/identifier/unitid> ;
+    schema:name "Ultimate Medical Academy" .
+
+ipeds:449339 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "03819300" ;
+    kgn:unitid "449339" ;
+    kgn:webAddress "https://www.apus.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/449339/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/449339/identifier/unitid> ;
+    schema:name "American Public University System" ;
+    schema:sameAs wd:Q646842 .
+
+ipeds:454227 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "needs_review" ;
+    kgn:opeid "00638500" ;
+    kgn:unitid "454227" ;
+    kgn:webAddress "https://www.chamberlain.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/454227/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/454227/identifier/unitid> ;
+    schema:name "Chamberlain University-Illinois" ;
+    schema:sameAs wd:Q114339870 .
+
+ipeds:454810 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "03776300" ;
+    kgn:unitid "454810" ;
+    kgn:webAddress "www.escoffier.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/454810/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/454810/identifier/unitid> ;
+    schema:name "Auguste Escoffier School of Culinary Arts-Boulder" ;
+    schema:sameAs wd:Q5192952 .
+
+ipeds:455196 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "04134100" ;
+    kgn:unitid "455196" ;
+    kgn:webAddress "https://www.jerseycollege.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/455196/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/455196/identifier/unitid> ;
+    schema:name "Jersey College" ;
+    schema:sameAs wd:Q17183153 .
+
+ipeds:459736 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "04142600" ;
+    kgn:unitid "459736" ;
+    kgn:webAddress "www.tu.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/459736/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/identifier/unitid> ;
+    schema:name "Touro University California" ;
+    schema:sameAs wd:Q7829362 .
+
+ipeds:484613 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "needs_review" ;
+    kgn:opeid "02098800" ;
+    kgn:unitid "484613" ;
+    kgn:webAddress "https://www.phoenix.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/484613/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/484613/identifier/unitid> ;
+    schema:name "University of Phoenix-Arizona" ;
+    schema:sameAs wd:Q114339971 .
+
+ipeds:486840 a schema:CollegeOrUniversity ;
+    kgn:matchStatus "clean" ;
+    kgn:opeid "00157700" ;
+    kgn:unitid "486840" ;
+    kgn:webAddress "www.kennesaw.edu/" ;
+    schema:identifier <https://knowledgegraphnavigator.com/id/ipeds/486840/identifier/opeid>,
+        <https://knowledgegraphnavigator.com/id/ipeds/486840/identifier/unitid> ;
+    schema:name "Kennesaw State University" ;
+    schema:sameAs wd:Q1532470 .
+
+wd:Q1026925 rdfs:label "California State University, Fullerton" ;
+    kgn:inception "1957-01-01"^^xsd:date ;
+    schema:url <https://www.fullerton.edu/> .
+
+wd:Q1026939 rdfs:label "California State University, Northridge" ;
+    kgn:inception "1958-01-01"^^xsd:date ;
+    schema:url <https://www.csun.edu/> .
+
+wd:Q1068752 rdfs:label "Howard University" ;
+    kgn:inception "1867-03-02"^^xsd:date ;
+    schema:url <https://howard.edu> .
+
+wd:Q1115878 rdfs:label "University of Richmond" ;
+    kgn:inception "1830-01-01"^^xsd:date ;
+    schema:url <http://www.richmond.edu> .
+
+wd:Q1138374 rdfs:label "St. John's University" ;
+    kgn:inception "1870-01-01"^^xsd:date ;
+    schema:url <http://www.stjohns.edu> .
+
+wd:Q114339870 rdfs:label "Chamberlain University-Illinois" .
+
+wd:Q114339971 rdfs:label "University of Phoenix-Arizona" .
+
+wd:Q1179603 rdfs:label "DePaul University" ;
+    kgn:inception "1898-01-01"^^xsd:date ;
+    schema:url <http://www.depaul.edu> .
+
+wd:Q143451 rdfs:label "University of Central Florida" ;
+    kgn:inception "1963-01-01"^^xsd:date ;
+    schema:url <http://www.ucf.edu> .
+
+wd:Q1446181 rdfs:label "Hunter College" ;
+    kgn:inception "1870-01-01"^^xsd:date ;
+    schema:url <https://hunter.cuny.edu/> .
+
+wd:Q14712981 rdfs:label "Northern Virginia Community College (Annandale Campus)" ;
+    kgn:inception "1965-01-01"^^xsd:date ;
+    schema:url <http://www.nvcc.edu> .
+
+wd:Q1476484 rdfs:label "North Carolina Agricultural and Technical State University" ;
+    kgn:inception "1891-01-01"^^xsd:date ;
+    schema:url <https://ncat.edu> .
+
+wd:Q1532470 rdfs:label "Kennesaw State University" ;
+    kgn:inception "1963-01-01"^^xsd:date ;
+    schema:url <https://www.kennesaw.edu/> .
+
+wd:Q17183153 rdfs:label "Jersey College" ;
+    kgn:inception "2003-01-01"^^xsd:date ;
+    schema:url <http://www.jerseycollege.edu/> .
+
+wd:Q2166712 rdfs:label "Rose–Hulman Institute of Technology" ;
+    kgn:inception "1874-01-01"^^xsd:date ;
+    schema:url <https://rose-hulman.edu> .
+
+wd:Q219563 kgn:googleKgId "/g/1tdkxdnn" ;
+    kgn:inception "1861-11-04"^^xsd:date ;
+    schema:url <https://washington.edu> .
+
+wd:Q309331 rdfs:label "Ohio State University" ;
+    kgn:inception "1870-01-01"^^xsd:date ;
+    schema:url <https://osu.edu> .
+
+wd:Q332498 rdfs:label "Brigham Young University" ;
+    kgn:inception "1875-10-10"^^xsd:date ;
+    schema:url <https://www.byu.edu/> .
+
+wd:Q3444679 rdfs:label "Bucknell University" ;
+    kgn:inception "1846-01-01"^^xsd:date ;
+    schema:url <http://www.bucknell.edu> .
+
+wd:Q3445256 rdfs:label "Southern New Hampshire University" ;
+    kgn:inception "1932-01-01"^^xsd:date ;
+    schema:url <http://www.snhu.edu> .
+
+wd:Q4614 rdfs:label "University of Southern California" ;
+    kgn:inception "1880-10-06"^^xsd:date ;
+    schema:url <https://usc.cn>,
+        <https://usc.edu> .
+
+wd:Q49167 rdfs:label "Wesleyan University" ;
+    kgn:inception "1831-01-01"^^xsd:date ;
+    schema:url <https://www.wesleyan.edu/> .
+
+wd:Q49210 rdfs:label "New York University" ;
+    kgn:inception "1831-01-01"^^xsd:date ;
+    schema:url <https://nyu.edu> .
+
+wd:Q498526 rdfs:label "San José State University" ;
+    kgn:inception "1857-01-01"^^xsd:date ;
+    schema:url <https://www.sjsu.edu/> .
+
+wd:Q5035532 rdfs:label "Capital Community College" ;
+    kgn:inception "1992-01-01"^^xsd:date ;
+    schema:url <http://www.ccc.commnet.edu> .
+
+wd:Q5192620 rdfs:label "Cuesta College" ;
+    kgn:inception "1963-01-01"^^xsd:date ;
+    schema:url <http://www.cuesta.edu> .
+
+wd:Q5192952 rdfs:label "Auguste Escoffier School of Culinary Arts" ;
+    kgn:inception "2010-01-01"^^xsd:date ;
+    schema:url <https://www.escoffier.edu> .
+
+wd:Q530424 rdfs:label "St. Francis College" ;
+    kgn:inception "1859-01-01"^^xsd:date ;
+    schema:url <http://www.sfc.edu> .
+
+wd:Q5328880 rdfs:label "East Los Angeles College" ;
+    kgn:inception "1945-01-01"^^xsd:date ;
+    schema:url <http://www.elac.edu/index.htm> .
+
+wd:Q6099948 rdfs:label "Ivy Tech Community College, Central Indiana Region" ;
+    kgn:inception "1963-01-01"^^xsd:date ;
+    schema:url <http://www.ivytech.edu> .
+
+wd:Q6383859 rdfs:label "Keiser University" ;
+    kgn:inception "1977-01-01"^^xsd:date ;
+    schema:url <http://www.keiseruniversity.edu> .
+
+wd:Q646842 rdfs:label "American Public University System" ;
+    kgn:inception "1991-01-01"^^xsd:date ;
+    schema:url <https://www.apus.edu> .
+
+wd:Q6682225 rdfs:label "Los Angeles Film School" ;
+    kgn:inception "1999-01-01"^^xsd:date ;
+    schema:url <http://www.lafilm.edu> .
+
+wd:Q670897 rdfs:label "Arizona State University" ;
+    kgn:inception "1885-01-01"^^xsd:date ;
+    schema:url <https://www.asu.edu/> .
+
+wd:Q6797536 rdfs:label "Mayo Medical School" ;
+    kgn:inception "1972-01-01"^^xsd:date ;
+    schema:url <https://college.mayo.edu> .
+
+wd:Q6843458 rdfs:label "Midwestern Baptist Theological Seminary" ;
+    kgn:inception "1957-01-01"^^xsd:date ;
+    schema:url <https://www.mbts.edu> .
+
+wd:Q7059119 rdfs:label "Northern Virginia Community College" ;
+    kgn:inception "1964-01-01"^^xsd:date ;
+    schema:url <https://www.nvcc.edu> .
+
+wd:Q7686664 rdfs:label "Tarrant County College" ;
+    kgn:inception "1965-01-01"^^xsd:date ;
+    schema:url <https://www.tccd.edu> .
+
+wd:Q7829362 rdfs:label "Touro University California" ;
+    kgn:inception "1997-01-01"^^xsd:date ;
+    schema:url <http://www.tu.edu/> .
+
+wd:Q7842344 rdfs:label "Trine University" ;
+    kgn:inception "1884-01-01"^^xsd:date ;
+    schema:url <https://www.trine.edu/> .
+
+wd:Q7987876 rdfs:label "Western Governors University" ;
+    kgn:inception "1997-01-01"^^xsd:date ;
+    schema:url <http://www.wgu.edu> .
+
+wd:Q812573 rdfs:label "Baylor University" ;
+    kgn:inception "1845-01-01"^^xsd:date ;
+    schema:url <https://www.baylor.edu/> .
+
+wd:Q8564259 rdfs:label "Fond du Lac Tribal and Community College" ;
+    kgn:inception "1987-01-01"^^xsd:date ;
+    schema:url <http://www.fdltcc.edu> .
+
+wd:Q940919 rdfs:label "Utah Valley University" ;
+    kgn:inception "1941-01-01"^^xsd:date ;
+    schema:url <https://www.uvu.edu> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/104151/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00108100" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/104151/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "104151" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/110565/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00113700" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/110565/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "110565" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/110608/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00115300" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/110608/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "110608" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/113193/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00119200" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/113193/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "113193" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/113856/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "02226000" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/113856/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "113856" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/122755/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00115500" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/122755/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "122755" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/123961/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00132800" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/123961/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "123961" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/129367/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00763500" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/129367/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "129367" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/130697/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00142400" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/130697/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "130697" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/131520/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00144800" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/131520/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "131520" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/132903/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00395400" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/132903/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "132903" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/135081/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "02151900" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/135081/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "135081" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/144740/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00167100" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/144740/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "144740" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/150987/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00991700" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/150987/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "150987" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/152318/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00183000" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/152318/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "152318" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/152567/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00183900" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/152567/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "152567" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/173957/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "01173200" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/173957/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "173957" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/178208/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00248500" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/178208/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "178208" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/183026/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00258000" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/183026/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "183026" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/190594/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00268900" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/190594/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "190594" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/193900/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00278500" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/193900/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "193900" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/195173/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00282000" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/195173/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "195173" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/195809/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00282300" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/195809/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "195809" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/199102/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00290500" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/199102/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "199102" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/204796/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00309000" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/204796/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "204796" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/211291/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00323800" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/211291/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "211291" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/223232/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00354500" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/223232/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "223232" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/228547/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00362600" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/228547/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "228547" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/230038/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00367000" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/230038/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "230038" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/230737/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00402700" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/230737/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "230737" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/232946/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00372700" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/232946/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "232946" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/233374/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00374400" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/233374/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "233374" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/236948/identifier/google-kg> a schema:PropertyValue ;
+    schema:propertyID "Google Knowledge Graph ID" ;
+    schema:value "/g/1tdkxdnn" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/236948/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00379800" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/236948/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "236948" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/242972/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "02260600" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/242972/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "242972" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/380368/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "03129100" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/380368/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "380368" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/433387/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "03339400" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/433387/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "433387" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/436429/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "04037300" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/436429/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "436429" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/441371/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "03549300" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/441371/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "441371" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/449339/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "03819300" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/449339/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "449339" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/454227/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00638500" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/454227/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "454227" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/454810/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "03776300" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/454810/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "454810" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/455196/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "04134100" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/455196/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "455196" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "04142600" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "459736" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/484613/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "02098800" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/484613/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "484613" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/486840/identifier/opeid> a schema:PropertyValue ;
+    schema:propertyID "OPE ID" ;
+    schema:value "00157700" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/486840/identifier/unitid> a schema:PropertyValue ;
+    schema:propertyID "IPEDS UNITID" ;
+    schema:value "486840" .
+

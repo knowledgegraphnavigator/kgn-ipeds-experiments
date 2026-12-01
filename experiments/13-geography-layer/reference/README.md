@@ -1,0 +1,8 @@
+# Reference: US state boundaries
+
+`us-states-simplified.geojson` holds the 50 states, the District of Columbia and Puerto Rico (52 features), with a `code` (postal abbreviation) and `name` on each.
+
+- **Source:** Natural Earth 1:10m Cultural Vectors, Admin 1 states and provinces, version 5.1.2, as GeoJSON in the [nvkelso/natural-earth-vector](https://github.com/nvkelso/natural-earth-vector) repository: `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson` (40,726,851 bytes, SHA-256 `22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5`).
+- **License:** public domain. The repository's `LICENSE.md` reads "Everything here is public domain" and says no permission or credit is needed. Credit anyway: made with Natural Earth, naturalearthdata.com.
+- **Not Census boundaries.** Natural Earth is a generalized small-scale dataset, not the US Census Bureau's TIGER or cartographic boundary files. It was chosen because its license is stated plainly in the repository it comes from. A Census-derived GeoJSON was also reachable on GitHub (a copy of the 2010 `gz_2010_us_040_00_500k` file), but that repository has no license file we could find, so it wasn't used.
+- **Processing** (`../fetch_states.py`): kept features whose `adm0_a3` is USA or PRI; simplified each state separately with shapely `simplify(0.02, preserve_topology=True)` (0.02 degrees is roughly 2 km); rounded coordinates to 3 decimals. Neighboring states were simplified independently, so shared borders can have small gaps or overlaps. Coordinates are longitude, latitude (RFC 7946).

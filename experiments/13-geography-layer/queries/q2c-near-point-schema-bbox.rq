@@ -1,0 +1,17 @@
+# Q2c. The same question with only schema.org GeoCoordinates.
+# SPARQL 1.1 has no trigonometry, so the best a plain query can do is a
+# latitude/longitude box around the point ({{KM}} km in each direction).
+# The box's corners reach about 41% farther than the circle.
+PREFIX schema: <https://schema.org/>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?school ?name ?lat ?lon
+WHERE {
+  ?school schema:name ?name ; schema:location/schema:geo ?g .
+  ?g schema:latitude ?lat ; schema:longitude ?lon .
+  FILTER(?lat >= {{LAT_MIN}} && ?lat <= {{LAT_MAX}} && ?lon >= {{LON_MIN}} && ?lon <= {{LON_MAX}})
+}
+ORDER BY ?name

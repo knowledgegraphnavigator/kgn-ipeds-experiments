@@ -1,0 +1,1642 @@
+{
+  "@context": {
+    "schema": "https://schema.org/",
+    "kgn": "https://knowledgegraphnavigator.com/vocab/ipeds#",
+    "wd": "http://www.wikidata.org/entity/",
+    "ipeds": "https://knowledgegraphnavigator.com/id/ipeds/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "name": "schema:name",
+    "url": {
+      "@id": "schema:url",
+      "@type": "@id"
+    },
+    "sameAs": {
+      "@id": "schema:sameAs",
+      "@type": "@id"
+    },
+    "identifier": "schema:identifier",
+    "propertyID": "schema:propertyID",
+    "value": "schema:value",
+    "label": "rdfs:label",
+    "unitid": "kgn:unitid",
+    "opeid": "kgn:opeid",
+    "webAddress": "kgn:webAddress",
+    "matchStatus": "kgn:matchStatus",
+    "heldCandidate": {
+      "@id": "kgn:heldCandidate",
+      "@type": "@id"
+    },
+    "googleKgId": "kgn:googleKgId",
+    "inception": {
+      "@id": "kgn:inception",
+      "@type": "xsd:date"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "ipeds:104151",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Arizona State University Campus Immersion",
+      "unitid": "104151",
+      "opeid": "00108100",
+      "webAddress": "www.asu.edu/",
+      "matchStatus": "campus_system",
+      "identifier": [
+        {
+          "@id": "ipeds:104151/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "104151"
+        },
+        {
+          "@id": "ipeds:104151/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00108100"
+        }
+      ],
+      "sameAs": [
+        "wd:Q670897"
+      ]
+    },
+    {
+      "@id": "ipeds:132903",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "University of Central Florida",
+      "unitid": "132903",
+      "opeid": "00395400",
+      "webAddress": "https://www.ucf.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:132903/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "132903"
+        },
+        {
+          "@id": "ipeds:132903/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00395400"
+        }
+      ],
+      "sameAs": [
+        "wd:Q143451"
+      ]
+    },
+    {
+      "@id": "ipeds:204796",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Ohio State University-Main Campus",
+      "unitid": "204796",
+      "opeid": "00309000",
+      "webAddress": "www.osu.edu/",
+      "matchStatus": "campus_system",
+      "identifier": [
+        {
+          "@id": "ipeds:204796/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "204796"
+        },
+        {
+          "@id": "ipeds:204796/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00309000"
+        }
+      ],
+      "sameAs": [
+        "wd:Q309331"
+      ]
+    },
+    {
+      "@id": "ipeds:236948",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "University of Washington-Seattle Campus",
+      "unitid": "236948",
+      "opeid": "00379800",
+      "webAddress": "https://www.washington.edu/",
+      "matchStatus": "needs_review",
+      "identifier": [
+        {
+          "@id": "ipeds:236948/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "236948"
+        },
+        {
+          "@id": "ipeds:236948/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00379800"
+        },
+        {
+          "@id": "ipeds:236948/identifier/google-kg",
+          "@type": "schema:PropertyValue",
+          "propertyID": "Google Knowledge Graph ID",
+          "value": "/g/1tdkxdnn"
+        }
+      ],
+      "sameAs": [
+        "wd:Q219563"
+      ]
+    },
+    {
+      "@id": "ipeds:486840",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Kennesaw State University",
+      "unitid": "486840",
+      "opeid": "00157700",
+      "webAddress": "www.kennesaw.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:486840/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "486840"
+        },
+        {
+          "@id": "ipeds:486840/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00157700"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1532470"
+      ]
+    },
+    {
+      "@id": "ipeds:110565",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "California State University-Fullerton",
+      "unitid": "110565",
+      "opeid": "00113700",
+      "webAddress": "www.fullerton.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:110565/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "110565"
+        },
+        {
+          "@id": "ipeds:110565/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00113700"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1026925"
+      ]
+    },
+    {
+      "@id": "ipeds:230737",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Utah Valley University",
+      "unitid": "230737",
+      "opeid": "00402700",
+      "webAddress": "www.uvu.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:230737/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "230737"
+        },
+        {
+          "@id": "ipeds:230737/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00402700"
+        }
+      ],
+      "sameAs": [
+        "wd:Q940919"
+      ]
+    },
+    {
+      "@id": "ipeds:110608",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "California State University-Northridge",
+      "unitid": "110608",
+      "opeid": "00115300",
+      "webAddress": "https://www.csun.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:110608/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "110608"
+        },
+        {
+          "@id": "ipeds:110608/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00115300"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1026939"
+      ]
+    },
+    {
+      "@id": "ipeds:190594",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "CUNY Hunter College",
+      "unitid": "190594",
+      "opeid": "00268900",
+      "webAddress": "www.hunter.cuny.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:190594/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "190594"
+        },
+        {
+          "@id": "ipeds:190594/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00268900"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1446181"
+      ]
+    },
+    {
+      "@id": "ipeds:193900",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "New York University",
+      "unitid": "193900",
+      "opeid": "00278500",
+      "webAddress": "https://www.nyu.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:193900/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "193900"
+        },
+        {
+          "@id": "ipeds:193900/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00278500"
+        }
+      ],
+      "sameAs": [
+        "wd:Q49210"
+      ]
+    },
+    {
+      "@id": "ipeds:123961",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "University of Southern California",
+      "unitid": "123961",
+      "opeid": "00132800",
+      "webAddress": "www.usc.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:123961/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "123961"
+        },
+        {
+          "@id": "ipeds:123961/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00132800"
+        }
+      ],
+      "sameAs": [
+        "wd:Q4614"
+      ]
+    },
+    {
+      "@id": "ipeds:135081",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Keiser University-Ft Lauderdale",
+      "unitid": "135081",
+      "opeid": "02151900",
+      "webAddress": "www.keiseruniversity.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:135081/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "135081"
+        },
+        {
+          "@id": "ipeds:135081/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "02151900"
+        }
+      ],
+      "sameAs": [
+        "wd:Q6383859"
+      ]
+    },
+    {
+      "@id": "ipeds:195809",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "St. John's University-New York",
+      "unitid": "195809",
+      "opeid": "00282300",
+      "webAddress": "www.stjohns.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:195809/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "195809"
+        },
+        {
+          "@id": "ipeds:195809/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00282300"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1138374"
+      ]
+    },
+    {
+      "@id": "ipeds:130697",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Wesleyan University",
+      "unitid": "130697",
+      "opeid": "00142400",
+      "webAddress": "https://www.wesleyan.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:130697/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "130697"
+        },
+        {
+          "@id": "ipeds:130697/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00142400"
+        }
+      ],
+      "sameAs": [
+        "wd:Q49167"
+      ]
+    },
+    {
+      "@id": "ipeds:211291",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Bucknell University",
+      "unitid": "211291",
+      "opeid": "00323800",
+      "webAddress": "www.bucknell.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:211291/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "211291"
+        },
+        {
+          "@id": "ipeds:211291/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00323800"
+        }
+      ],
+      "sameAs": [
+        "wd:Q3444679"
+      ]
+    },
+    {
+      "@id": "ipeds:233374",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "University of Richmond",
+      "unitid": "233374",
+      "opeid": "00374400",
+      "webAddress": "https://www.richmond.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:233374/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "233374"
+        },
+        {
+          "@id": "ipeds:233374/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00374400"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1115878"
+      ]
+    },
+    {
+      "@id": "ipeds:152567",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Trine University",
+      "unitid": "152567",
+      "opeid": "00183900",
+      "webAddress": "www.trine.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:152567/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "152567"
+        },
+        {
+          "@id": "ipeds:152567/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00183900"
+        }
+      ],
+      "sameAs": [
+        "wd:Q7842344"
+      ]
+    },
+    {
+      "@id": "ipeds:195173",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "St. Francis College",
+      "unitid": "195173",
+      "opeid": "00282000",
+      "webAddress": "https://www.sfc.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:195173/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "195173"
+        },
+        {
+          "@id": "ipeds:195173/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00282000"
+        }
+      ],
+      "sameAs": [
+        "wd:Q530424"
+      ]
+    },
+    {
+      "@id": "ipeds:230038",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Brigham Young University",
+      "unitid": "230038",
+      "opeid": "00367000",
+      "webAddress": "https://byu.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:230038/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "230038"
+        },
+        {
+          "@id": "ipeds:230038/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00367000"
+        }
+      ],
+      "sameAs": [
+        "wd:Q332498"
+      ]
+    },
+    {
+      "@id": "ipeds:144740",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "DePaul University",
+      "unitid": "144740",
+      "opeid": "00167100",
+      "webAddress": "https://www.depaul.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:144740/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "144740"
+        },
+        {
+          "@id": "ipeds:144740/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00167100"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1179603"
+      ]
+    },
+    {
+      "@id": "ipeds:223232",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Baylor University",
+      "unitid": "223232",
+      "opeid": "00354500",
+      "webAddress": "www.baylor.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:223232/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "223232"
+        },
+        {
+          "@id": "ipeds:223232/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00354500"
+        }
+      ],
+      "sameAs": [
+        "wd:Q812573"
+      ]
+    },
+    {
+      "@id": "ipeds:178208",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Midwestern Baptist Theological Seminary",
+      "unitid": "178208",
+      "opeid": "00248500",
+      "webAddress": "https://www.mbts.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:178208/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "178208"
+        },
+        {
+          "@id": "ipeds:178208/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00248500"
+        }
+      ],
+      "sameAs": [
+        "wd:Q6843458"
+      ]
+    },
+    {
+      "@id": "ipeds:484613",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "University of Phoenix-Arizona",
+      "unitid": "484613",
+      "opeid": "02098800",
+      "webAddress": "https://www.phoenix.edu/",
+      "matchStatus": "needs_review",
+      "identifier": [
+        {
+          "@id": "ipeds:484613/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "484613"
+        },
+        {
+          "@id": "ipeds:484613/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "02098800"
+        }
+      ],
+      "sameAs": [
+        "wd:Q114339971"
+      ]
+    },
+    {
+      "@id": "ipeds:449339",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "American Public University System",
+      "unitid": "449339",
+      "opeid": "03819300",
+      "webAddress": "https://www.apus.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:449339/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "449339"
+        },
+        {
+          "@id": "ipeds:449339/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "03819300"
+        }
+      ],
+      "sameAs": [
+        "wd:Q646842"
+      ]
+    },
+    {
+      "@id": "ipeds:242972",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "NUC University",
+      "unitid": "242972",
+      "opeid": "02260600",
+      "webAddress": "www.nuc.edu/",
+      "matchStatus": "none",
+      "identifier": [
+        {
+          "@id": "ipeds:242972/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "242972"
+        },
+        {
+          "@id": "ipeds:242972/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "02260600"
+        }
+      ]
+    },
+    {
+      "@id": "ipeds:454810",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+      "unitid": "454810",
+      "opeid": "03776300",
+      "webAddress": "www.escoffier.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:454810/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "454810"
+        },
+        {
+          "@id": "ipeds:454810/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "03776300"
+        }
+      ],
+      "sameAs": [
+        "wd:Q5192952"
+      ]
+    },
+    {
+      "@id": "ipeds:150987",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Ivy Tech Community College",
+      "unitid": "150987",
+      "opeid": "00991700",
+      "webAddress": "www.ivytech.edu/",
+      "matchStatus": "campus_system",
+      "identifier": [
+        {
+          "@id": "ipeds:150987/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "150987"
+        },
+        {
+          "@id": "ipeds:150987/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00991700"
+        }
+      ],
+      "heldCandidate": [
+        "wd:Q6099948"
+      ]
+    },
+    {
+      "@id": "ipeds:232946",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Northern Virginia Community College",
+      "unitid": "232946",
+      "opeid": "00372700",
+      "webAddress": "https://www.nvcc.edu/",
+      "matchStatus": "one_to_many",
+      "identifier": [
+        {
+          "@id": "ipeds:232946/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "232946"
+        },
+        {
+          "@id": "ipeds:232946/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00372700"
+        }
+      ],
+      "sameAs": [
+        "wd:Q7059119"
+      ],
+      "heldCandidate": [
+        "wd:Q14712981"
+      ]
+    },
+    {
+      "@id": "ipeds:228547",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Tarrant County College District",
+      "unitid": "228547",
+      "opeid": "00362600",
+      "webAddress": "www.tccd.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:228547/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "228547"
+        },
+        {
+          "@id": "ipeds:228547/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00362600"
+        }
+      ],
+      "sameAs": [
+        "wd:Q7686664"
+      ]
+    },
+    {
+      "@id": "ipeds:129367",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Connecticut State Community College",
+      "unitid": "129367",
+      "opeid": "00763500",
+      "webAddress": "https://ctstate.edu/",
+      "matchStatus": "conflict",
+      "identifier": [
+        {
+          "@id": "ipeds:129367/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "129367"
+        },
+        {
+          "@id": "ipeds:129367/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00763500"
+        }
+      ],
+      "heldCandidate": [
+        "wd:Q5035532"
+      ]
+    },
+    {
+      "@id": "ipeds:441371",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Ultimate Medical Academy",
+      "unitid": "441371",
+      "opeid": "03549300",
+      "webAddress": "https://www.ultimatemedical.edu/",
+      "matchStatus": "none",
+      "identifier": [
+        {
+          "@id": "ipeds:441371/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "441371"
+        },
+        {
+          "@id": "ipeds:441371/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "03549300"
+        }
+      ]
+    },
+    {
+      "@id": "ipeds:199102",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "North Carolina A & T State University",
+      "unitid": "199102",
+      "opeid": "00290500",
+      "webAddress": "www.ncat.edu/",
+      "matchStatus": "needs_review",
+      "identifier": [
+        {
+          "@id": "ipeds:199102/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "199102"
+        },
+        {
+          "@id": "ipeds:199102/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00290500"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1476484"
+      ]
+    },
+    {
+      "@id": "ipeds:131520",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Howard University",
+      "unitid": "131520",
+      "opeid": "00144800",
+      "webAddress": "www.howard.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:131520/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "131520"
+        },
+        {
+          "@id": "ipeds:131520/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00144800"
+        }
+      ],
+      "sameAs": [
+        "wd:Q1068752"
+      ]
+    },
+    {
+      "@id": "ipeds:380368",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Fond du Lac Tribal and Community College",
+      "unitid": "380368",
+      "opeid": "03129100",
+      "webAddress": "www.fdltcc.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:380368/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "380368"
+        },
+        {
+          "@id": "ipeds:380368/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "03129100"
+        }
+      ],
+      "sameAs": [
+        "wd:Q8564259"
+      ]
+    },
+    {
+      "@id": "ipeds:122755",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "San Jose State University",
+      "unitid": "122755",
+      "opeid": "00115500",
+      "webAddress": "www.sjsu.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:122755/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "122755"
+        },
+        {
+          "@id": "ipeds:122755/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00115500"
+        }
+      ],
+      "sameAs": [
+        "wd:Q498526"
+      ]
+    },
+    {
+      "@id": "ipeds:113856",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "East Los Angeles College",
+      "unitid": "113856",
+      "opeid": "02226000",
+      "webAddress": "www.elac.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:113856/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "113856"
+        },
+        {
+          "@id": "ipeds:113856/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "02226000"
+        }
+      ],
+      "sameAs": [
+        "wd:Q5328880"
+      ]
+    },
+    {
+      "@id": "ipeds:173957",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Mayo Clinic College of Medicine and Science",
+      "unitid": "173957",
+      "opeid": "01173200",
+      "webAddress": "https://college.mayo.edu/",
+      "matchStatus": "needs_review",
+      "identifier": [
+        {
+          "@id": "ipeds:173957/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "173957"
+        },
+        {
+          "@id": "ipeds:173957/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "01173200"
+        }
+      ],
+      "sameAs": [
+        "wd:Q6797536"
+      ]
+    },
+    {
+      "@id": "ipeds:459736",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Touro University California",
+      "unitid": "459736",
+      "opeid": "04142600",
+      "webAddress": "www.tu.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:459736/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "459736"
+        },
+        {
+          "@id": "ipeds:459736/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "04142600"
+        }
+      ],
+      "sameAs": [
+        "wd:Q7829362"
+      ]
+    },
+    {
+      "@id": "ipeds:433387",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Western Governors University",
+      "unitid": "433387",
+      "opeid": "03339400",
+      "webAddress": "www.wgu.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:433387/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "433387"
+        },
+        {
+          "@id": "ipeds:433387/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "03339400"
+        }
+      ],
+      "sameAs": [
+        "wd:Q7987876"
+      ]
+    },
+    {
+      "@id": "ipeds:183026",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Southern New Hampshire University",
+      "unitid": "183026",
+      "opeid": "00258000",
+      "webAddress": "www.snhu.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:183026/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "183026"
+        },
+        {
+          "@id": "ipeds:183026/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00258000"
+        }
+      ],
+      "sameAs": [
+        "wd:Q3445256"
+      ]
+    },
+    {
+      "@id": "ipeds:454227",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Chamberlain University-Illinois",
+      "unitid": "454227",
+      "opeid": "00638500",
+      "webAddress": "https://www.chamberlain.edu/",
+      "matchStatus": "needs_review",
+      "identifier": [
+        {
+          "@id": "ipeds:454227/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "454227"
+        },
+        {
+          "@id": "ipeds:454227/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00638500"
+        }
+      ],
+      "sameAs": [
+        "wd:Q114339870"
+      ]
+    },
+    {
+      "@id": "ipeds:455196",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Jersey College",
+      "unitid": "455196",
+      "opeid": "04134100",
+      "webAddress": "https://www.jerseycollege.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:455196/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "455196"
+        },
+        {
+          "@id": "ipeds:455196/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "04134100"
+        }
+      ],
+      "sameAs": [
+        "wd:Q17183153"
+      ]
+    },
+    {
+      "@id": "ipeds:152318",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Rose-Hulman Institute of Technology",
+      "unitid": "152318",
+      "opeid": "00183000",
+      "webAddress": "https://www.rose-hulman.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:152318/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "152318"
+        },
+        {
+          "@id": "ipeds:152318/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00183000"
+        }
+      ],
+      "sameAs": [
+        "wd:Q2166712"
+      ]
+    },
+    {
+      "@id": "ipeds:436429",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Los Angeles Film School",
+      "unitid": "436429",
+      "opeid": "04037300",
+      "webAddress": "www.lafilm.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:436429/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "436429"
+        },
+        {
+          "@id": "ipeds:436429/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "04037300"
+        }
+      ],
+      "sameAs": [
+        "wd:Q6682225"
+      ]
+    },
+    {
+      "@id": "ipeds:113193",
+      "@type": "schema:CollegeOrUniversity",
+      "name": "Cuesta College",
+      "unitid": "113193",
+      "opeid": "00119200",
+      "webAddress": "https://www.cuesta.edu/",
+      "matchStatus": "clean",
+      "identifier": [
+        {
+          "@id": "ipeds:113193/identifier/unitid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "IPEDS UNITID",
+          "value": "113193"
+        },
+        {
+          "@id": "ipeds:113193/identifier/opeid",
+          "@type": "schema:PropertyValue",
+          "propertyID": "OPE ID",
+          "value": "00119200"
+        }
+      ],
+      "sameAs": [
+        "wd:Q5192620"
+      ]
+    },
+    {
+      "@id": "wd:Q670897",
+      "label": "Arizona State University",
+      "url": [
+        "https://www.asu.edu/"
+      ],
+      "inception": [
+        "1885-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q143451",
+      "label": "University of Central Florida",
+      "url": [
+        "http://www.ucf.edu"
+      ],
+      "inception": [
+        "1963-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q309331",
+      "label": "Ohio State University",
+      "url": [
+        "https://osu.edu"
+      ],
+      "inception": [
+        "1870-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q219563",
+      "url": [
+        "https://washington.edu"
+      ],
+      "googleKgId": [
+        "/g/1tdkxdnn"
+      ],
+      "inception": [
+        "1861-11-04"
+      ]
+    },
+    {
+      "@id": "wd:Q1532470",
+      "label": "Kennesaw State University",
+      "url": [
+        "https://www.kennesaw.edu/"
+      ],
+      "inception": [
+        "1963-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q1026925",
+      "label": "California State University, Fullerton",
+      "url": [
+        "https://www.fullerton.edu/"
+      ],
+      "inception": [
+        "1957-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q940919",
+      "label": "Utah Valley University",
+      "url": [
+        "https://www.uvu.edu"
+      ],
+      "inception": [
+        "1941-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q1026939",
+      "label": "California State University, Northridge",
+      "url": [
+        "https://www.csun.edu/"
+      ],
+      "inception": [
+        "1958-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q1446181",
+      "label": "Hunter College",
+      "url": [
+        "https://hunter.cuny.edu/"
+      ],
+      "inception": [
+        "1870-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q49210",
+      "label": "New York University",
+      "url": [
+        "https://nyu.edu"
+      ],
+      "inception": [
+        "1831-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q4614",
+      "label": "University of Southern California",
+      "url": [
+        "https://usc.cn",
+        "https://usc.edu"
+      ],
+      "inception": [
+        "1880-10-06"
+      ]
+    },
+    {
+      "@id": "wd:Q6383859",
+      "label": "Keiser University",
+      "url": [
+        "http://www.keiseruniversity.edu"
+      ],
+      "inception": [
+        "1977-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q1138374",
+      "label": "St. John's University",
+      "url": [
+        "http://www.stjohns.edu"
+      ],
+      "inception": [
+        "1870-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q49167",
+      "label": "Wesleyan University",
+      "url": [
+        "https://www.wesleyan.edu/"
+      ],
+      "inception": [
+        "1831-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q3444679",
+      "label": "Bucknell University",
+      "url": [
+        "http://www.bucknell.edu"
+      ],
+      "inception": [
+        "1846-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q1115878",
+      "label": "University of Richmond",
+      "url": [
+        "http://www.richmond.edu"
+      ],
+      "inception": [
+        "1830-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q7842344",
+      "label": "Trine University",
+      "url": [
+        "https://www.trine.edu/"
+      ],
+      "inception": [
+        "1884-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q530424",
+      "label": "St. Francis College",
+      "url": [
+        "http://www.sfc.edu"
+      ],
+      "inception": [
+        "1859-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q332498",
+      "label": "Brigham Young University",
+      "url": [
+        "https://www.byu.edu/"
+      ],
+      "inception": [
+        "1875-10-10"
+      ]
+    },
+    {
+      "@id": "wd:Q1179603",
+      "label": "DePaul University",
+      "url": [
+        "http://www.depaul.edu"
+      ],
+      "inception": [
+        "1898-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q812573",
+      "label": "Baylor University",
+      "url": [
+        "https://www.baylor.edu/"
+      ],
+      "inception": [
+        "1845-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q6843458",
+      "label": "Midwestern Baptist Theological Seminary",
+      "url": [
+        "https://www.mbts.edu"
+      ],
+      "inception": [
+        "1957-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q114339971",
+      "label": "University of Phoenix-Arizona"
+    },
+    {
+      "@id": "wd:Q646842",
+      "label": "American Public University System",
+      "url": [
+        "https://www.apus.edu"
+      ],
+      "inception": [
+        "1991-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q5192952",
+      "label": "Auguste Escoffier School of Culinary Arts",
+      "url": [
+        "https://www.escoffier.edu"
+      ],
+      "inception": [
+        "2010-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q6099948",
+      "label": "Ivy Tech Community College, Central Indiana Region",
+      "url": [
+        "http://www.ivytech.edu"
+      ],
+      "inception": [
+        "1963-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q7059119",
+      "label": "Northern Virginia Community College",
+      "url": [
+        "https://www.nvcc.edu"
+      ],
+      "inception": [
+        "1964-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q14712981",
+      "label": "Northern Virginia Community College (Annandale Campus)",
+      "url": [
+        "http://www.nvcc.edu"
+      ],
+      "inception": [
+        "1965-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q7686664",
+      "label": "Tarrant County College",
+      "url": [
+        "https://www.tccd.edu"
+      ],
+      "inception": [
+        "1965-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q5035532",
+      "label": "Capital Community College",
+      "url": [
+        "http://www.ccc.commnet.edu"
+      ],
+      "inception": [
+        "1992-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q1476484",
+      "label": "North Carolina Agricultural and Technical State University",
+      "url": [
+        "https://ncat.edu"
+      ],
+      "inception": [
+        "1891-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q1068752",
+      "label": "Howard University",
+      "url": [
+        "https://howard.edu"
+      ],
+      "inception": [
+        "1867-03-02"
+      ]
+    },
+    {
+      "@id": "wd:Q8564259",
+      "label": "Fond du Lac Tribal and Community College",
+      "url": [
+        "http://www.fdltcc.edu"
+      ],
+      "inception": [
+        "1987-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q498526",
+      "label": "San José State University",
+      "url": [
+        "https://www.sjsu.edu/"
+      ],
+      "inception": [
+        "1857-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q5328880",
+      "label": "East Los Angeles College",
+      "url": [
+        "http://www.elac.edu/index.htm"
+      ],
+      "inception": [
+        "1945-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q6797536",
+      "label": "Mayo Medical School",
+      "url": [
+        "https://college.mayo.edu"
+      ],
+      "inception": [
+        "1972-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q7829362",
+      "label": "Touro University California",
+      "url": [
+        "http://www.tu.edu/"
+      ],
+      "inception": [
+        "1997-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q7987876",
+      "label": "Western Governors University",
+      "url": [
+        "http://www.wgu.edu"
+      ],
+      "inception": [
+        "1997-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q3445256",
+      "label": "Southern New Hampshire University",
+      "url": [
+        "http://www.snhu.edu"
+      ],
+      "inception": [
+        "1932-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q114339870",
+      "label": "Chamberlain University-Illinois"
+    },
+    {
+      "@id": "wd:Q17183153",
+      "label": "Jersey College",
+      "url": [
+        "http://www.jerseycollege.edu/"
+      ],
+      "inception": [
+        "2003-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q2166712",
+      "label": "Rose–Hulman Institute of Technology",
+      "url": [
+        "https://rose-hulman.edu"
+      ],
+      "inception": [
+        "1874-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q6682225",
+      "label": "Los Angeles Film School",
+      "url": [
+        "http://www.lafilm.edu"
+      ],
+      "inception": [
+        "1999-01-01"
+      ]
+    },
+    {
+      "@id": "wd:Q5192620",
+      "label": "Cuesta College",
+      "url": [
+        "http://www.cuesta.edu"
+      ],
+      "inception": [
+        "1963-01-01"
+      ]
+    }
+  ]
+}

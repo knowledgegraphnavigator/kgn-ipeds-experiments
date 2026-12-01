@@ -1,0 +1,21 @@
+# Q1. Rural (NCES locale 41-43) and town (31-33) institutions that offer at
+# least one program completely through distance education (C2024DEP).
+# No geometry needed: the locale code is an attribute.
+PREFIX schema: <https://schema.org/>
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX geof: <http://www.opengis.net/def/function/geosparql/>
+PREFIX uom: <http://www.opengis.net/def/uom/OGC/1.0/>
+
+SELECT ?school ?name ?localeCode ?locale (SUM(?n) AS ?fullyOnlinePrograms)
+WHERE {
+  ?school schema:name ?name ;
+          kgn:localeCode ?localeCode ;
+          kgn:locale ?locale .
+  FILTER(?localeCode >= 31 && ?localeCode <= 43)
+  ?offering schema:provider ?school ;
+            kgn:programsOfferedFullyDistance ?n .
+  FILTER(?n > 0)
+}
+GROUP BY ?school ?name ?localeCode ?locale
+ORDER BY ?localeCode ?name
