@@ -1,0 +1,13 @@
+# Q1. How many claims (and missing facts) have each verification status?
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?status ?kind (COUNT(?node) AS ?n)
+WHERE {
+  ?node kgn:status ?s .
+  ?s schema:name ?status .
+  ?node a ?type .
+  VALUES (?type ?kind) { (kgn:Claim "claim") (kgn:MissingFact "missing fact") }
+}
+GROUP BY ?status ?kind
+ORDER BY DESC(?n)

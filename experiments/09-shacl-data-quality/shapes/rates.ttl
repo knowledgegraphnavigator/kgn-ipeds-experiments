@@ -1,0 +1,85 @@
+# Rates, counts and the arithmetic that ties them together.
+# Severity: Violation throughout. A graduation rate of 104% or more admits than
+# applicants isn't a gap, it's a wrong number, and a wrong number published as
+# structured data gets quoted by search engines and LLMs as fact.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+# One rule for every percent property. The vocabulary (ontology/kgn-ipeds.ttl)
+# marks which properties are percents, so a new rate column is covered as soon
+# as it is declared, without editing this file.
+kgnsh:PercentInRange a sh:NodeShape ;
+    rdfs:label "Every rate is a decimal between 0 and 100" ;
+    rdfs:comment "Applies to every property typed kgn:PercentProperty in the vocabulary: graduation, retention, admission, yield, aid and share rates." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "{?path} is {?value}, outside 0-100 or not a decimal" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                $this a schema:CollegeOrUniversity .
+                ?path a kgn:PercentProperty .
+                $this ?path ?value .
+                FILTER(!isLiteral(?value) || datatype(?value) != xsd:decimal || ?value < 0 || ?value > 100)
+            }""" ] .
+
+# Core SHACL comparisons: no SPARQL needed. sh:lessThanOrEquals compares each
+# value of the path with each value of another property on the same node.
+kgnsh:CountsInOrder a sh:NodeShape ;
+    rdfs:label "Counts and percentiles are in order" ;
+    rdfs:comment "Admits <= applicants, enrolled <= admits, 25th <= 75th percentile, and graduation within 4 years <= 5 years <= 6 years (GR2024 and GR200)." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Violation ;
+    sh:property
+        [ sh:path kgn:admits ; sh:lessThanOrEquals kgn:applicants ; sh:severity sh:Violation ;
+          sh:message "Admits exceed applicants" ] ,
+        [ sh:path kgn:enrolledFirstTime ; sh:lessThanOrEquals kgn:admits ; sh:severity sh:Violation ;
+          sh:message "Enrolled first-time students exceed admits" ] ,
+        [ sh:path kgn:satEbrw25 ; sh:lessThanOrEquals kgn:satEbrw75 ; sh:severity sh:Violation ;
+          sh:message "SAT EBRW 25th percentile above the 75th" ] ,
+        [ sh:path kgn:satMath25 ; sh:lessThanOrEquals kgn:satMath75 ; sh:severity sh:Violation ;
+          sh:message "SAT Math 25th percentile above the 75th" ] ,
+        [ sh:path kgn:actComposite25 ; sh:lessThanOrEquals kgn:actComposite75 ; sh:severity sh:Violation ;
+          sh:message "ACT 25th percentile above the 75th" ] ,
+        [ sh:path kgn:gr4Rate100BachPct ; sh:lessThanOrEquals kgn:gr4Rate125BachPct ; sh:severity sh:Violation ;
+          sh:message "4-year bachelor's graduation rate above the 5-year rate" ] ,
+        [ sh:path kgn:gr4Rate125BachPct ; sh:lessThanOrEquals kgn:gr4Rate150BachPct ; sh:severity sh:Violation ;
+          sh:message "5-year bachelor's graduation rate above the 6-year rate" ] ,
+        [ sh:path kgn:gr200BachRate100Pct ; sh:lessThanOrEquals kgn:gr200BachRate150Pct ; sh:severity sh:Violation ;
+          sh:message "GR200 100% rate above the 150% rate" ] ,
+        [ sh:path kgn:gr200BachRate150Pct ; sh:lessThanOrEquals kgn:gr200BachRate200Pct ; sh:severity sh:Violation ;
+          sh:message "GR200 150% rate above the 200% rate" ] .
+
+kgnsh:EnrollmentAddsUp a sh:NodeShape ;
+    rdfs:label "Enrollment breakdowns add up to the total" ;
+    rdfs:comment "Fall 2024: undergraduate + graduate, full-time + part-time, and exclusively/some/no distance education each equal total enrollment." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "{?breakdown} adds up to {?sum}, not total enrollment {?value}" ;
+        sh:select """
+            SELECT $this ?value ?breakdown ?sum WHERE {
+                $this a schema:CollegeOrUniversity ; kgn:enrollTotal ?value .
+                {
+                    BIND("Undergraduate + graduate" AS ?breakdown)
+                    OPTIONAL { $this kgn:enrollUg ?a } OPTIONAL { $this kgn:enrollGrad ?b }
+                    BIND(COALESCE(?a, 0) + COALESCE(?b, 0) AS ?sum)
+                } UNION {
+                    BIND("Full-time + part-time" AS ?breakdown)
+                    OPTIONAL { $this kgn:enrollFullTime ?a } OPTIONAL { $this kgn:enrollPartTime ?b }
+                    BIND(COALESCE(?a, 0) + COALESCE(?b, 0) AS ?sum)
+                } UNION {
+                    BIND("Distance-ed exclusively + some + none" AS ?breakdown)
+                    $this kgn:deAllNone ?c .
+                    OPTIONAL { $this kgn:deAllExclusively ?a } OPTIONAL { $this kgn:deAllSome ?b }
+                    BIND(COALESCE(?a, 0) + COALESCE(?b, 0) + ?c AS ?sum)
+                }
+                FILTER(?sum != ?value)
+            }""" ] .

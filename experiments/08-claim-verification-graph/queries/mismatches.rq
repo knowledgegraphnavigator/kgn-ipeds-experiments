@@ -1,0 +1,20 @@
+# Q2. Every mismatch, with the page, the evidence and the IPEDS value it was compared with.
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?institution ?property ?claimed ?ipedsValue ?field ?page ?evidence ?ruleNote
+WHERE {
+  ?claim a kgn:Claim ;
+         kgn:status kgn:mismatch ;
+         schema:about ?inst ;
+         schema:appearance ?page ;
+         kgn:claimedProperty ?property ;
+         kgn:claimedValue ?claimed ;
+         kgn:comparedField ?f ;
+         kgn:ipedsValue ?ipedsValue ;
+         kgn:evidence ?evidence ;
+         kgn:ruleNote ?ruleNote .
+  ?inst schema:name ?institution .
+  ?f kgn:ipedsColumn ?field .
+}
+ORDER BY ?institution ?property

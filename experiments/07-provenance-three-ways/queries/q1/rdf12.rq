@@ -1,0 +1,20 @@
+# Q1. Where did UCF's fall 2024 admit rate come from?
+# RDF 1.2: the fact's reifier points to its column, which carries the dictionary entry.
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX kgn:  <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX ipeds: <https://knowledgegraphnavigator.com/id/ipeds/>
+PREFIX src:  <https://knowledgegraphnavigator.com/id/ipeds/source/>
+PREFIX g:    <https://knowledgegraphnavigator.com/id/ipeds/graph/>
+PREFIX act:  <https://knowledgegraphnavigator.com/id/ipeds/activity/>
+
+SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {
+  ipeds:132903 kgn:admitRatePct ?value ~ ?fact {| kgn:column ?col |} .
+  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;
+       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .
+  OPTIONAL {
+    ?fact kgn:derivedFrom ?input .
+    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }
+  }
+}

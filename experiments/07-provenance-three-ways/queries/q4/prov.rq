@@ -1,0 +1,18 @@
+# Q4. Which facts describe a survey year before 2024?
+# PROV-O: the year belongs to the source file entity.
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX kgn:  <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX ipeds: <https://knowledgegraphnavigator.com/id/ipeds/>
+PREFIX src:  <https://knowledgegraphnavigator.com/id/ipeds/source/>
+PREFIX g:    <https://knowledgegraphnavigator.com/id/ipeds/graph/>
+PREFIX act:  <https://knowledgegraphnavigator.com/id/ipeds/activity/>
+
+SELECT ?source ?referenceYear (COUNT(DISTINCT ?fact) AS ?facts) WHERE {
+  ?fact prov:wasDerivedFrom ?col .
+  ?col a kgn:Column ; prov:wasDerivedFrom ?source .
+  ?source kgn:referenceYear ?referenceYear .
+  FILTER (?referenceYear < 2024)
+}
+GROUP BY ?source ?referenceYear

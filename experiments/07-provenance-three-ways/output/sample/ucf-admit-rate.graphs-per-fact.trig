@@ -1,0 +1,51 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix offering: <https://knowledgegraphnavigator.com/id/ipeds/offering/> .
+@prefix fact: <https://knowledgegraphnavigator.com/id/ipeds/fact/> .
+@prefix col: <https://knowledgegraphnavigator.com/id/ipeds/column/> .
+@prefix src: <https://knowledgegraphnavigator.com/id/ipeds/source/> .
+@prefix var: <https://knowledgegraphnavigator.com/id/ipeds/variable/> .
+@prefix g: <https://knowledgegraphnavigator.com/id/ipeds/graph/> .
+@prefix act: <https://knowledgegraphnavigator.com/id/ipeds/activity/> .
+@prefix agent: <https://knowledgegraphnavigator.com/id/ipeds/agent/> .
+
+src:ADM2024 a kgn:SourceFile ; rdfs:label "IPEDS ADM2024" .
+col:admissions-enrollment.admit_rate_pct a kgn:Column ;
+    rdfs:label "Admission rate (%), computed" ;
+    kgn:datasetFile "admissions-enrollment-v1.0.csv" ;
+    kgn:columnName "admit_rate_pct" ;
+    kgn:ipedsVariable "ADMSSN/APPLCN" ;
+    kgn:isDerived true ;
+    kgn:derivationNote "derived = admits/applicants*100" ;
+    kgn:surveyYear "Fall 2024 admissions" ;
+    kgn:referenceYear 2024 ;
+    kgn:ipedsSourceFile src:ADM2024 .
+col:admissions-enrollment.admits a kgn:Column ;
+    rdfs:label "Admissions (admitted applicants)" ;
+    kgn:datasetFile "admissions-enrollment-v1.0.csv" ;
+    kgn:columnName "admits" ;
+    kgn:ipedsVariable "ADMSSN" ;
+    kgn:surveyYear "Fall 2024 admissions" ;
+    kgn:referenceYear 2024 ;
+    kgn:ipedsSourceFile src:ADM2024 .
+col:admissions-enrollment.applicants a kgn:Column ;
+    rdfs:label "Applicants, first-time degree/cert-seeking UG, fall 2024" ;
+    kgn:datasetFile "admissions-enrollment-v1.0.csv" ;
+    kgn:columnName "applicants" ;
+    kgn:ipedsVariable "APPLCN" ;
+    kgn:surveyYear "Fall 2024 admissions" ;
+    kgn:referenceYear 2024 ;
+    kgn:ipedsSourceFile src:ADM2024 .
+
+fact:admissions-enrollment.132903.admits kgn:column col:admissions-enrollment.admits .
+fact:admissions-enrollment.132903.admits { ipeds:132903 kgn:admits 24653 }
+fact:admissions-enrollment.132903.applicants kgn:column col:admissions-enrollment.applicants .
+fact:admissions-enrollment.132903.applicants { ipeds:132903 kgn:applicants 61456 }
+fact:admissions-enrollment.132903.admit_rate_pct kgn:column col:admissions-enrollment.admit_rate_pct ;
+    kgn:derivedFrom fact:admissions-enrollment.132903.admits, fact:admissions-enrollment.132903.applicants .
+fact:admissions-enrollment.132903.admit_rate_pct { ipeds:132903 kgn:admitRatePct 40.1 }

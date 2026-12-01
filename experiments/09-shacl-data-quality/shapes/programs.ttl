@@ -1,0 +1,113 @@
+# Program offerings: award levels, CIP titles, completions, and agreement
+# between the completions survey (C2024_A, C2024DEP) and the institutional
+# characteristics survey (IC2024).
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+# Violation: a program without a credential level can't be described or
+# compared at all ("a degree in what, at what level?").
+kgnsh:OfferingAwardLevel a sh:NodeShape ;
+    rdfs:label "Every program offering has a credential (award) level" ;
+    rdfs:comment "schema:educationalCredentialAwarded must point to exactly one award-level credential, and that credential needs a name and an IPEDS AWLEVEL code." ;
+    sh:targetClass schema:EducationalOccupationalProgram ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path schema:educationalCredentialAwarded ; sh:severity sh:Violation ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class schema:EducationalOccupationalCredential ;
+        sh:node kgnsh:AwardLevel ;
+        sh:message "Offering must award exactly one named award level" ] .
+
+kgnsh:AwardLevel a sh:NodeShape ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:datatype xsd:string ] ,
+                [ sh:path kgn:awlevelCode ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] .
+
+# Warning, documented gap: titles are blank on purpose. A program without a
+# human-readable name is publishable but useless to a reader, so this is more
+# than a note, but it isn't wrong data.
+kgnsh:CipTitle a sh:NodeShape ;
+    rdfs:label "CIP term has a title" ;
+    rdfs:comment "Every 6-digit CIP code should carry its CIP 2020 title as schema:name." ;
+    kgn:knownGap "data/README.md, Known gaps: cip_title (programs) intentionally blank: 6-digit CIP titles are not in the downloaded files and were not invented. Join the NCES CIP 2020 code list." ;
+    sh:targetObjectsOf kgn:cip ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path schema:name ; sh:severity sh:Warning ; sh:minCount 1 ;
+        sh:message "CIP term has no title (cip_title is blank in v1.0)" ] .
+
+# Violation: arithmetic inside one row. If it fails, the row is corrupt.
+kgnsh:CompletionsAddUp a sh:NodeShape ;
+    rdfs:label "Completions by men and women add up to the total" ;
+    rdfs:comment "Checked per school across all of its offerings: CTOTALM + CTOTALW = CTOTALT." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Offering {?value}: men + women ({?sum}) does not equal total completions ({?total})" ;
+        sh:select """
+            SELECT $this ?value ?sum ?total WHERE {
+                $this a schema:CollegeOrUniversity .
+                ?value schema:provider $this ;
+                       kgn:completionsTotal ?total ; kgn:completionsMen ?m ; kgn:completionsWomen ?w .
+                BIND(?m + ?w AS ?sum)
+                FILTER(?sum != ?total)
+            }""" ] .
+
+# Warning: two IPEDS surveys disagree. Neither is obviously wrong, so a person
+# has to look, but a page built from one survey would contradict a page built
+# from the other.
+kgnsh:ProgramLevelListedInIC a sh:NodeShape ;
+    rdfs:label "Award levels with programs are listed in the school's IC award-level flags" ;
+    rdfs:comment "If C2024_A/C2024DEP show a program at an award level, IC2024 LEVEL* should say the school offers that level." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Offering {?value} is at award level '{?levelName}', which the school's IC2024 award-level flags do not list" ;
+        sh:select """
+            SELECT $this ?value ?levelName WHERE {
+                $this a schema:CollegeOrUniversity .
+                ?value schema:provider $this ; schema:educationalCredentialAwarded ?level .
+                ?level schema:name ?levelName .
+                FILTER NOT EXISTS { $this kgn:offersAwardLevel ?level }
+            }""" ] .
+
+# Info: the reverse direction is weaker evidence. IC2024 describes 2024-25 and
+# the completions file covers awards from July 2023 to June 2024, so a level
+# can be offered without appearing yet.
+kgnsh:ICLevelHasPrograms a sh:NodeShape ;
+    rdfs:label "IC award-level flags have at least one program row" ;
+    rdfs:comment "If IC2024 says a school offers an award level, the programs file usually has a row at that level." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Info ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "IC2024 says the school offers '{?levelName}', but the programs file has no offering at that level" ;
+        sh:select """
+            SELECT $this ?value ?levelName WHERE {
+                $this a schema:CollegeOrUniversity ; kgn:offersAwardLevel ?value .
+                ?value schema:name ?levelName .
+                FILTER NOT EXISTS { ?o schema:provider $this ; schema:educationalCredentialAwarded ?value }
+            }""" ] .
+
+# Warning: HLOFFER should be at least as high as the highest program level.
+kgnsh:HighestLevelCoversPrograms a sh:NodeShape ;
+    rdfs:label "Highest level offered is at least the highest program level" ;
+    rdfs:comment "HD2024 HLOFFER uses a 1-9 scale; each AWLEVEL maps onto it (doctorates are 9)." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Offering {?value} is above the school's highest level offered (HLOFFER {?hl})" ;
+        sh:select """
+            SELECT $this ?value ?hl WHERE {
+                $this a schema:CollegeOrUniversity ; kgn:highestLevelOfferedCode ?hl .
+                ?value schema:provider $this ; schema:educationalCredentialAwarded ?level .
+                ?level kgn:levelRank ?rank .
+                FILTER(?rank > ?hl)
+            }""" ] .

@@ -1,0 +1,3377 @@
+{
+ "crawl": {
+  "date": "2026-11-29 (US time; fetch timestamps are UTC 2026-11-30)",
+  "pages": 56,
+  "homepages": 44,
+  "facts_pages": 12,
+  "institutions_in_dataset": 45,
+  "institutions_crawled": 44,
+  "not_crawled": [
+   "California State University-Northridge"
+  ]
+ },
+ "homepage_jsonld": {
+  "organization node": 27,
+  "JSON-LD, no organization node": 3,
+  "no JSON-LD": 14,
+  "not crawled": 1
+ },
+ "homepage_jsonld_institutions": {
+  "JSON-LD, no organization node": [
+   "Fond du Lac Tribal and Community College",
+   "Midwestern Baptist Theological Seminary",
+   "University of Southern California"
+  ],
+  "no JSON-LD": [
+   "Baylor University",
+   "Brigham Young University",
+   "Cuesta College",
+   "DePaul University",
+   "East Los Angeles College",
+   "Howard University",
+   "New York University",
+   "North Carolina A & T State University",
+   "Ohio State University-Main Campus",
+   "Rose-Hulman Institute of Technology",
+   "Tarrant County College District",
+   "University of Washington-Seattle Campus",
+   "Utah Valley University",
+   "Wesleyan University"
+  ],
+  "not crawled": [
+   "California State University-Northridge"
+  ]
+ },
+ "claims": {
+  "total": 194,
+  "institutions_with_claims": 35,
+  "by_source_kind": {
+   "jsonld": 141,
+   "text": 53
+  },
+  "by_page_kind": {
+   "home": 162,
+   "facts": 32
+  },
+  "status": {
+   "match": 118,
+   "mismatch": 19,
+   "stale": 5,
+   "definitional": 16,
+   "unverifiable": 36
+  },
+  "status_by_source_kind": {
+   "jsonld": {
+    "definitional": 8,
+    "match": 99,
+    "mismatch": 8,
+    "unverifiable": 24,
+    "stale": 2
+   },
+   "text": {
+    "unverifiable": 12,
+    "match": 19,
+    "definitional": 8,
+    "mismatch": 11,
+    "stale": 3
+   }
+  },
+  "compared_with_ipeds": 158
+ },
+ "missing_facts": {
+  "total": 148,
+  "by_property": {
+   "postalCode": 29,
+   "name": 17,
+   "url": 18,
+   "streetAddress": 28,
+   "addressLocality": 28,
+   "addressRegion": 28
+  },
+  "institutions": 29
+ },
+ "status_counts_sparql": {
+  "match": 118,
+  "mismatch": 19,
+  "stale": 5,
+  "definitional": 16,
+  "unverifiable": 36,
+  "missing": 148
+ },
+ "status_by_property": {
+  "addressLocality": {
+   "match": 14,
+   "mismatch": 2
+  },
+  "addressRegion": {
+   "match": 16
+  },
+  "admitRate": {
+   "mismatch": 1
+  },
+  "alternateName": {
+   "match": 1
+  },
+  "alumni": {
+   "unverifiable": 2
+  },
+  "applicants": {
+   "definitional": 1
+  },
+  "enrollmentGraduate": {
+   "definitional": 1,
+   "match": 3
+  },
+  "enrollmentStateResidents": {
+   "unverifiable": 1
+  },
+  "enrollmentTotal": {
+   "definitional": 2,
+   "match": 6,
+   "mismatch": 3,
+   "stale": 1
+  },
+  "enrollmentUndergraduate": {
+   "definitional": 1,
+   "match": 2,
+   "mismatch": 1
+  },
+  "foundingDate": {
+   "unverifiable": 13
+  },
+  "name": {
+   "definitional": 8,
+   "match": 18,
+   "stale": 1
+  },
+  "numberOfEmployees": {
+   "unverifiable": 1
+  },
+  "pellRecipients": {
+   "unverifiable": 1
+  },
+  "perCreditGraduate": {
+   "definitional": 1
+  },
+  "perCreditUndergrad": {
+   "definitional": 1
+  },
+  "perCreditUndergradInState": {
+   "match": 1
+  },
+  "postalCode": {
+   "match": 12,
+   "mismatch": 3
+  },
+  "retentionRate": {
+   "stale": 1,
+   "unverifiable": 1
+  },
+  "streetAddress": {
+   "match": 13,
+   "mismatch": 3
+  },
+  "studentFacultyRatio": {
+   "match": 6,
+   "mismatch": 5
+  },
+  "studentsInHousing": {
+   "definitional": 1
+  },
+  "studyAbroadParticipants": {
+   "unverifiable": 1
+  },
+  "telephone": {
+   "unverifiable": 15
+  },
+  "transferAdmitRate": {
+   "unverifiable": 1
+  },
+  "tuitionInState": {
+   "match": 1,
+   "mismatch": 1,
+   "stale": 1
+  },
+  "url": {
+   "match": 25,
+   "stale": 1
+  }
+ },
+ "student_faculty_ratio": [
+  {
+   "institution": "Arizona State University Campus Immersion",
+   "page": "facts",
+   "page_value": "18",
+   "ipeds_value": "18.0",
+   "status": "match"
+  },
+  {
+   "institution": "Utah Valley University",
+   "page": "home",
+   "page_value": "25",
+   "ipeds_value": "26.0",
+   "status": "mismatch"
+  },
+  {
+   "institution": "CUNY Hunter College",
+   "page": "facts",
+   "page_value": "13",
+   "ipeds_value": "14.0",
+   "status": "mismatch"
+  },
+  {
+   "institution": "University of Richmond",
+   "page": "facts",
+   "page_value": "7",
+   "ipeds_value": "7.0",
+   "status": "match"
+  },
+  {
+   "institution": "Trine University",
+   "page": "home",
+   "page_value": "18",
+   "ipeds_value": "16.0",
+   "status": "mismatch"
+  },
+  {
+   "institution": "St. Francis College",
+   "page": "home",
+   "page_value": "16",
+   "ipeds_value": "15.0",
+   "status": "mismatch"
+  },
+  {
+   "institution": "DePaul University",
+   "page": "home",
+   "page_value": "17",
+   "ipeds_value": "17.0",
+   "status": "match"
+  },
+  {
+   "institution": "Baylor University",
+   "page": "facts",
+   "page_value": "15",
+   "ipeds_value": "15.0",
+   "status": "match"
+  },
+  {
+   "institution": "Fond du Lac Tribal and Community College",
+   "page": "home",
+   "page_value": "16",
+   "ipeds_value": "16.0",
+   "status": "match"
+  },
+  {
+   "institution": "East Los Angeles College",
+   "page": "home",
+   "page_value": "24",
+   "ipeds_value": "33.0",
+   "status": "mismatch"
+  },
+  {
+   "institution": "Connecticut State Community College",
+   "page": "home",
+   "page_value": "15",
+   "ipeds_value": "15.0",
+   "status": "match"
+  }
+ ],
+ "mismatches": [
+  {
+   "institution": "Arizona State University Campus Immersion",
+   "property": "schema:streetAddress",
+   "claimed": "1151 S Forest Ave",
+   "ipeds_value": "University Drive and Mill Avenue",
+   "field": "address",
+   "page": "https://www.asu.edu/",
+   "rule_note": "Normalized '1151 s forest ave' vs IPEDS 'university dr and mill ave'. The page doesn't say which campus or office the address is for."
+  },
+  {
+   "institution": "Baylor University",
+   "property": "kgn:enrollmentTotal",
+   "claimed": "19858",
+   "ipeds_value": "20626",
+   "field": "enroll_total",
+   "page": "https://about.web.baylor.edu/facts-figures",
+   "rule_note": "Differs: 19,858 vs 20,626 (-3.7%; tolerance 1%). The page states no later period."
+  },
+  {
+   "institution": "Baylor University",
+   "property": "kgn:enrollmentUndergraduate",
+   "claimed": "14183",
+   "ipeds_value": "14915",
+   "field": "enroll_ug",
+   "page": "https://about.web.baylor.edu/facts-figures",
+   "rule_note": "Differs: 14,183 vs 14,915 (-4.9%; tolerance 1%). The page states no later period."
+  },
+  {
+   "institution": "Brigham Young University",
+   "property": "kgn:admitRate",
+   "claimed": "69",
+   "ipeds_value": "67.8",
+   "field": "admit_rate_pct",
+   "page": "https://www.byu.edu/facts-figures",
+   "rule_note": "Differs: 69% vs 67.8% (+1.2 points). The page states no later period."
+  },
+  {
+   "institution": "CUNY Hunter College",
+   "property": "kgn:studentFacultyRatio",
+   "claimed": "13",
+   "ipeds_value": "14",
+   "field": "student_faculty_ratio",
+   "page": "https://www.hunter.cuny.edu/about/facts-and-statistics/",
+   "rule_note": "Differs: 13:1 vs 14:1. The page states no later period."
+  },
+  {
+   "institution": "California State University-Fullerton",
+   "property": "schema:postalCode",
+   "claimed": "92831",
+   "ipeds_value": "92832-3599",
+   "field": "zip",
+   "page": "https://www.fullerton.edu/",
+   "rule_note": "ZIP 92831 vs IPEDS 92832 (first five digits)."
+  },
+  {
+   "institution": "Chamberlain University-Illinois",
+   "property": "schema:addressLocality",
+   "claimed": "Downers Grove",
+   "ipeds_value": "Addison",
+   "field": "city",
+   "page": "https://www.chamberlain.edu/",
+   "rule_note": "'Downers Grove' vs IPEDS 'Addison' (case and accents ignored)."
+  },
+  {
+   "institution": "Chamberlain University-Illinois",
+   "property": "schema:postalCode",
+   "claimed": "60515",
+   "ipeds_value": "60101",
+   "field": "zip",
+   "page": "https://www.chamberlain.edu/",
+   "rule_note": "ZIP 60515 vs IPEDS 60101 (first five digits)."
+  },
+  {
+   "institution": "Chamberlain University-Illinois",
+   "property": "schema:streetAddress",
+   "claimed": "3005 Highland Parkway",
+   "ipeds_value": "1221 N. Swift Road",
+   "field": "address",
+   "page": "https://www.chamberlain.edu/",
+   "rule_note": "Normalized '3005 highland pkwy' vs IPEDS '1221 n swift rd'. The page doesn't say which campus or office the address is for."
+  },
+  {
+   "institution": "Connecticut State Community College",
+   "property": "kgn:tuitionInState",
+   "claimed": "5218",
+   "ipeds_value": "4608",
+   "field": "ug_tuition_in_state",
+   "page": "https://ctstate.edu/",
+   "rule_note": "Differs: $5,218 vs $4,608 (+13.2%; tolerance 1%). The page states no later period."
+  },
+  {
+   "institution": "East Los Angeles College",
+   "property": "kgn:studentFacultyRatio",
+   "claimed": "24",
+   "ipeds_value": "33",
+   "field": "student_faculty_ratio",
+   "page": "https://www.elac.edu/",
+   "rule_note": "Differs: 24:1 vs 33:1. The page states no later period."
+  },
+  {
+   "institution": "Kennesaw State University",
+   "property": "kgn:enrollmentTotal",
+   "claimed": "51000",
+   "ipeds_value": "47764",
+   "field": "enroll_total",
+   "page": "https://www.kennesaw.edu/about/",
+   "rule_note": "Differs: 51,000 vs 47,764 (+6.8%; tolerance 5%). The page states no later period."
+  },
+  {
+   "institution": "St. Francis College",
+   "property": "kgn:studentFacultyRatio",
+   "claimed": "16",
+   "ipeds_value": "15",
+   "field": "student_faculty_ratio",
+   "page": "https://www.sfc.edu/",
+   "rule_note": "Differs: 16:1 vs 15:1. The page states no later period."
+  },
+  {
+   "institution": "Trine University",
+   "property": "kgn:studentFacultyRatio",
+   "claimed": "18",
+   "ipeds_value": "16",
+   "field": "student_faculty_ratio",
+   "page": "https://www.trine.edu/",
+   "rule_note": "Differs: 18:1 vs 16:1. The page states no later period."
+  },
+  {
+   "institution": "Ultimate Medical Academy",
+   "property": "kgn:enrollmentTotal",
+   "claimed": "15000",
+   "ipeds_value": "8932",
+   "field": "enroll_total",
+   "page": "https://www.ultimatemedical.edu/",
+   "rule_note": "Differs: 15,000 vs 8,932 (+67.9%; tolerance 5%). The page states no later period."
+  },
+  {
+   "institution": "Ultimate Medical Academy",
+   "property": "schema:addressLocality",
+   "claimed": "Tampa",
+   "ipeds_value": "Clearwater",
+   "field": "city",
+   "page": "https://www.ultimatemedical.edu/",
+   "rule_note": "'Tampa' vs IPEDS 'Clearwater' (case and accents ignored)."
+  },
+  {
+   "institution": "Ultimate Medical Academy",
+   "property": "schema:postalCode",
+   "claimed": "33612",
+   "ipeds_value": "33755-4933",
+   "field": "zip",
+   "page": "https://www.ultimatemedical.edu/",
+   "rule_note": "ZIP 33612 vs IPEDS 33755 (first five digits)."
+  },
+  {
+   "institution": "Ultimate Medical Academy",
+   "property": "schema:streetAddress",
+   "claimed": "9309 N Florida Ave #100",
+   "ipeds_value": "1255 Cleveland St",
+   "field": "address",
+   "page": "https://www.ultimatemedical.edu/",
+   "rule_note": "Normalized '9309 n florida ave 100' vs IPEDS '1255 cleveland st'. The page doesn't say which campus or office the address is for."
+  },
+  {
+   "institution": "Utah Valley University",
+   "property": "kgn:studentFacultyRatio",
+   "claimed": "25",
+   "ipeds_value": "26",
+   "field": "student_faculty_ratio",
+   "page": "https://www.uvu.edu/",
+   "rule_note": "Differs: 25:1 vs 26:1. The page states no later period."
+  }
+ ],
+ "no_org_node": [
+  {
+   "institution": "Baylor University",
+   "homepage": "https://www.baylor.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Brigham Young University",
+   "homepage": "https://www.byu.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Cuesta College",
+   "homepage": "https://www.cuesta.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "DePaul University",
+   "homepage": "https://www.depaul.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "East Los Angeles College",
+   "homepage": "https://www.elac.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Howard University",
+   "homepage": "https://howard.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "New York University",
+   "homepage": "https://www.nyu.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "North Carolina A & T State University",
+   "homepage": "https://www.ncat.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Ohio State University-Main Campus",
+   "homepage": "https://www.osu.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Rose-Hulman Institute of Technology",
+   "homepage": "https://www.rose-hulman.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Tarrant County College District",
+   "homepage": "https://www.tccd.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "University of Washington-Seattle Campus",
+   "homepage": "https://www.washington.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Utah Valley University",
+   "homepage": "https://www.uvu.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Wesleyan University",
+   "homepage": "https://www.wesleyan.edu/",
+   "jsonld_blocks": 0,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Midwestern Baptist Theological Seminary",
+   "homepage": "https://www.mbts.edu/",
+   "jsonld_blocks": 1,
+   "missing_facts": 6
+  },
+  {
+   "institution": "University of Southern California",
+   "homepage": "https://www.usc.edu/",
+   "jsonld_blocks": 1,
+   "missing_facts": 6
+  },
+  {
+   "institution": "Fond du Lac Tribal and Community College",
+   "homepage": "https://fdltcc.edu/",
+   "jsonld_blocks": 3,
+   "missing_facts": 6
+  }
+ ],
+ "notable": [
+  {
+   "claim_id": "104151-09",
+   "institution": "Arizona State University Campus Immersion",
+   "property": "enrollmentTotal",
+   "value": "203700",
+   "status": "definitional",
+   "ipeds_field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "79818",
+   "rule_note": "Page scope: annual (12-month) enrollment on the university-wide facts page. IPEDS enroll_total: fall 2024 headcount.",
+   "evidence": "ion A/C) 203,700+ Total 2025–26 annual enrollment 158,000+ Undergraduate students 45,700+ Graduate and professional studen",
+   "source_url": "https://www.asu.edu/about/facts-and-figures"
+  },
+  {
+   "claim_id": "242972-01",
+   "institution": "NUC University",
+   "property": "name",
+   "value": "Northbridge University",
+   "status": "stale",
+   "ipeds_field": "institutions.name",
+   "ipeds_value": "NUC University",
+   "rule_note": "IPEDS name 'NUC University'. The IPEDS web address (www.nuc.edu/) now lands on northbridge.edu, which uses this name: plausibly a rename after the IPEDS 2024 snapshot.",
+   "evidence": "Northbridge University",
+   "source_url": "https://northbridge.edu/en/"
+  },
+  {
+   "claim_id": "242972-02",
+   "institution": "NUC University",
+   "property": "url",
+   "value": "https://northbridge.edu/en/",
+   "status": "stale",
+   "ipeds_field": "institutions.web_url",
+   "ipeds_value": "www.nuc.edu/",
+   "rule_note": "IPEDS lists www.nuc.edu/, which now lands on northbridge.edu.",
+   "evidence": "[{\"@language\": \"en\", \"@value\": \"https://northbridge.edu/en/\"}, {\"@language\": \"es-pr\", \"@value\": \"https://northbridge.edu/es-pr/\"}]",
+   "source_url": "https://northbridge.edu/en/"
+  },
+  {
+   "claim_id": "123961-01",
+   "institution": "University of Southern California",
+   "property": "retentionRate",
+   "value": "95",
+   "status": "stale",
+   "ipeds_field": "admissions-enrollment.retention_rate_ft_pct",
+   "ipeds_value": "96.0",
+   "rule_note": "Differs: 95% vs 96% (-1.0 points). The page states fall 2024 cohort (enrolled fall 2025); IPEDS is fall 2023 cohort, retained to fall 2024.",
+   "evidence": "99 All other countries 1,895 Total 11,959 Student Retention Rate (Fall 2025) Fall 2024 (% enrolled Fall 2025) 95% ",
+   "source_url": "https://www.usc.edu/we-are-usc/the-university/facts-and-stats/"
+  },
+  {
+   "claim_id": "190594-04",
+   "institution": "CUNY Hunter College",
+   "property": "tuitionInState",
+   "value": "6930",
+   "status": "match",
+   "ipeds_field": "cost-aid.ug_tuition_in_state",
+   "ipeds_value": "6930.0",
+   "rule_note": "Agrees: $6,930 vs $6,930 (+0.0%; tolerance 1%).",
+   "evidence": " 13:1 Student to Faculty Ratio FINANCIAL FEATURES $6,930 Full-time annual tuition for in-state residents $18,600 Full-time annual t",
+   "source_url": "https://www.hunter.cuny.edu/about/facts-and-statistics/"
+  },
+  {
+   "claim_id": "190594-03",
+   "institution": "CUNY Hunter College",
+   "property": "studentFacultyRatio",
+   "value": "13",
+   "status": "mismatch",
+   "ipeds_field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "14.0",
+   "rule_note": "Differs: 13:1 vs 14:1. The page states no later period.",
+   "evidence": "s 84% First Year Students from NYC Public Schools 13:1 Student to Faculty Ratio FINANCIAL FEATURES $6,93",
+   "source_url": "https://www.hunter.cuny.edu/about/facts-and-statistics/"
+  },
+  {
+   "claim_id": "230038-04",
+   "institution": "Brigham Young University",
+   "property": "admitRate",
+   "value": "69",
+   "status": "mismatch",
+   "ipeds_field": "admissions-enrollment.admit_rate_pct",
+   "ipeds_value": "67.8",
+   "rule_note": "Differs: 69% vs 67.8% (+1.2 points). The page states no later period.",
+   "evidence": "plicants: 3,020 Total applicants: 16,514 Freshman acceptance rate: 69% Transfer acceptance rate: 59% Tuition 2026–2",
+   "source_url": "https://www.byu.edu/facts-figures"
+  },
+  {
+   "claim_id": "230038-03",
+   "institution": "Brigham Young University",
+   "property": "applicants",
+   "value": "16514",
+   "status": "definitional",
+   "ipeds_field": "admissions-enrollment.applicants",
+   "ipeds_value": "11698.0",
+   "rule_note": "Page scope: total applicants (the label is 'Total' and follows another applicant category). IPEDS applicants: fall 2024 first-time applicants.",
+   "evidence": "plicants: 3,020 Total applicants: 16,514 Freshman acceptance rate: 69% Transfer acceptance rate: 59% Tuition 2026–2",
+   "source_url": "https://www.byu.edu/facts-figures"
+  },
+  {
+   "claim_id": "122755-08",
+   "institution": "San Jose State University",
+   "property": "enrollmentTotal",
+   "value": "41000",
+   "status": "stale",
+   "ipeds_field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "37661",
+   "rule_note": "Differs: 41,000 vs 37,661 (+8.9%; tolerance 5%). The page states Fall 2026; IPEDS is fall 2024 headcount.",
+   "evidence": "neering Excellence SJSU Continues to Grow: Nearly 41,000 Students Start Fall 2026 SJSU Unveils Filipino American Hi",
+   "source_url": "https://www.sjsu.edu/"
+  },
+  {
+   "claim_id": "123961-06",
+   "institution": "University of Southern California",
+   "property": "tuitionInState",
+   "value": "75384",
+   "status": "stale",
+   "ipeds_field": "cost-aid.ug_tuition_in_state",
+   "ipeds_value": "69904.0",
+   "rule_note": "Differs: $75,384 vs $69,904 (+7.8%; tolerance 1%). The page states 2026-27; IPEDS is 2024-25.",
+   "evidence": "ew USC’s College Navigator Profile. Undergraduate Tuition $75,384 (2026-27 undergraduate estimate of costs) Financi",
+   "source_url": "https://www.usc.edu/we-are-usc/the-university/facts-and-stats/"
+  },
+  {
+   "claim_id": "233374-10",
+   "institution": "University of Richmond",
+   "property": "enrollmentTotal",
+   "value": "3722",
+   "status": "match",
+   "ipeds_field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "3722",
+   "rule_note": "Agrees: 3,722 vs 3,722 (+0.0%; tolerance 1%).",
+   "evidence": "WalletHub (2023) Students 3,722 Total enrollment (3,055 undergrad, 667 grad students) 45 States represented, not in",
+   "source_url": "https://www.richmond.edu/about/facts.html"
+  },
+  {
+   "claim_id": "223232-05",
+   "institution": "Baylor University",
+   "property": "enrollmentTotal",
+   "value": "19858",
+   "status": "mismatch",
+   "ipeds_field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "20626",
+   "rule_note": "Differs: 19,858 vs 20,626 (-3.7%; tolerance 1%). The page states no later period.",
+   "evidence": "hmen in the fall of 2024 19,858 total enrollment (14,183 undergraduate and 5,675 graduate/professional students) 65% per",
+   "source_url": "https://about.web.baylor.edu/facts-figures"
+  },
+  {
+   "claim_id": "441371-08",
+   "institution": "Ultimate Medical Academy",
+   "property": "enrollmentTotal",
+   "value": "15000",
+   "status": "mismatch",
+   "ipeds_field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "8932",
+   "rule_note": "Differs: 15,000 vs 8,932 (+67.9%; tolerance 5%). The page states no later period.",
+   "evidence": "rich, interactive online courses to approximately 15,000 students across the country as well as location-based trai",
+   "source_url": "https://www.ultimatemedical.edu/"
+  },
+  {
+   "claim_id": "113856-02",
+   "institution": "East Los Angeles College",
+   "property": "studentFacultyRatio",
+   "value": "24",
+   "status": "mismatch",
+   "ipeds_field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "33.0",
+   "rule_note": "Differs: 24:1 vs 33:1. The page states no later period.",
+   "evidence": " $46 Per Unit for California Residents Learn More 24:1 Student/Faculty Ratio Learn More ELAC STUDENT EXP",
+   "source_url": "https://www.elac.edu/"
+  },
+  {
+   "claim_id": "129367-04",
+   "institution": "Connecticut State Community College",
+   "property": "tuitionInState",
+   "value": "5218",
+   "status": "mismatch",
+   "ipeds_field": "cost-aid.ug_tuition_in_state",
+   "ipeds_value": "4608.0",
+   "rule_note": "Differs: $5,218 vs $4,608 (+13.2%; tolerance 1%). The page states no later period.",
+   "evidence": "1:15 Average Faculty-to-Student Ratio Academics → $5,218 One-Year Full-Time In-State Tuition Tuition and Fees → 300+ Degrees and Certificates ",
+   "source_url": "https://ctstate.edu/"
+  },
+  {
+   "claim_id": "454227-03",
+   "institution": "Chamberlain University-Illinois",
+   "property": "streetAddress",
+   "value": "3005 Highland Parkway",
+   "status": "mismatch",
+   "ipeds_field": "institutions.address",
+   "ipeds_value": "1221 N. Swift Road",
+   "rule_note": "Normalized '3005 highland pkwy' vs IPEDS '1221 n swift rd'. The page doesn't say which campus or office the address is for.",
+   "evidence": "3005 Highland Parkway, Downers Grove, Illinois, 60515",
+   "source_url": "https://www.chamberlain.edu/"
+  }
+ ],
+ "by_institution": {
+  "449339": {
+   "name": "American Public University System",
+   "match": 6,
+   "unverifiable": 1
+  },
+  "104151": {
+   "name": "Arizona State University Campus Immersion",
+   "match": 4,
+   "mismatch": 1,
+   "definitional": 4,
+   "unverifiable": 4,
+   "missing": 1
+  },
+  "454810": {
+   "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+   "match": 1,
+   "definitional": 1,
+   "unverifiable": 2,
+   "missing": 4
+  },
+  "223232": {
+   "name": "Baylor University",
+   "match": 3,
+   "mismatch": 2,
+   "unverifiable": 2,
+   "missing": 6
+  },
+  "230038": {
+   "name": "Brigham Young University",
+   "match": 1,
+   "mismatch": 1,
+   "definitional": 1,
+   "unverifiable": 2,
+   "missing": 6
+  },
+  "211291": {
+   "name": "Bucknell University",
+   "match": 1,
+   "missing": 5
+  },
+  "190594": {
+   "name": "CUNY Hunter College",
+   "match": 3,
+   "mismatch": 1,
+   "missing": 4
+  },
+  "110565": {
+   "name": "California State University-Fullerton",
+   "match": 5,
+   "mismatch": 1
+  },
+  "454227": {
+   "name": "Chamberlain University-Illinois",
+   "match": 2,
+   "mismatch": 3,
+   "definitional": 1,
+   "unverifiable": 1
+  },
+  "129367": {
+   "name": "Connecticut State Community College",
+   "match": 3,
+   "mismatch": 1,
+   "missing": 4
+  },
+  "113193": {
+   "name": "Cuesta College",
+   "missing": 6
+  },
+  "144740": {
+   "name": "DePaul University",
+   "match": 1,
+   "missing": 6
+  },
+  "113856": {
+   "name": "East Los Angeles College",
+   "match": 1,
+   "mismatch": 1,
+   "missing": 6
+  },
+  "380368": {
+   "name": "Fond du Lac Tribal and Community College",
+   "match": 1,
+   "missing": 6
+  },
+  "131520": {
+   "name": "Howard University",
+   "missing": 6
+  },
+  "150987": {
+   "name": "Ivy Tech Community College",
+   "match": 5,
+   "definitional": 1,
+   "unverifiable": 1
+  },
+  "455196": {
+   "name": "Jersey College",
+   "match": 6,
+   "unverifiable": 1
+  },
+  "135081": {
+   "name": "Keiser University-Ft Lauderdale",
+   "match": 2,
+   "definitional": 1,
+   "unverifiable": 3,
+   "missing": 4
+  },
+  "486840": {
+   "name": "Kennesaw State University",
+   "match": 6,
+   "mismatch": 1,
+   "definitional": 1,
+   "unverifiable": 1
+  },
+  "436429": {
+   "name": "Los Angeles Film School",
+   "match": 6
+  },
+  "173957": {
+   "name": "Mayo Clinic College of Medicine and Science",
+   "match": 2,
+   "definitional": 1,
+   "missing": 4
+  },
+  "178208": {
+   "name": "Midwestern Baptist Theological Seminary",
+   "missing": 6
+  },
+  "242972": {
+   "name": "NUC University",
+   "stale": 2,
+   "unverifiable": 1,
+   "missing": 4
+  },
+  "193900": {
+   "name": "New York University",
+   "missing": 6
+  },
+  "199102": {
+   "name": "North Carolina A & T State University",
+   "missing": 6
+  },
+  "232946": {
+   "name": "Northern Virginia Community College",
+   "match": 6,
+   "unverifiable": 1
+  },
+  "204796": {
+   "name": "Ohio State University-Main Campus",
+   "missing": 6
+  },
+  "152318": {
+   "name": "Rose-Hulman Institute of Technology",
+   "missing": 6
+  },
+  "122755": {
+   "name": "San Jose State University",
+   "match": 6,
+   "stale": 1,
+   "unverifiable": 1
+  },
+  "183026": {
+   "name": "Southern New Hampshire University",
+   "match": 6,
+   "definitional": 2,
+   "unverifiable": 2
+  },
+  "195173": {
+   "name": "St. Francis College",
+   "match": 6,
+   "mismatch": 1,
+   "unverifiable": 2
+  },
+  "195809": {
+   "name": "St. John's University-New York",
+   "match": 1,
+   "definitional": 1,
+   "unverifiable": 1,
+   "missing": 4
+  },
+  "228547": {
+   "name": "Tarrant County College District",
+   "missing": 6
+  },
+  "459736": {
+   "name": "Touro University California",
+   "match": 6
+  },
+  "152567": {
+   "name": "Trine University",
+   "match": 6,
+   "mismatch": 1,
+   "unverifiable": 2
+  },
+  "441371": {
+   "name": "Ultimate Medical Academy",
+   "match": 2,
+   "mismatch": 4,
+   "definitional": 1,
+   "unverifiable": 1
+  },
+  "132903": {
+   "name": "University of Central Florida",
+   "match": 3,
+   "unverifiable": 3,
+   "missing": 4
+  },
+  "484613": {
+   "name": "University of Phoenix-Arizona",
+   "match": 1,
+   "definitional": 1,
+   "missing": 4
+  },
+  "233374": {
+   "name": "University of Richmond",
+   "match": 10,
+   "unverifiable": 2
+  },
+  "123961": {
+   "name": "University of Southern California",
+   "match": 3,
+   "stale": 2,
+   "unverifiable": 1,
+   "missing": 6
+  },
+  "236948": {
+   "name": "University of Washington-Seattle Campus",
+   "unverifiable": 1,
+   "missing": 6
+  },
+  "230737": {
+   "name": "Utah Valley University",
+   "match": 1,
+   "mismatch": 1,
+   "missing": 6
+  },
+  "130697": {
+   "name": "Wesleyan University",
+   "missing": 6
+  },
+  "433387": {
+   "name": "Western Governors University",
+   "match": 2,
+   "missing": 4
+  }
+ },
+ "graph": {
+  "triples": {
+   "pyoxigraph": 5005,
+   "rdflib": 5005
+  },
+  "shacl_conforms": true,
+  "shacl_results_on_real_graph": 0,
+  "seeded_defects": [
+   {
+    "shape": "ClaimShape",
+    "defect": "A claim loses its evidence snippet",
+    "focus": "ipeds:claim/104151-08",
+    "caught": true
+   },
+   {
+    "shape": "ClaimShape",
+    "defect": "A claim gets the status 'missing', which only missing facts may have",
+    "focus": "ipeds:claim/104151-08",
+    "caught": true
+   },
+   {
+    "shape": "ComparedClaimShape",
+    "defect": "A stale claim loses the IPEDS field it was compared with",
+    "focus": "ipeds:claim/122755-08",
+    "caught": true
+   },
+   {
+    "shape": "MissingFactShape",
+    "defect": "A missing fact loses the page that was checked",
+    "focus": "ipeds:missing/130697-name",
+    "caught": true
+   },
+   {
+    "shape": "PageShape",
+    "defect": "A page loses its fetch time",
+    "focus": "https://www.asu.edu/",
+    "caught": true
+   }
+  ]
+ },
+ "claim_table": [
+  {
+   "claim_id": "104151-01",
+   "unitid": "104151",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Arizona State University",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "Arizona State University Campus Immersion"
+  },
+  {
+   "claim_id": "104151-02",
+   "unitid": "104151",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://asu.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.asu.edu/"
+  },
+  {
+   "claim_id": "104151-03",
+   "unitid": "104151",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "1151 S Forest Ave",
+   "status": "mismatch",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "University Drive and Mill Avenue"
+  },
+  {
+   "claim_id": "104151-04",
+   "unitid": "104151",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Tempe",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Tempe"
+  },
+  {
+   "claim_id": "104151-05",
+   "unitid": "104151",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "AZ",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "AZ"
+  },
+  {
+   "claim_id": "104151-06",
+   "unitid": "104151",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-855-278-5080",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "104151-07",
+   "unitid": "104151",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "alumni",
+   "value": "620000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "104151-08",
+   "unitid": "104151",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "studentFacultyRatio",
+   "value": "18",
+   "status": "match",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "18.0"
+  },
+  {
+   "claim_id": "104151-09",
+   "unitid": "104151",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentTotal",
+   "value": "203700",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "79818"
+  },
+  {
+   "claim_id": "104151-10",
+   "unitid": "104151",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentUndergraduate",
+   "value": "158000",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "admissions-enrollment.enroll_ug",
+   "ipeds_value": "65450"
+  },
+  {
+   "claim_id": "104151-11",
+   "unitid": "104151",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentGraduate",
+   "value": "45700",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "admissions-enrollment.enroll_grad",
+   "ipeds_value": "14368.0"
+  },
+  {
+   "claim_id": "104151-12",
+   "unitid": "104151",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentStateResidents",
+   "value": "71700",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "104151-13",
+   "unitid": "104151",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "pellRecipients",
+   "value": "65100",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "132903-01",
+   "unitid": "132903",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "University of Central Florida",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "University of Central Florida"
+  },
+  {
+   "claim_id": "132903-02",
+   "unitid": "132903",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "alternateName",
+   "value": "UCF",
+   "status": "match",
+   "rule": "alias-listed",
+   "field": "institutions.alias",
+   "ipeds_value": "UCF"
+  },
+  {
+   "claim_id": "132903-03",
+   "unitid": "132903",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.ucf.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.ucf.edu/"
+  },
+  {
+   "claim_id": "132903-04",
+   "unitid": "132903",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1963-06-10",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "132903-05",
+   "unitid": "132903",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "numberOfEmployees",
+   "value": "5001-10000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "132903-06",
+   "unitid": "132903",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "foundingDate",
+   "value": "1963",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "236948-01",
+   "unitid": "236948",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1861",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "110565-01",
+   "unitid": "110565",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "California State University, Fullerton",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "California State University-Fullerton"
+  },
+  {
+   "claim_id": "110565-02",
+   "unitid": "110565",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.fullerton.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.fullerton.edu/"
+  },
+  {
+   "claim_id": "110565-03",
+   "unitid": "110565",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "800 N State College Blvd",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "800 N. State College Blvd."
+  },
+  {
+   "claim_id": "110565-04",
+   "unitid": "110565",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Fullerton",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Fullerton"
+  },
+  {
+   "claim_id": "110565-05",
+   "unitid": "110565",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "CA",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "CA"
+  },
+  {
+   "claim_id": "110565-06",
+   "unitid": "110565",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "92831",
+   "status": "mismatch",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "92832-3599"
+  },
+  {
+   "claim_id": "230737-01",
+   "unitid": "230737",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "studentFacultyRatio",
+   "value": "25",
+   "status": "mismatch",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "26.0"
+  },
+  {
+   "claim_id": "230737-02",
+   "unitid": "230737",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "enrollmentTotal",
+   "value": "46809",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "46807"
+  },
+  {
+   "claim_id": "190594-01",
+   "unitid": "190594",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Hunter College",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "CUNY Hunter College"
+  },
+  {
+   "claim_id": "190594-02",
+   "unitid": "190594",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.hunter.cuny.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.hunter.cuny.edu/"
+  },
+  {
+   "claim_id": "190594-03",
+   "unitid": "190594",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "studentFacultyRatio",
+   "value": "13",
+   "status": "mismatch",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "14.0"
+  },
+  {
+   "claim_id": "190594-04",
+   "unitid": "190594",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "tuitionInState",
+   "value": "6930",
+   "status": "match",
+   "rule": "money-tolerance",
+   "field": "cost-aid.ug_tuition_in_state",
+   "ipeds_value": "6930.0"
+  },
+  {
+   "claim_id": "135081-01",
+   "unitid": "135081",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Keiser University",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "Keiser University-Ft Lauderdale"
+  },
+  {
+   "claim_id": "135081-02",
+   "unitid": "135081",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.keiseruniversity.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.keiseruniversity.edu/"
+  },
+  {
+   "claim_id": "135081-03",
+   "unitid": "135081",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1977",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "135081-04",
+   "unitid": "135081",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1977",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "135081-05",
+   "unitid": "135081",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "enrollmentTotal",
+   "value": "20000",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "20888"
+  },
+  {
+   "claim_id": "135081-06",
+   "unitid": "135081",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "alumni",
+   "value": "100000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "195809-01",
+   "unitid": "195809",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "St. John’s University",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "St. John's University-New York"
+  },
+  {
+   "claim_id": "195809-02",
+   "unitid": "195809",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.stjohns.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.stjohns.edu/"
+  },
+  {
+   "claim_id": "195809-03",
+   "unitid": "195809",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "7189902000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "211291-01",
+   "unitid": "211291",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Bucknell University",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Bucknell University"
+  },
+  {
+   "claim_id": "233374-01",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "University of Richmond",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "University of Richmond"
+  },
+  {
+   "claim_id": "233374-02",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.richmond.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.richmond.edu/"
+  },
+  {
+   "claim_id": "233374-03",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1830",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "233374-04",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "410 Westhampton Way",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "410 Westhampton Way"
+  },
+  {
+   "claim_id": "233374-05",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "University of Richmond",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "University of Richmond"
+  },
+  {
+   "claim_id": "233374-06",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "VA",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "VA"
+  },
+  {
+   "claim_id": "233374-07",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "23173",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "23173"
+  },
+  {
+   "claim_id": "233374-08",
+   "unitid": "233374",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-804-289-8000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "233374-09",
+   "unitid": "233374",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "studentFacultyRatio",
+   "value": "7",
+   "status": "match",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "7.0"
+  },
+  {
+   "claim_id": "233374-10",
+   "unitid": "233374",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentTotal",
+   "value": "3722",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "3722"
+  },
+  {
+   "claim_id": "233374-11",
+   "unitid": "233374",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentUndergraduate",
+   "value": "3055",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_ug",
+   "ipeds_value": "3055"
+  },
+  {
+   "claim_id": "233374-12",
+   "unitid": "233374",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentGraduate",
+   "value": "667",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_grad",
+   "ipeds_value": "667.0"
+  },
+  {
+   "claim_id": "152567-01",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Trine University",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Trine University"
+  },
+  {
+   "claim_id": "152567-02",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://trine.edu",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.trine.edu/"
+  },
+  {
+   "claim_id": "152567-03",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1884-06-17",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "152567-04",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "1 University Ave.",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "1 University Ave"
+  },
+  {
+   "claim_id": "152567-05",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Angola",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Angola"
+  },
+  {
+   "claim_id": "152567-06",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "Indiana",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "IN"
+  },
+  {
+   "claim_id": "152567-07",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "46703",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "46703-1764"
+  },
+  {
+   "claim_id": "152567-08",
+   "unitid": "152567",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-260-665-4100",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "152567-09",
+   "unitid": "152567",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "studentFacultyRatio",
+   "value": "18",
+   "status": "mismatch",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "16.0"
+  },
+  {
+   "claim_id": "195173-01",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "St. Francis College",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "St. Francis College"
+  },
+  {
+   "claim_id": "195173-02",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.sfc.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.sfc.edu/"
+  },
+  {
+   "claim_id": "195173-03",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1859",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "195173-04",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "179 Livingston Street",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "179 Livingston Street"
+  },
+  {
+   "claim_id": "195173-05",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Brooklyn",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Brooklyn"
+  },
+  {
+   "claim_id": "195173-06",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "New York",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "NY"
+  },
+  {
+   "claim_id": "195173-07",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "11201",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "11201"
+  },
+  {
+   "claim_id": "195173-08",
+   "unitid": "195173",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "(718) 522-2300",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "195173-09",
+   "unitid": "195173",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "studentFacultyRatio",
+   "value": "16",
+   "status": "mismatch",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "15.0"
+  },
+  {
+   "claim_id": "230038-01",
+   "unitid": "230038",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentTotal",
+   "value": "35000",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "35873"
+  },
+  {
+   "claim_id": "230038-02",
+   "unitid": "230038",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "studyAbroadParticipants",
+   "value": "2000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "230038-03",
+   "unitid": "230038",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "applicants",
+   "value": "16514",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "admissions-enrollment.applicants",
+   "ipeds_value": "11698.0"
+  },
+  {
+   "claim_id": "230038-04",
+   "unitid": "230038",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "admitRate",
+   "value": "69",
+   "status": "mismatch",
+   "rule": "rate-tolerance",
+   "field": "admissions-enrollment.admit_rate_pct",
+   "ipeds_value": "67.8"
+  },
+  {
+   "claim_id": "230038-05",
+   "unitid": "230038",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "transferAdmitRate",
+   "value": "59",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "144740-01",
+   "unitid": "144740",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "studentFacultyRatio",
+   "value": "17",
+   "status": "match",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "17.0"
+  },
+  {
+   "claim_id": "223232-01",
+   "unitid": "223232",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1845",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "223232-02",
+   "unitid": "223232",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "enrollmentTotal",
+   "value": "20000",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "20626"
+  },
+  {
+   "claim_id": "223232-03",
+   "unitid": "223232",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "studentFacultyRatio",
+   "value": "15",
+   "status": "match",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "15.0"
+  },
+  {
+   "claim_id": "223232-04",
+   "unitid": "223232",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "foundingDate",
+   "value": "1845",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "223232-05",
+   "unitid": "223232",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentTotal",
+   "value": "19858",
+   "status": "mismatch",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "20626"
+  },
+  {
+   "claim_id": "223232-06",
+   "unitid": "223232",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentUndergraduate",
+   "value": "14183",
+   "status": "mismatch",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_ug",
+   "ipeds_value": "14915"
+  },
+  {
+   "claim_id": "223232-07",
+   "unitid": "223232",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentGraduate",
+   "value": "5675",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_grad",
+   "ipeds_value": "5711.0"
+  },
+  {
+   "claim_id": "484613-01",
+   "unitid": "484613",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "University of Phoenix",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "University of Phoenix-Arizona"
+  },
+  {
+   "claim_id": "484613-02",
+   "unitid": "484613",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.phoenix.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.phoenix.edu/"
+  },
+  {
+   "claim_id": "449339-01",
+   "unitid": "449339",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "American Public University System",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "American Public University System"
+  },
+  {
+   "claim_id": "449339-02",
+   "unitid": "449339",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "http://www.apus.edu",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.apus.edu/"
+  },
+  {
+   "claim_id": "449339-03",
+   "unitid": "449339",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "111 W. Congress Street",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "111 W Congress St"
+  },
+  {
+   "claim_id": "449339-04",
+   "unitid": "449339",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Charles Town",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Charles Town"
+  },
+  {
+   "claim_id": "449339-05",
+   "unitid": "449339",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "West Virginia",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "WV"
+  },
+  {
+   "claim_id": "449339-06",
+   "unitid": "449339",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "25414",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "25414"
+  },
+  {
+   "claim_id": "449339-07",
+   "unitid": "449339",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "(877) 755 2787",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "454810-01",
+   "unitid": "454810",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Auguste Escoffier School of Culinary Arts",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "Auguste Escoffier School of Culinary Arts-Boulder"
+  },
+  {
+   "claim_id": "454810-02",
+   "unitid": "454810",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.escoffier.edu",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.escoffier.edu/"
+  },
+  {
+   "claim_id": "454810-03",
+   "unitid": "454810",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "2010",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "454810-04",
+   "unitid": "454810",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "(855) 955-7555",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "150987-01",
+   "unitid": "150987",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Ivy Tech Community College of Indiana",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "Ivy Tech Community College"
+  },
+  {
+   "claim_id": "150987-02",
+   "unitid": "150987",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.ivytech.edu",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.ivytech.edu/"
+  },
+  {
+   "claim_id": "150987-03",
+   "unitid": "150987",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "50 W Fall Creek Pkwy N Dr",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "50 W. Fall Creek Parkway N. Drive"
+  },
+  {
+   "claim_id": "150987-04",
+   "unitid": "150987",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Indianapolis",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Indianapolis"
+  },
+  {
+   "claim_id": "150987-05",
+   "unitid": "150987",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "Indiana",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "IN"
+  },
+  {
+   "claim_id": "150987-06",
+   "unitid": "150987",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "46208",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "46208-5752"
+  },
+  {
+   "claim_id": "150987-07",
+   "unitid": "150987",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "18884895463",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "232946-01",
+   "unitid": "232946",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Northern Virginia Community College",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Northern Virginia Community College"
+  },
+  {
+   "claim_id": "232946-02",
+   "unitid": "232946",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.nvcc.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.nvcc.edu/"
+  },
+  {
+   "claim_id": "232946-03",
+   "unitid": "232946",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "4001 Wakefield Chapel Road",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "4001 Wakefield Chapel Rd"
+  },
+  {
+   "claim_id": "232946-04",
+   "unitid": "232946",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Annandale",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Annandale"
+  },
+  {
+   "claim_id": "232946-05",
+   "unitid": "232946",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "VA",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "VA"
+  },
+  {
+   "claim_id": "232946-06",
+   "unitid": "232946",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "22003",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "22003-3796"
+  },
+  {
+   "claim_id": "232946-07",
+   "unitid": "232946",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-703-323-3000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "441371-01",
+   "unitid": "441371",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Ultimate Medical Academy (Online)",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "Ultimate Medical Academy"
+  },
+  {
+   "claim_id": "441371-02",
+   "unitid": "441371",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.ultimatemedical.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.ultimatemedical.edu/"
+  },
+  {
+   "claim_id": "441371-03",
+   "unitid": "441371",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "9309 N Florida Ave #100",
+   "status": "mismatch",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "1255 Cleveland St"
+  },
+  {
+   "claim_id": "441371-04",
+   "unitid": "441371",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Tampa",
+   "status": "mismatch",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Clearwater"
+  },
+  {
+   "claim_id": "441371-05",
+   "unitid": "441371",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "FL",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "FL"
+  },
+  {
+   "claim_id": "441371-06",
+   "unitid": "441371",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "33612",
+   "status": "mismatch",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "33755-4933"
+  },
+  {
+   "claim_id": "441371-07",
+   "unitid": "441371",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+18882631519",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "441371-08",
+   "unitid": "441371",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "enrollmentTotal",
+   "value": "15000",
+   "status": "mismatch",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "8932"
+  },
+  {
+   "claim_id": "380368-01",
+   "unitid": "380368",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "studentFacultyRatio",
+   "value": "16",
+   "status": "match",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "16.0"
+  },
+  {
+   "claim_id": "122755-01",
+   "unitid": "122755",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "San José State University",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "San Jose State University"
+  },
+  {
+   "claim_id": "122755-02",
+   "unitid": "122755",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.sjsu.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.sjsu.edu/"
+  },
+  {
+   "claim_id": "122755-03",
+   "unitid": "122755",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "One Washington Square",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "One Washington Square"
+  },
+  {
+   "claim_id": "122755-04",
+   "unitid": "122755",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "San José",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "San Jose"
+  },
+  {
+   "claim_id": "122755-05",
+   "unitid": "122755",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "CA",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "CA"
+  },
+  {
+   "claim_id": "122755-06",
+   "unitid": "122755",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "95192",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "95192-0186"
+  },
+  {
+   "claim_id": "122755-07",
+   "unitid": "122755",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-408-924-1000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "122755-08",
+   "unitid": "122755",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "enrollmentTotal",
+   "value": "41000",
+   "status": "stale",
+   "rule": "later-period",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "37661"
+  },
+  {
+   "claim_id": "113856-01",
+   "unitid": "113856",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "perCreditUndergradInState",
+   "value": "46",
+   "status": "match",
+   "rule": "money-tolerance",
+   "field": "cost-aid.ug_per_credit_in_state",
+   "ipeds_value": "46.0"
+  },
+  {
+   "claim_id": "113856-02",
+   "unitid": "113856",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "studentFacultyRatio",
+   "value": "24",
+   "status": "mismatch",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "33.0"
+  },
+  {
+   "claim_id": "173957-01",
+   "unitid": "173957",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Mayo Clinic College of Medicine and Science",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Mayo Clinic College of Medicine and Science"
+  },
+  {
+   "claim_id": "173957-02",
+   "unitid": "173957",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://college.mayo.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://college.mayo.edu/"
+  },
+  {
+   "claim_id": "173957-03",
+   "unitid": "173957",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "enrollmentTotal",
+   "value": "4300",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "1439"
+  },
+  {
+   "claim_id": "459736-01",
+   "unitid": "459736",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Touro University California",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Touro University California"
+  },
+  {
+   "claim_id": "459736-02",
+   "unitid": "459736",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://tu.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.tu.edu/"
+  },
+  {
+   "claim_id": "459736-03",
+   "unitid": "459736",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "1310 Club Drive",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "1310 Club Drive"
+  },
+  {
+   "claim_id": "459736-04",
+   "unitid": "459736",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Vallejo",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Vallejo"
+  },
+  {
+   "claim_id": "459736-05",
+   "unitid": "459736",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "CA",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "CA"
+  },
+  {
+   "claim_id": "459736-06",
+   "unitid": "459736",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "94592",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "94592"
+  },
+  {
+   "claim_id": "433387-01",
+   "unitid": "433387",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Western Governors University",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Western Governors University"
+  },
+  {
+   "claim_id": "433387-02",
+   "unitid": "433387",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.wgu.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.wgu.edu/"
+  },
+  {
+   "claim_id": "183026-01",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Southern New Hampshire University",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Southern New Hampshire University"
+  },
+  {
+   "claim_id": "183026-02",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.snhu.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.snhu.edu/"
+  },
+  {
+   "claim_id": "183026-03",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "1932-09-12",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "183026-04",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "2500 North River Road",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "2500 North River Road"
+  },
+  {
+   "claim_id": "183026-05",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Manchester",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Manchester"
+  },
+  {
+   "claim_id": "183026-06",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "New Hampshire",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "NH"
+  },
+  {
+   "claim_id": "183026-07",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "03106",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "03106-1045"
+  },
+  {
+   "claim_id": "183026-08",
+   "unitid": "183026",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+18006681249",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "183026-09",
+   "unitid": "183026",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "perCreditUndergrad",
+   "value": "354",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "cost-aid.ug_per_credit_in_state",
+   "ipeds_value": "540.0"
+  },
+  {
+   "claim_id": "183026-10",
+   "unitid": "183026",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "perCreditGraduate",
+   "value": "659",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "cost-aid.grad_per_credit_in_state",
+   "ipeds_value": "755.0"
+  },
+  {
+   "claim_id": "454227-01",
+   "unitid": "454227",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Chamberlain University",
+   "status": "definitional",
+   "rule": "name-qualifier",
+   "field": "institutions.name",
+   "ipeds_value": "Chamberlain University-Illinois"
+  },
+  {
+   "claim_id": "454227-02",
+   "unitid": "454227",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.chamberlain.edu",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.chamberlain.edu/"
+  },
+  {
+   "claim_id": "454227-03",
+   "unitid": "454227",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "3005 Highland Parkway",
+   "status": "mismatch",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "1221 N. Swift Road"
+  },
+  {
+   "claim_id": "454227-04",
+   "unitid": "454227",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Downers Grove",
+   "status": "mismatch",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Addison"
+  },
+  {
+   "claim_id": "454227-05",
+   "unitid": "454227",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "Illinois",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "IL"
+  },
+  {
+   "claim_id": "454227-06",
+   "unitid": "454227",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "60515",
+   "status": "mismatch",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "60101"
+  },
+  {
+   "claim_id": "454227-07",
+   "unitid": "454227",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-877-751-5783",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "455196-01",
+   "unitid": "455196",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Jersey College",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Jersey College"
+  },
+  {
+   "claim_id": "455196-02",
+   "unitid": "455196",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.jerseycollege.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://www.jerseycollege.edu/"
+  },
+  {
+   "claim_id": "455196-03",
+   "unitid": "455196",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "foundingDate",
+   "value": "2003",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "455196-04",
+   "unitid": "455196",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "546 U.S. Highway 46",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "546 U.S. Highway 46"
+  },
+  {
+   "claim_id": "455196-05",
+   "unitid": "455196",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Teterboro",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Teterboro"
+  },
+  {
+   "claim_id": "455196-06",
+   "unitid": "455196",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "NJ",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "NJ"
+  },
+  {
+   "claim_id": "455196-07",
+   "unitid": "455196",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "07608",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "07608"
+  },
+  {
+   "claim_id": "436429-01",
+   "unitid": "436429",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "The Los Angeles Film School",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Los Angeles Film School"
+  },
+  {
+   "claim_id": "436429-02",
+   "unitid": "436429",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.lafilm.edu",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.lafilm.edu/"
+  },
+  {
+   "claim_id": "436429-03",
+   "unitid": "436429",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "6363 Sunset Blvd",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "6363 Sunset Blvd"
+  },
+  {
+   "claim_id": "436429-04",
+   "unitid": "436429",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Hollywood",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Hollywood"
+  },
+  {
+   "claim_id": "436429-05",
+   "unitid": "436429",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "CA",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "CA"
+  },
+  {
+   "claim_id": "436429-06",
+   "unitid": "436429",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "90028",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "90028"
+  },
+  {
+   "claim_id": "486840-01",
+   "unitid": "486840",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Kennesaw State University",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Kennesaw State University"
+  },
+  {
+   "claim_id": "486840-02",
+   "unitid": "486840",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://www.kennesaw.edu",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.kennesaw.edu/"
+  },
+  {
+   "claim_id": "486840-03",
+   "unitid": "486840",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "streetAddress",
+   "value": "1000 Chastain Road",
+   "status": "match",
+   "rule": "street-normalized",
+   "field": "institutions.address",
+   "ipeds_value": "1000 Chastain Rd"
+  },
+  {
+   "claim_id": "486840-04",
+   "unitid": "486840",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressLocality",
+   "value": "Kennesaw",
+   "status": "match",
+   "rule": "text-folded",
+   "field": "institutions.city",
+   "ipeds_value": "Kennesaw"
+  },
+  {
+   "claim_id": "486840-05",
+   "unitid": "486840",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "addressRegion",
+   "value": "GA",
+   "status": "match",
+   "rule": "state-code",
+   "field": "institutions.state",
+   "ipeds_value": "GA"
+  },
+  {
+   "claim_id": "486840-06",
+   "unitid": "486840",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "postalCode",
+   "value": "30144",
+   "status": "match",
+   "rule": "zip5",
+   "field": "institutions.zip",
+   "ipeds_value": "30144"
+  },
+  {
+   "claim_id": "486840-07",
+   "unitid": "486840",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-470-578-6000",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  },
+  {
+   "claim_id": "486840-08",
+   "unitid": "486840",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentTotal",
+   "value": "51000",
+   "status": "mismatch",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "47764"
+  },
+  {
+   "claim_id": "486840-09",
+   "unitid": "486840",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "studentsInHousing",
+   "value": "5200",
+   "status": "definitional",
+   "rule": "scope",
+   "field": "offerings.housing_capacity",
+   "ipeds_value": "5912.0"
+  },
+  {
+   "claim_id": "123961-01",
+   "unitid": "123961",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "retentionRate",
+   "value": "95",
+   "status": "stale",
+   "rule": "later-period",
+   "field": "admissions-enrollment.retention_rate_ft_pct",
+   "ipeds_value": "96.0"
+  },
+  {
+   "claim_id": "123961-02",
+   "unitid": "123961",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "retentionRate",
+   "value": "96",
+   "status": "unverifiable",
+   "rule": "earlier-period",
+   "field": "admissions-enrollment.retention_rate_ft_pct",
+   "ipeds_value": "96.0"
+  },
+  {
+   "claim_id": "123961-03",
+   "unitid": "123961",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentUndergraduate",
+   "value": "21000",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_ug",
+   "ipeds_value": "20630"
+  },
+  {
+   "claim_id": "123961-04",
+   "unitid": "123961",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentGraduate",
+   "value": "25000",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_grad",
+   "ipeds_value": "25936.0"
+  },
+  {
+   "claim_id": "123961-05",
+   "unitid": "123961",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "enrollmentTotal",
+   "value": "46000",
+   "status": "match",
+   "rule": "count-tolerance",
+   "field": "admissions-enrollment.enroll_total",
+   "ipeds_value": "46566"
+  },
+  {
+   "claim_id": "123961-06",
+   "unitid": "123961",
+   "source_kind": "text",
+   "page_kind": "facts",
+   "property": "tuitionInState",
+   "value": "75384",
+   "status": "stale",
+   "rule": "later-period",
+   "field": "cost-aid.ug_tuition_in_state",
+   "ipeds_value": "69904.0"
+  },
+  {
+   "claim_id": "129367-01",
+   "unitid": "129367",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "CT State",
+   "status": "match",
+   "rule": "name-equal",
+   "field": "institutions.name",
+   "ipeds_value": "Connecticut State Community College"
+  },
+  {
+   "claim_id": "129367-02",
+   "unitid": "129367",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://ctstate.edu/",
+   "status": "match",
+   "rule": "same-host",
+   "field": "institutions.web_url",
+   "ipeds_value": "https://ctstate.edu/"
+  },
+  {
+   "claim_id": "129367-03",
+   "unitid": "129367",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "studentFacultyRatio",
+   "value": "15",
+   "status": "match",
+   "rule": "ratio-tolerance",
+   "field": "admissions-enrollment.student_faculty_ratio",
+   "ipeds_value": "15.0"
+  },
+  {
+   "claim_id": "129367-04",
+   "unitid": "129367",
+   "source_kind": "text",
+   "page_kind": "home",
+   "property": "tuitionInState",
+   "value": "5218",
+   "status": "mismatch",
+   "rule": "money-tolerance",
+   "field": "cost-aid.ug_tuition_in_state",
+   "ipeds_value": "4608.0"
+  },
+  {
+   "claim_id": "242972-01",
+   "unitid": "242972",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "name",
+   "value": "Northbridge University",
+   "status": "stale",
+   "rule": "site-moved",
+   "field": "institutions.name",
+   "ipeds_value": "NUC University"
+  },
+  {
+   "claim_id": "242972-02",
+   "unitid": "242972",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "url",
+   "value": "https://northbridge.edu/en/",
+   "status": "stale",
+   "rule": "site-moved",
+   "field": "institutions.web_url",
+   "ipeds_value": "www.nuc.edu/"
+  },
+  {
+   "claim_id": "242972-03",
+   "unitid": "242972",
+   "source_kind": "jsonld",
+   "page_kind": "home",
+   "property": "telephone",
+   "value": "+1-855-201-4759",
+   "status": "unverifiable",
+   "rule": "no-field",
+   "field": "",
+   "ipeds_value": ""
+  }
+ ],
+ "checks": {
+  "evidence_verbatim_in_pages_json": true,
+  "parsers_agree_on_triple_count": true,
+  "q1_status_counts_match_python": true,
+  "q2_mismatch_rows_match_python": true,
+  "q3_no_org_institutions_match_python": true,
+  "q4_status_by_property_match_python": true,
+  "shacl_conforms": true,
+  "every_seeded_defect_caught": true
+ },
+ "skipped_evidence_mismatches": []
+}

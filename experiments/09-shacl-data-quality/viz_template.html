@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Nodes: Validating a Graph with SHACL</title>
+<meta name="description" content="SHACL shapes run against an RDF graph of 45 institutions from IPEDS 2024. Nodes that fail a shape turn red (Violation), amber (Warning) or blue (Info).">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4;
+  --warn: #b54708; --warn-bg: #fdf0dc; --info: #2457c5; --info-bg: #e5ecfb;
+  --node: #2457c5; --node-2: #c2572b; --lit: #6d6d66; --edge: #a8a8a0; --code: #2a2a27; --dot: #cfcfc8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+    --warn: #f5b454; --warn-bg: #3a2a12; --info: #7aa2ff; --info-bg: #1c2740;
+    --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc; --dot: #44443f;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18;
+  --warn: #f5b454; --warn-bg: #3a2a12; --info: #7aa2ff; --info-bg: #1c2740;
+  --node: #7aa2ff; --node-2: #f08a5d; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc; --dot: #44443f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.controls > span { font-size: 13px; color: var(--muted); }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg button[aria-pressed="true"] .sw { box-shadow: 0 0 0 1.5px #fff; }
+.seg button .sw { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+.summary { margin: 12px 0 0; max-width: 960px; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 16px; padding-top: 16px; padding-bottom: 8px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.card .head { padding: 12px 14px 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+.card .head .note { font-size: 12px; color: var(--muted); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 0 14px 8px; font-size: 12px; color: var(--muted); }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; padding: 4px 14px 14px; }
+.inst { font: inherit; text-align: center; background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 6px 4px 6px;
+  color: var(--text); cursor: pointer; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.inst:hover { border-color: var(--border); background: var(--surface-2); }
+.inst[aria-pressed="true"] { border-color: var(--accent); background: var(--surface-2); }
+.inst.dim { opacity: 0.28; }
+.inst svg { width: 34px; height: 34px; display: block; overflow: visible; }
+.inst .nm { font-size: 12px; line-height: 1.25; overflow-wrap: anywhere; }
+.inst .ct { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.fields { padding: 0 14px 14px; display: grid; gap: 14px; }
+.field h3 { font-size: 13px; margin: 0 0 4px; font-weight: 600; }
+.field h3 span { font-weight: 400; color: var(--muted); }
+.field canvas { width: 100%; display: block; border-radius: 6px; background: var(--surface-2); cursor: crosshair; }
+.field .hover { font-size: 12px; color: var(--muted); min-height: 1.5em; margin-top: 3px; overflow-wrap: anywhere; }
+aside { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; }
+.list { list-style: none; margin: 0; padding: 0 0 8px; }
+.list li { border-top: 1px solid var(--border); }
+.list button.row { font: inherit; width: 100%; text-align: left; background: transparent; border: 0; color: var(--text); cursor: pointer;
+  padding: 9px 14px; display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; }
+.list button.row:hover { background: var(--surface-2); }
+.list button.row[aria-pressed="true"] { background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent); }
+.chip { font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 99px; white-space: nowrap; align-self: start; margin-top: 2px; }
+.chip.Violation { background: var(--bad-bg); color: var(--bad); }
+.chip.Warning { background: var(--warn-bg); color: var(--warn); }
+.chip.Info { background: var(--info-bg); color: var(--info); }
+.chip.pass { background: var(--ok-bg); color: var(--ok); }
+.row .lbl { font-size: 13px; }
+.row .meta { grid-column: 2; font-size: 12px; color: var(--muted); }
+.tag { font-size: 11px; border: 1px solid var(--border); border-radius: 99px; padding: 0 6px; margin-left: 4px; white-space: nowrap; }
+.detail { padding: 0 14px 12px; font-size: 13px; }
+.detail p { margin: 6px 0; }
+.detail .q { color: var(--muted); border-left: 3px solid var(--border); padding-left: 8px; }
+.detail ul { margin: 6px 0 0; padding-left: 18px; }
+.detail li { margin: 3px 0; overflow-wrap: anywhere; }
+.muted { color: var(--muted); }
+.panel-head { padding: 12px 14px 4px; display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.linkbtn { font: inherit; font-size: 13px; background: none; border: 0; color: var(--accent); cursor: pointer; padding: 0; }
+details.pass summary { cursor: pointer; color: var(--accent); padding: 10px 14px; font-size: 13px; border-top: 1px solid var(--border); }
+details.pass ul { list-style: none; margin: 0; padding: 0 14px 12px; font-size: 13px; }
+details.pass li { padding: 4px 0; }
+section.table { padding-top: 8px; padding-bottom: 8px; }
+.card.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 14px; border-top: 1px solid var(--border); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; text-align: right; }
+th.num { text-align: right; }
+tr.rejected td { color: var(--muted); }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 980px) { main { grid-template-columns: minmax(0, 1fr); } aside { position: static; max-height: none; } }
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); padding-left: 8px; padding-right: 8px; }
+  th, td { padding: 6px 8px; }
+  th:nth-child(3), td:nth-child(3) { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Red Nodes: Validating a Graph with SHACL</h1>
+  <p class="sub">An RDF graph of 45 institutions from IPEDS 2024, checked against SHACL shapes with pyshacl. A node turns red when it breaks a Violation-level shape, amber for a Warning and blue for Info. Click a school or a constraint to see why.</p>
+  <div class="controls">
+    <span>Shapes:</span>
+    <div class="seg" id="view">
+      <button data-v="final" aria-pressed="true">Final shapes</button>
+      <button data-v="before" aria-pressed="false">Before relaxing</button>
+    </div>
+    <span>Severity:</span>
+    <div class="seg" id="sev"></div>
+    <span>Show:</span>
+    <div class="seg" id="cls"></div>
+  </div>
+  <p class="summary" id="summary"></p>
+</header>
+<main>
+  <div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+    <div class="card">
+      <div class="head"><h2>Institutions</h2><span class="note" id="instnote"></span></div>
+      <div class="legend">
+        <span><i style="background:var(--bad)"></i>Violation</span>
+        <span><i style="background:var(--warn)"></i>Warning</span>
+        <span><i style="background:var(--info)"></i>Info</span>
+        <span><i style="background:var(--ok)"></i>No results shown</span>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+    <div class="card">
+      <div class="head"><h2>Every other node</h2><span class="note">One dot per node. Hover a colored dot to see it.</span></div>
+      <div class="fields" id="fields"></div>
+    </div>
+  </div>
+  <aside>
+    <div class="card" id="instpanel" hidden></div>
+    <div class="card">
+      <div class="panel-head"><h2 id="listtitle">Failed constraints</h2><button class="linkbtn" id="clearshape" hidden>Clear</button></div>
+      <ul class="list" id="shapelist"></ul>
+      <details class="pass"><summary id="passsum"></summary><ul id="passlist"></ul></details>
+    </div>
+  </aside>
+</main>
+<section class="table">
+  <div class="card wide">
+    <table>
+      <thead><tr><th>Shape</th><th>Severity</th><th>Kind</th><th class="num">Results, final</th><th class="num">Results, before relaxing</th><th>Reading</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection (HD2024, IC2024, COST1_2024, ADM2024, EF2024A, EF2024A_DIST, EF2024D, GR2024, GR200_24, SFA2324, C2024_A, C2024DEP), 45-institution sample. Validated with <span id="engine"></span>.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/09-shacl-data-quality">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const SEVS = ["Violation", "Warning", "Info"];
+const CLS = [["data problem", "Data problems"], ["documented gap", "Documented gaps"], ["note", "Notes"], ["too strict (rejected)", "Too strict"]];
+const READING = {
+  "data problem": "Data problem", "documented gap": "Documented gap", "note": "Note",
+  "too strict (rejected)": "Too strict (rejected)", "passes": "Passes"
+};
+const state = { view: "final", sev: new Set(SEVS), cls: new Set(CLS.map(c => c[0])), shape: null, inst: null };
+const SHAPES = Object.fromEntries(DATA.shapes.map(s => [s.id, s]));
+const RANK = { Violation: 3, Warning: 2, Info: 1 };
+const COLOR = { Violation: "--bad", Warning: "--warn", Info: "--info" };
+
+function inView(id) { const s = SHAPES[id]; return s && s[state.view] != null; }
+function cls(id) { return SHAPES[id][state.view].classification; }
+function visible(shape, sev) {
+  return inView(shape) && state.sev.has(sev) && state.cls.has(cls(shape)) && (!state.shape || state.shape === shape);
+}
+function worst(list) {
+  let w = null;
+  for (const [shape, sev] of list) if (visible(shape, sev) && (!w || RANK[sev] > RANK[w])) w = sev;
+  return w;
+}
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function h(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+function fmt(n) { return n.toLocaleString("en-US"); }
+
+/* ---------- controls ---------- */
+const sevBox = document.getElementById("sev");
+for (const s of SEVS) {
+  const b = h("button", { "aria-pressed": "true", "data-s": s });
+  const sw = h("span", { class: "sw" }); sw.style.background = `var(${COLOR[s]})`;
+  b.append(sw, s);
+  b.onclick = () => { state.sev.has(s) ? state.sev.delete(s) : state.sev.add(s); render(); };
+  sevBox.appendChild(b);
+}
+const clsBox = document.getElementById("cls");
+for (const [k, lab] of CLS) {
+  const b = h("button", { "aria-pressed": "true", "data-c": k }, lab);
+  b.onclick = () => { state.cls.has(k) ? state.cls.delete(k) : state.cls.add(k); render(); };
+  clsBox.appendChild(b);
+}
+for (const b of document.querySelectorAll("#view button"))
+  b.onclick = () => { state.view = b.dataset.v; if (state.shape && !inView(state.shape)) state.shape = null; render(); };
+document.getElementById("clearshape").onclick = () => { state.shape = null; render(); };
+
+/* ---------- institutions ---------- */
+function instResults(i) { return i[state.view].filter(r => visible(r.shape, r.severity)); }
+function drawNode(svg, sev) {
+  svg.innerHTML = "";
+  const NS = "http://www.w3.org/2000/svg";
+  const c = document.createElementNS(NS, "circle");
+  c.setAttribute("cx", 17); c.setAttribute("cy", 17); c.setAttribute("r", sev ? 13 : 11);
+  c.setAttribute("fill", sev ? `var(${COLOR[sev]})` : "var(--surface)");
+  c.setAttribute("stroke", sev ? `var(${COLOR[sev]})` : "var(--ok)");
+  c.setAttribute("stroke-width", sev ? 0 : 2.5);
+  svg.appendChild(c);
+  if (sev === "Violation") {
+    const r = document.createElementNS(NS, "circle");
+    r.setAttribute("cx", 17); r.setAttribute("cy", 17); r.setAttribute("r", 16.5);
+    r.setAttribute("fill", "none"); r.setAttribute("stroke", "var(--bad)"); r.setAttribute("stroke-width", 1); r.setAttribute("opacity", 0.5);
+    svg.appendChild(r);
+  }
+}
+function renderGrid() {
+  const grid = document.getElementById("grid");
+  if (!grid.children.length) {
+    for (const i of DATA.institutions) {
+      const b = h("button", { class: "inst", "aria-pressed": "false", title: i.name });
+      b.append(document.createElementNS("http://www.w3.org/2000/svg", "svg"), h("span", { class: "nm" }, i.short), h("span", { class: "ct" }));
+      b.querySelector("svg").setAttribute("viewBox", "0 0 34 34");
+      b.onclick = () => { state.inst = state.inst === i.unitid ? null : i.unitid; render(); };
+      grid.appendChild(b);
+    }
+  }
+  let red = 0, amber = 0, blue = 0, clean = 0;
+  DATA.institutions.forEach((i, k) => {
+    const b = grid.children[k], rs = instResults(i);
+    const w = worst(rs.map(r => [r.shape, r.severity]));
+    drawNode(b.querySelector("svg"), w);
+    w === "Violation" ? red++ : w === "Warning" ? amber++ : w === "Info" ? blue++ : clean++;
+    b.querySelector(".ct").textContent = rs.length ? `${rs.length} result${rs.length > 1 ? "s" : ""}` : "none";
+    b.setAttribute("aria-pressed", state.inst === i.unitid);
+    b.setAttribute("aria-label", `${i.name}: ${rs.length} results`);
+    b.classList.toggle("dim", !!state.shape && !rs.length);
+  });
+  document.getElementById("instnote").textContent = `${red} red · ${amber} amber · ${blue} blue · ${clean} with nothing shown`;
+}
+
+/* ---------- dot fields ---------- */
+const fields = [];
+function setupFields() {
+  const box = document.getElementById("fields");
+  for (const g of DATA.groups) {
+    const d = h("div", { class: "field" });
+    const t = h("h3", {}, g.label + " "); t.appendChild(h("span", {}));
+    const cv = h("canvas", { role: "img", "aria-label": `${g.count} ${g.label.toLowerCase()}` });
+    const hv = h("div", { class: "hover" });
+    d.append(t, cv, hv); box.appendChild(d);
+    const f = { g, cv, hv, t, layout: null };
+    cv.addEventListener("mousemove", e => hover(f, e));
+    cv.addEventListener("mouseleave", () => { f.hv.textContent = ""; });
+    fields.push(f);
+  }
+}
+function layoutField(f) {
+  const W = f.cv.clientWidth || 300, n = f.g.count;
+  let pitch = 6;
+  while (pitch > 3 && Math.ceil(n / Math.floor((W - 8) / pitch)) * pitch > 220) pitch -= 0.5;
+  const cols = Math.max(1, Math.floor((W - 8) / pitch)), rows = Math.ceil(n / cols);
+  const H = rows * pitch + 8, dpr = window.devicePixelRatio || 1;
+  f.cv.style.height = H + "px"; f.cv.width = Math.round(W * dpr); f.cv.height = Math.round(H * dpr);
+  f.layout = { W, H, pitch, cols, dpr };
+}
+function pos(f, i) { const L = f.layout; return [4 + (i % L.cols) * L.pitch + L.pitch / 2, 4 + Math.floor(i / L.cols) * L.pitch + L.pitch / 2]; }
+function drawField(f) {
+  if (!f.layout || f.layout.W !== f.cv.clientWidth) layoutField(f);
+  const L = f.layout, ctx = f.cv.getContext("2d");
+  ctx.setTransform(L.dpr, 0, 0, L.dpr, 0, 0);
+  ctx.clearRect(0, 0, L.W, L.H);
+  const hits = f.g.hits[state.view], r = Math.max(1, L.pitch * 0.32);
+  ctx.fillStyle = css("--dot");
+  for (let i = 0; i < f.g.count; i++) {
+    if (hits[i]) continue;
+    const [x, y] = pos(f, i); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+  }
+  let shown = 0;
+  const order = Object.entries(hits).map(([i, l]) => [+i, worst(l)]).sort((a, b) => (RANK[a[1]] || 0) - (RANK[b[1]] || 0));
+  for (const [i, w] of order) {
+    const [x, y] = pos(f, i);
+    if (!w) { ctx.fillStyle = css("--dot"); ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); continue; }
+    shown++;
+    ctx.fillStyle = css(COLOR[w]);
+    const big = Object.keys(hits).length < 40;
+    ctx.beginPath(); ctx.arc(x, y, big ? Math.max(3.2, r * 2.2) : r * 1.25, 0, 7); ctx.fill();
+  }
+  f.t.querySelector("span").textContent = `${fmt(f.g.count)} nodes · ${fmt(shown)} with results shown`;
+}
+function hover(f, e) {
+  const L = f.layout, rect = f.cv.getBoundingClientRect();
+  const x = e.clientX - rect.left, y = e.clientY - rect.top;
+  let best = null, bd = 1e9;
+  for (const [i, l] of Object.entries(f.g.hits[state.view])) {
+    if (!worst(l)) continue;
+    const [px, py] = pos(f, +i), d = (px - x) ** 2 + (py - y) ** 2;
+    if (d < bd) { bd = d; best = [+i, l]; }
+  }
+  if (best && bd < 14 * 14) {
+    const shapes = [...new Set(best[1].filter(([s, v]) => visible(s, v)).map(([s, v]) => `${s} (${v})`))];
+    f.hv.textContent = `${f.g.names[best[0]]}: ${shapes.join(", ")}`;
+  } else f.hv.textContent = "";
+}
+
+/* ---------- sidebar ---------- */
+function shapeResults(id) {
+  const out = [];
+  for (const i of DATA.institutions) for (const r of i[state.view]) if (r.shape === id) out.push([i, r]);
+  return out;
+}
+function renderList() {
+  const ul = document.getElementById("shapelist"); ul.innerHTML = "";
+  const list = DATA.shapes.filter(s => s[state.view] && s[state.view].results > 0 && state.sev.has(s.severity) && state.cls.has(s[state.view].classification))
+    .sort((a, b) => RANK[b.severity] - RANK[a.severity] || b[state.view].results - a[state.view].results);
+  document.getElementById("listtitle").textContent = `Failed constraints (${list.length})`;
+  document.getElementById("clearshape").hidden = !state.shape;
+  for (const s of list) {
+    const c = s[state.view], li = h("li");
+    const b = h("button", { class: "row", "aria-pressed": state.shape === s.id });
+    b.append(h("span", { class: "chip " + s.severity }, s.severity), h("span", { class: "lbl" }, s.label));
+    const meta = h("span", { class: "meta" },
+      `${fmt(c.results)} result${c.results > 1 ? "s" : ""} · ${c.institutions ? c.institutions + " institution" + (c.institutions > 1 ? "s" : "") : "shared nodes"}`);
+    meta.appendChild(h("span", { class: "tag" }, READING[c.classification]));
+    b.appendChild(meta);
+    b.onclick = () => { state.shape = state.shape === s.id ? null : s.id; render(); };
+    li.appendChild(b);
+    if (state.shape === s.id) li.appendChild(detail(s));
+    ul.appendChild(li);
+  }
+  if (!list.length) ul.appendChild(h("li", { class: "detail" }, "Nothing matches these filters."));
+  const passing = DATA.shapes.filter(s => s[state.view] && s[state.view].results === 0);
+  document.getElementById("passsum").textContent = `Shapes with no results (${passing.length})`;
+  const pl = document.getElementById("passlist"); pl.innerHTML = "";
+  const muts = Object.fromEntries(DATA.mutations.map(m => [m.shape, m]));
+  for (const s of passing) {
+    const li = h("li");
+    li.append(h("span", { class: "chip pass" }, "pass"), " " + s.label + " ");
+    if (muts[s.id]) li.appendChild(h("span", { class: "muted" }, `(caught a seeded defect: ${muts[s.id].defect.toLowerCase()})`));
+    pl.appendChild(li);
+  }
+}
+function detail(s) {
+  const d = h("div", { class: "detail" });
+  d.appendChild(h("p", { class: "muted" }, `${s.id} · ${s.file} · ${s.kind}`));
+  if (s.comment) d.appendChild(h("p", {}, s.comment));
+  if (s.known_gap) d.appendChild(h("p", { class: "q" }, s.known_gap));
+  if (s.relaxes) d.appendChild(h("p", {}, `Relaxed version of ${s.relaxes} (see "Before relaxing").`));
+  if (s.strict_draft) d.appendChild(h("p", {}, "First draft, rejected as too strict. The final shapes replace it."));
+  const rs = shapeResults(s.id);
+  if (rs.length) {
+    const ul = h("ul");
+    rs.slice(0, 40).forEach(([i, r]) => ul.appendChild(h("li", {}, `${i.short}: ${r.message}`)));
+    if (rs.length > 40) ul.appendChild(h("li", { class: "muted" }, `and ${fmt(rs.length - 40)} more`));
+    d.appendChild(ul);
+  } else {
+    const g = DATA.groups.find(g => Object.values(g.hits[state.view]).some(l => l.some(x => x[0] === s.id)));
+    if (g) {
+      const names = Object.entries(g.hits[state.view]).filter(([, l]) => l.some(x => x[0] === s.id)).map(([i]) => g.names[i]);
+      d.appendChild(h("p", { class: "muted" }, `On ${fmt(names.length)} shared ${g.label.toLowerCase()}, e.g. ${names.slice(0, 5).join(", ")}`));
+    }
+  }
+  return d;
+}
+function renderInst() {
+  const p = document.getElementById("instpanel");
+  const i = DATA.institutions.find(x => x.unitid === state.inst);
+  p.hidden = !i; p.innerHTML = "";
+  if (!i) return;
+  const head = h("div", { class: "panel-head" });
+  head.append(h("h2", {}, i.name));
+  const x = h("button", { class: "linkbtn" }, "Close"); x.onclick = () => { state.inst = null; render(); };
+  head.appendChild(x); p.appendChild(head);
+  const d = h("div", { class: "detail" });
+  d.appendChild(h("p", { class: "muted" }, `UNITID ${i.unitid} · ${i.sector} · ${i.stratum}`));
+  const rs = instResults(i).sort((a, b) => RANK[b.severity] - RANK[a.severity]);
+  if (!rs.length) d.appendChild(h("p", {}, "No results under the current filters."));
+  const ul = h("ul");
+  for (const r of rs) {
+    const li = h("li");
+    li.append(h("span", { class: "chip " + r.severity }, r.severity), " ", h("strong", {}, SHAPES[r.shape].label), ": " + r.message);
+    ul.appendChild(li);
+  }
+  d.appendChild(ul); p.appendChild(d);
+}
+
+/* ---------- summary and table ---------- */
+function renderSummary() {
+  let n = 0; const by = { Violation: 0, Warning: 0, Info: 0 };
+  for (const i of DATA.institutions) for (const r of i[state.view]) if (visible(r.shape, r.severity)) { n++; by[r.severity]++; }
+  for (const g of DATA.groups) if (g.key === "cip" || g.key === "vocab")
+    for (const l of Object.values(g.hits[state.view])) for (const [s, v] of l) if (visible(s, v)) { n++; by[v]++; }
+  const T = DATA.totals[state.view];
+  const viewText = state.view === "final"
+    ? `Final shapes: ${fmt(T.results)} results, ${T.by_severity.Violation} Violations.${state.cls.has("documented gap") ? ' Turn off "Documented gaps" to see what\'s left.' : ""}`
+    : `The first drafts of two shapes add ${fmt(T.by_severity.Violation)} Violations: ${fmt(DATA.shapes.find(s => s.id === "GraduateOnlyNoUndergradData").before.results)} on the two graduate-only schools and ${fmt(DATA.shapes.find(s => s.id === "PublishedChargeEqualsComponents").before.results)} tuition mismatches at ${DATA.shapes.find(s => s.id === "PublishedChargeEqualsComponents").before.institutions} schools.`;
+  document.getElementById("summary").textContent =
+    `${viewText} Showing ${fmt(n)}: ${fmt(by.Violation)} Violation, ${fmt(by.Warning)} Warning, ${fmt(by.Info)} Info.`;
+}
+function renderTable() {
+  const tb = document.getElementById("tbody"); tb.innerHTML = "";
+  const rows = [...DATA.shapes].sort((a, b) => (a.strict_draft - b.strict_draft) || RANK[b.severity] - RANK[a.severity] || a.label.localeCompare(b.label));
+  for (const s of rows) {
+    const tr = h("tr", s.strict_draft ? { class: "rejected" } : {});
+    const td0 = h("td"); td0.append(s.label);
+    const td1 = h("td"); td1.appendChild(h("span", { class: "chip " + s.severity }, s.severity));
+    const r = s.final || s.before;
+    tr.append(td0, td1, h("td", {}, s.kind), h("td", { class: "num" }, s.final ? fmt(s.final.results) : "n/a"),
+      h("td", { class: "num" }, s.before ? fmt(s.before.results) : "n/a"), h("td", {}, READING[s.strict_draft ? "too strict (rejected)" : r.classification]));
+    tb.appendChild(tr);
+  }
+}
+
+function render() {
+  for (const b of document.querySelectorAll("#view button")) b.setAttribute("aria-pressed", b.dataset.v === state.view);
+  for (const b of document.querySelectorAll("#sev button")) b.setAttribute("aria-pressed", state.sev.has(b.dataset.s));
+  for (const b of document.querySelectorAll("#cls button")) b.setAttribute("aria-pressed", state.cls.has(b.dataset.c));
+  renderSummary(); renderGrid(); renderInst(); renderList();
+  for (const f of fields) drawField(f);
+}
+document.getElementById("engine").textContent = `pyshacl ${DATA.engine.pyshacl} and rdflib ${DATA.engine.rdflib}`;
+setupFields(); renderTable(); render();
+let rt; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { for (const f of fields) { f.layout = null; drawField(f); } }, 120); });
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => fields.forEach(drawField));
+</script>
+</body>
+</html>

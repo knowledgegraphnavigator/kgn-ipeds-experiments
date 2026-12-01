@@ -1,0 +1,17 @@
+# Q3. Which facts are derived calculations, and from what?
+# Named graphs, one per fact.
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX kgn:  <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX ipeds: <https://knowledgegraphnavigator.com/id/ipeds/>
+PREFIX src:  <https://knowledgegraphnavigator.com/id/ipeds/source/>
+PREFIX g:    <https://knowledgegraphnavigator.com/id/ipeds/graph/>
+PREFIX act:  <https://knowledgegraphnavigator.com/id/ipeds/activity/>
+
+SELECT ?datasetFile ?column (COUNT(DISTINCT ?fact) AS ?facts) (COUNT(DISTINCT ?traced) AS ?withInputFacts) WHERE {
+  ?fact kgn:column ?col .
+  ?col kgn:isDerived true ; kgn:datasetFile ?datasetFile ; kgn:columnName ?column .
+  OPTIONAL { ?fact kgn:derivedFrom ?in . GRAPH ?in { ?a ?b ?c } BIND(?fact AS ?traced) }
+}
+GROUP BY ?datasetFile ?column

@@ -1,0 +1,86 @@
+# Graduate-only institutions (HD2024 INSTCAT = 1, "Degree-granting, graduate
+# with no undergraduate degrees").
+#
+# Relaxed after the first run (see shapes/before-relaxing/graduate-only-strict.ttl).
+# The first version said a graduate-only school carries no undergraduate data
+# at all. Both schools in the sample failed it: Mayo Clinic College of Medicine
+# and Science enrolls undergraduates and awards undergraduate certificates.
+# INSTCAT says "no undergraduate *degrees*", not "no undergraduates". The
+# rule is now split three ways by what each failure would mean.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+# Violation: IPEDS does not collect graduation or retention rates for
+# graduate-only schools. A rate on one of them came from somewhere else, or
+# from a join gone wrong. Rates only: a retention cohort of 0 says there was
+# nobody to measure, which is consistent.
+kgnsh:GraduateOnlyNoUndergradOutcomes a sh:NodeShape ;
+    rdfs:label "Graduate-only institutions carry no undergraduate outcome rates" ;
+    rdfs:comment "Applies to properties typed kgn:OutcomeRate in the vocabulary: GR2024 and GR200 graduation and transfer rates and EF2024D retention rates." ;
+    kgn:relaxes kgnsh:GraduateOnlyNoUndergradData ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Graduate-only institution has an undergraduate outcome rate: {?path} = {?value}" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                $this kgn:institutionCategoryCode 1 .
+                ?path a kgn:OutcomeRate .
+                $this ?path ?value .
+            }""" ] .
+
+# Warning: an undergraduate degree flag contradicts the category itself. One
+# of the two codes is wrong, and IPEDS is the source of both.
+kgnsh:GraduateOnlyNoUndergradDegrees a sh:NodeShape ;
+    rdfs:label "Graduate-only institutions offer no undergraduate degrees" ;
+    rdfs:comment "No associate's or bachelor's level in the IC2024 award-level flags or in the programs file." ;
+    kgn:relaxes kgnsh:GraduateOnlyNoUndergradData ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Graduate-only institution ({?source}) lists an undergraduate degree: {?levelName}" ;
+        sh:select """
+            SELECT $this ?value ?source ?levelName WHERE {
+                $this kgn:institutionCategoryCode 1 .
+                {
+                    $this kgn:offersAwardLevel ?value .
+                    BIND("IC2024 award-level flag" AS ?source)
+                    ?value kgn:undergraduate true ; schema:credentialCategory "degree" ; schema:name ?levelName .
+                } UNION {
+                    ?value schema:provider $this ; schema:educationalCredentialAwarded ?level .
+                    BIND("programs file" AS ?source)
+                    ?level kgn:undergraduate true ; schema:credentialCategory "degree" ; schema:name ?levelName .
+                }
+            }""" ] .
+
+# Info: undergraduates at a graduate-only school are allowed, but a page that
+# says "graduate students only" would be wrong. Worth knowing before writing
+# copy or markup.
+kgnsh:GraduateOnlyUndergradFootprint a sh:NodeShape ;
+    rdfs:label "Graduate-only institutions: undergraduate students or certificates" ;
+    rdfs:comment "Notes undergraduate enrollment and each undergraduate certificate level with programs at INSTCAT = 1 schools." ;
+    kgn:relaxes kgnsh:GraduateOnlyNoUndergradData ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Info ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Graduate-only institution has {?what}" ;
+        sh:select """
+            SELECT DISTINCT $this ?path ?value ?what WHERE {
+                $this kgn:institutionCategoryCode 1 .
+                {
+                    $this kgn:enrollUg ?value . FILTER(?value > 0)
+                    BIND(kgn:enrollUg AS ?path) BIND(CONCAT(STR(?value), " undergraduate students in fall 2024") AS ?what)
+                } UNION {
+                    ?o schema:provider $this ; schema:educationalCredentialAwarded ?value .
+                    ?value kgn:undergraduate true ; schema:credentialCategory "certificate" ; schema:name ?levelName .
+                    BIND(schema:educationalCredentialAwarded AS ?path)
+                    BIND(CONCAT("undergraduate certificate programs (", ?levelName, ")") AS ?what)
+                }
+            }""" ] .

@@ -1,0 +1,10 @@
+# Crawl notes (Experiment 8)
+
+- Crawled 2026-11-29 with Claude in Chrome (the user's Chrome browser, real rendering, JavaScript on), one page at a time, by the lead.
+- Extractor: extract4.js (in this folder) was run in each page after load. It records: final URL, title, JSON-LD block count and parse errors, schema.org @types found, up to 2 organization-like nodes (name, url, foundingDate, address, telephone, sameAs count, numberOfStudents, numberOfEmployees), count of microdata itemscope elements, and up to 2 text windows (about 50 chars either side) per claim pattern: ratio, grad/retention rate, founded year, enrollment, admit rate, tuition. Also `fl`: the first facts/about link found.
+- pages.json: 56 pages. 44 homepages (one per institution) plus 12 facts/about pages for a sample (ASU about + facts-and-figures, Hunter, Richmond, Baylor, NOVA, SJSU, USC, Kennesaw, BYU about + facts-figures, UCF about).
+- Not crawled: California State University-Northridge (csun.edu). The Chrome extension refused navigation to the domain even after the user changed site access. Record as "blocked by crawler permissions", not as a site problem.
+- NUC University (www.nuc.edu, UNITID 242972) redirects to northbridge.edu; the site now names itself "Northbridge University". IPEDS 2024 still lists NUC University. This is a name-change claim worth a "stale" edge.
+- Tarrant County College (tccd.edu): first attempt hit a page with no body; retried after a 3 s wait and succeeded (no JSON-LD).
+- Regex windows are noisy and incomplete: the extractor misses figures formatted without commas or without the word "students" next to them (e.g. NOVA's At a Glance page returned nothing). Every claim used in the experiment must be read from the snippet by hand, with the snippet kept as evidence. Absence of a snippet is NOT evidence the page lacks the claim.
+- Pages change. These are a 2026-11-29 snapshot; the web pages may now report 2025-26 figures while IPEDS 2024 reports fall 2024 / 2023-24 / 2024-25. Time mismatch is a major cause of "stale"/definitional differences.

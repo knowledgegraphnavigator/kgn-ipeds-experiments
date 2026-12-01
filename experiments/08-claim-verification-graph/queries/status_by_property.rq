@@ -1,0 +1,11 @@
+# Q4. Verification status by claimed property (claims only).
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?property ?status (COUNT(?claim) AS ?n)
+WHERE {
+  ?claim a kgn:Claim ; kgn:claimedProperty ?property ; kgn:status ?s .
+  ?s schema:name ?status .
+}
+GROUP BY ?property ?status
+ORDER BY ?property ?status

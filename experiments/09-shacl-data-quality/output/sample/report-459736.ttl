@@ -1,0 +1,106 @@
+# Validation results for UNITID 459736 (final shapes), from run.py.
+# Nested property shapes are shown as their top-level shape.
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "Graduate-only institution has 23 undergraduate students in fall 2024" ;
+    sh:resultPath kgn:enrollUg ;
+    sh:resultSeverity sh:Info ;
+    sh:sourceConstraint [ ] ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#GraduateOnlyUndergradFootprint> ;
+    sh:value 23 .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "IC2024 says the school offers 'Associate's degree', but the programs file has no offering at that level" ;
+    sh:resultSeverity sh:Info ;
+    sh:sourceConstraint [ ] ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#ICLevelHasPrograms> ;
+    sh:value <https://knowledgegraphnavigator.com/id/ipeds/awlevel/3> .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "Admissions URL has no scheme" ;
+    sh:resultPath kgn:admissionsUrl ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#OfficeUrlsAbsolute> ;
+    sh:value "tu.edu/admissions--aid/"^^xsd:anyURI .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "Veterans URL has no scheme" ;
+    sh:resultPath kgn:veteransUrl ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#OfficeUrlsAbsolute> ;
+    sh:value "tu.edu/admissions--aid/tuition/"^^xsd:anyURI .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "COST1 BOARD (meal plan) is a raw code with no label" ;
+    sh:resultPath kgn:mealPlan ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#MealPlanDecoded> .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "Financial aid URL has no scheme" ;
+    sh:resultPath kgn:financialAidUrl ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#OfficeUrlsAbsolute> ;
+    sh:value "tu.edu/admissions--aid/financial-aid/"^^xsd:anyURI .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "No institutional accreditor (College Scorecard not joined yet)" ;
+    sh:resultPath ( schema:hasCredential schema:recognizedBy ) ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#InstitutionalAccreditor> .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "Graduate-only institution (IC2024 award-level flag) lists an undergraduate degree: Associate's degree" ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraint [ ] ;
+    sh:sourceConstraintComponent sh:SPARQLConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#GraduateOnlyNoUndergradDegrees> ;
+    sh:value <https://knowledgegraphnavigator.com/id/ipeds/awlevel/3> .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "Homepage URL has no scheme" ;
+    sh:resultPath schema:url ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#HomepageUrlAbsolute> ;
+    sh:value "www.tu.edu/"^^xsd:anyURI .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label" ;
+    sh:resultPath kgn:allProgramsDistance ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:MinCountConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#DistanceCodeDecoded> .
+
+[] a sh:ValidationResult ;
+    sh:focusNode ipeds:459736 ;
+    sh:resultMessage "Net price calculator URL has no scheme" ;
+    sh:resultPath kgn:netPriceCalculatorUrl ;
+    sh:resultSeverity sh:Warning ;
+    sh:sourceConstraintComponent sh:PatternConstraintComponent ;
+    sh:sourceShape <https://knowledgegraphnavigator.com/shapes/ipeds#OfficeUrlsAbsolute> ;
+    sh:value "tu.edu/admissions--aid/tuition/"^^xsd:anyURI .
+

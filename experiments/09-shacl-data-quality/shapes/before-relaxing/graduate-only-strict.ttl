@@ -1,0 +1,39 @@
+# The first version of the graduate-only rule, kept to show what changed.
+# It said a graduate-only school (INSTCAT = 1) carries no undergraduate data
+# at all: no undergraduate enrollment, admissions, aid, prices, award levels
+# or outcomes (any value other than 0 or false). Both graduate-only schools in
+# the sample failed it. Replaced by the three shapes in shapes/graduate-only.ttl.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+kgnsh:GraduateOnlyNoUndergradData a sh:NodeShape ;
+    rdfs:label "Graduate-only institutions carry no undergraduate data (strict, rejected)" ;
+    rdfs:comment "First version: any undergraduate field, price, award level or program at an INSTCAT = 1 school is a violation." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Graduate-only institution has undergraduate data: {?path} = {?value}" ;
+        sh:select """
+            SELECT $this ?path ?value WHERE {
+                $this kgn:institutionCategoryCode 1 .
+                {
+                    ?path kgn:population kgn:Undergraduate .
+                    $this ?path ?value .
+                    FILTER((isNumeric(?value) && ?value != 0) || (datatype(?value) = xsd:boolean && ?value = true))
+                } UNION {
+                    $this schema:makesOffer/schema:priceSpecification ?value .
+                    ?value kgn:population kgn:Undergraduate .
+                    BIND(schema:makesOffer AS ?path)
+                } UNION {
+                    $this kgn:offersAwardLevel ?value . ?value kgn:undergraduate true .
+                    BIND(kgn:offersAwardLevel AS ?path)
+                } UNION {
+                    ?value schema:provider $this ; schema:educationalCredentialAwarded/kgn:undergraduate true .
+                    BIND(schema:provider AS ?path)
+                }
+            }""" ] .

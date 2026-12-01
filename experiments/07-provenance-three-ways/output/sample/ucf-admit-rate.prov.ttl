@@ -1,0 +1,56 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix offering: <https://knowledgegraphnavigator.com/id/ipeds/offering/> .
+@prefix fact: <https://knowledgegraphnavigator.com/id/ipeds/fact/> .
+@prefix col: <https://knowledgegraphnavigator.com/id/ipeds/column/> .
+@prefix src: <https://knowledgegraphnavigator.com/id/ipeds/source/> .
+@prefix var: <https://knowledgegraphnavigator.com/id/ipeds/variable/> .
+@prefix g: <https://knowledgegraphnavigator.com/id/ipeds/graph/> .
+@prefix act: <https://knowledgegraphnavigator.com/id/ipeds/activity/> .
+@prefix agent: <https://knowledgegraphnavigator.com/id/ipeds/agent/> .
+
+agent:nces a prov:Agent, prov:Organization ; rdfs:label "National Center for Education Statistics" .
+agent:kgn a prov:Agent ; rdfs:label "IPEDS 2024 GEO Audit Test Dataset authors" .
+act:build a prov:Activity ; rdfs:label "Build the IPEDS 2024 GEO Audit Test Dataset v1.0" ;
+    prov:wasAssociatedWith agent:kgn ;
+    prov:used src:ADM2024 .
+src:ADM2024 a prov:Entity ;
+    rdfs:label "IPEDS ADM2024" ;
+    prov:wasAttributedTo agent:nces ;
+    kgn:surveyYear "Fall 2024 admissions" ;
+    kgn:referenceYear 2024 .
+col:admissions-enrollment.admit_rate_pct a kgn:Column, prov:Entity ;
+    rdfs:label "Admission rate (%), computed" ;
+    kgn:datasetFile "admissions-enrollment-v1.0.csv" ;
+    kgn:columnName "admit_rate_pct" ;
+    kgn:ipedsVariable "ADMSSN/APPLCN" ;
+    kgn:isDerived true ;
+    kgn:derivationNote "derived = admits/applicants*100" ;
+    prov:wasDerivedFrom src:ADM2024 .
+col:admissions-enrollment.admits a kgn:Column, prov:Entity ;
+    rdfs:label "Admissions (admitted applicants)" ;
+    kgn:datasetFile "admissions-enrollment-v1.0.csv" ;
+    kgn:columnName "admits" ;
+    kgn:ipedsVariable "ADMSSN" ;
+    prov:wasDerivedFrom src:ADM2024 .
+col:admissions-enrollment.applicants a kgn:Column, prov:Entity ;
+    rdfs:label "Applicants, first-time degree/cert-seeking UG, fall 2024" ;
+    kgn:datasetFile "admissions-enrollment-v1.0.csv" ;
+    kgn:columnName "applicants" ;
+    kgn:ipedsVariable "APPLCN" ;
+    prov:wasDerivedFrom src:ADM2024 .
+
+ipeds:132903 kgn:admits 24653 ~ fact:admissions-enrollment.132903.admits
+    {| a prov:Entity ; prov:wasDerivedFrom col:admissions-enrollment.admits ; prov:wasGeneratedBy act:build |} .
+ipeds:132903 kgn:applicants 61456 ~ fact:admissions-enrollment.132903.applicants
+    {| a prov:Entity ; prov:wasDerivedFrom col:admissions-enrollment.applicants ; prov:wasGeneratedBy act:build |} .
+ipeds:132903 kgn:admitRatePct 40.1 ~ fact:admissions-enrollment.132903.admit_rate_pct
+    {| a prov:Entity ; prov:wasDerivedFrom col:admissions-enrollment.admit_rate_pct, fact:admissions-enrollment.132903.admits, fact:admissions-enrollment.132903.applicants ; prov:wasGeneratedBy act:admissions-enrollment.132903.admit_rate_pct |} .
+act:admissions-enrollment.132903.admit_rate_pct a prov:Activity ;
+    prov:wasInformedBy act:build ;
+    prov:used fact:admissions-enrollment.132903.admits, fact:admissions-enrollment.132903.applicants .

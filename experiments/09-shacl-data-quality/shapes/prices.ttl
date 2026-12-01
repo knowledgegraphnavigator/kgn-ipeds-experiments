@@ -1,0 +1,77 @@
+# Prices and aid amounts.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+# Violation: "$12,223" and "12,223 yen" are different facts. A price without
+# a currency is wrong, not incomplete.
+kgnsh:PriceHasCurrency a sh:NodeShape ;
+    rdfs:label "Every price has an amount and a currency" ;
+    rdfs:comment "Each unit or compound price specification has one non-negative decimal price, one ISO 4217 currency code and a unit." ;
+    sh:targetClass schema:UnitPriceSpecification, schema:CompoundPriceSpecification ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path schema:price ; sh:severity sh:Violation ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ;
+        sh:message "Price must be one non-negative decimal" ] ,
+    [
+        sh:path schema:priceCurrency ; sh:severity sh:Violation ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Z]{3}$" ;
+        sh:message "Price must have one three-letter ISO 4217 currency code" ] ,
+    [
+        sh:path schema:unitText ; sh:severity sh:Violation ; sh:minCount 1 ;
+        sh:message "Price must say what it is per (academic year, credit hour, application)" ] .
+
+kgnsh:AmountHasCurrency a sh:NodeShape ;
+    rdfs:label "Every aid amount has a value and a currency" ;
+    sh:targetClass schema:MonetaryAmount ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path schema:value ; sh:severity sh:Violation ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:decimal ; sh:minInclusive 0 ;
+        sh:message "Amount must be one non-negative decimal" ] ,
+    [
+        sh:path schema:currency ; sh:severity sh:Violation ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:pattern "^[A-Z]{3}$" ;
+        sh:message "Amount must have one three-letter ISO 4217 currency code" ] .
+
+kgnsh:OfferHasPrice a sh:NodeShape ;
+    rdfs:label "Every offer has exactly one price specification" ;
+    sh:targetClass schema:Offer ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path schema:priceSpecification ; sh:severity sh:Violation ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:class schema:UnitPriceSpecification ] [ sh:class schema:CompoundPriceSpecification ] ) ;
+        sh:message "Offer must have exactly one price specification" ] .
+
+# Relaxed after the first run (see shapes/before-relaxing/tuition-strict.ttl).
+# Published tuition and fees (COST1 CHG*AY3) and average tuition plus required
+# fees (TUITION*/FEE*) are different IPEDS measures, so they need not be
+# equal. A gap of more than 10% is still worth a look before publishing
+# either number.
+kgnsh:PublishedChargeNearComponents a sh:NodeShape ;
+    rdfs:label "Published tuition + fees within 10% of average tuition plus fees" ;
+    rdfs:comment "The published undergraduate charge (CHG1-3AY3) is a schema:CompoundPriceSpecification whose priceComponents are average tuition (TUITION1-3) and required fees (FEE1-3) for the same residency." ;
+    kgn:relaxes kgnsh:PublishedChargeEqualsComponents ;
+    sh:targetClass schema:CompoundPriceSpecification ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Published UG tuition and fees, {?residency} ({?published} USD), is more than 10% away from the sum of its components, average tuition plus required fees ({?sum} USD)" ;
+        sh:select """
+            SELECT $this ?value ?residency ?published ?sum WHERE {
+                $this a schema:CompoundPriceSpecification ; schema:price ?published ;
+                      schema:priceComponent ?t, ?f .
+                ?t kgn:priceComponent ?tc ; schema:price ?tuition .
+                ?f kgn:priceComponent ?fc ; schema:price ?fees .
+                FILTER(?tc = "tuition" && ?fc = "fees")
+                OPTIONAL { $this kgn:residency ?residency }
+                BIND(?published AS ?value)
+                BIND(?tuition + ?fees AS ?sum)
+                FILTER(ABS(?published - ?sum) > 0.10 * ?published)
+            }""" ] .

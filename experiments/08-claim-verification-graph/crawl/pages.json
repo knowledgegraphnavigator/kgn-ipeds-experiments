@@ -1,0 +1,1487 @@
+[
+ {
+  "fetched": "2026-11-30T02:18:10.042Z",
+  "u": "https://www.asu.edu/",
+  "t": "ASU Homepage | Arizona State University",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "ContactPoint",
+   "ImageObject",
+   "GeoCoordinates",
+   "PostalAddress"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Arizona State University",
+    "url": "https://asu.edu/",
+    "ad": "1151 S Forest Ave, Tempe, AZ",
+    "tel": "+1-855-278-5080",
+    "sa": 4
+   }
+  ],
+  "md": 0,
+  "rdfa": 0,
+  "c": {},
+  "fl": "https://www.asu.edu/about",
+  "unitid": "104151",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:18:37.505Z",
+  "u": "https://www.ucf.edu/",
+  "t": "University of Central Florida | Florida's Technological University",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "WebPage",
+   "ReadAction",
+   "BreadcrumbList",
+   "ListItem",
+   "WebSite",
+   "SearchAction",
+   "EntryPoint",
+   "PropertyValueSpecification",
+   "Organization",
+   "Place"
+  ],
+  "org": [
+   {
+    "ty": [
+     "Organization",
+     "Place"
+    ],
+    "n": "University of Central Florida",
+    "url": "https://www.ucf.edu/",
+    "fd": "1963-06-10",
+    "tel": [],
+    "sa": 5,
+    "ne": {
+     "@type": "QuantitativeValue",
+     "minValue": "5001",
+     "maxValue": "10000"
+    },
+    "alt": "UCF"
+   }
+  ],
+  "md": 0,
+  "rdfa": 0,
+  "c": {
+   "online": [
+    "Applied Photonics Emergency Management and Homeland Security Smart Cities Hospitality and Tourism Technologies UCF Online Nationally recogni",
+    "Find the degree program that\u2019s right for you UNIVERSITY OF CENTRAL FLORIDA About UCF BOT Contact Faculty Jobs Online Degrees Policies Privac"
+   ],
+   "rank": [
+    "In-demand Degrees Empowering Student Success With top-ranked programs taught by world-renowned experts, UCF prepares graduates for the tech-"
+   ]
+  },
+  "fl": "https://www.ucf.edu/about-ucf/",
+  "unitid": "132903",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:18:37.505Z",
+  "u": "https://www.asu.edu/about",
+  "t": "About ASU | Arizona State University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "rdfa": 0,
+  "c": {
+   "enroll": [
+    "patents For three years 270+ athletic championships National and conference titles 620,000+ alumni Leading, shaping, changing our world Asso"
+   ],
+   "rank": [
+    "ASU is highly ranked ASU consistently ranks among the best in the nation, recognized for our commitment to excellence and showcasing our ded",
+    "for employability among public universities 75 top-ranked degree programs, including online Ranked in the top 25 in the U.S., including 38 i"
+   ]
+  },
+  "fl": "https://www.asu.edu/about/facts-and-figures",
+  "unitid": "104151",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T02:19:02.388Z",
+  "u": "https://www.asu.edu/about/facts-and-figures",
+  "t": "Facts and figures | Arizona State University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "ratio": [
+    " a national leader in research and discovery. The student-to-faculty ratio of 18 to 1 ensures individualized support f"
+   ],
+   "enroll": [
+    "ion A/C) 203,700+ Total 2025\u201326 annual enrollment 158,000+ Undergraduate students 45,700+ Graduate and professional studen",
+    "dents 71,700+ Arizona residents enrolled annually 65,100+ Undergraduates receiving Pell Grants annually 4 out of 5 Undergr"
+   ]
+  },
+  "fl": "https://research.asu.edu/about-us/facts-figures",
+  "unitid": "104151",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T02:19:28.382Z",
+  "u": "https://www.washington.edu/",
+  "t": "UW Homepage \u2013 University of Washington",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "found": [
+    "ths. FOR WASHINGTON FOR THE WORLD View full video Founded in 1861, the University of Washington is one of the world"
+   ]
+  },
+  "fl": "https://www.washington.edu/about/",
+  "unitid": "236948",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:19:28.382Z",
+  "u": "https://www.fullerton.edu/",
+  "t": "Achieve Greatness: California State University, Fullerton",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "Organization"
+  ],
+  "org": [
+   {
+    "ty": "Organization",
+    "n": "California State University, Fullerton",
+    "url": "https://www.fullerton.edu/",
+    "ad": "800 N State College Blvd, Fullerton, CA 92831",
+    "sa": 4
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "unitid": "110565",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:19:57.846Z",
+  "u": "https://www.uvu.edu/",
+  "t": "Utah Valley University | Utah Valley University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "ratio": [
+    "9 students, there is a club or group for everyone 25:1 student-to-faculty ratio ensures personalized edu"
+   ],
+   "enroll": [
+    "obility (The Wall Street Journal, 2024) With over 46,809 students, there is a club or group for everyone 25:1 stude"
+   ]
+  },
+  "unitid": "230737",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:31:36.356Z",
+  "u": "https://www.hunter.cuny.edu/",
+  "t": "A Great Public College in New York City | Hunter College",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "WebPage",
+   "WebSite"
+  ],
+  "org": [
+   {
+    "ty": "Organization",
+    "n": "Hunter College",
+    "url": "https://www.hunter.cuny.edu/",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.hunter.cuny.edu/about/facts-and-statistics/",
+  "unitid": "190594",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:32:00.652Z",
+  "u": "https://www.nyu.edu/",
+  "t": "New York University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 12,
+  "c": {},
+  "unitid": "193900",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:32:18.956Z",
+  "u": "https://www.keiseruniversity.edu/",
+  "t": "Keiser University: On-Campus & Online Degrees in Florida",
+  "ld": 3,
+  "pe": 0,
+  "ty": [
+   "WebPage",
+   "ReadAction",
+   "ImageObject",
+   "BreadcrumbList",
+   "ListItem",
+   "WebSite",
+   "Organization",
+   "VideoObject"
+  ],
+  "org": [
+   {
+    "ty": "Organization",
+    "n": "Keiser University",
+    "url": "https://www.keiseruniversity.edu/",
+    "sa": 7
+   },
+   {
+    "ty": "EducationalOrganization",
+    "n": "Keiser University",
+    "url": "https://www.keiseruniversity.edu/",
+    "fd": "1977",
+    "sa": 7
+   }
+  ],
+  "md": 0,
+  "c": {
+   "grad": [
+    "\u2019s in Psychology (2023, Forbes) No. 2 Best 4-year graduation rates, private, nonprofit, nonresidential (2023, The C"
+   ],
+   "found": [
+    "Futures with Academic Excellence and Career Focus Founded in 1977, Keiser University is one of Florida\u2019s largest pr"
+   ],
+   "enroll": [
+    "ot-for-profit universities, serving approximately 20,000 students and more than 100,000 alumni. The university cons"
+   ]
+  },
+  "unitid": "135081",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:32:33.493Z",
+  "u": "https://www.stjohns.edu/",
+  "t": "Turn Passion into Purpose at St. John's University | New York, NY",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "EducationalOrganization"
+  ],
+  "org": [
+   {
+    "ty": "EducationalOrganization",
+    "n": "St. John\u2019s University",
+    "url": "https://www.stjohns.edu/",
+    "tel": "7189902000",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "unitid": "195809",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T02:57:42.014Z",
+  "u": "https://www.wesleyan.edu/",
+  "t": "Wesleyan University | Home",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "unitid": "130697",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:07:02.533Z",
+  "u": "https://www.bucknell.edu/",
+  "t": "Bucknell University | Liberal Arts, Engineering, & Management Colleges",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "WebSite",
+   "CollegeOrUniversity"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Bucknell University",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "unitid": "211291",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:29:51.801Z",
+  "u": "https://www.richmond.edu/",
+  "t": "University of Richmond",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "EducationalOccupationalCredential",
+   "Organization",
+   "PostalAddress",
+   "ContactPoint",
+   "EducationalOrganization",
+   "WebSite",
+   "WebPage"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "University of Richmond",
+    "url": "https://www.richmond.edu/",
+    "fd": "1830",
+    "ad": "410 Westhampton Way, University of Richmond, VA, 23173",
+    "tel": "+1-804-289-8000",
+    "sa": 6
+   },
+   {
+    "ty": "Organization",
+    "n": "Southern Association of Colleges and Schools Commission on Colleges",
+    "url": "https://www.sacscoc.org/",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.richmond.edu/about/facts.html",
+  "unitid": "233374",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:31:23.300Z",
+  "u": "https://www.trine.edu/",
+  "t": "Be filled with purpose at Trine University!",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "PostalAddress",
+   "GeoCoordinates"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Trine University",
+    "url": "https://trine.edu",
+    "fd": "1884-06-17",
+    "ad": "1 University Ave., Angola, Indiana, 46703",
+    "tel": "+1-260-665-4100",
+    "sa": 7
+   }
+  ],
+  "md": 0,
+  "c": {
+   "ratio": [
+    "ducation can be. Learn More Known, Not Numbered A 18:1 student-to-faculty ratio means professors will ca"
+   ]
+  },
+  "unitid": "152567",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:31:37.777Z",
+  "u": "https://www.sfc.edu/",
+  "t": "St. Francis College - Private College in\u2026 | St. Francis College",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "PostalAddress",
+   "Place",
+   "WebPage",
+   "ImageObject",
+   "LocalBusiness",
+   "Organization",
+   "BreadcrumbList"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "St. Francis College",
+    "url": "https://www.sfc.edu/",
+    "fd": "1859",
+    "ad": "179 Livingston Street, Brooklyn, New York, 11201",
+    "tel": "(718) 522-2300",
+    "sa": 5
+   },
+   {
+    "ty": "Organization",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {
+   "ratio": [
+    " Health Care Management, Education and many more. 16:1 Student to Faculty Ratio With small classes, a lo"
+   ]
+  },
+  "unitid": "195173",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:31:50.586Z",
+  "u": "https://www.byu.edu/",
+  "t": "Home - BYU",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.byu.edu/about",
+  "unitid": "230038",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:32:04.587Z",
+  "u": "https://www.depaul.edu/",
+  "t": "Home | DePaul University - Chicago, IL",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "ratio": [
+    "ampus that connects you to Chicago and the world. 17 : 1 student-to-faculty ratio, creating a more intimat"
+   ]
+  },
+  "unitid": "144740",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:32:19.943Z",
+  "u": "https://www.baylor.edu/",
+  "t": "Baylor University | A Nationally Ranked Christian University, Undergraduate & Gr",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "found": [
+    "a faculty commitment to teaching and scholarship. Chartered in 1845 by the Republic of Texas through the efforts of B"
+   ],
+   "enroll": [
+    "provides a vibrant campus community for more than 20,000 students by blending interdisciplinary research with an in"
+   ]
+  },
+  "fl": "https://about.web.baylor.edu/facts-figures",
+  "unitid": "223232",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:34:59.029Z",
+  "u": "https://www.mbts.edu/",
+  "t": "Midwestern Baptist Theological Seminary - Midwestern Baptist Theological Seminar",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "WebPage",
+   "ReadAction",
+   "ImageObject",
+   "BreadcrumbList",
+   "ListItem",
+   "WebSite",
+   "SearchAction",
+   "EntryPoint"
+  ],
+  "org": [],
+  "md": 1,
+  "c": {},
+  "fl": "https://www.mbts.edu/about/",
+  "unitid": "178208",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:35:12.297Z",
+  "u": "https://www.phoenix.edu/",
+  "t": "Online College for Working Adults | University of Phoenix",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "PropertyValue",
+   "ContactPoint",
+   "OfferCatalog",
+   "Offer",
+   "Service",
+   "ItemList",
+   "ListItem"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "University of Phoenix",
+    "url": "https://www.phoenix.edu/",
+    "sa": 6
+   }
+  ],
+  "md": 0,
+  "c": {
+   "found": [
+    "her Learning Commission (HLC), hlcommission.org , since 1978. Additionally, some of our programs also hold pro"
+   ],
+   "tuition": [
+    " from previous institutions, saving an average of $11K in tuition. You too could cover up to 70% of your bachelor\u2019s"
+   ]
+  },
+  "unitid": "484613",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:35:30.011Z",
+  "u": "https://www.apus.edu/",
+  "t": "Four Academic Units, One Mission | American Public University System",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "Organization",
+   "PostalAddress"
+  ],
+  "org": [
+   {
+    "ty": "Organization",
+    "n": "American Public University System",
+    "url": "http://www.apus.edu",
+    "ad": "111 W. Congress Street, Charles Town, West Virginia, 25414",
+    "tel": "(877) 755 2787",
+    "sa": 3
+   }
+  ],
+  "md": 0,
+  "c": {
+   "found": [
+    "University, a pioneer in career-focused education since 1900, is defining a new generation of higher education"
+   ]
+  },
+  "unitid": "449339",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:35:59.220Z",
+  "u": "https://www.escoffier.edu/",
+  "t": "Auguste Escoffier School of Culinary Arts | Culinary School",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "AggregateRating",
+   "Person",
+   "Review",
+   "Rating",
+   "WebSite",
+   "SearchAction",
+   "EntryPoint"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Auguste Escoffier School of Culinary Arts",
+    "url": "https://www.escoffier.edu",
+    "fd": "2010",
+    "ad": "",
+    "tel": "(855) 955-7555",
+    "sa": 10
+   }
+  ],
+  "md": 3,
+  "c": {
+   "grad": [
+    "CHOSE ESCOFFIER ESCOFFIER AT THE TOP \u201cI looked at graduation rates, retention rates, and how many people were worki"
+   ]
+  },
+  "fl": "https://www.escoffier.edu/about/",
+  "unitid": "454810",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:36:38.527Z",
+  "u": "https://www.ivytech.edu/",
+  "t": "Home - Ivy Tech Community College",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "PostalAddress",
+   "EducationalOccupationalCredential",
+   "Organization",
+   "ContactPoint"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Ivy Tech Community College of Indiana",
+    "url": "https://www.ivytech.edu",
+    "ad": "50 W Fall Creek Pkwy N Dr, Indianapolis, Indiana, 46208",
+    "tel": "18884895463",
+    "sa": 0
+   },
+   {
+    "ty": "Organization",
+    "n": "Higher Learning Commission",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.ivytech.edu/student-services/myivy/",
+  "unitid": "150987",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:36:52.200Z",
+  "u": "https://www.nvcc.edu/",
+  "t": "Home | Northern Virginia Community College",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "PostalAddress",
+   "GovernmentOrganization",
+   "EducationalOrganization",
+   "WebPage",
+   "AdministrativeArea"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Northern Virginia Community College",
+    "url": "https://www.nvcc.edu/",
+    "ad": "4001 Wakefield Chapel Road, Annandale, VA, 22003",
+    "tel": "+1-703-323-3000",
+    "sa": 4
+   },
+   {
+    "ty": "GovernmentOrganization",
+    "n": "NOVA Foundation",
+    "url": "https://www.nvcc.edu/about/foundation/index.html",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.nvcc.edu/about/glance.html",
+  "unitid": "232946",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:38:02.536Z",
+  "u": "https://www.ultimatemedical.edu/",
+  "t": "UMA: Healthcare Career School | Online & Blended Programs",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "WebPage",
+   "VideoObject",
+   "ImageObject",
+   "CollegeOrUniversity",
+   "Thing",
+   "PostalAddress",
+   "Place"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Ultimate Medical Academy (Online)",
+    "url": "https://www.ultimatemedical.edu/",
+    "ad": "9309 N Florida Ave #100, Tampa, FL, 33612",
+    "tel": "+18882631519",
+    "sa": 8
+   }
+  ],
+  "md": 0,
+  "c": {
+   "enroll": [
+    "rich, interactive online courses to approximately 15,000 students across the country as well as location-based trai"
+   ]
+  },
+  "unitid": "441371",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:38:14.165Z",
+  "u": "https://www.ncat.edu/",
+  "t": "Welcome to North Carolina Agricultural & Technical State University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "unitid": "199102",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:38:26.123Z",
+  "u": "https://howard.edu/",
+  "t": "Howard University Home | Excellence in Truth and Service",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "grad": [
+    "ent success as evidenced by: rising retention and graduation rates, lower student debt ratios, increased financial "
+   ]
+  },
+  "fl": "https://howard.edu/about/about-howard",
+  "unitid": "131520",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:38:39.701Z",
+  "u": "https://fdltcc.edu/",
+  "t": "Fond du Lac Tribal & Community College | Cloquet, MN | Experience Extraordinary",
+  "ld": 3,
+  "pe": 0,
+  "ty": [
+   "FAQPage",
+   "Question",
+   "Answer",
+   "LocalBusiness",
+   "PostalAddress",
+   "WebPage",
+   "ReadAction",
+   "BreadcrumbList"
+  ],
+  "org": [],
+  "md": 0,
+  "c": {
+   "ratio": [
+    "employed in jobs related to their field of study. 0:1 Intimate and supportive 16:1 student to instructo"
+   ]
+  },
+  "fl": "https://fdltcc.edu/about-us/",
+  "unitid": "380368",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:38:54.372Z",
+  "u": "https://www.sjsu.edu/",
+  "t": "San Jos\u00e9 State University",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "ImageObject",
+   "PostalAddress",
+   "EducationalOrganization",
+   "WebSite",
+   "WebPage"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "San Jos\u00e9 State University",
+    "url": "https://www.sjsu.edu/",
+    "ad": "One Washington Square, San Jos\u00e9, CA, 95192",
+    "tel": "+1-408-924-1000",
+    "sa": 6
+   },
+   {
+    "ty": "EducationalOrganization",
+    "n": "California State University",
+    "url": "https://www.calstate.edu/",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {
+   "enroll": [
+    "neering Excellence SJSU Continues to Grow: Nearly 41,000 Students Start Fall 2026 SJSU Unveils Filipino American Hi"
+   ]
+  },
+  "fl": "https://www.sjsu.edu/facts-and-accomplishments/index.php",
+  "unitid": "122755",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:39:08.088Z",
+  "u": "https://www.elac.edu/",
+  "t": "Homepage | ELAC",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "ratio": [
+    " $46 Per Unit for California Residents Learn More 24:1 Student/Faculty Ratio Learn More ELAC STUDENT EXP"
+   ]
+  },
+  "unitid": "113856",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:39:26.528Z",
+  "u": "https://college.mayo.edu/",
+  "t": "Home - Mayo Clinic College of Medicine & Science",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "SearchAction",
+   "MedicalOrganization"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Mayo Clinic College of Medicine and Science",
+    "url": "https://college.mayo.edu/",
+    "sa": 2
+   },
+   {
+    "ty": "MedicalOrganization",
+    "n": "Mayo Clinic",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {
+   "enroll": [
+    "nesota, northeastern Iowa, and western Wisconsin. 4,300+ students and trainees 450+ educational programs 5 schools "
+   ]
+  },
+  "unitid": "173957",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:39:40.474Z",
+  "u": "https://tu.edu/",
+  "t": "Touro University California | Touro University California",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "PostalAddress",
+   "ContactPoint"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Touro University California",
+    "url": "https://tu.edu/",
+    "ad": "1310 Club Drive, Vallejo, CA, 94592",
+    "sa": 4
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "unitid": "459736",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:40:11.335Z",
+  "u": "https://www.wgu.edu/",
+  "t": "Western Governors University \u2013 Online College",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "ImageObject",
+   "FAQPage",
+   "Question",
+   "Answer"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Western Governors University",
+    "url": "https://www.wgu.edu/",
+    "sa": 6
+   }
+  ],
+  "md": 23,
+  "c": {},
+  "fl": "https://www.wgu.edu/about.html",
+  "unitid": "433387",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:40:25.911Z",
+  "u": "https://www.snhu.edu/",
+  "t": "Southern New Hampshire University Online",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "Answer",
+   "CollegeOrUniversity",
+   "DefinedTerm",
+   "PostalAddress",
+   "Country",
+   "ContactPoint",
+   "ImageObject",
+   "EducationalOccupationalCredential"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Southern New Hampshire University",
+    "url": "https://www.snhu.edu/",
+    "fd": "1932-09-12",
+    "ad": "2500 North River Road, Manchester, New Hampshire, 03106",
+    "tel": "+18006681249",
+    "sa": 9
+   }
+  ],
+  "md": 0,
+  "c": {
+   "tuition": [
+    "ndly. In fact, we offer some of the lowest online tuition rates in the nation at $354 per credit for undergraduate degrees and $659 per",
+    "ty allows SNHU to offer some of the lowest online tuition rates in the nation \u2013 just $354 per credit for undergraduate and $659 per credit "
+   ]
+  },
+  "unitid": "183026",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:40:38.780Z",
+  "u": "https://www.chamberlain.edu/",
+  "t": "Chamberlain University: College of Nursing & Public Health",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "ImageObject",
+   "PostalAddress"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Chamberlain University",
+    "url": "https://www.chamberlain.edu",
+    "ad": "3005 Highland Parkway, Downers Grove, Illinois, 60515",
+    "tel": "+1-877-751-5783",
+    "sa": 1
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "unitid": "454227",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:40:52.794Z",
+  "u": "https://www.jerseycollege.edu/",
+  "t": "Jersey College | School of Nursing",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "ContactPoint",
+   "EducationalOrganization",
+   "PostalAddress",
+   "WebPage"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Jersey College",
+    "url": "https://www.jerseycollege.edu/",
+    "fd": "2003",
+    "sa": 6
+   },
+   {
+    "ty": "EducationalOrganization",
+    "n": "Jersey College",
+    "url": "https://www.jerseycollege.edu",
+    "ad": "546 U.S. Highway 46, Teterboro, NJ, 07608",
+    "sa": 5
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.jerseycollege.edu/about-us",
+  "unitid": "455196",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:41:04.606Z",
+  "u": "https://www.rose-hulman.edu/",
+  "t": "Rose-Hulman Institute of Technology",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "unitid": "152318",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:41:18.665Z",
+  "u": "https://www.lafilm.edu/?gf_page_86=1",
+  "t": "The Los Angeles Film School | LA Film School | LA Film",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "Place",
+   "GeoCoordinates",
+   "PostalAddress",
+   "EducationalOrganization",
+   "Organization",
+   "ImageObject",
+   "ContactPoint",
+   "WebSite"
+  ],
+  "org": [
+   {
+    "ty": [
+     "EducationalOrganization",
+     "Organization"
+    ],
+    "n": "The Los Angeles Film School",
+    "url": "https://www.lafilm.edu",
+    "ad": "6363 Sunset Blvd, Hollywood, CA, 90028",
+    "sa": 5
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.lafilm.edu/about/",
+  "unitid": "436429",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:41:33.148Z",
+  "u": "https://www.cuesta.edu/",
+  "t": "Cuesta College | Cuesta College",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "unitid": "113193",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:41:45.749Z",
+  "u": "https://www.osu.edu/",
+  "t": "Home | The Ohio State University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "unitid": "204796",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:42:04.512Z",
+  "u": "https://www.kennesaw.edu/",
+  "t": "Kennesaw State University in Georgia",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "PostalAddress"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Kennesaw State University",
+    "url": "https://www.kennesaw.edu",
+    "ad": "1000 Chastain Road, Kennesaw, GA, 30144",
+    "tel": "+1-470-578-6000",
+    "sa": 7
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.kennesaw.edu/about/",
+  "unitid": "486840",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:42:16.553Z",
+  "u": "https://www.usc.edu/",
+  "t": "University of Southern California",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "WebPage",
+   "ReadAction",
+   "ImageObject",
+   "BreadcrumbList",
+   "ListItem",
+   "WebSite",
+   "SearchAction",
+   "EntryPoint"
+  ],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.usc.edu/we-are-usc/the-university/facts-and-stats/",
+  "unitid": "123961",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:42:29.945Z",
+  "u": "https://ctstate.edu/",
+  "t": "Home - CT State",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "Organization",
+   "WebSite",
+   "WebPage",
+   "Article",
+   "InteractionCounter"
+  ],
+  "org": [
+   {
+    "ty": "Organization",
+    "n": "CT State",
+    "url": "https://ctstate.edu/",
+    "sa": 0
+   },
+   {
+    "ty": "Organization",
+    "n": "CT State",
+    "url": "https://ctstate.edu",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {
+   "tuition": [
+    "1:15 Average Faculty-to-Student Ratio Academics \u2192 $5,218 One-Year Full-Time In-State Tuition Tuition and Fees \u2192 300+ Degrees and Certificates "
+   ]
+  },
+  "unitid": "129367",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:43:04.063Z",
+  "u": "https://northbridge.edu/en/",
+  "t": "Northbridge University. Quality online and on-campus education",
+  "ld": 2,
+  "pe": 0,
+  "ty": [
+   "CollegeOrUniversity",
+   "WebPage",
+   "WebSite",
+   "FAQPage",
+   "Question",
+   "Answer"
+  ],
+  "org": [
+   {
+    "ty": "CollegeOrUniversity",
+    "n": "Northbridge University",
+    "url": [
+     {
+      "@language": "en",
+      "@value": "https://northbridge.edu/en/"
+     },
+     {
+      "@language": "es-pr",
+      "@value": "https://northbridge.edu/es-pr/"
+     }
+    ],
+    "tel": [
+     {
+      "@language": "en",
+      "@value": "+1-855-201-4759"
+     },
+     {
+      "@language": "es-pr",
+      "@value": "787-589-8227"
+     }
+    ],
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {},
+  "unitid": "242972",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:43:19.144Z",
+  "u": "https://www.tccd.edu/",
+  "t": "Tarrant County College (TCC): Bold Steps. Better Futures.",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "unitid": "228547",
+  "page": "home"
+ },
+ {
+  "fetched": "2026-11-30T03:43:31.053Z",
+  "u": "https://www.hunter.cuny.edu/about/facts-and-statistics/",
+  "t": "Hunter College Facts and Statistics | Hunter College",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "BreadcrumbList",
+   "ListItem",
+   "Organization",
+   "WebPage",
+   "WebSite"
+  ],
+  "org": [
+   {
+    "ty": "Organization",
+    "n": "Hunter College",
+    "url": "https://www.hunter.cuny.edu/",
+    "sa": 0
+   }
+  ],
+  "md": 0,
+  "c": {
+   "ratio": [
+    "s 84% First Year Students from NYC Public Schools 13:1 Student to Faculty Ratio FINANCIAL FEATURES $6,93"
+   ],
+   "tuition": [
+    " 13:1 Student to Faculty Ratio FINANCIAL FEATURES $6,930 Full-time annual tuition for in-state residents $18,600 Full-time annual t"
+   ]
+  },
+  "fl": "https://www.hunter.cuny.edu/about/facts-and-statistics/",
+  "unitid": "190594",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T03:43:41.711Z",
+  "u": "https://www.richmond.edu/about/facts.html",
+  "t": "Facts & Rankings - About - University of Richmond",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "ratio": [
+    "Report (2027) 60+ Undergraduate majors MENTORSHIP 7:1 Undergraduate student-to-faculty ratio 16 Average"
+   ],
+   "enroll": [
+    "WalletHub (2023) Students 3,722 Total enrollment (3,055 undergrad, 667 grad students) 45 States represented, not in"
+   ]
+  },
+  "fl": "https://www.richmond.edu/about/facts.html",
+  "unitid": "233374",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:07:07.846Z",
+  "u": "https://about.web.baylor.edu/facts-figures",
+  "t": "Facts & Figures | About Baylor | Baylor University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "ratio": [
+    "time faculty from their first days on campus. The student to faculty ratio is 15 to 1. The average undergraduate class"
+   ],
+   "found": [
+    "ity and a nationally ranked research institution. Chartered in 1845 by the Republic of Texas through the efforts of B",
+    "e of the Tuition Equalization Grant (TEG) Program Established in 1972, the TEG program helps lower income and first-gen"
+   ],
+   "enroll": [
+    "hmen in the fall of 2024 19,858 total enrollment (14,183 undergraduate and 5,675 graduate/professional students) 65% per",
+    "helped make college more affordable for more than 27,000 students statewide. Of these, 2,541 are currently pursuing"
+   ]
+  },
+  "fl": "https://about.web.baylor.edu/facts-figures",
+  "unitid": "223232",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:07:19.948Z",
+  "u": "https://www.nvcc.edu/about/glance.html",
+  "t": "At a Glance | Northern Virginia Community College",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "unitid": "232946",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:07:32.290Z",
+  "u": "https://www.sjsu.edu/facts-and-accomplishments/index.php",
+  "t": "Facts and Accomplishments",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "found": [
+    "SJSU has often reached the pinnacle of excellence since 1857. Spartan Pride Points What happens in Silicon Val"
+   ]
+  },
+  "fl": "https://www.sjsu.edu/facts-and-accomplishments/index.php",
+  "unitid": "122755",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:07:42.223Z",
+  "u": "https://www.usc.edu/we-are-usc/the-university/facts-and-stats/",
+  "t": "Facts and Stats - USC",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "WebPage",
+   "ReadAction",
+   "BreadcrumbList",
+   "ListItem",
+   "WebSite",
+   "SearchAction",
+   "EntryPoint",
+   "PropertyValueSpecification"
+  ],
+  "org": [],
+  "md": 0,
+  "c": {
+   "grad": [
+    "99 All other countries 1,895 Total 11,959 Student Retention Rate (Fall 2025) Fall 2024 (% enrolled Fall 2025) 95% ",
+    ") 97% Fall 2020 (% enrolled Fall 2021) 96% *USC\u2019s retention rate is based on full-time, first-time freshmen. Degre"
+   ],
+   "found": [
+    "s been a proud and active member of its community since 1880. USC believes its strength as a great university "
+   ],
+   "enroll": [
+    "worldwide. Student Data (2025-2026 academic year) 21,000 Undergraduates 25,000 Graduate and professional 46,000 Total stu"
+   ],
+   "tuition": [
+    "ew USC\u2019s College Navigator Profile. Undergraduate Tuition $75,384 (2026-27 undergraduate estimate of costs) Financi"
+   ]
+  },
+  "fl": "https://www.usc.edu/we-are-usc/the-university/facts-and-stats/",
+  "unitid": "123961",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:07:52.517Z",
+  "u": "https://www.kennesaw.edu/about/",
+  "t": "About - Kennesaw State University - Kennesaw State University",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "enroll": [
+    "st university in Georgia, Kennesaw State has over 51,000 students enrolled in over 190 undergraduate, master\u2019s, doc",
+    " has become a destination campus, where more than 5,200 students live in eight distinctive residential communities"
+   ]
+  },
+  "fl": "https://www.kennesaw.edu/about/",
+  "unitid": "486840",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:08:02.172Z",
+  "u": "https://www.byu.edu/about",
+  "t": "About - BYU",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {},
+  "fl": "https://www.byu.edu/facts-figures",
+  "unitid": "230038",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:08:11.910Z",
+  "u": "https://www.byu.edu/facts-figures",
+  "t": "Facts & Figures - BYU",
+  "ld": 0,
+  "pe": 0,
+  "ty": [],
+  "org": [],
+  "md": 0,
+  "c": {
+   "found": [
+    "d States from 104 countries have spoken on campus since 1996 10 languages offered in foreign language student "
+   ],
+   "enroll": [
+    " Utah, BYU\u2019s 738-acre campus is home to more than 35,000 students who come from 105 countries and every state in th",
+    "at are offered throughout 60 countries. More than 2,000 students participate in study abroad programs annually, ma"
+   ],
+   "admit": [
+    "plicants: 3,020 Total applicants: 16,514 Freshman acceptance rate: 69% Transfer acceptance rate: 59% Tuition 2026\u20132"
+   ]
+  },
+  "fl": "https://www.byu.edu/about",
+  "unitid": "230038",
+  "page": "facts"
+ },
+ {
+  "fetched": "2026-11-30T04:08:23.005Z",
+  "u": "https://www.ucf.edu/about-ucf/",
+  "t": "About University of Central Florida | Orlando, Florida",
+  "ld": 1,
+  "pe": 0,
+  "ty": [
+   "WebPage",
+   "ReadAction",
+   "ImageObject",
+   "BreadcrumbList",
+   "ListItem",
+   "WebSite",
+   "SearchAction",
+   "EntryPoint"
+  ],
+  "org": [
+   {
+    "ty": [
+     "Organization",
+     "Place"
+    ],
+    "n": "University of Central Florida",
+    "url": "https://www.ucf.edu/",
+    "fd": "1963-06-10",
+    "tel": [],
+    "sa": 5,
+    "ne": "{\"@type\":\"QuantitativeValue\",\"minValue\":\"5001\",\"maxValue\":\"1"
+   }
+  ],
+  "md": 0,
+  "c": {
+   "found": [
+    "ent Since April 13, 2020 A FOUNDATION FOR SUCCESS Founded in 1963 to provide talent for Central Florida and the gro"
+   ]
+  },
+  "fl": "https://www.ucf.edu/about-ucf/",
+  "unitid": "132903",
+  "page": "facts"
+ }
+]

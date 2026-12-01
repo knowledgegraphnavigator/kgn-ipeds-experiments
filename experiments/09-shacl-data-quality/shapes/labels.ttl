@@ -1,0 +1,120 @@
+# Codes, decoded labels, and the fields whose labels are still a guess.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+# Violation: a religious school published with only "RELAFFIL 102" tells a
+# reader nothing, and a crawler will treat the number as the affiliation.
+kgnsh:ReligiousAffiliationDecoded a sh:NodeShape ;
+    rdfs:label "Religious affiliation code has a decoded label" ;
+    rdfs:comment "The README says only codes 30, 54, 75, 80 and 94 were decoded (102, for example, was left raw)." ;
+    sh:targetSubjectsOf kgn:religiousAffiliationCode ;
+    sh:severity sh:Violation ;
+    sh:property [
+        sh:path kgn:religiousAffiliation ; sh:severity sh:Violation ;
+        sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ;
+        sh:message "RELAFFIL code without a decoded label" ] .
+
+kgnsh:ReligiousControlAgrees a sh:NodeShape ;
+    rdfs:label "Religious affiliation code agrees with control/affiliation" ;
+    rdfs:comment "IC2024 CNTLAFFI 'religious affiliation' if and only if a RELAFFIL code is present." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Control/affiliation is '{?value}' but a RELAFFIL code is {?state}" ;
+        sh:select """
+            SELECT $this ?value ?state WHERE {
+                $this a schema:CollegeOrUniversity ; kgn:controlAffiliation ?value .
+                BIND(CONTAINS(?value, "(religious affiliation)") AS ?religious)
+                BIND(EXISTS { $this kgn:religiousAffiliationCode ?c } AS ?coded)
+                FILTER(?religious != ?coded)
+                BIND(IF(?coded, "present", "absent") AS ?state)
+            }""" ] .
+
+# Warning, documented gap: raw IPEDS codes with no label in v1.0.
+kgnsh:MealPlanDecoded a sh:NodeShape ;
+    rdfs:label "Meal plan code has a decoded label" ;
+    kgn:knownGap "data/README.md, Known gaps: Raw code kept, decode with _Dict: ... COST1 BOARD (meal plan)." ;
+    sh:targetSubjectsOf kgn:mealPlanCode ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path kgn:mealPlan ; sh:severity sh:Warning ; sh:minCount 1 ;
+        sh:message "COST1 BOARD (meal plan) is a raw code with no label" ] .
+
+kgnsh:DistanceCodeDecoded a sh:NodeShape ;
+    rdfs:label "All-programs-distance code has a decoded label" ;
+    kgn:knownGap "data/README.md, Known gaps: Raw code kept, decode with _Dict: ... DISTNCED." ;
+    sh:targetSubjectsOf kgn:allProgramsDistanceCode ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path kgn:allProgramsDistance ; sh:severity sh:Warning ; sh:minCount 1 ;
+        sh:message "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label" ] .
+
+# Info, documented: the focus node is the *property*, not a school, because
+# the doubt is about what the field means, not about any one value. Adding
+# kgn:verifiedAgainst "IC2024_Dict" to a property in the vocabulary clears it.
+kgnsh:FieldLabelVerified a sh:NodeShape ;
+    rdfs:label "Field label verified against the IPEDS dictionary" ;
+    rdfs:comment "Targets every vocabulary property annotated kgn:needsVerification (from the data dictionary's notes and the README's 'verify' list)." ;
+    kgn:knownGap "data/README.md, Known gaps: Labels inferred from file structure / prior-year dictionaries (verify): GR2024 GRTYPE codes, IC VET1-VET5, SLO5/51/52/53/6/7/8, CREDITS2-4, EF2024A_DIST EFDEEX1/EFDEEX2, C2024DEP DE vs DES suffixes." ;
+    sh:targetSubjectsOf kgn:needsVerification ;
+    sh:severity sh:Info ;
+    sh:property [
+        sh:path kgn:verifiedAgainst ; sh:severity sh:Info ; sh:minCount 1 ;
+        sh:message "Label inferred, not yet verified against the IPEDS dictionary" ] .
+
+# Warning: SHACL can't check what a label means, but it can check what the
+# label implies. If "credit for none of the above" is true while "accepts AP
+# credit" is also true, one of the inferred labels is wrong. These tests pass
+# or fail on the guessed labels, so a pass is evidence for them, not proof.
+kgnsh:VerifyFieldsConsistent a sh:NodeShape ;
+    rdfs:label "Fields marked 'verify' are consistent with their guessed labels" ;
+    rdfs:comment "CREDITS4 'none' vs CREDITS2/3; VET9 'none' vs VET1-5; ROTC branch implies ROTC; EFDEEX1 + EFDEEX2 <= exclusively distance; DISTNCED = 1 (guessed Yes) implies at least 99% exclusively online; DE + DES program counts <= programs offered." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Warning ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Inferred labels contradict each other: {?check} ({?value})" ;
+        sh:select """
+            SELECT $this ?value ?check WHERE {
+                {
+                    $this kgn:creditNoneOfAbove true .
+                    { $this kgn:creditForAp true } UNION { $this kgn:creditForLifeExperience true }
+                    BIND("CREDITS4 'none of the above' with CREDITS2 or CREDITS3 also true" AS ?check)
+                    BIND($this AS ?value)
+                } UNION {
+                    $this kgn:veteranServicesNone true .
+                    { $this kgn:yellowRibbon true } UNION { $this kgn:creditForMilitaryTraining true }
+                    UNION { $this kgn:veteranPointOfContact true } UNION { $this kgn:studentVeteranOrg true }
+                    UNION { $this kgn:servicemembersOpportunityColleges true }
+                    BIND("VET9 'none' with one of VET1-5 also true" AS ?check)
+                    BIND($this AS ?value)
+                } UNION {
+                    $this kgn:rotc false .
+                    { $this kgn:rotcArmy true } UNION { $this kgn:rotcNavy true } UNION { $this kgn:rotcAirForce true }
+                    BIND("SLO51-53 ROTC branch without SLO5 ROTC" AS ?check)
+                    BIND($this AS ?value)
+                } UNION {
+                    $this kgn:deAllExclusively ?ex ; kgn:deAllExclusiveInState ?e1 .
+                    OPTIONAL { $this kgn:deAllExclusiveOutOfState ?e2 }
+                    FILTER(?e1 + COALESCE(?e2, 0) > ?ex)
+                    BIND("EFDEEX1 + EFDEEX2 exceed exclusively-distance students" AS ?check)
+                    BIND(?e1 + COALESCE(?e2, 0) AS ?value)
+                } UNION {
+                    $this kgn:allProgramsDistanceCode 1 ; kgn:deAllOnlineSharePct ?share .
+                    FILTER(?share < 99)
+                    BIND("DISTNCED = 1 (guessed 'all programs via distance') but under 99% of students exclusively online" AS ?check)
+                    BIND(?share AS ?value)
+                } UNION {
+                    $this a schema:CollegeOrUniversity .
+                    ?value schema:provider $this ; kgn:programsOffered ?n ;
+                           kgn:programsOfferedFullyDistance ?de ; kgn:programsOfferedSomeDistance ?des .
+                    FILTER(?de + ?des > ?n)
+                    BIND("C2024DEP DE + DES program counts exceed programs offered" AS ?check)
+                }
+            }""" ] .

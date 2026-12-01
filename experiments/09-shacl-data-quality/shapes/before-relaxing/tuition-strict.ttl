@@ -1,0 +1,32 @@
+# The first version of the tuition check, kept to show what changed.
+# It assumed published tuition + fees is simply tuition plus fees. It flagged
+# 8 schools. Reading the data dictionary showed why: CHG*AY3 is the published
+# charge and TUITION*/FEE* are average charges, two different IPEDS measures.
+# Replaced by kgnsh:PublishedChargeNearComponents in shapes/prices.ttl.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+kgnsh:PublishedChargeEqualsComponents a sh:NodeShape ;
+    rdfs:label "Published tuition + fees equals tuition plus fees (strict, rejected)" ;
+    rdfs:comment "First version: a compound price equals the sum of its components (within $1): CHG*AY3 = TUITION* + FEE*." ;
+    sh:targetClass schema:CompoundPriceSpecification ;
+    sh:severity sh:Violation ;
+    sh:sparql [
+        sh:prefixes kgnsh: ;
+        sh:message "Published UG tuition and fees, {?residency} ({?published} USD), does not equal the sum of its components, average tuition plus required fees ({?sum} USD)" ;
+        sh:select """
+            SELECT $this ?value ?residency ?published ?sum WHERE {
+                $this a schema:CompoundPriceSpecification ; schema:price ?published ;
+                      schema:priceComponent ?t, ?f .
+                ?t kgn:priceComponent ?tc ; schema:price ?tuition .
+                ?f kgn:priceComponent ?fc ; schema:price ?fees .
+                FILTER(?tc = "tuition" && ?fc = "fees")
+                OPTIONAL { $this kgn:residency ?residency }
+                BIND(?published AS ?value)
+                BIND(?tuition + ?fees AS ?sum)
+                FILTER(ABS(?published - ?sum) > 1)
+            }""" ] .

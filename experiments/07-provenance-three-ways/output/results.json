@@ -1,0 +1,4438 @@
+{
+  "engine": "pyoxigraph 0.5.13",
+  "dataset": {
+    "dictionary_rows": 226,
+    "facts": 120241,
+    "bare_triples": 120198,
+    "repeated_triples": 43,
+    "columns_with_facts": 220,
+    "derived_facts": 24723,
+    "derived_with_input_facts": 16599,
+    "derived_fully_traced": 16294,
+    "links_to_input_facts": 17246,
+    "links_to_missing_variables": 338,
+    "facts_by_source": {
+      "ADM2024": 418,
+      "C2024DEP": 32136,
+      "C2024_A": 72306,
+      "COST1_2024": 1300,
+      "EF2024A": 479,
+      "EF2024A_DIST": 554,
+      "EF2024D": 285,
+      "GR200_24": 126,
+      "GR2024": 329,
+      "HD2024": 9709,
+      "IC2024": 1761,
+      "SFA2324": 748,
+      "derived": 90
+    },
+    "facts_by_file": {
+      "institutions": 1822,
+      "cost-aid": 1886,
+      "admissions-enrollment": 1738,
+      "offerings": 1821,
+      "outcomes": 498,
+      "programs": 112476
+    },
+    "reference_years": {
+      "ADM2024": 2024,
+      "C2024DEP": 2023,
+      "C2024_A": 2023,
+      "COST1_2024": 2024,
+      "EF2024A": 2024,
+      "EF2024A_DIST": 2024,
+      "EF2024D": 2024,
+      "GR200_24": 2016,
+      "GR2024": 2018,
+      "HD2024": 2024,
+      "IC2024": 2024,
+      "SFA2324": 2023,
+      "derived": null
+    },
+    "survey_year_labels": {
+      "ADM2024": "Fall 2024 admissions",
+      "C2024DEP": "Programs offered, 2023-24 completions survey",
+      "C2024_A": "Awards conferred July 1, 2023 - June 30, 2024",
+      "COST1_2024": "2024-25 academic year charges",
+      "EF2024A": "Fall 2024 enrollment",
+      "EF2024A_DIST": "Fall 2024 enrollment by distance-ed status",
+      "EF2024D": "Fall 2024 (retention: fall 2023 cohort returning fall 2024)",
+      "GR200_24": "GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort",
+      "GR2024": "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)",
+      "HD2024": "2024-25 (IC Header, collected fall 2024)",
+      "IC2024": "2024-25 (Institutional Characteristics)",
+      "SFA2324": "2023-24 aid year",
+      "derived": ""
+    }
+  },
+  "derivations": {
+    "institutions.stratum_id": {
+      "file": "institutions-v1.0.csv",
+      "column": "stratum_id",
+      "source": "(derived)",
+      "variable": "",
+      "notes": "see README sample method",
+      "input_columns": [],
+      "unresolved": []
+    },
+    "institutions.stratum": {
+      "file": "institutions-v1.0.csv",
+      "column": "stratum",
+      "source": "(derived)",
+      "variable": "",
+      "notes": "",
+      "input_columns": [],
+      "unresolved": []
+    },
+    "admissions-enrollment.admit_rate_pct": {
+      "file": "admissions-enrollment-v1.0.csv",
+      "column": "admit_rate_pct",
+      "source": "ADM2024",
+      "variable": "ADMSSN/APPLCN",
+      "notes": "derived = admits/applicants*100",
+      "input_columns": [
+        "admits",
+        "applicants"
+      ],
+      "unresolved": []
+    },
+    "admissions-enrollment.yield_pct": {
+      "file": "admissions-enrollment-v1.0.csv",
+      "column": "yield_pct",
+      "source": "ADM2024",
+      "variable": "ENRLT/ADMSSN",
+      "notes": "derived = enrolled/admits*100",
+      "input_columns": [
+        "enrolled_first_time",
+        "admits"
+      ],
+      "unresolved": []
+    },
+    "admissions-enrollment.nonresident_share_pct": {
+      "file": "admissions-enrollment-v1.0.csv",
+      "column": "nonresident_share_pct",
+      "source": "EF2024A",
+      "variable": "EFNRALT/EFTOTLT",
+      "notes": "derived",
+      "input_columns": [
+        "enroll_nonresident",
+        "enroll_total"
+      ],
+      "unresolved": []
+    },
+    "admissions-enrollment.ug_hispanic_share_pct": {
+      "file": "admissions-enrollment-v1.0.csv",
+      "column": "ug_hispanic_share_pct",
+      "source": "EF2024A",
+      "variable": "EFHISPT/EFTOTLT (EFALEVEL=2)",
+      "notes": "derived; official HSI status uses FTE and eligibility, not available here",
+      "input_columns": [
+        "enroll_ug_hispanic",
+        "enroll_ug"
+      ],
+      "unresolved": []
+    },
+    "admissions-enrollment.de_all_online_share_pct": {
+      "file": "admissions-enrollment-v1.0.csv",
+      "column": "de_all_online_share_pct",
+      "source": "EF2024A_DIST",
+      "variable": "EFDEEXC/EFDETOT where EFDELEV=1",
+      "notes": "derived",
+      "input_columns": [
+        "de_all_exclusively"
+      ],
+      "unresolved": [
+        "EFDETOT"
+      ]
+    },
+    "admissions-enrollment.de_ug_online_share_pct": {
+      "file": "admissions-enrollment-v1.0.csv",
+      "column": "de_ug_online_share_pct",
+      "source": "EF2024A_DIST",
+      "variable": "EFDEEXC/EFDETOT where EFDELEV=2",
+      "notes": "derived",
+      "input_columns": [
+        "de_ug_exclusively"
+      ],
+      "unresolved": [
+        "EFDETOT"
+      ]
+    },
+    "admissions-enrollment.de_grad_online_share_pct": {
+      "file": "admissions-enrollment-v1.0.csv",
+      "column": "de_grad_online_share_pct",
+      "source": "EF2024A_DIST",
+      "variable": "EFDEEXC/EFDETOT where EFDELEV=12",
+      "notes": "derived",
+      "input_columns": [
+        "de_grad_exclusively"
+      ],
+      "unresolved": [
+        "EFDETOT"
+      ]
+    },
+    "offerings.awards_offered": {
+      "file": "offerings-v1.0.csv",
+      "column": "awards_offered",
+      "source": "IC2024",
+      "variable": "LEVEL1A-LEVEL19",
+      "notes": "derived",
+      "input_columns": [
+        "offers_certificate_lt12_weeks",
+        "offers_certificate_12_weeks_lt1_yr",
+        "offers_certificate_1_lt2_yrs",
+        "offers_associates",
+        "offers_certificate_2_lt4_yrs",
+        "offers_bachelors",
+        "offers_postbaccalaureate_certificate",
+        "offers_masters",
+        "offers_post_masters_certificate",
+        "offers_doctors_research_scholarship",
+        "offers_doctors_professional_practice",
+        "offers_doctors_other"
+      ],
+      "unresolved": []
+    },
+    "outcomes.gr4_rate_150_all_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "gr4_rate_150_all_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE 3/2",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr4_completers_150_all",
+        "gr4_cohort_all"
+      ],
+      "unresolved": []
+    },
+    "outcomes.gr4_rate_150_bach_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "gr4_rate_150_bach_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE 9/8",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr4_cohort_bach"
+      ],
+      "unresolved": [
+        "GRTYPE=9"
+      ]
+    },
+    "outcomes.gr4_rate_100_bach_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "gr4_rate_100_bach_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE 13/8",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr4_cohort_bach"
+      ],
+      "unresolved": [
+        "GRTYPE=13"
+      ]
+    },
+    "outcomes.gr4_rate_125_bach_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "gr4_rate_125_bach_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE (13+14)/8",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr4_cohort_bach"
+      ],
+      "unresolved": [
+        "GRTYPE=13",
+        "GRTYPE=14"
+      ]
+    },
+    "outcomes.gr4_transfer_out_rate_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "gr4_transfer_out_rate_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE 4/2",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr4_cohort_all"
+      ],
+      "unresolved": [
+        "GRTYPE=4"
+      ]
+    },
+    "outcomes.gr2_rate_150_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "gr2_rate_150_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE 30/29",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr2_cohort"
+      ],
+      "unresolved": [
+        "GRTYPE=30"
+      ]
+    },
+    "outcomes.gr2_transfer_out_rate_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "gr2_transfer_out_rate_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE 33/29",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr2_cohort"
+      ],
+      "unresolved": [
+        "GRTYPE=33"
+      ]
+    },
+    "outcomes.grad_rate_150_overall_pct": {
+      "file": "outcomes-v1.0.csv",
+      "column": "grad_rate_150_overall_pct",
+      "source": "GR2024",
+      "variable": "GRTYPE 3/2 else 30/29",
+      "notes": "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100",
+      "input_columns": [
+        "gr4_completers_150_all",
+        "gr4_cohort_all",
+        "gr2_cohort"
+      ],
+      "unresolved": [
+        "GRTYPE=30"
+      ]
+    },
+    "programs.cip_2digit": {
+      "file": "programs-v1.0.csv",
+      "column": "cip_2digit",
+      "source": "C2024_A",
+      "variable": "CIPCODE[:2]",
+      "notes": "Blank = not reported / not applicable",
+      "input_columns": [
+        "cipcode"
+      ],
+      "unresolved": []
+    },
+    "programs.cip_family": {
+      "file": "programs-v1.0.csv",
+      "column": "cip_family",
+      "source": "C2024_A",
+      "variable": "CIPCODE[:2]",
+      "notes": "Blank = not reported / not applicable",
+      "input_columns": [
+        "cipcode"
+      ],
+      "unresolved": []
+    },
+    "programs.distance_ed_available": {
+      "file": "programs-v1.0.csv",
+      "column": "distance_ed_available",
+      "source": "C2024DEP",
+      "variable": "derived",
+      "notes": "derived from DE/DES counts",
+      "input_columns": [],
+      "unresolved": []
+    }
+  },
+  "ratio_check": {
+    "checked": 181,
+    "matched": 181,
+    "mismatches": []
+  },
+  "truth": {
+    "q1": {
+      "value": [
+        40.1
+      ],
+      "source": [
+        "ADM2024"
+      ],
+      "variable": [
+        "ADMSSN/APPLCN"
+      ],
+      "surveyYear": [
+        "Fall 2024 admissions"
+      ],
+      "datasetFile": [
+        "admissions-enrollment-v1.0.csv"
+      ],
+      "inputs": [
+        [
+          "kgn:admits",
+          24653
+        ],
+        [
+          "kgn:applicants",
+          61456
+        ]
+      ]
+    },
+    "q2": {
+      "facts": 418,
+      "subjects": 29
+    },
+    "q3": {
+      "derived_facts": 24723,
+      "with_input_facts": 16599
+    },
+    "q4": {
+      "facts": 105645,
+      "by_source": [
+        {
+          "source": "C2024DEP",
+          "year": 2023,
+          "facts": 32136
+        },
+        {
+          "source": "C2024_A",
+          "year": 2023,
+          "facts": 72306
+        },
+        {
+          "source": "GR200_24",
+          "year": 2016,
+          "facts": 126
+        },
+        {
+          "source": "GR2024",
+          "year": 2018,
+          "facts": 329
+        },
+        {
+          "source": "SFA2324",
+          "year": 2023,
+          "facts": 748
+        }
+      ]
+    }
+  },
+  "approaches": {
+    "bare": {
+      "label": "Bare facts (no provenance)",
+      "format": "Turtle",
+      "file_bytes": 7029215,
+      "statements": 120198,
+      "default_graph_triples": 120198,
+      "named_graph_quads": 0,
+      "graphs": 0,
+      "overhead": 0,
+      "overhead_per_fact": 0.0,
+      "ratio": 1.0,
+      "answers": {
+        "q1": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "not recorded",
+            "variable": "not recorded",
+            "surveyYear": "not recorded",
+            "datasetFile": "not recorded",
+            "inputs": "not recorded"
+          },
+          "rows": [
+            {
+              "value": 40.1
+            }
+          ]
+        },
+        "q2": {
+          "status": "no"
+        },
+        "q3": {
+          "status": "no"
+        },
+        "q4": {
+          "status": "no"
+        }
+      }
+    },
+    "rdf12": {
+      "label": "RDF 1.2 reifiers",
+      "format": "Turtle",
+      "file_bytes": 20206568,
+      "statements": 380106,
+      "default_graph_triples": 380106,
+      "named_graph_quads": 0,
+      "graphs": 0,
+      "overhead": 259908,
+      "overhead_per_fact": 2.16,
+      "ratio": 3.16,
+      "answers": {
+        "q1": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "rows": [
+            {
+              "value": 40.1,
+              "source": "src:ADM2024",
+              "variable": "ADMSSN/APPLCN",
+              "surveyYear": "Fall 2024 admissions",
+              "datasetFile": "admissions-enrollment-v1.0.csv",
+              "input": "fact:admissions-enrollment.132903.applicants",
+              "inputProperty": "kgn:applicants",
+              "inputValue": 61456
+            },
+            {
+              "value": 40.1,
+              "source": "src:ADM2024",
+              "variable": "ADMSSN/APPLCN",
+              "surveyYear": "Fall 2024 admissions",
+              "datasetFile": "admissions-enrollment-v1.0.csv",
+              "input": "fact:admissions-enrollment.132903.admits",
+              "inputProperty": "kgn:admits",
+              "inputValue": 24653
+            }
+          ]
+        },
+        "q2": {
+          "status": "yes",
+          "answer": {
+            "facts": 418,
+            "subjects": 29
+          }
+        },
+        "q3": {
+          "status": "yes",
+          "derived_facts": 24723,
+          "with_input_facts": 16599,
+          "columns": [
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "admit_rate_pct",
+              "facts": 29,
+              "with_input_facts": 29
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_all_online_share_pct",
+              "facts": 44,
+              "with_input_facts": 44
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_grad_online_share_pct",
+              "facts": 32,
+              "with_input_facts": 32
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_ug_online_share_pct",
+              "facts": 44,
+              "with_input_facts": 44
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "nonresident_share_pct",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "ug_hispanic_share_pct",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "yield_pct",
+              "facts": 28,
+              "with_input_facts": 28
+            },
+            {
+              "file": "institutions-v1.0.csv",
+              "column": "stratum",
+              "facts": 45,
+              "with_input_facts": 0
+            },
+            {
+              "file": "institutions-v1.0.csv",
+              "column": "stratum_id",
+              "facts": 45,
+              "with_input_facts": 0
+            },
+            {
+              "file": "offerings-v1.0.csv",
+              "column": "awards_offered",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr2_rate_150_pct",
+              "facts": 9,
+              "with_input_facts": 9
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr2_transfer_out_rate_pct",
+              "facts": 8,
+              "with_input_facts": 8
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_100_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_125_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_150_all_pct",
+              "facts": 34,
+              "with_input_facts": 34
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_150_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_transfer_out_rate_pct",
+              "facts": 26,
+              "with_input_facts": 26
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "grad_rate_150_overall_pct",
+              "facts": 43,
+              "with_input_facts": 43
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "cip_2digit",
+              "facts": 8034,
+              "with_input_facts": 8034
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "cip_family",
+              "facts": 8034,
+              "with_input_facts": 8034
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "distance_ed_available",
+              "facts": 8034,
+              "with_input_facts": 0
+            }
+          ]
+        },
+        "q4": {
+          "status": "yes",
+          "facts": 105645,
+          "by_source": [
+            {
+              "source": "C2024DEP",
+              "year": 2023,
+              "facts": 32136
+            },
+            {
+              "source": "C2024_A",
+              "year": 2023,
+              "facts": 72306
+            },
+            {
+              "source": "GR200_24",
+              "year": 2016,
+              "facts": 126
+            },
+            {
+              "source": "GR2024",
+              "year": 2018,
+              "facts": 329
+            },
+            {
+              "source": "SFA2324",
+              "year": 2023,
+              "facts": 748
+            }
+          ]
+        }
+      }
+    },
+    "graphs": {
+      "label": "Named graphs, one per source file",
+      "format": "TriG",
+      "file_bytes": 7513397,
+      "statements": 120279,
+      "default_graph_triples": 81,
+      "named_graph_quads": 120198,
+      "graphs": 13,
+      "overhead": 81,
+      "overhead_per_fact": 0.0,
+      "ratio": 1.0,
+      "answers": {
+        "q1": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "not recorded",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "not recorded"
+          },
+          "rows": [
+            {
+              "value": 40.1,
+              "source": "ADM2024",
+              "surveyYear": "Fall 2024 admissions",
+              "datasetFile": "admissions-enrollment-v1.0.csv"
+            }
+          ]
+        },
+        "q2": {
+          "status": "yes",
+          "answer": {
+            "facts": 418,
+            "subjects": 29
+          }
+        },
+        "q3": {
+          "status": "no"
+        },
+        "q4": {
+          "status": "yes",
+          "facts": 105645,
+          "by_source": [
+            {
+              "source": "C2024DEP",
+              "year": 2023,
+              "facts": 32136
+            },
+            {
+              "source": "C2024_A",
+              "year": 2023,
+              "facts": 72306
+            },
+            {
+              "source": "GR200_24",
+              "year": 2016,
+              "facts": 126
+            },
+            {
+              "source": "GR2024",
+              "year": 2018,
+              "facts": 329
+            },
+            {
+              "source": "SFA2324",
+              "year": 2023,
+              "facts": 748
+            }
+          ]
+        }
+      }
+    },
+    "graphs-per-fact": {
+      "label": "Named graphs, one per fact (variant)",
+      "format": "TriG",
+      "file_bytes": 25032798,
+      "statements": 259908,
+      "default_graph_triples": 139667,
+      "named_graph_quads": 120241,
+      "graphs": 120241,
+      "overhead": 139710,
+      "overhead_per_fact": 1.16,
+      "ratio": 2.16,
+      "answers": {
+        "q1": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "rows": [
+            {
+              "value": 40.1,
+              "source": "src:ADM2024",
+              "variable": "ADMSSN/APPLCN",
+              "surveyYear": "Fall 2024 admissions",
+              "datasetFile": "admissions-enrollment-v1.0.csv",
+              "input": "fact:admissions-enrollment.132903.applicants",
+              "inputProperty": "kgn:applicants",
+              "inputValue": 61456
+            },
+            {
+              "value": 40.1,
+              "source": "src:ADM2024",
+              "variable": "ADMSSN/APPLCN",
+              "surveyYear": "Fall 2024 admissions",
+              "datasetFile": "admissions-enrollment-v1.0.csv",
+              "input": "fact:admissions-enrollment.132903.admits",
+              "inputProperty": "kgn:admits",
+              "inputValue": 24653
+            }
+          ]
+        },
+        "q2": {
+          "status": "yes",
+          "answer": {
+            "facts": 418,
+            "subjects": 29
+          }
+        },
+        "q3": {
+          "status": "yes",
+          "derived_facts": 24723,
+          "with_input_facts": 16599,
+          "columns": [
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "admit_rate_pct",
+              "facts": 29,
+              "with_input_facts": 29
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_all_online_share_pct",
+              "facts": 44,
+              "with_input_facts": 44
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_grad_online_share_pct",
+              "facts": 32,
+              "with_input_facts": 32
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_ug_online_share_pct",
+              "facts": 44,
+              "with_input_facts": 44
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "nonresident_share_pct",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "ug_hispanic_share_pct",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "yield_pct",
+              "facts": 28,
+              "with_input_facts": 28
+            },
+            {
+              "file": "institutions-v1.0.csv",
+              "column": "stratum",
+              "facts": 45,
+              "with_input_facts": 0
+            },
+            {
+              "file": "institutions-v1.0.csv",
+              "column": "stratum_id",
+              "facts": 45,
+              "with_input_facts": 0
+            },
+            {
+              "file": "offerings-v1.0.csv",
+              "column": "awards_offered",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr2_rate_150_pct",
+              "facts": 9,
+              "with_input_facts": 9
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr2_transfer_out_rate_pct",
+              "facts": 8,
+              "with_input_facts": 8
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_100_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_125_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_150_all_pct",
+              "facts": 34,
+              "with_input_facts": 34
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_150_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_transfer_out_rate_pct",
+              "facts": 26,
+              "with_input_facts": 26
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "grad_rate_150_overall_pct",
+              "facts": 43,
+              "with_input_facts": 43
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "cip_2digit",
+              "facts": 8034,
+              "with_input_facts": 8034
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "cip_family",
+              "facts": 8034,
+              "with_input_facts": 8034
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "distance_ed_available",
+              "facts": 8034,
+              "with_input_facts": 0
+            }
+          ]
+        },
+        "q4": {
+          "status": "yes",
+          "facts": 105645,
+          "by_source": [
+            {
+              "source": "C2024DEP",
+              "year": 2023,
+              "facts": 32136
+            },
+            {
+              "source": "C2024_A",
+              "year": 2023,
+              "facts": 72306
+            },
+            {
+              "source": "GR200_24",
+              "year": 2016,
+              "facts": 126
+            },
+            {
+              "source": "GR2024",
+              "year": 2018,
+              "facts": 329
+            },
+            {
+              "source": "SFA2324",
+              "year": 2023,
+              "facts": 748
+            }
+          ]
+        }
+      }
+    },
+    "prov": {
+      "label": "PROV-O on RDF 1.2 reifiers",
+      "format": "Turtle",
+      "file_bytes": 31005338,
+      "statements": 687459,
+      "default_graph_triples": 687459,
+      "named_graph_quads": 0,
+      "graphs": 0,
+      "overhead": 567261,
+      "overhead_per_fact": 4.72,
+      "ratio": 5.72,
+      "answers": {
+        "q1": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "rows": [
+            {
+              "value": 40.1,
+              "source": "src:ADM2024",
+              "variable": "ADMSSN/APPLCN",
+              "surveyYear": "Fall 2024 admissions",
+              "datasetFile": "admissions-enrollment-v1.0.csv",
+              "input": "fact:admissions-enrollment.132903.admits",
+              "inputProperty": "kgn:admits",
+              "inputValue": 24653
+            },
+            {
+              "value": 40.1,
+              "source": "src:ADM2024",
+              "variable": "ADMSSN/APPLCN",
+              "surveyYear": "Fall 2024 admissions",
+              "datasetFile": "admissions-enrollment-v1.0.csv",
+              "input": "fact:admissions-enrollment.132903.applicants",
+              "inputProperty": "kgn:applicants",
+              "inputValue": 61456
+            }
+          ]
+        },
+        "q2": {
+          "status": "yes",
+          "answer": {
+            "facts": 418,
+            "subjects": 29
+          }
+        },
+        "q3": {
+          "status": "yes",
+          "derived_facts": 24723,
+          "with_input_facts": 16599,
+          "columns": [
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "admit_rate_pct",
+              "facts": 29,
+              "with_input_facts": 29
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_all_online_share_pct",
+              "facts": 44,
+              "with_input_facts": 44
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_grad_online_share_pct",
+              "facts": 32,
+              "with_input_facts": 32
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "de_ug_online_share_pct",
+              "facts": 44,
+              "with_input_facts": 44
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "nonresident_share_pct",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "ug_hispanic_share_pct",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "admissions-enrollment-v1.0.csv",
+              "column": "yield_pct",
+              "facts": 28,
+              "with_input_facts": 28
+            },
+            {
+              "file": "institutions-v1.0.csv",
+              "column": "stratum",
+              "facts": 45,
+              "with_input_facts": 0
+            },
+            {
+              "file": "institutions-v1.0.csv",
+              "column": "stratum_id",
+              "facts": 45,
+              "with_input_facts": 0
+            },
+            {
+              "file": "offerings-v1.0.csv",
+              "column": "awards_offered",
+              "facts": 45,
+              "with_input_facts": 45
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr2_rate_150_pct",
+              "facts": 9,
+              "with_input_facts": 9
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr2_transfer_out_rate_pct",
+              "facts": 8,
+              "with_input_facts": 8
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_100_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_125_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_150_all_pct",
+              "facts": 34,
+              "with_input_facts": 34
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_rate_150_bach_pct",
+              "facts": 33,
+              "with_input_facts": 33
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "gr4_transfer_out_rate_pct",
+              "facts": 26,
+              "with_input_facts": 26
+            },
+            {
+              "file": "outcomes-v1.0.csv",
+              "column": "grad_rate_150_overall_pct",
+              "facts": 43,
+              "with_input_facts": 43
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "cip_2digit",
+              "facts": 8034,
+              "with_input_facts": 8034
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "cip_family",
+              "facts": 8034,
+              "with_input_facts": 8034
+            },
+            {
+              "file": "programs-v1.0.csv",
+              "column": "distance_ed_available",
+              "facts": 8034,
+              "with_input_facts": 0
+            }
+          ]
+        },
+        "q4": {
+          "status": "yes",
+          "facts": 105645,
+          "by_source": [
+            {
+              "source": "C2024DEP",
+              "year": 2023,
+              "facts": 32136
+            },
+            {
+              "source": "C2024_A",
+              "year": 2023,
+              "facts": 72306
+            },
+            {
+              "source": "GR200_24",
+              "year": 2016,
+              "facts": 126
+            },
+            {
+              "source": "GR2024",
+              "year": 2018,
+              "facts": 329
+            },
+            {
+              "source": "SFA2324",
+              "year": 2023,
+              "facts": 748
+            }
+          ]
+        }
+      }
+    }
+  },
+  "examples": [
+    {
+      "key": "admissions-enrollment.admit_rate_pct",
+      "unitid": "132903",
+      "column": "admit_rate_pct",
+      "label": "Admission rate (%), computed",
+      "file": "admissions-enrollment-v1.0.csv",
+      "value": 40.1,
+      "subject": "ipeds:132903",
+      "predicate": "kgn:admitRatePct",
+      "derived": true,
+      "truth": {
+        "value": [
+          40.1
+        ],
+        "source": [
+          "ADM2024"
+        ],
+        "variable": [
+          "ADMSSN/APPLCN"
+        ],
+        "surveyYear": [
+          "Fall 2024 admissions"
+        ],
+        "datasetFile": [
+          "admissions-enrollment-v1.0.csv"
+        ],
+        "inputs": [
+          [
+            "kgn:admits",
+            24653
+          ],
+          [
+            "kgn:applicants",
+            61456
+          ]
+        ]
+      },
+      "approaches": {
+        "bare": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "not recorded",
+            "variable": "not recorded",
+            "surveyYear": "not recorded",
+            "datasetFile": "not recorded",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              40.1
+            ],
+            "source": [],
+            "variable": [],
+            "surveyYear": [],
+            "datasetFile": [],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:admitRatePct 40.1",
+            "children": []
+          },
+          "code": "ipeds:132903 kgn:admits 24653 .\nipeds:132903 kgn:applicants 61456 .\nipeds:132903 kgn:admitRatePct 40.1 .\n",
+          "query": "SELECT ?value WHERE {\n  ipeds:132903 kgn:admitRatePct ?value .\n}\n"
+        },
+        "rdf12": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              40.1
+            ],
+            "source": [
+              "ADM2024"
+            ],
+            "variable": [
+              "ADMSSN/APPLCN"
+            ],
+            "surveyYear": [
+              "Fall 2024 admissions"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv"
+            ],
+            "inputs": [
+              [
+                "kgn:admits",
+                24653
+              ],
+              [
+                "kgn:applicants",
+                61456
+              ]
+            ]
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:admitRatePct 40.1",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:admissions-enrollment.132903.admit_rate_pct",
+                "types": [],
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:admissions-enrollment.admit_rate_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Admission rate (%), computed",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:ADM2024",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS ADM2024"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"ADMSSN/APPLCN\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"admissions-enrollment-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"Fall 2024 admissions\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2024"
+                      },
+                      {
+                        "via": "kgn:isDerived",
+                        "kind": "literal",
+                        "label": "true"
+                      },
+                      {
+                        "via": "kgn:derivationNote",
+                        "kind": "literal",
+                        "label": "\"derived = admits/applicants*100\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:admits 24653",
+                    "iri": "fact:admissions-enrollment.132903.admits",
+                    "types": [],
+                    "children": [
+                      {
+                        "via": "kgn:column",
+                        "kind": "column",
+                        "label": "col:admissions-enrollment.admits",
+                        "types": [
+                          "kgn:Column"
+                        ],
+                        "sub": "Admissions (admitted applicants)",
+                        "children": [
+                          {
+                            "via": "kgn:ipedsSourceFile",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "kgn:SourceFile"
+                            ],
+                            "sub": "IPEDS ADM2024"
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"ADMSSN\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"admissions-enrollment-v1.0.csv\""
+                          },
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 admissions\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:applicants 61456",
+                    "iri": "fact:admissions-enrollment.132903.applicants",
+                    "types": [],
+                    "children": [
+                      {
+                        "via": "kgn:column",
+                        "kind": "column",
+                        "label": "col:admissions-enrollment.applicants",
+                        "types": [
+                          "kgn:Column"
+                        ],
+                        "sub": "Applicants, first-time degree/cert-seeking UG, fall 2024",
+                        "children": [
+                          {
+                            "via": "kgn:ipedsSourceFile",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "kgn:SourceFile"
+                            ],
+                            "sub": "IPEDS ADM2024"
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"APPLCN\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"admissions-enrollment-v1.0.csv\""
+                          },
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 admissions\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:ADM2024 a kgn:SourceFile ; rdfs:label \"IPEDS ADM2024\" .\ncol:admissions-enrollment.admit_rate_pct a kgn:Column ;\n    rdfs:label \"Admission rate (%), computed\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"admit_rate_pct\" ;\n    kgn:ipedsVariable \"ADMSSN/APPLCN\" ;\n    kgn:isDerived true ;\n    kgn:derivationNote \"derived = admits/applicants*100\" ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:ADM2024 .\ncol:admissions-enrollment.admits a kgn:Column ;\n    rdfs:label \"Admissions (admitted applicants)\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"admits\" ;\n    kgn:ipedsVariable \"ADMSSN\" ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:ADM2024 .\ncol:admissions-enrollment.applicants a kgn:Column ;\n    rdfs:label \"Applicants, first-time degree/cert-seeking UG, fall 2024\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"applicants\" ;\n    kgn:ipedsVariable \"APPLCN\" ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:ADM2024 .\n\nipeds:132903 kgn:admits 24653 ~ fact:admissions-enrollment.132903.admits\n    {| kgn:column col:admissions-enrollment.admits |} .\nipeds:132903 kgn:applicants 61456 ~ fact:admissions-enrollment.132903.applicants\n    {| kgn:column col:admissions-enrollment.applicants |} .\nipeds:132903 kgn:admitRatePct 40.1 ~ fact:admissions-enrollment.132903.admit_rate_pct\n    {| kgn:column col:admissions-enrollment.admit_rate_pct ; kgn:derivedFrom fact:admissions-enrollment.132903.admits, fact:admissions-enrollment.132903.applicants |} .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:admitRatePct ?value ~ ?fact {| kgn:column ?col |} .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        },
+        "graphs": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "not recorded",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              40.1
+            ],
+            "source": [
+              "ADM2024"
+            ],
+            "variable": [],
+            "surveyYear": [
+              "Fall 2024 admissions"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:admitRatePct 40.1",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "graph",
+                "label": "g:ADM2024",
+                "types": [
+                  "kgn:SourceGraph"
+                ],
+                "sub": "IPEDS ADM2024",
+                "size": 418,
+                "children": [
+                  {
+                    "via": "kgn:ipedsSourceFile",
+                    "kind": "literal",
+                    "label": "\"ADM2024\""
+                  },
+                  {
+                    "via": "kgn:datasetFile",
+                    "kind": "literal",
+                    "label": "\"admissions-enrollment-v1.0.csv\""
+                  },
+                  {
+                    "via": "kgn:surveyYear",
+                    "kind": "literal",
+                    "label": "\"Fall 2024 admissions\""
+                  },
+                  {
+                    "via": "kgn:referenceYear",
+                    "kind": "literal",
+                    "label": "2024"
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "g:ADM2024 a kgn:SourceGraph ;\n    rdfs:label \"IPEDS ADM2024\" ;\n    kgn:ipedsSourceFile \"ADM2024\" ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" .\n\ng:ADM2024 {\n    ipeds:132903 kgn:admits 24653 .\n    ipeds:132903 kgn:applicants 61456 .\n    ipeds:132903 kgn:admitRatePct 40.1 .\n}\n",
+          "query": "SELECT ?value ?source ?surveyYear ?datasetFile WHERE {\n  GRAPH ?g { ipeds:132903 kgn:admitRatePct ?value }\n  ?g kgn:ipedsSourceFile ?source ; kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n}\n"
+        },
+        "graphs-per-fact": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              40.1
+            ],
+            "source": [
+              "ADM2024"
+            ],
+            "variable": [
+              "ADMSSN/APPLCN"
+            ],
+            "surveyYear": [
+              "Fall 2024 admissions"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv"
+            ],
+            "inputs": [
+              [
+                "kgn:admits",
+                24653
+              ],
+              [
+                "kgn:applicants",
+                61456
+              ]
+            ]
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:admitRatePct 40.1",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "fact",
+                "label": "fact:admissions-enrollment.132903.admit_rate_pct",
+                "types": [],
+                "size": 1,
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:admissions-enrollment.admit_rate_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Admission rate (%), computed",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:ADM2024",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS ADM2024"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"ADMSSN/APPLCN\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"admissions-enrollment-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"Fall 2024 admissions\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2024"
+                      },
+                      {
+                        "via": "kgn:isDerived",
+                        "kind": "literal",
+                        "label": "true"
+                      },
+                      {
+                        "via": "kgn:derivationNote",
+                        "kind": "literal",
+                        "label": "\"derived = admits/applicants*100\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:admits 24653",
+                    "iri": "fact:admissions-enrollment.132903.admits",
+                    "types": [],
+                    "size": 1,
+                    "children": [
+                      {
+                        "via": "kgn:column",
+                        "kind": "column",
+                        "label": "col:admissions-enrollment.admits",
+                        "types": [
+                          "kgn:Column"
+                        ],
+                        "sub": "Admissions (admitted applicants)",
+                        "children": [
+                          {
+                            "via": "kgn:ipedsSourceFile",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "kgn:SourceFile"
+                            ],
+                            "sub": "IPEDS ADM2024"
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"ADMSSN\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"admissions-enrollment-v1.0.csv\""
+                          },
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 admissions\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:applicants 61456",
+                    "iri": "fact:admissions-enrollment.132903.applicants",
+                    "types": [],
+                    "size": 1,
+                    "children": [
+                      {
+                        "via": "kgn:column",
+                        "kind": "column",
+                        "label": "col:admissions-enrollment.applicants",
+                        "types": [
+                          "kgn:Column"
+                        ],
+                        "sub": "Applicants, first-time degree/cert-seeking UG, fall 2024",
+                        "children": [
+                          {
+                            "via": "kgn:ipedsSourceFile",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "kgn:SourceFile"
+                            ],
+                            "sub": "IPEDS ADM2024"
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"APPLCN\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"admissions-enrollment-v1.0.csv\""
+                          },
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 admissions\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:ADM2024 a kgn:SourceFile ; rdfs:label \"IPEDS ADM2024\" .\ncol:admissions-enrollment.admit_rate_pct a kgn:Column ;\n    rdfs:label \"Admission rate (%), computed\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"admit_rate_pct\" ;\n    kgn:ipedsVariable \"ADMSSN/APPLCN\" ;\n    kgn:isDerived true ;\n    kgn:derivationNote \"derived = admits/applicants*100\" ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:ADM2024 .\ncol:admissions-enrollment.admits a kgn:Column ;\n    rdfs:label \"Admissions (admitted applicants)\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"admits\" ;\n    kgn:ipedsVariable \"ADMSSN\" ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:ADM2024 .\ncol:admissions-enrollment.applicants a kgn:Column ;\n    rdfs:label \"Applicants, first-time degree/cert-seeking UG, fall 2024\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"applicants\" ;\n    kgn:ipedsVariable \"APPLCN\" ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:ADM2024 .\n\nfact:admissions-enrollment.132903.admits kgn:column col:admissions-enrollment.admits .\nfact:admissions-enrollment.132903.admits { ipeds:132903 kgn:admits 24653 }\nfact:admissions-enrollment.132903.applicants kgn:column col:admissions-enrollment.applicants .\nfact:admissions-enrollment.132903.applicants { ipeds:132903 kgn:applicants 61456 }\nfact:admissions-enrollment.132903.admit_rate_pct kgn:column col:admissions-enrollment.admit_rate_pct ;\n    kgn:derivedFrom fact:admissions-enrollment.132903.admits, fact:admissions-enrollment.132903.applicants .\nfact:admissions-enrollment.132903.admit_rate_pct { ipeds:132903 kgn:admitRatePct 40.1 }\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  GRAPH ?fact { ipeds:132903 kgn:admitRatePct ?value }\n  ?fact kgn:column ?col .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { GRAPH ?input { ?s ?inputProperty ?inputValue } }\n  }\n}\n"
+        },
+        "prov": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              40.1
+            ],
+            "source": [
+              "ADM2024"
+            ],
+            "variable": [
+              "ADMSSN/APPLCN"
+            ],
+            "surveyYear": [
+              "Fall 2024 admissions"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv"
+            ],
+            "inputs": [
+              [
+                "kgn:admits",
+                24653
+              ],
+              [
+                "kgn:applicants",
+                61456
+              ]
+            ]
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:admitRatePct 40.1",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:admissions-enrollment.132903.admit_rate_pct",
+                "types": [
+                  "prov:Entity"
+                ],
+                "children": [
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "column",
+                    "label": "col:admissions-enrollment.admit_rate_pct",
+                    "types": [
+                      "kgn:Column",
+                      "prov:Entity"
+                    ],
+                    "sub": "Admission rate (%), computed",
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "source",
+                        "label": "src:ADM2024",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS ADM2024",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 admissions\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"ADMSSN/APPLCN\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"admissions-enrollment-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:isDerived",
+                        "kind": "literal",
+                        "label": "true"
+                      },
+                      {
+                        "via": "kgn:derivationNote",
+                        "kind": "literal",
+                        "label": "\"derived = admits/applicants*100\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:admits 24653",
+                    "iri": "fact:admissions-enrollment.132903.admits",
+                    "types": [
+                      "prov:Entity"
+                    ],
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "column",
+                        "label": "col:admissions-enrollment.admits",
+                        "types": [
+                          "kgn:Column",
+                          "prov:Entity"
+                        ],
+                        "sub": "Admissions (admitted applicants)",
+                        "children": [
+                          {
+                            "via": "prov:wasDerivedFrom",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS ADM2024",
+                            "ref": true
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"ADMSSN\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"admissions-enrollment-v1.0.csv\""
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:wasGeneratedBy",
+                        "kind": "activity",
+                        "label": "act:build",
+                        "types": [
+                          "prov:Activity"
+                        ],
+                        "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                        "children": [
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS ADM2024",
+                            "ref": true
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:C2024DEP",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS C2024DEP",
+                            "children": [
+                              {
+                                "via": "kgn:surveyYear",
+                                "kind": "literal",
+                                "label": "\"Programs offered, 2023-24 completions survey\""
+                              },
+                              {
+                                "via": "kgn:referenceYear",
+                                "kind": "literal",
+                                "label": "2023"
+                              },
+                              {
+                                "via": "prov:wasAttributedTo",
+                                "kind": "agent",
+                                "label": "agent:nces",
+                                "types": [
+                                  "prov:Agent",
+                                  "prov:Organization"
+                                ],
+                                "sub": "National Center for Education Statistics"
+                              }
+                            ]
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:C2024_A",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS C2024_A",
+                            "children": [
+                              {
+                                "via": "kgn:surveyYear",
+                                "kind": "literal",
+                                "label": "\"Awards conferred July 1, 2023 - June 30, 2024\""
+                              },
+                              {
+                                "via": "kgn:referenceYear",
+                                "kind": "literal",
+                                "label": "2023"
+                              },
+                              {
+                                "via": "prov:wasAttributedTo",
+                                "kind": "agent",
+                                "label": "agent:nces",
+                                "types": [
+                                  "prov:Agent",
+                                  "prov:Organization"
+                                ],
+                                "sub": "National Center for Education Statistics"
+                              }
+                            ]
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:COST1_2024",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS COST1_2024",
+                            "children": [
+                              {
+                                "via": "kgn:surveyYear",
+                                "kind": "literal",
+                                "label": "\"2024-25 academic year charges\""
+                              },
+                              {
+                                "via": "kgn:referenceYear",
+                                "kind": "literal",
+                                "label": "2024"
+                              },
+                              {
+                                "via": "prov:wasAttributedTo",
+                                "kind": "agent",
+                                "label": "agent:nces",
+                                "types": [
+                                  "prov:Agent",
+                                  "prov:Organization"
+                                ],
+                                "sub": "National Center for Education Statistics"
+                              }
+                            ]
+                          },
+                          {
+                            "via": "prov:wasAssociatedWith",
+                            "kind": "agent",
+                            "label": "agent:kgn",
+                            "types": [
+                              "prov:Agent"
+                            ],
+                            "sub": "IPEDS 2024 GEO Audit Test Dataset authors"
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "more",
+                            "label": "+8 more"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:applicants 61456",
+                    "iri": "fact:admissions-enrollment.132903.applicants",
+                    "types": [
+                      "prov:Entity"
+                    ],
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "column",
+                        "label": "col:admissions-enrollment.applicants",
+                        "types": [
+                          "kgn:Column",
+                          "prov:Entity"
+                        ],
+                        "sub": "Applicants, first-time degree/cert-seeking UG, fall 2024",
+                        "children": [
+                          {
+                            "via": "prov:wasDerivedFrom",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS ADM2024",
+                            "ref": true
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"APPLCN\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"admissions-enrollment-v1.0.csv\""
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:wasGeneratedBy",
+                        "kind": "activity",
+                        "label": "act:build",
+                        "types": [
+                          "prov:Activity"
+                        ],
+                        "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                        "ref": true
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasGeneratedBy",
+                    "kind": "activity",
+                    "label": "act:admissions-enrollment.132903.admit_rate_pct",
+                    "types": [
+                      "prov:Activity"
+                    ],
+                    "children": [
+                      {
+                        "via": "prov:used",
+                        "kind": "fact",
+                        "label": "ipeds:132903 kgn:admits 24653",
+                        "iri": "fact:admissions-enrollment.132903.admits",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "ref": true
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "fact",
+                        "label": "ipeds:132903 kgn:applicants 61456",
+                        "iri": "fact:admissions-enrollment.132903.applicants",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "ref": true
+                      },
+                      {
+                        "via": "prov:wasInformedBy",
+                        "kind": "activity",
+                        "label": "act:build",
+                        "types": [
+                          "prov:Activity"
+                        ],
+                        "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                        "ref": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "agent:nces a prov:Agent, prov:Organization ; rdfs:label \"National Center for Education Statistics\" .\nagent:kgn a prov:Agent ; rdfs:label \"IPEDS 2024 GEO Audit Test Dataset authors\" .\nact:build a prov:Activity ; rdfs:label \"Build the IPEDS 2024 GEO Audit Test Dataset v1.0\" ;\n    prov:wasAssociatedWith agent:kgn ;\n    prov:used src:ADM2024 .\nsrc:ADM2024 a prov:Entity ;\n    rdfs:label \"IPEDS ADM2024\" ;\n    prov:wasAttributedTo agent:nces ;\n    kgn:surveyYear \"Fall 2024 admissions\" ;\n    kgn:referenceYear 2024 .\ncol:admissions-enrollment.admit_rate_pct a kgn:Column, prov:Entity ;\n    rdfs:label \"Admission rate (%), computed\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"admit_rate_pct\" ;\n    kgn:ipedsVariable \"ADMSSN/APPLCN\" ;\n    kgn:isDerived true ;\n    kgn:derivationNote \"derived = admits/applicants*100\" ;\n    prov:wasDerivedFrom src:ADM2024 .\ncol:admissions-enrollment.admits a kgn:Column, prov:Entity ;\n    rdfs:label \"Admissions (admitted applicants)\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"admits\" ;\n    kgn:ipedsVariable \"ADMSSN\" ;\n    prov:wasDerivedFrom src:ADM2024 .\ncol:admissions-enrollment.applicants a kgn:Column, prov:Entity ;\n    rdfs:label \"Applicants, first-time degree/cert-seeking UG, fall 2024\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"applicants\" ;\n    kgn:ipedsVariable \"APPLCN\" ;\n    prov:wasDerivedFrom src:ADM2024 .\n\nipeds:132903 kgn:admits 24653 ~ fact:admissions-enrollment.132903.admits\n    {| a prov:Entity ; prov:wasDerivedFrom col:admissions-enrollment.admits ; prov:wasGeneratedBy act:build |} .\nipeds:132903 kgn:applicants 61456 ~ fact:admissions-enrollment.132903.applicants\n    {| a prov:Entity ; prov:wasDerivedFrom col:admissions-enrollment.applicants ; prov:wasGeneratedBy act:build |} .\nipeds:132903 kgn:admitRatePct 40.1 ~ fact:admissions-enrollment.132903.admit_rate_pct\n    {| a prov:Entity ; prov:wasDerivedFrom col:admissions-enrollment.admit_rate_pct, fact:admissions-enrollment.132903.admits, fact:admissions-enrollment.132903.applicants ; prov:wasGeneratedBy act:admissions-enrollment.132903.admit_rate_pct |} .\nact:admissions-enrollment.132903.admit_rate_pct a prov:Activity ;\n    prov:wasInformedBy act:build ;\n    prov:used fact:admissions-enrollment.132903.admits, fact:admissions-enrollment.132903.applicants .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:admitRatePct ?value ~ ?fact .\n  ?fact prov:wasDerivedFrom ?col .\n  ?col a kgn:Column ; kgn:ipedsVariable ?variable ; kgn:datasetFile ?datasetFile ;\n       prov:wasDerivedFrom ?source .\n  ?source kgn:surveyYear ?surveyYear .\n  OPTIONAL {\n    ?fact prov:wasGeneratedBy ?activity .\n    ?activity prov:wasInformedBy act:build ;   # a calculation, not the build itself,\n              prov:used ?input .               # which used every source file\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        }
+      },
+      "wikidata": {
+        "kind": "triple",
+        "label": "wd:[132903] p:[admit_rate_pct] → statement node",
+        "children": [
+          {
+            "via": "statement",
+            "kind": "concept",
+            "label": "wds:… (one node per statement)",
+            "children": [
+              {
+                "via": "ps: (main value)",
+                "kind": "literal",
+                "label": "40.1"
+              },
+              {
+                "via": "pq:P585 point in time (qualifier)",
+                "kind": "literal",
+                "label": "2024"
+              },
+              {
+                "via": "pq:P459 determination method (qualifier)",
+                "kind": "concept",
+                "label": "ADMSSN/APPLCN",
+                "sub": "would have to be an item"
+              },
+              {
+                "via": "wikibase:rank",
+                "kind": "concept",
+                "label": "wikibase:PreferredRank",
+                "sub": "newest survey; older years drop to normal rank"
+              },
+              {
+                "via": "prov:wasDerivedFrom (reference)",
+                "kind": "concept",
+                "label": "reference node",
+                "children": [
+                  {
+                    "via": "pr:P248 stated in",
+                    "kind": "source",
+                    "label": "IPEDS ADM2024",
+                    "sub": "an item for the survey file"
+                  },
+                  {
+                    "via": "pr:P854 reference URL",
+                    "kind": "concept",
+                    "label": "the NCES download page"
+                  },
+                  {
+                    "via": "pr:P813 retrieved",
+                    "kind": "concept",
+                    "label": "download date (not in the dictionary)"
+                  }
+                ]
+              },
+              {
+                "via": "inputs",
+                "kind": "missing",
+                "label": "no standard place to point at the statements it was calculated from"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "outcomes.gr4_rate_150_bach_pct",
+      "unitid": "132903",
+      "column": "gr4_rate_150_bach_pct",
+      "label": "Bachelor's-seeking graduation rate within 150% (6 yrs)",
+      "file": "outcomes-v1.0.csv",
+      "value": 78.0,
+      "subject": "ipeds:132903",
+      "predicate": "kgn:gr4Rate150BachPct",
+      "derived": true,
+      "truth": {
+        "value": [
+          78.0
+        ],
+        "source": [
+          "GR2024"
+        ],
+        "variable": [
+          "GRTYPE 9/8"
+        ],
+        "surveyYear": [
+          "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+        ],
+        "datasetFile": [
+          "outcomes-v1.0.csv"
+        ],
+        "inputs": [
+          [
+            "kgn:gr4CohortBach",
+            7052
+          ],
+          [
+            "var:GR2024.GRTYPE-9",
+            null
+          ]
+        ]
+      },
+      "approaches": {
+        "bare": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "not recorded",
+            "variable": "not recorded",
+            "surveyYear": "not recorded",
+            "datasetFile": "not recorded",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              78.0
+            ],
+            "source": [],
+            "variable": [],
+            "surveyYear": [],
+            "datasetFile": [],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:gr4Rate150BachPct 78.0",
+            "children": []
+          },
+          "code": "ipeds:132903 kgn:gr4CohortBach 7052 .\nipeds:132903 kgn:gr4Rate150BachPct 78.0 .\n",
+          "query": "SELECT ?value WHERE {\n  ipeds:132903 kgn:gr4Rate150BachPct ?value .\n}\n"
+        },
+        "rdf12": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              78.0
+            ],
+            "source": [
+              "GR2024"
+            ],
+            "variable": [
+              "GRTYPE 9/8"
+            ],
+            "surveyYear": [
+              "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+            ],
+            "datasetFile": [
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": [
+              [
+                "kgn:gr4CohortBach",
+                7052
+              ],
+              [
+                "var:GR2024.GRTYPE-9",
+                null
+              ]
+            ]
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:gr4Rate150BachPct 78.0",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:outcomes.132903.gr4_rate_150_bach_pct",
+                "types": [],
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:outcomes.gr4_rate_150_bach_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Bachelor's-seeking graduation rate within 150% (6 yrs)",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:GR2024",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS GR2024"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"GRTYPE 9/8\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"outcomes-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2018"
+                      },
+                      {
+                        "via": "kgn:isDerived",
+                        "kind": "literal",
+                        "label": "true"
+                      },
+                      {
+                        "via": "kgn:derivationNote",
+                        "kind": "literal",
+                        "label": "\"GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:gr4CohortBach 7052",
+                    "iri": "fact:outcomes.132903.gr4_cohort_bach",
+                    "types": [],
+                    "children": [
+                      {
+                        "via": "kgn:column",
+                        "kind": "column",
+                        "label": "col:outcomes.gr4_cohort_bach",
+                        "types": [
+                          "kgn:Column"
+                        ],
+                        "sub": "4-yr inst: adjusted bachelor's-seeking cohort",
+                        "children": [
+                          {
+                            "via": "kgn:ipedsSourceFile",
+                            "kind": "source",
+                            "label": "src:GR2024",
+                            "types": [
+                              "kgn:SourceFile"
+                            ],
+                            "sub": "IPEDS GR2024"
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"GRTYPE=8\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"outcomes-v1.0.csv\""
+                          },
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2018"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "variable",
+                    "label": "var:GR2024.GRTYPE-9",
+                    "types": [
+                      "kgn:Variable"
+                    ],
+                    "sub": "GR2024 GRTYPE=9 (not kept in the dataset)",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:GR2024",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS GR2024"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:GR2024 a kgn:SourceFile ; rdfs:label \"IPEDS GR2024\" .\ncol:outcomes.gr4_cohort_bach a kgn:Column ;\n    rdfs:label \"4-yr inst: adjusted bachelor's-seeking cohort\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"gr4_cohort_bach\" ;\n    kgn:ipedsVariable \"GRTYPE=8\" ;\n    kgn:surveyYear \"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\" ;\n    kgn:referenceYear 2018 ;\n    kgn:ipedsSourceFile src:GR2024 .\ncol:outcomes.gr4_rate_150_bach_pct a kgn:Column ;\n    rdfs:label \"Bachelor's-seeking graduation rate within 150% (6 yrs)\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"gr4_rate_150_bach_pct\" ;\n    kgn:ipedsVariable \"GRTYPE 9/8\" ;\n    kgn:isDerived true ;\n    kgn:derivationNote \"GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100\" ;\n    kgn:surveyYear \"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\" ;\n    kgn:referenceYear 2018 ;\n    kgn:ipedsSourceFile src:GR2024 .\nvar:GR2024.GRTYPE-9 a kgn:Variable ; rdfs:label \"GR2024 GRTYPE=9 (not kept in the dataset)\" ;\n    kgn:ipedsSourceFile src:GR2024 .\n\nipeds:132903 kgn:gr4CohortBach 7052 ~ fact:outcomes.132903.gr4_cohort_bach\n    {| kgn:column col:outcomes.gr4_cohort_bach |} .\nipeds:132903 kgn:gr4Rate150BachPct 78.0 ~ fact:outcomes.132903.gr4_rate_150_bach_pct\n    {| kgn:column col:outcomes.gr4_rate_150_bach_pct ; kgn:derivedFrom fact:outcomes.132903.gr4_cohort_bach, var:GR2024.GRTYPE-9 |} .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:gr4Rate150BachPct ?value ~ ?fact {| kgn:column ?col |} .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        },
+        "graphs": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "not recorded",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              78.0
+            ],
+            "source": [
+              "GR2024"
+            ],
+            "variable": [],
+            "surveyYear": [
+              "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+            ],
+            "datasetFile": [
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:gr4Rate150BachPct 78.0",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "graph",
+                "label": "g:GR2024",
+                "types": [
+                  "kgn:SourceGraph"
+                ],
+                "sub": "IPEDS GR2024",
+                "size": 329,
+                "children": [
+                  {
+                    "via": "kgn:ipedsSourceFile",
+                    "kind": "literal",
+                    "label": "\"GR2024\""
+                  },
+                  {
+                    "via": "kgn:datasetFile",
+                    "kind": "literal",
+                    "label": "\"outcomes-v1.0.csv\""
+                  },
+                  {
+                    "via": "kgn:surveyYear",
+                    "kind": "literal",
+                    "label": "\"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\""
+                  },
+                  {
+                    "via": "kgn:referenceYear",
+                    "kind": "literal",
+                    "label": "2018"
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "g:GR2024 a kgn:SourceGraph ;\n    rdfs:label \"IPEDS GR2024\" ;\n    kgn:ipedsSourceFile \"GR2024\" ;\n    kgn:surveyYear \"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\" ;\n    kgn:referenceYear 2018 ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" .\n\ng:GR2024 {\n    ipeds:132903 kgn:gr4CohortBach 7052 .\n    ipeds:132903 kgn:gr4Rate150BachPct 78.0 .\n}\n",
+          "query": "SELECT ?value ?source ?surveyYear ?datasetFile WHERE {\n  GRAPH ?g { ipeds:132903 kgn:gr4Rate150BachPct ?value }\n  ?g kgn:ipedsSourceFile ?source ; kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n}\n"
+        },
+        "graphs-per-fact": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              78.0
+            ],
+            "source": [
+              "GR2024"
+            ],
+            "variable": [
+              "GRTYPE 9/8"
+            ],
+            "surveyYear": [
+              "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+            ],
+            "datasetFile": [
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": [
+              [
+                "kgn:gr4CohortBach",
+                7052
+              ],
+              [
+                "var:GR2024.GRTYPE-9",
+                null
+              ]
+            ]
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:gr4Rate150BachPct 78.0",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "fact",
+                "label": "fact:outcomes.132903.gr4_rate_150_bach_pct",
+                "types": [],
+                "size": 1,
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:outcomes.gr4_rate_150_bach_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Bachelor's-seeking graduation rate within 150% (6 yrs)",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:GR2024",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS GR2024"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"GRTYPE 9/8\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"outcomes-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2018"
+                      },
+                      {
+                        "via": "kgn:isDerived",
+                        "kind": "literal",
+                        "label": "true"
+                      },
+                      {
+                        "via": "kgn:derivationNote",
+                        "kind": "literal",
+                        "label": "\"GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:gr4CohortBach 7052",
+                    "iri": "fact:outcomes.132903.gr4_cohort_bach",
+                    "types": [],
+                    "size": 1,
+                    "children": [
+                      {
+                        "via": "kgn:column",
+                        "kind": "column",
+                        "label": "col:outcomes.gr4_cohort_bach",
+                        "types": [
+                          "kgn:Column"
+                        ],
+                        "sub": "4-yr inst: adjusted bachelor's-seeking cohort",
+                        "children": [
+                          {
+                            "via": "kgn:ipedsSourceFile",
+                            "kind": "source",
+                            "label": "src:GR2024",
+                            "types": [
+                              "kgn:SourceFile"
+                            ],
+                            "sub": "IPEDS GR2024"
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"GRTYPE=8\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"outcomes-v1.0.csv\""
+                          },
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2018"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "via": "kgn:derivedFrom",
+                    "kind": "variable",
+                    "label": "var:GR2024.GRTYPE-9",
+                    "types": [
+                      "kgn:Variable"
+                    ],
+                    "sub": "GR2024 GRTYPE=9 (not kept in the dataset)",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:GR2024",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS GR2024"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:GR2024 a kgn:SourceFile ; rdfs:label \"IPEDS GR2024\" .\ncol:outcomes.gr4_cohort_bach a kgn:Column ;\n    rdfs:label \"4-yr inst: adjusted bachelor's-seeking cohort\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"gr4_cohort_bach\" ;\n    kgn:ipedsVariable \"GRTYPE=8\" ;\n    kgn:surveyYear \"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\" ;\n    kgn:referenceYear 2018 ;\n    kgn:ipedsSourceFile src:GR2024 .\ncol:outcomes.gr4_rate_150_bach_pct a kgn:Column ;\n    rdfs:label \"Bachelor's-seeking graduation rate within 150% (6 yrs)\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"gr4_rate_150_bach_pct\" ;\n    kgn:ipedsVariable \"GRTYPE 9/8\" ;\n    kgn:isDerived true ;\n    kgn:derivationNote \"GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100\" ;\n    kgn:surveyYear \"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\" ;\n    kgn:referenceYear 2018 ;\n    kgn:ipedsSourceFile src:GR2024 .\nvar:GR2024.GRTYPE-9 a kgn:Variable ; rdfs:label \"GR2024 GRTYPE=9 (not kept in the dataset)\" ;\n    kgn:ipedsSourceFile src:GR2024 .\n\nfact:outcomes.132903.gr4_cohort_bach kgn:column col:outcomes.gr4_cohort_bach .\nfact:outcomes.132903.gr4_cohort_bach { ipeds:132903 kgn:gr4CohortBach 7052 }\nfact:outcomes.132903.gr4_rate_150_bach_pct kgn:column col:outcomes.gr4_rate_150_bach_pct ;\n    kgn:derivedFrom fact:outcomes.132903.gr4_cohort_bach, var:GR2024.GRTYPE-9 .\nfact:outcomes.132903.gr4_rate_150_bach_pct { ipeds:132903 kgn:gr4Rate150BachPct 78.0 }\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  GRAPH ?fact { ipeds:132903 kgn:gr4Rate150BachPct ?value }\n  ?fact kgn:column ?col .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { GRAPH ?input { ?s ?inputProperty ?inputValue } }\n  }\n}\n"
+        },
+        "prov": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              78.0
+            ],
+            "source": [
+              "GR2024"
+            ],
+            "variable": [
+              "GRTYPE 9/8"
+            ],
+            "surveyYear": [
+              "GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)"
+            ],
+            "datasetFile": [
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": [
+              [
+                "kgn:gr4CohortBach",
+                7052
+              ],
+              [
+                "var:GR2024.GRTYPE-9",
+                null
+              ]
+            ]
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:gr4Rate150BachPct 78.0",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:outcomes.132903.gr4_rate_150_bach_pct",
+                "types": [
+                  "prov:Entity"
+                ],
+                "children": [
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "column",
+                    "label": "col:outcomes.gr4_rate_150_bach_pct",
+                    "types": [
+                      "kgn:Column",
+                      "prov:Entity"
+                    ],
+                    "sub": "Bachelor's-seeking graduation rate within 150% (6 yrs)",
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "source",
+                        "label": "src:GR2024",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS GR2024",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2018"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"GRTYPE 9/8\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"outcomes-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:isDerived",
+                        "kind": "literal",
+                        "label": "true"
+                      },
+                      {
+                        "via": "kgn:derivationNote",
+                        "kind": "literal",
+                        "label": "\"GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "fact",
+                    "label": "ipeds:132903 kgn:gr4CohortBach 7052",
+                    "iri": "fact:outcomes.132903.gr4_cohort_bach",
+                    "types": [
+                      "prov:Entity"
+                    ],
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "column",
+                        "label": "col:outcomes.gr4_cohort_bach",
+                        "types": [
+                          "kgn:Column",
+                          "prov:Entity"
+                        ],
+                        "sub": "4-yr inst: adjusted bachelor's-seeking cohort",
+                        "children": [
+                          {
+                            "via": "prov:wasDerivedFrom",
+                            "kind": "source",
+                            "label": "src:GR2024",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS GR2024",
+                            "ref": true
+                          },
+                          {
+                            "via": "kgn:ipedsVariable",
+                            "kind": "literal",
+                            "label": "\"GRTYPE=8\""
+                          },
+                          {
+                            "via": "kgn:datasetFile",
+                            "kind": "literal",
+                            "label": "\"outcomes-v1.0.csv\""
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:wasGeneratedBy",
+                        "kind": "activity",
+                        "label": "act:build",
+                        "types": [
+                          "prov:Activity"
+                        ],
+                        "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                        "children": [
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:ADM2024",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS ADM2024",
+                            "children": [
+                              {
+                                "via": "kgn:surveyYear",
+                                "kind": "literal",
+                                "label": "\"Fall 2024 admissions\""
+                              },
+                              {
+                                "via": "kgn:referenceYear",
+                                "kind": "literal",
+                                "label": "2024"
+                              },
+                              {
+                                "via": "prov:wasAttributedTo",
+                                "kind": "agent",
+                                "label": "agent:nces",
+                                "types": [
+                                  "prov:Agent",
+                                  "prov:Organization"
+                                ],
+                                "sub": "National Center for Education Statistics"
+                              }
+                            ]
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:C2024DEP",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS C2024DEP",
+                            "children": [
+                              {
+                                "via": "kgn:surveyYear",
+                                "kind": "literal",
+                                "label": "\"Programs offered, 2023-24 completions survey\""
+                              },
+                              {
+                                "via": "kgn:referenceYear",
+                                "kind": "literal",
+                                "label": "2023"
+                              },
+                              {
+                                "via": "prov:wasAttributedTo",
+                                "kind": "agent",
+                                "label": "agent:nces",
+                                "types": [
+                                  "prov:Agent",
+                                  "prov:Organization"
+                                ],
+                                "sub": "National Center for Education Statistics"
+                              }
+                            ]
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:C2024_A",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS C2024_A",
+                            "children": [
+                              {
+                                "via": "kgn:surveyYear",
+                                "kind": "literal",
+                                "label": "\"Awards conferred July 1, 2023 - June 30, 2024\""
+                              },
+                              {
+                                "via": "kgn:referenceYear",
+                                "kind": "literal",
+                                "label": "2023"
+                              },
+                              {
+                                "via": "prov:wasAttributedTo",
+                                "kind": "agent",
+                                "label": "agent:nces",
+                                "types": [
+                                  "prov:Agent",
+                                  "prov:Organization"
+                                ],
+                                "sub": "National Center for Education Statistics"
+                              }
+                            ]
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "source",
+                            "label": "src:COST1_2024",
+                            "types": [
+                              "prov:Entity"
+                            ],
+                            "sub": "IPEDS COST1_2024",
+                            "children": [
+                              {
+                                "via": "kgn:surveyYear",
+                                "kind": "literal",
+                                "label": "\"2024-25 academic year charges\""
+                              },
+                              {
+                                "via": "kgn:referenceYear",
+                                "kind": "literal",
+                                "label": "2024"
+                              },
+                              {
+                                "via": "prov:wasAttributedTo",
+                                "kind": "agent",
+                                "label": "agent:nces",
+                                "types": [
+                                  "prov:Agent",
+                                  "prov:Organization"
+                                ],
+                                "sub": "National Center for Education Statistics"
+                              }
+                            ]
+                          },
+                          {
+                            "via": "prov:wasAssociatedWith",
+                            "kind": "agent",
+                            "label": "agent:kgn",
+                            "types": [
+                              "prov:Agent"
+                            ],
+                            "sub": "IPEDS 2024 GEO Audit Test Dataset authors"
+                          },
+                          {
+                            "via": "prov:used",
+                            "kind": "more",
+                            "label": "+8 more"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "variable",
+                    "label": "var:GR2024.GRTYPE-9",
+                    "types": [
+                      "prov:Entity"
+                    ],
+                    "sub": "GR2024 GRTYPE=9 (not kept in the dataset)",
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "source",
+                        "label": "src:GR2024",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS GR2024",
+                        "ref": true
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasGeneratedBy",
+                    "kind": "activity",
+                    "label": "act:outcomes.132903.gr4_rate_150_bach_pct",
+                    "types": [
+                      "prov:Activity"
+                    ],
+                    "children": [
+                      {
+                        "via": "prov:used",
+                        "kind": "fact",
+                        "label": "ipeds:132903 kgn:gr4CohortBach 7052",
+                        "iri": "fact:outcomes.132903.gr4_cohort_bach",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "ref": true
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "variable",
+                        "label": "var:GR2024.GRTYPE-9",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "GR2024 GRTYPE=9 (not kept in the dataset)",
+                        "ref": true
+                      },
+                      {
+                        "via": "prov:wasInformedBy",
+                        "kind": "activity",
+                        "label": "act:build",
+                        "types": [
+                          "prov:Activity"
+                        ],
+                        "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                        "ref": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "agent:nces a prov:Agent, prov:Organization ; rdfs:label \"National Center for Education Statistics\" .\nagent:kgn a prov:Agent ; rdfs:label \"IPEDS 2024 GEO Audit Test Dataset authors\" .\nact:build a prov:Activity ; rdfs:label \"Build the IPEDS 2024 GEO Audit Test Dataset v1.0\" ;\n    prov:wasAssociatedWith agent:kgn ;\n    prov:used src:GR2024 .\nsrc:GR2024 a prov:Entity ;\n    rdfs:label \"IPEDS GR2024\" ;\n    prov:wasAttributedTo agent:nces ;\n    kgn:surveyYear \"GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024)\" ;\n    kgn:referenceYear 2018 .\ncol:outcomes.gr4_cohort_bach a kgn:Column, prov:Entity ;\n    rdfs:label \"4-yr inst: adjusted bachelor's-seeking cohort\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"gr4_cohort_bach\" ;\n    kgn:ipedsVariable \"GRTYPE=8\" ;\n    prov:wasDerivedFrom src:GR2024 .\ncol:outcomes.gr4_rate_150_bach_pct a kgn:Column, prov:Entity ;\n    rdfs:label \"Bachelor's-seeking graduation rate within 150% (6 yrs)\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"gr4_rate_150_bach_pct\" ;\n    kgn:ipedsVariable \"GRTYPE 9/8\" ;\n    kgn:isDerived true ;\n    kgn:derivationNote \"GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100\" ;\n    prov:wasDerivedFrom src:GR2024 .\nvar:GR2024.GRTYPE-9 a prov:Entity ; rdfs:label \"GR2024 GRTYPE=9 (not kept in the dataset)\" ;\n    prov:wasDerivedFrom src:GR2024 .\n\nipeds:132903 kgn:gr4CohortBach 7052 ~ fact:outcomes.132903.gr4_cohort_bach\n    {| a prov:Entity ; prov:wasDerivedFrom col:outcomes.gr4_cohort_bach ; prov:wasGeneratedBy act:build |} .\nipeds:132903 kgn:gr4Rate150BachPct 78.0 ~ fact:outcomes.132903.gr4_rate_150_bach_pct\n    {| a prov:Entity ; prov:wasDerivedFrom col:outcomes.gr4_rate_150_bach_pct, fact:outcomes.132903.gr4_cohort_bach, var:GR2024.GRTYPE-9 ; prov:wasGeneratedBy act:outcomes.132903.gr4_rate_150_bach_pct |} .\nact:outcomes.132903.gr4_rate_150_bach_pct a prov:Activity ;\n    prov:wasInformedBy act:build ;\n    prov:used fact:outcomes.132903.gr4_cohort_bach, var:GR2024.GRTYPE-9 .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:gr4Rate150BachPct ?value ~ ?fact .\n  ?fact prov:wasDerivedFrom ?col .\n  ?col a kgn:Column ; kgn:ipedsVariable ?variable ; kgn:datasetFile ?datasetFile ;\n       prov:wasDerivedFrom ?source .\n  ?source kgn:surveyYear ?surveyYear .\n  OPTIONAL {\n    ?fact prov:wasGeneratedBy ?activity .\n    ?activity prov:wasInformedBy act:build ;   # a calculation, not the build itself,\n              prov:used ?input .               # which used every source file\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        }
+      },
+      "wikidata": {
+        "kind": "triple",
+        "label": "wd:[132903] p:[gr4_rate_150_bach_pct] → statement node",
+        "children": [
+          {
+            "via": "statement",
+            "kind": "concept",
+            "label": "wds:… (one node per statement)",
+            "children": [
+              {
+                "via": "ps: (main value)",
+                "kind": "literal",
+                "label": "78.0"
+              },
+              {
+                "via": "pq:P585 point in time (qualifier)",
+                "kind": "literal",
+                "label": "2018"
+              },
+              {
+                "via": "pq:P459 determination method (qualifier)",
+                "kind": "concept",
+                "label": "GRTYPE 9/8",
+                "sub": "would have to be an item"
+              },
+              {
+                "via": "wikibase:rank",
+                "kind": "concept",
+                "label": "wikibase:PreferredRank",
+                "sub": "newest survey; older years drop to normal rank"
+              },
+              {
+                "via": "prov:wasDerivedFrom (reference)",
+                "kind": "concept",
+                "label": "reference node",
+                "children": [
+                  {
+                    "via": "pr:P248 stated in",
+                    "kind": "source",
+                    "label": "IPEDS GR2024",
+                    "sub": "an item for the survey file"
+                  },
+                  {
+                    "via": "pr:P854 reference URL",
+                    "kind": "concept",
+                    "label": "the NCES download page"
+                  },
+                  {
+                    "via": "pr:P813 retrieved",
+                    "kind": "concept",
+                    "label": "download date (not in the dictionary)"
+                  }
+                ]
+              },
+              {
+                "via": "inputs",
+                "kind": "missing",
+                "label": "no standard place to point at the statements it was calculated from"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "cost-aid.pct_ftft_pell",
+      "unitid": "132903",
+      "column": "pct_ftft_pell",
+      "label": "% FTFT UG awarded Pell grants",
+      "file": "cost-aid-v1.0.csv",
+      "value": 25,
+      "subject": "ipeds:132903",
+      "predicate": "kgn:pctFtftPell",
+      "derived": false,
+      "truth": {
+        "value": [
+          25
+        ],
+        "source": [
+          "SFA2324"
+        ],
+        "variable": [
+          "PGRNT_P"
+        ],
+        "surveyYear": [
+          "2023-24 aid year"
+        ],
+        "datasetFile": [
+          "cost-aid-v1.0.csv"
+        ],
+        "inputs": []
+      },
+      "approaches": {
+        "bare": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "not recorded",
+            "variable": "not recorded",
+            "surveyYear": "not recorded",
+            "datasetFile": "not recorded",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              25
+            ],
+            "source": [],
+            "variable": [],
+            "surveyYear": [],
+            "datasetFile": [],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:pctFtftPell 25",
+            "children": []
+          },
+          "code": "ipeds:132903 kgn:pctFtftPell 25 .\n",
+          "query": "SELECT ?value WHERE {\n  ipeds:132903 kgn:pctFtftPell ?value .\n}\n"
+        },
+        "rdf12": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              25
+            ],
+            "source": [
+              "SFA2324"
+            ],
+            "variable": [
+              "PGRNT_P"
+            ],
+            "surveyYear": [
+              "2023-24 aid year"
+            ],
+            "datasetFile": [
+              "cost-aid-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:pctFtftPell 25",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:cost-aid.132903.pct_ftft_pell",
+                "types": [],
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:cost-aid.pct_ftft_pell",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "% FTFT UG awarded Pell grants",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:SFA2324",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS SFA2324"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"PGRNT_P\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"cost-aid-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"2023-24 aid year\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2023"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:SFA2324 a kgn:SourceFile ; rdfs:label \"IPEDS SFA2324\" .\ncol:cost-aid.pct_ftft_pell a kgn:Column ;\n    rdfs:label \"% FTFT UG awarded Pell grants\" ;\n    kgn:datasetFile \"cost-aid-v1.0.csv\" ;\n    kgn:columnName \"pct_ftft_pell\" ;\n    kgn:ipedsVariable \"PGRNT_P\" ;\n    kgn:surveyYear \"2023-24 aid year\" ;\n    kgn:referenceYear 2023 ;\n    kgn:ipedsSourceFile src:SFA2324 .\n\nipeds:132903 kgn:pctFtftPell 25 ~ fact:cost-aid.132903.pct_ftft_pell\n    {| kgn:column col:cost-aid.pct_ftft_pell |} .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:pctFtftPell ?value ~ ?fact {| kgn:column ?col |} .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        },
+        "graphs": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "not recorded",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              25
+            ],
+            "source": [
+              "SFA2324"
+            ],
+            "variable": [],
+            "surveyYear": [
+              "2023-24 aid year"
+            ],
+            "datasetFile": [
+              "cost-aid-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:pctFtftPell 25",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "graph",
+                "label": "g:SFA2324",
+                "types": [
+                  "kgn:SourceGraph"
+                ],
+                "sub": "IPEDS SFA2324",
+                "size": 748,
+                "children": [
+                  {
+                    "via": "kgn:ipedsSourceFile",
+                    "kind": "literal",
+                    "label": "\"SFA2324\""
+                  },
+                  {
+                    "via": "kgn:datasetFile",
+                    "kind": "literal",
+                    "label": "\"cost-aid-v1.0.csv\""
+                  },
+                  {
+                    "via": "kgn:surveyYear",
+                    "kind": "literal",
+                    "label": "\"2023-24 aid year\""
+                  },
+                  {
+                    "via": "kgn:referenceYear",
+                    "kind": "literal",
+                    "label": "2023"
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "g:SFA2324 a kgn:SourceGraph ;\n    rdfs:label \"IPEDS SFA2324\" ;\n    kgn:ipedsSourceFile \"SFA2324\" ;\n    kgn:surveyYear \"2023-24 aid year\" ;\n    kgn:referenceYear 2023 ;\n    kgn:datasetFile \"cost-aid-v1.0.csv\" .\n\ng:SFA2324 {\n    ipeds:132903 kgn:pctFtftPell 25 .\n}\n",
+          "query": "SELECT ?value ?source ?surveyYear ?datasetFile WHERE {\n  GRAPH ?g { ipeds:132903 kgn:pctFtftPell ?value }\n  ?g kgn:ipedsSourceFile ?source ; kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n}\n"
+        },
+        "graphs-per-fact": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              25
+            ],
+            "source": [
+              "SFA2324"
+            ],
+            "variable": [
+              "PGRNT_P"
+            ],
+            "surveyYear": [
+              "2023-24 aid year"
+            ],
+            "datasetFile": [
+              "cost-aid-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:pctFtftPell 25",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "fact",
+                "label": "fact:cost-aid.132903.pct_ftft_pell",
+                "types": [],
+                "size": 1,
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:cost-aid.pct_ftft_pell",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "% FTFT UG awarded Pell grants",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:SFA2324",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS SFA2324"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"PGRNT_P\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"cost-aid-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"2023-24 aid year\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2023"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:SFA2324 a kgn:SourceFile ; rdfs:label \"IPEDS SFA2324\" .\ncol:cost-aid.pct_ftft_pell a kgn:Column ;\n    rdfs:label \"% FTFT UG awarded Pell grants\" ;\n    kgn:datasetFile \"cost-aid-v1.0.csv\" ;\n    kgn:columnName \"pct_ftft_pell\" ;\n    kgn:ipedsVariable \"PGRNT_P\" ;\n    kgn:surveyYear \"2023-24 aid year\" ;\n    kgn:referenceYear 2023 ;\n    kgn:ipedsSourceFile src:SFA2324 .\n\nfact:cost-aid.132903.pct_ftft_pell kgn:column col:cost-aid.pct_ftft_pell .\nfact:cost-aid.132903.pct_ftft_pell { ipeds:132903 kgn:pctFtftPell 25 }\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  GRAPH ?fact { ipeds:132903 kgn:pctFtftPell ?value }\n  ?fact kgn:column ?col .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { GRAPH ?input { ?s ?inputProperty ?inputValue } }\n  }\n}\n"
+        },
+        "prov": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              25
+            ],
+            "source": [
+              "SFA2324"
+            ],
+            "variable": [
+              "PGRNT_P"
+            ],
+            "surveyYear": [
+              "2023-24 aid year"
+            ],
+            "datasetFile": [
+              "cost-aid-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:pctFtftPell 25",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:cost-aid.132903.pct_ftft_pell",
+                "types": [
+                  "prov:Entity"
+                ],
+                "children": [
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "column",
+                    "label": "col:cost-aid.pct_ftft_pell",
+                    "types": [
+                      "kgn:Column",
+                      "prov:Entity"
+                    ],
+                    "sub": "% FTFT UG awarded Pell grants",
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "source",
+                        "label": "src:SFA2324",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS SFA2324",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"2023-24 aid year\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2023"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"PGRNT_P\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"cost-aid-v1.0.csv\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasGeneratedBy",
+                    "kind": "activity",
+                    "label": "act:build",
+                    "types": [
+                      "prov:Activity"
+                    ],
+                    "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                    "children": [
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:ADM2024",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS ADM2024",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 admissions\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:C2024DEP",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS C2024DEP",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Programs offered, 2023-24 completions survey\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2023"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:C2024_A",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS C2024_A",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Awards conferred July 1, 2023 - June 30, 2024\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2023"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:COST1_2024",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS COST1_2024",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"2024-25 academic year charges\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:wasAssociatedWith",
+                        "kind": "agent",
+                        "label": "agent:kgn",
+                        "types": [
+                          "prov:Agent"
+                        ],
+                        "sub": "IPEDS 2024 GEO Audit Test Dataset authors"
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "more",
+                        "label": "+8 more"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "agent:nces a prov:Agent, prov:Organization ; rdfs:label \"National Center for Education Statistics\" .\nagent:kgn a prov:Agent ; rdfs:label \"IPEDS 2024 GEO Audit Test Dataset authors\" .\nact:build a prov:Activity ; rdfs:label \"Build the IPEDS 2024 GEO Audit Test Dataset v1.0\" ;\n    prov:wasAssociatedWith agent:kgn ;\n    prov:used src:SFA2324 .\nsrc:SFA2324 a prov:Entity ;\n    rdfs:label \"IPEDS SFA2324\" ;\n    prov:wasAttributedTo agent:nces ;\n    kgn:surveyYear \"2023-24 aid year\" ;\n    kgn:referenceYear 2023 .\ncol:cost-aid.pct_ftft_pell a kgn:Column, prov:Entity ;\n    rdfs:label \"% FTFT UG awarded Pell grants\" ;\n    kgn:datasetFile \"cost-aid-v1.0.csv\" ;\n    kgn:columnName \"pct_ftft_pell\" ;\n    kgn:ipedsVariable \"PGRNT_P\" ;\n    prov:wasDerivedFrom src:SFA2324 .\n\nipeds:132903 kgn:pctFtftPell 25 ~ fact:cost-aid.132903.pct_ftft_pell\n    {| a prov:Entity ; prov:wasDerivedFrom col:cost-aid.pct_ftft_pell ; prov:wasGeneratedBy act:build |} .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:pctFtftPell ?value ~ ?fact .\n  ?fact prov:wasDerivedFrom ?col .\n  ?col a kgn:Column ; kgn:ipedsVariable ?variable ; kgn:datasetFile ?datasetFile ;\n       prov:wasDerivedFrom ?source .\n  ?source kgn:surveyYear ?surveyYear .\n  OPTIONAL {\n    ?fact prov:wasGeneratedBy ?activity .\n    ?activity prov:wasInformedBy act:build ;   # a calculation, not the build itself,\n              prov:used ?input .               # which used every source file\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        }
+      },
+      "wikidata": {
+        "kind": "triple",
+        "label": "wd:[132903] p:[pct_ftft_pell] → statement node",
+        "children": [
+          {
+            "via": "statement",
+            "kind": "concept",
+            "label": "wds:… (one node per statement)",
+            "children": [
+              {
+                "via": "ps: (main value)",
+                "kind": "literal",
+                "label": "25"
+              },
+              {
+                "via": "pq:P585 point in time (qualifier)",
+                "kind": "literal",
+                "label": "2023"
+              },
+              {
+                "via": "wikibase:rank",
+                "kind": "concept",
+                "label": "wikibase:PreferredRank",
+                "sub": "newest survey; older years drop to normal rank"
+              },
+              {
+                "via": "prov:wasDerivedFrom (reference)",
+                "kind": "concept",
+                "label": "reference node",
+                "children": [
+                  {
+                    "via": "pr:P248 stated in",
+                    "kind": "source",
+                    "label": "IPEDS SFA2324",
+                    "sub": "an item for the survey file"
+                  },
+                  {
+                    "via": "pr:P854 reference URL",
+                    "kind": "concept",
+                    "label": "the NCES download page"
+                  },
+                  {
+                    "via": "pr:P813 retrieved",
+                    "kind": "concept",
+                    "label": "download date (not in the dictionary)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "outcomes.retention_rate_ft_pct",
+      "unitid": "132903",
+      "column": "retention_rate_ft_pct",
+      "label": "Full-time retention rate (%) (duplicate of admissions-enrollment for convenience)",
+      "file": "outcomes-v1.0.csv",
+      "value": 92,
+      "subject": "ipeds:132903",
+      "predicate": "kgn:retentionRateFtPct",
+      "derived": false,
+      "truth": {
+        "value": [
+          92
+        ],
+        "source": [
+          "EF2024D"
+        ],
+        "variable": [
+          "RET_PCF"
+        ],
+        "surveyYear": [
+          "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+        ],
+        "datasetFile": [
+          "admissions-enrollment-v1.0.csv",
+          "outcomes-v1.0.csv"
+        ],
+        "inputs": []
+      },
+      "approaches": {
+        "bare": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "not recorded",
+            "variable": "not recorded",
+            "surveyYear": "not recorded",
+            "datasetFile": "not recorded",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              92
+            ],
+            "source": [],
+            "variable": [],
+            "surveyYear": [],
+            "datasetFile": [],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:retentionRateFtPct 92",
+            "children": []
+          },
+          "code": "ipeds:132903 kgn:retentionRateFtPct 92 .\n",
+          "query": "SELECT ?value WHERE {\n  ipeds:132903 kgn:retentionRateFtPct ?value .\n}\n"
+        },
+        "rdf12": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              92
+            ],
+            "source": [
+              "EF2024D"
+            ],
+            "variable": [
+              "RET_PCF"
+            ],
+            "surveyYear": [
+              "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv",
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:retentionRateFtPct 92",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:admissions-enrollment.132903.retention_rate_ft_pct",
+                "types": [],
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:admissions-enrollment.retention_rate_ft_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Full-time retention rate (%), fall 2023 cohort to fall 2024",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:EF2024D",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS EF2024D"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"RET_PCF\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"admissions-enrollment-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2024"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:outcomes.132903.retention_rate_ft_pct",
+                "types": [],
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:outcomes.retention_rate_ft_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Full-time retention rate (%) (duplicate of admissions-enrollment for convenience)",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:EF2024D",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS EF2024D"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"RET_PCF\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"outcomes-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2024"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:EF2024D a kgn:SourceFile ; rdfs:label \"IPEDS EF2024D\" .\ncol:admissions-enrollment.retention_rate_ft_pct a kgn:Column ;\n    rdfs:label \"Full-time retention rate (%), fall 2023 cohort to fall 2024\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"retention_rate_ft_pct\" ;\n    kgn:ipedsVariable \"RET_PCF\" ;\n    kgn:surveyYear \"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:EF2024D .\ncol:outcomes.retention_rate_ft_pct a kgn:Column ;\n    rdfs:label \"Full-time retention rate (%) (duplicate of admissions-enrollment for convenience)\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"retention_rate_ft_pct\" ;\n    kgn:ipedsVariable \"RET_PCF\" ;\n    kgn:surveyYear \"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:EF2024D .\n\nipeds:132903 kgn:retentionRateFtPct 92 ~ fact:admissions-enrollment.132903.retention_rate_ft_pct\n    {| kgn:column col:admissions-enrollment.retention_rate_ft_pct |} .\nipeds:132903 kgn:retentionRateFtPct 92 ~ fact:outcomes.132903.retention_rate_ft_pct\n    {| kgn:column col:outcomes.retention_rate_ft_pct |} .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:retentionRateFtPct ?value ~ ?fact {| kgn:column ?col |} .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        },
+        "graphs": {
+          "status": "partial",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "not recorded",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "not recorded"
+          },
+          "got": {
+            "value": [
+              92
+            ],
+            "source": [
+              "EF2024D"
+            ],
+            "variable": [],
+            "surveyYear": [
+              "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv",
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:retentionRateFtPct 92",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "graph",
+                "label": "g:EF2024D",
+                "types": [
+                  "kgn:SourceGraph"
+                ],
+                "sub": "IPEDS EF2024D",
+                "size": 242,
+                "children": [
+                  {
+                    "via": "kgn:ipedsSourceFile",
+                    "kind": "literal",
+                    "label": "\"EF2024D\""
+                  },
+                  {
+                    "via": "kgn:datasetFile",
+                    "kind": "literal",
+                    "label": "\"admissions-enrollment-v1.0.csv\""
+                  },
+                  {
+                    "via": "kgn:datasetFile",
+                    "kind": "literal",
+                    "label": "\"outcomes-v1.0.csv\""
+                  },
+                  {
+                    "via": "kgn:surveyYear",
+                    "kind": "literal",
+                    "label": "\"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\""
+                  },
+                  {
+                    "via": "kgn:referenceYear",
+                    "kind": "literal",
+                    "label": "2024"
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "g:EF2024D a kgn:SourceGraph ;\n    rdfs:label \"IPEDS EF2024D\" ;\n    kgn:ipedsSourceFile \"EF2024D\" ;\n    kgn:surveyYear \"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\" ;\n    kgn:referenceYear 2024 ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\", \"outcomes-v1.0.csv\" .\n\ng:EF2024D {\n    ipeds:132903 kgn:retentionRateFtPct 92 .\n}\n",
+          "query": "SELECT ?value ?source ?surveyYear ?datasetFile WHERE {\n  GRAPH ?g { ipeds:132903 kgn:retentionRateFtPct ?value }\n  ?g kgn:ipedsSourceFile ?source ; kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n}\n"
+        },
+        "graphs-per-fact": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              92
+            ],
+            "source": [
+              "EF2024D"
+            ],
+            "variable": [
+              "RET_PCF"
+            ],
+            "surveyYear": [
+              "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv",
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:retentionRateFtPct 92",
+            "children": [
+              {
+                "via": "in graph",
+                "kind": "fact",
+                "label": "fact:admissions-enrollment.132903.retention_rate_ft_pct",
+                "types": [],
+                "size": 1,
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:admissions-enrollment.retention_rate_ft_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Full-time retention rate (%), fall 2023 cohort to fall 2024",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:EF2024D",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS EF2024D"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"RET_PCF\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"admissions-enrollment-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2024"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "via": "in graph",
+                "kind": "fact",
+                "label": "fact:outcomes.132903.retention_rate_ft_pct",
+                "types": [],
+                "size": 1,
+                "children": [
+                  {
+                    "via": "kgn:column",
+                    "kind": "column",
+                    "label": "col:outcomes.retention_rate_ft_pct",
+                    "types": [
+                      "kgn:Column"
+                    ],
+                    "sub": "Full-time retention rate (%) (duplicate of admissions-enrollment for convenience)",
+                    "children": [
+                      {
+                        "via": "kgn:ipedsSourceFile",
+                        "kind": "source",
+                        "label": "src:EF2024D",
+                        "types": [
+                          "kgn:SourceFile"
+                        ],
+                        "sub": "IPEDS EF2024D"
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"RET_PCF\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"outcomes-v1.0.csv\""
+                      },
+                      {
+                        "via": "kgn:surveyYear",
+                        "kind": "literal",
+                        "label": "\"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\""
+                      },
+                      {
+                        "via": "kgn:referenceYear",
+                        "kind": "literal",
+                        "label": "2024"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "src:EF2024D a kgn:SourceFile ; rdfs:label \"IPEDS EF2024D\" .\ncol:admissions-enrollment.retention_rate_ft_pct a kgn:Column ;\n    rdfs:label \"Full-time retention rate (%), fall 2023 cohort to fall 2024\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"retention_rate_ft_pct\" ;\n    kgn:ipedsVariable \"RET_PCF\" ;\n    kgn:surveyYear \"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:EF2024D .\ncol:outcomes.retention_rate_ft_pct a kgn:Column ;\n    rdfs:label \"Full-time retention rate (%) (duplicate of admissions-enrollment for convenience)\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"retention_rate_ft_pct\" ;\n    kgn:ipedsVariable \"RET_PCF\" ;\n    kgn:surveyYear \"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\" ;\n    kgn:referenceYear 2024 ;\n    kgn:ipedsSourceFile src:EF2024D .\n\nfact:admissions-enrollment.132903.retention_rate_ft_pct kgn:column col:admissions-enrollment.retention_rate_ft_pct .\nfact:admissions-enrollment.132903.retention_rate_ft_pct { ipeds:132903 kgn:retentionRateFtPct 92 }\nfact:outcomes.132903.retention_rate_ft_pct kgn:column col:outcomes.retention_rate_ft_pct .\nfact:outcomes.132903.retention_rate_ft_pct { ipeds:132903 kgn:retentionRateFtPct 92 }\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  GRAPH ?fact { ipeds:132903 kgn:retentionRateFtPct ?value }\n  ?fact kgn:column ?col .\n  ?col kgn:ipedsSourceFile ?source ; kgn:ipedsVariable ?variable ;\n       kgn:surveyYear ?surveyYear ; kgn:datasetFile ?datasetFile .\n  OPTIONAL {\n    ?fact kgn:derivedFrom ?input .\n    OPTIONAL { GRAPH ?input { ?s ?inputProperty ?inputValue } }\n  }\n}\n"
+        },
+        "prov": {
+          "status": "yes",
+          "fields": {
+            "value": "ok",
+            "source": "ok",
+            "variable": "ok",
+            "surveyYear": "ok",
+            "datasetFile": "ok",
+            "inputs": "ok"
+          },
+          "got": {
+            "value": [
+              92
+            ],
+            "source": [
+              "EF2024D"
+            ],
+            "variable": [
+              "RET_PCF"
+            ],
+            "surveyYear": [
+              "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+            ],
+            "datasetFile": [
+              "admissions-enrollment-v1.0.csv",
+              "outcomes-v1.0.csv"
+            ],
+            "inputs": []
+          },
+          "tree": {
+            "kind": "triple",
+            "label": "ipeds:132903 kgn:retentionRateFtPct 92",
+            "children": [
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:admissions-enrollment.132903.retention_rate_ft_pct",
+                "types": [
+                  "prov:Entity"
+                ],
+                "children": [
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "column",
+                    "label": "col:admissions-enrollment.retention_rate_ft_pct",
+                    "types": [
+                      "kgn:Column",
+                      "prov:Entity"
+                    ],
+                    "sub": "Full-time retention rate (%), fall 2023 cohort to fall 2024",
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "source",
+                        "label": "src:EF2024D",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS EF2024D",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"RET_PCF\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"admissions-enrollment-v1.0.csv\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasGeneratedBy",
+                    "kind": "activity",
+                    "label": "act:build",
+                    "types": [
+                      "prov:Activity"
+                    ],
+                    "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                    "children": [
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:ADM2024",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS ADM2024",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Fall 2024 admissions\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:C2024DEP",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS C2024DEP",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Programs offered, 2023-24 completions survey\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2023"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:C2024_A",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS C2024_A",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"Awards conferred July 1, 2023 - June 30, 2024\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2023"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "source",
+                        "label": "src:COST1_2024",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS COST1_2024",
+                        "children": [
+                          {
+                            "via": "kgn:surveyYear",
+                            "kind": "literal",
+                            "label": "\"2024-25 academic year charges\""
+                          },
+                          {
+                            "via": "kgn:referenceYear",
+                            "kind": "literal",
+                            "label": "2024"
+                          },
+                          {
+                            "via": "prov:wasAttributedTo",
+                            "kind": "agent",
+                            "label": "agent:nces",
+                            "types": [
+                              "prov:Agent",
+                              "prov:Organization"
+                            ],
+                            "sub": "National Center for Education Statistics"
+                          }
+                        ]
+                      },
+                      {
+                        "via": "prov:wasAssociatedWith",
+                        "kind": "agent",
+                        "label": "agent:kgn",
+                        "types": [
+                          "prov:Agent"
+                        ],
+                        "sub": "IPEDS 2024 GEO Audit Test Dataset authors"
+                      },
+                      {
+                        "via": "prov:used",
+                        "kind": "more",
+                        "label": "+8 more"
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "via": "~ reifier",
+                "kind": "fact",
+                "label": "fact:outcomes.132903.retention_rate_ft_pct",
+                "types": [
+                  "prov:Entity"
+                ],
+                "children": [
+                  {
+                    "via": "prov:wasDerivedFrom",
+                    "kind": "column",
+                    "label": "col:outcomes.retention_rate_ft_pct",
+                    "types": [
+                      "kgn:Column",
+                      "prov:Entity"
+                    ],
+                    "sub": "Full-time retention rate (%) (duplicate of admissions-enrollment for convenience)",
+                    "children": [
+                      {
+                        "via": "prov:wasDerivedFrom",
+                        "kind": "source",
+                        "label": "src:EF2024D",
+                        "types": [
+                          "prov:Entity"
+                        ],
+                        "sub": "IPEDS EF2024D",
+                        "ref": true
+                      },
+                      {
+                        "via": "kgn:ipedsVariable",
+                        "kind": "literal",
+                        "label": "\"RET_PCF\""
+                      },
+                      {
+                        "via": "kgn:datasetFile",
+                        "kind": "literal",
+                        "label": "\"outcomes-v1.0.csv\""
+                      }
+                    ]
+                  },
+                  {
+                    "via": "prov:wasGeneratedBy",
+                    "kind": "activity",
+                    "label": "act:build",
+                    "types": [
+                      "prov:Activity"
+                    ],
+                    "sub": "Build the IPEDS 2024 GEO Audit Test Dataset v1.0",
+                    "ref": true
+                  }
+                ]
+              }
+            ]
+          },
+          "code": "agent:nces a prov:Agent, prov:Organization ; rdfs:label \"National Center for Education Statistics\" .\nagent:kgn a prov:Agent ; rdfs:label \"IPEDS 2024 GEO Audit Test Dataset authors\" .\nact:build a prov:Activity ; rdfs:label \"Build the IPEDS 2024 GEO Audit Test Dataset v1.0\" ;\n    prov:wasAssociatedWith agent:kgn ;\n    prov:used src:EF2024D .\nsrc:EF2024D a prov:Entity ;\n    rdfs:label \"IPEDS EF2024D\" ;\n    prov:wasAttributedTo agent:nces ;\n    kgn:surveyYear \"Fall 2024 (retention: fall 2023 cohort returning fall 2024)\" ;\n    kgn:referenceYear 2024 .\ncol:admissions-enrollment.retention_rate_ft_pct a kgn:Column, prov:Entity ;\n    rdfs:label \"Full-time retention rate (%), fall 2023 cohort to fall 2024\" ;\n    kgn:datasetFile \"admissions-enrollment-v1.0.csv\" ;\n    kgn:columnName \"retention_rate_ft_pct\" ;\n    kgn:ipedsVariable \"RET_PCF\" ;\n    prov:wasDerivedFrom src:EF2024D .\ncol:outcomes.retention_rate_ft_pct a kgn:Column, prov:Entity ;\n    rdfs:label \"Full-time retention rate (%) (duplicate of admissions-enrollment for convenience)\" ;\n    kgn:datasetFile \"outcomes-v1.0.csv\" ;\n    kgn:columnName \"retention_rate_ft_pct\" ;\n    kgn:ipedsVariable \"RET_PCF\" ;\n    prov:wasDerivedFrom src:EF2024D .\n\nipeds:132903 kgn:retentionRateFtPct 92 ~ fact:admissions-enrollment.132903.retention_rate_ft_pct\n    {| a prov:Entity ; prov:wasDerivedFrom col:admissions-enrollment.retention_rate_ft_pct ; prov:wasGeneratedBy act:build |} .\nipeds:132903 kgn:retentionRateFtPct 92 ~ fact:outcomes.132903.retention_rate_ft_pct\n    {| a prov:Entity ; prov:wasDerivedFrom col:outcomes.retention_rate_ft_pct ; prov:wasGeneratedBy act:build |} .\n",
+          "query": "SELECT ?value ?source ?variable ?surveyYear ?datasetFile ?input ?inputProperty ?inputValue WHERE {\n  ipeds:132903 kgn:retentionRateFtPct ?value ~ ?fact .\n  ?fact prov:wasDerivedFrom ?col .\n  ?col a kgn:Column ; kgn:ipedsVariable ?variable ; kgn:datasetFile ?datasetFile ;\n       prov:wasDerivedFrom ?source .\n  ?source kgn:surveyYear ?surveyYear .\n  OPTIONAL {\n    ?fact prov:wasGeneratedBy ?activity .\n    ?activity prov:wasInformedBy act:build ;   # a calculation, not the build itself,\n              prov:used ?input .               # which used every source file\n    OPTIONAL { ?input rdf:reifies <<( ?s ?inputProperty ?inputValue )>> }\n  }\n}\n"
+        }
+      },
+      "wikidata": {
+        "kind": "triple",
+        "label": "wd:[132903] p:[retention_rate_ft_pct] → statement node",
+        "children": [
+          {
+            "via": "statement",
+            "kind": "concept",
+            "label": "wds:… (one node per statement)",
+            "children": [
+              {
+                "via": "ps: (main value)",
+                "kind": "literal",
+                "label": "92"
+              },
+              {
+                "via": "pq:P585 point in time (qualifier)",
+                "kind": "literal",
+                "label": "2024"
+              },
+              {
+                "via": "wikibase:rank",
+                "kind": "concept",
+                "label": "wikibase:PreferredRank",
+                "sub": "newest survey; older years drop to normal rank"
+              },
+              {
+                "via": "prov:wasDerivedFrom (reference)",
+                "kind": "concept",
+                "label": "reference node",
+                "children": [
+                  {
+                    "via": "pr:P248 stated in",
+                    "kind": "source",
+                    "label": "IPEDS EF2024D",
+                    "sub": "an item for the survey file"
+                  },
+                  {
+                    "via": "pr:P854 reference URL",
+                    "kind": "concept",
+                    "label": "the NCES download page"
+                  },
+                  {
+                    "via": "pr:P813 retrieved",
+                    "kind": "concept",
+                    "label": "download date (not in the dictionary)"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

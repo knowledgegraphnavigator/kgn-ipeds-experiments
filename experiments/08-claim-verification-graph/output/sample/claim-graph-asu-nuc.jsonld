@@ -1,0 +1,667 @@
+{
+ "@context": {
+  "schema": "https://schema.org/",
+  "kgn": "https://knowledgegraphnavigator.com/vocab/ipeds#",
+  "ipeds": "https://knowledgegraphnavigator.com/id/ipeds/",
+  "xsd": "http://www.w3.org/2001/XMLSchema#",
+  "about": {
+   "@id": "schema:about",
+   "@type": "@id"
+  },
+  "appearance": {
+   "@id": "schema:appearance",
+   "@type": "@id"
+  },
+  "name": "schema:name",
+  "description": "schema:description",
+  "pageUrl": {
+   "@id": "schema:url",
+   "@type": "xsd:anyURI"
+  },
+  "unitid": "kgn:unitid",
+  "crawlStatus": "kgn:crawlStatus",
+  "homepageJsonLd": "kgn:homepageJsonLd",
+  "homepage": {
+   "@id": "kgn:homepage",
+   "@type": "@id"
+  },
+  "pageKind": "kgn:pageKind",
+  "jsonLdBlocks": {
+   "@id": "kgn:jsonLdBlocks",
+   "@type": "xsd:integer"
+  },
+  "schemaTypes": "kgn:schemaTypes",
+  "fetched": {
+   "@id": "kgn:fetched",
+   "@type": "xsd:dateTime"
+  },
+  "ipedsFile": "kgn:ipedsFile",
+  "ipedsColumn": "kgn:ipedsColumn",
+  "ipedsVariable": "kgn:ipedsVariable",
+  "surveyYear": "kgn:surveyYear",
+  "sourceKind": "kgn:sourceKind",
+  "claimedProperty": {
+   "@id": "kgn:claimedProperty",
+   "@type": "@id"
+  },
+  "claimedValue": "kgn:claimedValue",
+  "claimedNumber": {
+   "@id": "kgn:claimedNumber",
+   "@type": "xsd:decimal"
+  },
+  "qualifier": "kgn:qualifier",
+  "scope": "kgn:scope",
+  "timeReference": "kgn:timeReference",
+  "evidence": "kgn:evidence",
+  "evidenceField": "kgn:evidenceField",
+  "comparedField": {
+   "@id": "kgn:comparedField",
+   "@type": "@id"
+  },
+  "ipedsValue": "kgn:ipedsValue",
+  "status": {
+   "@id": "kgn:status",
+   "@type": "@id"
+  },
+  "rule": "kgn:rule",
+  "ruleNote": "kgn:ruleNote",
+  "curationNote": "kgn:curationNote",
+  "checkedPage": {
+   "@id": "kgn:checkedPage",
+   "@type": "@id"
+  }
+ },
+ "@graph": [
+  {
+   "@id": "kgn:match",
+   "@type": "kgn:VerificationStatus",
+   "name": "match",
+   "description": "The page agrees with IPEDS within the tolerance for this kind of value."
+  },
+  {
+   "@id": "kgn:mismatch",
+   "@type": "kgn:VerificationStatus",
+   "name": "mismatch",
+   "description": "The page and IPEDS disagree, and the page does not say its figure is newer or differently scoped."
+  },
+  {
+   "@id": "kgn:stale",
+   "@type": "kgn:VerificationStatus",
+   "name": "stale",
+   "description": "The page and IPEDS disagree, and the page figure is for a later period (or the site has moved), so it is plausibly an update IPEDS 2024 doesn't have yet."
+  },
+  {
+   "@id": "kgn:definitional",
+   "@type": "kgn:VerificationStatus",
+   "name": "definitional",
+   "description": "The page measures something different from the IPEDS field (scope, period type or naming unit), so the two can't be compared as equals."
+  },
+  {
+   "@id": "kgn:unverifiable",
+   "@type": "kgn:VerificationStatus",
+   "name": "unverifiable",
+   "description": "IPEDS dataset v1.0 has no field for this claim, or no value for this institution."
+  },
+  {
+   "@id": "kgn:missing",
+   "@type": "kgn:VerificationStatus",
+   "name": "missing",
+   "description": "IPEDS has the fact; the homepage publishes no JSON-LD claim for it."
+  },
+  {
+   "@id": "ipeds:104151",
+   "@type": "schema:CollegeOrUniversity",
+   "name": "Arizona State University Campus Immersion",
+   "unitid": "104151",
+   "crawlStatus": "crawled",
+   "homepageJsonLd": "organization node",
+   "homepage": "https://www.asu.edu/"
+  },
+  {
+   "@id": "ipeds:242972",
+   "@type": "schema:CollegeOrUniversity",
+   "name": "NUC University",
+   "unitid": "242972",
+   "crawlStatus": "crawled",
+   "homepageJsonLd": "organization node",
+   "homepage": "https://northbridge.edu/en/"
+  },
+  {
+   "@id": "https://www.asu.edu/",
+   "@type": "schema:WebPage",
+   "pageUrl": "https://www.asu.edu/",
+   "about": "ipeds:104151",
+   "name": "ASU Homepage | Arizona State University",
+   "pageKind": "home",
+   "jsonLdBlocks": 1,
+   "schemaTypes": [
+    "CollegeOrUniversity",
+    "ContactPoint",
+    "ImageObject",
+    "GeoCoordinates",
+    "PostalAddress"
+   ],
+   "fetched": "2026-11-30T02:18:10.042Z"
+  },
+  {
+   "@id": "https://www.asu.edu/about",
+   "@type": "schema:WebPage",
+   "pageUrl": "https://www.asu.edu/about",
+   "about": "ipeds:104151",
+   "name": "About ASU | Arizona State University",
+   "pageKind": "facts",
+   "jsonLdBlocks": 0,
+   "schemaTypes": [],
+   "fetched": "2026-11-30T02:18:37.505Z"
+  },
+  {
+   "@id": "https://www.asu.edu/about/facts-and-figures",
+   "@type": "schema:WebPage",
+   "pageUrl": "https://www.asu.edu/about/facts-and-figures",
+   "about": "ipeds:104151",
+   "name": "Facts and figures | Arizona State University",
+   "pageKind": "facts",
+   "jsonLdBlocks": 0,
+   "schemaTypes": [],
+   "fetched": "2026-11-30T02:19:02.388Z"
+  },
+  {
+   "@id": "https://northbridge.edu/en/",
+   "@type": "schema:WebPage",
+   "pageUrl": "https://northbridge.edu/en/",
+   "about": "ipeds:242972",
+   "name": "Northbridge University. Quality online and on-campus education",
+   "pageKind": "home",
+   "jsonLdBlocks": 2,
+   "schemaTypes": [
+    "CollegeOrUniversity",
+    "WebPage",
+    "WebSite",
+    "FAQPage",
+    "Question",
+    "Answer"
+   ],
+   "fetched": "2026-11-30T03:43:04.063Z"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/enroll_grad",
+   "@type": "kgn:IpedsField",
+   "name": "Fall 2024 graduate enrollment",
+   "ipedsFile": "admissions-enrollment-v1.0.csv",
+   "ipedsColumn": "enroll_grad",
+   "ipedsVariable": "EFTOTLT where EFALEVEL=12",
+   "surveyYear": "Fall 2024 enrollment"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/enroll_total",
+   "@type": "kgn:IpedsField",
+   "name": "Fall 2024 total enrollment (all students)",
+   "ipedsFile": "admissions-enrollment-v1.0.csv",
+   "ipedsColumn": "enroll_total",
+   "ipedsVariable": "EFTOTLT where EFALEVEL=1",
+   "surveyYear": "Fall 2024 enrollment"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/enroll_ug",
+   "@type": "kgn:IpedsField",
+   "name": "Fall 2024 undergraduate enrollment",
+   "ipedsFile": "admissions-enrollment-v1.0.csv",
+   "ipedsColumn": "enroll_ug",
+   "ipedsVariable": "EFTOTLT where EFALEVEL=2",
+   "surveyYear": "Fall 2024 enrollment"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/student_faculty_ratio",
+   "@type": "kgn:IpedsField",
+   "name": "Student-to-faculty ratio (x:1), fall 2024",
+   "ipedsFile": "admissions-enrollment-v1.0.csv",
+   "ipedsColumn": "student_faculty_ratio",
+   "ipedsVariable": "STUFACR",
+   "surveyYear": "Fall 2024 (retention: fall 2023 cohort returning fall 2024)"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/address",
+   "@type": "kgn:IpedsField",
+   "name": "Street address",
+   "ipedsFile": "institutions-v1.0.csv",
+   "ipedsColumn": "address",
+   "ipedsVariable": "ADDR",
+   "surveyYear": "2024-25 (IC Header, collected fall 2024)"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/city",
+   "@type": "kgn:IpedsField",
+   "name": "City",
+   "ipedsFile": "institutions-v1.0.csv",
+   "ipedsColumn": "city",
+   "ipedsVariable": "CITY",
+   "surveyYear": "2024-25 (IC Header, collected fall 2024)"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/name",
+   "@type": "kgn:IpedsField",
+   "name": "Institution name",
+   "ipedsFile": "institutions-v1.0.csv",
+   "ipedsColumn": "name",
+   "ipedsVariable": "INSTNM",
+   "surveyYear": "2024-25 (IC Header, collected fall 2024)"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/state",
+   "@type": "kgn:IpedsField",
+   "name": "State abbreviation",
+   "ipedsFile": "institutions-v1.0.csv",
+   "ipedsColumn": "state",
+   "ipedsVariable": "STABBR",
+   "surveyYear": "2024-25 (IC Header, collected fall 2024)"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/web_url",
+   "@type": "kgn:IpedsField",
+   "name": "Institution website",
+   "ipedsFile": "institutions-v1.0.csv",
+   "ipedsColumn": "web_url",
+   "ipedsVariable": "WEBADDR",
+   "surveyYear": "2024-25 (IC Header, collected fall 2024)"
+  },
+  {
+   "@id": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/zip",
+   "@type": "kgn:IpedsField",
+   "name": "ZIP code",
+   "ipedsFile": "institutions-v1.0.csv",
+   "ipedsColumn": "zip",
+   "ipedsVariable": "ZIP",
+   "surveyYear": "2024-25 (IC Header, collected fall 2024)"
+  },
+  {
+   "@id": "ipeds:claim/104151-01",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:name",
+   "claimedValue": "Arizona State University",
+   "evidence": "Arizona State University",
+   "evidenceField": "org[0].n",
+   "status": "kgn:definitional",
+   "rule": "name-qualifier",
+   "ruleNote": "Same name apart from a qualifier: IPEDS names its reporting unit 'Arizona State University Campus Immersion' (adds 'campus immersion'); the page names the institution.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/name",
+   "ipedsValue": "Arizona State University Campus Immersion"
+  },
+  {
+   "@id": "ipeds:claim/104151-02",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:url",
+   "claimedValue": "https://asu.edu/",
+   "evidence": "https://asu.edu/",
+   "evidenceField": "org[0].url",
+   "status": "kgn:match",
+   "rule": "same-host",
+   "ruleNote": "Same host: asu.edu.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/web_url",
+   "ipedsValue": "www.asu.edu/"
+  },
+  {
+   "@id": "ipeds:claim/104151-03",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:streetAddress",
+   "claimedValue": "1151 S Forest Ave",
+   "evidence": "1151 S Forest Ave, Tempe, AZ",
+   "evidenceField": "org[0].ad",
+   "status": "kgn:mismatch",
+   "rule": "street-normalized",
+   "ruleNote": "Normalized '1151 s forest ave' vs IPEDS 'university dr and mill ave'. The page doesn't say which campus or office the address is for.",
+   "curationNote": "Read from the extractor's joined address string (street, city, region, postal code). No postal code in the node.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/address",
+   "ipedsValue": "University Drive and Mill Avenue"
+  },
+  {
+   "@id": "ipeds:claim/104151-04",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:addressLocality",
+   "claimedValue": "Tempe",
+   "evidence": "1151 S Forest Ave, Tempe, AZ",
+   "evidenceField": "org[0].ad",
+   "status": "kgn:match",
+   "rule": "text-folded",
+   "ruleNote": "'Tempe' vs IPEDS 'Tempe' (case and accents ignored).",
+   "curationNote": "Read from the extractor's joined address string (street, city, region, postal code).",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/city",
+   "ipedsValue": "Tempe"
+  },
+  {
+   "@id": "ipeds:claim/104151-05",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:addressRegion",
+   "claimedValue": "AZ",
+   "evidence": "1151 S Forest Ave, Tempe, AZ",
+   "evidenceField": "org[0].ad",
+   "status": "kgn:match",
+   "rule": "state-code",
+   "ruleNote": "AZ vs IPEDS AZ.",
+   "curationNote": "Read from the extractor's joined address string (street, city, region, postal code).",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/state",
+   "ipedsValue": "AZ"
+  },
+  {
+   "@id": "ipeds:claim/104151-06",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:telephone",
+   "claimedValue": "+1-855-278-5080",
+   "evidence": "+1-855-278-5080",
+   "evidenceField": "org[0].tel",
+   "status": "kgn:unverifiable",
+   "rule": "no-field",
+   "ruleNote": "IPEDS HD has a general phone number (GENTELE), but dataset v1.0 doesn't include it."
+  },
+  {
+   "@id": "ipeds:claim/104151-07",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/about",
+   "sourceKind": "text",
+   "claimedProperty": "kgn:alumni",
+   "claimedValue": "620000",
+   "evidence": "patents For three years 270+ athletic championships National and conference titles 620,000+ alumni Leading, shaping, changing our world Asso",
+   "evidenceField": "c.enroll[0]",
+   "status": "kgn:unverifiable",
+   "rule": "no-field",
+   "ruleNote": "IPEDS has no alumni counts.",
+   "qualifier": "more_than",
+   "curationNote": "'620,000+ alumni'."
+  },
+  {
+   "@id": "ipeds:claim/104151-08",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/about/facts-and-figures",
+   "sourceKind": "text",
+   "claimedProperty": "kgn:studentFacultyRatio",
+   "claimedValue": "18",
+   "evidence": " a national leader in research and discovery. The student-to-faculty ratio of 18 to 1 ensures individualized support f",
+   "evidenceField": "c.ratio[0]",
+   "status": "kgn:match",
+   "rule": "ratio-tolerance",
+   "ruleNote": "Agrees: 18:1 vs 18:1.",
+   "claimedNumber": "18",
+   "curationNote": "'18 to 1'.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/student_faculty_ratio",
+   "ipedsValue": {
+    "@value": "18.0",
+    "@type": "xsd:decimal"
+   }
+  },
+  {
+   "@id": "ipeds:claim/104151-09",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/about/facts-and-figures",
+   "sourceKind": "text",
+   "claimedProperty": "kgn:enrollmentTotal",
+   "claimedValue": "203700",
+   "evidence": "ion A/C) 203,700+ Total 2025–26 annual enrollment 158,000+ Undergraduate students 45,700+ Graduate and professional studen",
+   "evidenceField": "c.enroll[0]",
+   "status": "kgn:definitional",
+   "rule": "scope",
+   "ruleNote": "Page scope: annual (12-month) enrollment on the university-wide facts page. IPEDS enroll_total: fall 2024 headcount.",
+   "claimedNumber": "203700",
+   "qualifier": "more_than",
+   "scope": "annual (12-month) enrollment on the university-wide facts page",
+   "timeReference": "2025-26",
+   "curationNote": "'203,700+ Total 2025-26 annual enrollment'. The page describes ASU as a whole; IPEDS unit 104151 is the Campus Immersion unit and counts a fall headcount.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/enroll_total",
+   "ipedsValue": {
+    "@value": "79818",
+    "@type": "xsd:decimal"
+   }
+  },
+  {
+   "@id": "ipeds:claim/104151-10",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/about/facts-and-figures",
+   "sourceKind": "text",
+   "claimedProperty": "kgn:enrollmentUndergraduate",
+   "claimedValue": "158000",
+   "evidence": "ion A/C) 203,700+ Total 2025–26 annual enrollment 158,000+ Undergraduate students 45,700+ Graduate and professional studen",
+   "evidenceField": "c.enroll[0]",
+   "status": "kgn:definitional",
+   "rule": "scope",
+   "ruleNote": "Page scope: annual (12-month) enrollment on the university-wide facts page. IPEDS enroll_ug: fall 2024 headcount.",
+   "claimedNumber": "158000",
+   "qualifier": "more_than",
+   "scope": "annual (12-month) enrollment on the university-wide facts page",
+   "timeReference": "2025-26",
+   "curationNote": "Listed under the 2025-26 annual total; 158,000 + 45,700 = 203,700, so it shares that annual scope.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/enroll_ug",
+   "ipedsValue": {
+    "@value": "65450",
+    "@type": "xsd:decimal"
+   }
+  },
+  {
+   "@id": "ipeds:claim/104151-11",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/about/facts-and-figures",
+   "sourceKind": "text",
+   "claimedProperty": "kgn:enrollmentGraduate",
+   "claimedValue": "45700",
+   "evidence": "ion A/C) 203,700+ Total 2025–26 annual enrollment 158,000+ Undergraduate students 45,700+ Graduate and professional studen",
+   "evidenceField": "c.enroll[0]",
+   "status": "kgn:definitional",
+   "rule": "scope",
+   "ruleNote": "Page scope: annual (12-month) enrollment on the university-wide facts page. IPEDS enroll_grad: fall 2024 headcount.",
+   "claimedNumber": "45700",
+   "qualifier": "more_than",
+   "scope": "annual (12-month) enrollment on the university-wide facts page",
+   "timeReference": "2025-26",
+   "curationNote": "Listed under the 2025-26 annual total; shares its annual scope.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/admissions-enrollment/enroll_grad",
+   "ipedsValue": {
+    "@value": "14368.0",
+    "@type": "xsd:decimal"
+   }
+  },
+  {
+   "@id": "ipeds:claim/104151-12",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/about/facts-and-figures",
+   "sourceKind": "text",
+   "claimedProperty": "kgn:enrollmentStateResidents",
+   "claimedValue": "71700",
+   "evidence": "dents 71,700+ Arizona residents enrolled annually 65,100+ Undergraduates receiving Pell Grants annually 4 out of 5 Undergr",
+   "evidenceField": "c.enroll[1]",
+   "status": "kgn:unverifiable",
+   "rule": "no-field",
+   "ruleNote": "Dataset v1.0 has no enrollment by residence.",
+   "qualifier": "more_than",
+   "curationNote": "'71,700+ Arizona residents enrolled annually'."
+  },
+  {
+   "@id": "ipeds:claim/104151-13",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:104151",
+   "appearance": "https://www.asu.edu/about/facts-and-figures",
+   "sourceKind": "text",
+   "claimedProperty": "kgn:pellRecipients",
+   "claimedValue": "65100",
+   "evidence": "dents 71,700+ Arizona residents enrolled annually 65,100+ Undergraduates receiving Pell Grants annually 4 out of 5 Undergr",
+   "evidenceField": "c.enroll[1]",
+   "status": "kgn:unverifiable",
+   "rule": "no-field",
+   "ruleNote": "Dataset v1.0 has Pell shares (2023-24), not a 12-month count of recipients.",
+   "qualifier": "more_than",
+   "curationNote": "'65,100+ Undergraduates receiving Pell Grants annually'. IPEDS has Pell shares (2023-24), not a count of recipients."
+  },
+  {
+   "@id": "ipeds:claim/242972-01",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:242972",
+   "appearance": "https://northbridge.edu/en/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:name",
+   "claimedValue": "Northbridge University",
+   "evidence": "Northbridge University",
+   "evidenceField": "org[0].n",
+   "status": "kgn:stale",
+   "rule": "site-moved",
+   "ruleNote": "IPEDS name 'NUC University'. The IPEDS web address (www.nuc.edu/) now lands on northbridge.edu, which uses this name: plausibly a rename after the IPEDS 2024 snapshot.",
+   "curationNote": "The IPEDS web address www.nuc.edu redirects here (crawl notes).",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/name",
+   "ipedsValue": "NUC University"
+  },
+  {
+   "@id": "ipeds:claim/242972-02",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:242972",
+   "appearance": "https://northbridge.edu/en/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:url",
+   "claimedValue": "https://northbridge.edu/en/",
+   "evidence": "[{\"@language\": \"en\", \"@value\": \"https://northbridge.edu/en/\"}, {\"@language\": \"es-pr\", \"@value\": \"https://northbridge.edu/es-pr/\"}]",
+   "evidenceField": "org[0].url",
+   "status": "kgn:stale",
+   "rule": "site-moved",
+   "ruleNote": "IPEDS lists www.nuc.edu/, which now lands on northbridge.edu.",
+   "curationNote": "The url property has an English and a Spanish (es-pr) value; the English one is used.",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/web_url",
+   "ipedsValue": "www.nuc.edu/"
+  },
+  {
+   "@id": "ipeds:claim/242972-03",
+   "@type": [
+    "schema:Claim",
+    "kgn:Claim"
+   ],
+   "about": "ipeds:242972",
+   "appearance": "https://northbridge.edu/en/",
+   "sourceKind": "jsonld",
+   "claimedProperty": "schema:telephone",
+   "claimedValue": "+1-855-201-4759",
+   "evidence": "[{\"@language\": \"en\", \"@value\": \"+1-855-201-4759\"}, {\"@language\": \"es-pr\", \"@value\": \"787-589-8227\"}]",
+   "evidenceField": "org[0].tel",
+   "status": "kgn:unverifiable",
+   "rule": "no-field",
+   "ruleNote": "IPEDS HD has a general phone number (GENTELE), but dataset v1.0 doesn't include it.",
+   "curationNote": "The telephone property has an English and a Spanish (es-pr) value; the English one is used."
+  },
+  {
+   "@id": "ipeds:missing/104151-postalCode",
+   "@type": "kgn:MissingFact",
+   "about": "ipeds:104151",
+   "claimedProperty": "schema:postalCode",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/zip",
+   "ipedsValue": "85287",
+   "checkedPage": "https://www.asu.edu/",
+   "status": "kgn:missing",
+   "ruleNote": "IPEDS zip is '85287'; the homepage JSON-LD has no postalCode for the institution."
+  },
+  {
+   "@id": "ipeds:missing/242972-streetAddress",
+   "@type": "kgn:MissingFact",
+   "about": "ipeds:242972",
+   "claimedProperty": "schema:streetAddress",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/address",
+   "ipedsValue": "Carr. #2 Edificio National College Plaza",
+   "checkedPage": "https://northbridge.edu/en/",
+   "status": "kgn:missing",
+   "ruleNote": "IPEDS address is 'Carr. #2 Edificio National College Plaza'; the homepage JSON-LD has no streetAddress for the institution."
+  },
+  {
+   "@id": "ipeds:missing/242972-addressLocality",
+   "@type": "kgn:MissingFact",
+   "about": "ipeds:242972",
+   "claimedProperty": "schema:addressLocality",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/city",
+   "ipedsValue": "Bayamon",
+   "checkedPage": "https://northbridge.edu/en/",
+   "status": "kgn:missing",
+   "ruleNote": "IPEDS city is 'Bayamon'; the homepage JSON-LD has no addressLocality for the institution."
+  },
+  {
+   "@id": "ipeds:missing/242972-addressRegion",
+   "@type": "kgn:MissingFact",
+   "about": "ipeds:242972",
+   "claimedProperty": "schema:addressRegion",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/state",
+   "ipedsValue": "PR",
+   "checkedPage": "https://northbridge.edu/en/",
+   "status": "kgn:missing",
+   "ruleNote": "IPEDS state is 'PR'; the homepage JSON-LD has no addressRegion for the institution."
+  },
+  {
+   "@id": "ipeds:missing/242972-postalCode",
+   "@type": "kgn:MissingFact",
+   "about": "ipeds:242972",
+   "claimedProperty": "schema:postalCode",
+   "comparedField": "https://knowledgegraphnavigator.com/id/ipeds/field/institutions/zip",
+   "ipedsValue": "00960",
+   "checkedPage": "https://northbridge.edu/en/",
+   "status": "kgn:missing",
+   "ruleNote": "IPEDS zip is '00960'; the homepage JSON-LD has no postalCode for the institution."
+  }
+ ]
+}

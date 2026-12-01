@@ -1,0 +1,611 @@
+@prefix awlevel: <https://knowledgegraphnavigator.com/id/ipeds/awlevel/> .
+@prefix cip: <https://knowledgegraphnavigator.com/id/ipeds/cip/> .
+@prefix ipeds: <https://knowledgegraphnavigator.com/id/ipeds/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix offering: <https://knowledgegraphnavigator.com/id/ipeds/offering/> .
+@prefix schema: <https://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+offering:459736-13.0401-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:13.0401 ;
+    kgn:completionsMen 1 ;
+    kgn:completionsTotal 8 ;
+    kgn:completionsWomen 7 ;
+    kgn:distanceEdAvailable "Some distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 1 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-13.1001-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:13.1001 ;
+    kgn:completionsMen 0 ;
+    kgn:completionsTotal 5 ;
+    kgn:completionsWomen 5 ;
+    kgn:distanceEdAvailable "Some distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 1 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-13.1206-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:13.1206 ;
+    kgn:completionsMen 0 ;
+    kgn:completionsTotal 0 ;
+    kgn:completionsWomen 0 ;
+    kgn:distanceEdAvailable "Some distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 1 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-13.1311-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:13.1311 ;
+    kgn:completionsMen 0 ;
+    kgn:completionsTotal 0 ;
+    kgn:completionsWomen 0 ;
+    kgn:distanceEdAvailable "Some distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 1 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-42.2814-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:42.2814 ;
+    kgn:completionsMen 1 ;
+    kgn:completionsTotal 2 ;
+    kgn:completionsWomen 1 ;
+    kgn:distanceEdAvailable "Fully distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 1 ;
+    kgn:programsOfferedSomeDistance 0 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-51.0000-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:51.0000 ;
+    kgn:completionsMen 15 ;
+    kgn:completionsTotal 62 ;
+    kgn:completionsWomen 47 ;
+    kgn:distanceEdAvailable "Some distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 1 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-51.0912-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:51.0912 ;
+    kgn:completionsMen 11 ;
+    kgn:completionsTotal 48 ;
+    kgn:completionsWomen 37 ;
+    kgn:distanceEdAvailable "Not via distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 0 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-51.1202-18 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:51.1202 ;
+    kgn:completionsMen 43 ;
+    kgn:completionsTotal 116 ;
+    kgn:completionsWomen 73 ;
+    kgn:distanceEdAvailable "Not via distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 0 ;
+    schema:educationalCredentialAwarded awlevel:18 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-51.2001-18 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:51.2001 ;
+    kgn:completionsMen 31 ;
+    kgn:completionsTotal 69 ;
+    kgn:completionsWomen 38 ;
+    kgn:distanceEdAvailable "Not via distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 0 ;
+    schema:educationalCredentialAwarded awlevel:18 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-51.2201-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:51.2201 ;
+    kgn:completionsMen 15 ;
+    kgn:completionsTotal 78 ;
+    kgn:completionsWomen 63 ;
+    kgn:distanceEdAvailable "Fully distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 1 ;
+    kgn:programsOfferedSomeDistance 0 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-51.3805-8 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:51.3805 ;
+    kgn:completionsMen 0 ;
+    kgn:completionsTotal 8 ;
+    kgn:completionsWomen 8 ;
+    kgn:distanceEdAvailable "Some distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 1 ;
+    schema:educationalCredentialAwarded awlevel:8 ;
+    schema:provider ipeds:459736 .
+
+offering:459736-51.3808-7 a schema:EducationalOccupationalProgram ;
+    kgn:cip cip:51.3808 ;
+    kgn:completionsMen 1 ;
+    kgn:completionsTotal 16 ;
+    kgn:completionsWomen 15 ;
+    kgn:distanceEdAvailable "Some distance" ;
+    kgn:programsOffered 1 ;
+    kgn:programsOfferedFullyDistance 0 ;
+    kgn:programsOfferedSomeDistance 1 ;
+    schema:educationalCredentialAwarded awlevel:7 ;
+    schema:provider ipeds:459736 .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/address> a schema:PostalAddress ;
+    schema:addressCountry "US" ;
+    schema:addressLocality "Vallejo" ;
+    schema:addressRegion "CA" ;
+    schema:postalCode "94592" ;
+    schema:streetAddress "1310 Club Drive" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/geo> a schema:GeoCoordinates ;
+    schema:latitude 38.085479 ;
+    schema:longitude -122.263949 .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/application_fee_grad> a schema:Offer ;
+    schema:name "Graduate application fee" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/application_fee_grad> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/application_fee_ug> a schema:Offer ;
+    schema:name "Undergraduate application fee" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/application_fee_ug> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/books_supplies> a schema:Offer ;
+    schema:name "Books and supplies, 2024-25" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/books_supplies> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_fees_in_district> a schema:Offer ;
+    schema:name "Graduate required fees, in-district" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_fees_in_district> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_fees_in_state> a schema:Offer ;
+    schema:name "Graduate required fees, in-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_fees_in_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_fees_out_of_state> a schema:Offer ;
+    schema:name "Graduate required fees, out-of-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_fees_out_of_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_per_credit_in_district> a schema:Offer ;
+    schema:name "Graduate per-credit-hour charge, in-district" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_per_credit_in_district> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_per_credit_in_state> a schema:Offer ;
+    schema:name "Graduate per-credit-hour charge, in-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_per_credit_in_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_per_credit_out_of_state> a schema:Offer ;
+    schema:name "Graduate per-credit-hour charge, out-of-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_per_credit_out_of_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_tuition_in_district> a schema:Offer ;
+    schema:name "Graduate average tuition, full-time, in-district" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_tuition_in_district> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_tuition_in_state> a schema:Offer ;
+    schema:name "Graduate average tuition, full-time, in-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_tuition_in_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_tuition_out_of_state> a schema:Offer ;
+    schema:name "Graduate average tuition, full-time, out-of-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_tuition_out_of_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/off_campus_other_expenses> a schema:Offer ;
+    schema:name "Off-campus (not with family) other expenses, 2024-25" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/off_campus_other_expenses> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/off_campus_room_board> a schema:Offer ;
+    schema:name "Off-campus (not with family) room and board, 2024-25" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/off_campus_room_board> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/off_campus_with_family_other_expenses> a schema:Offer ;
+    schema:name "Off-campus (with family) other expenses, 2024-25" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/off_campus_with_family_other_expenses> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_per_credit_in_district> a schema:Offer ;
+    schema:name "UG per-credit-hour charge, in-district" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_per_credit_in_district> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_per_credit_in_state> a schema:Offer ;
+    schema:name "UG per-credit-hour charge, in-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_per_credit_in_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_per_credit_out_of_state> a schema:Offer ;
+    schema:name "UG per-credit-hour charge, out-of-state" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_per_credit_out_of_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_tuition_fees_in_district> a schema:Offer ;
+    schema:name "UG published tuition + required fees, in-district, 2024-25" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_fees_in_district> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_tuition_fees_in_state> a schema:Offer ;
+    schema:name "UG published tuition + required fees, in-state, 2024-25" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_fees_in_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_tuition_fees_out_of_state> a schema:Offer ;
+    schema:name "UG published tuition + required fees, out-of-state, 2024-25" ;
+    schema:offeredBy ipeds:459736 ;
+    schema:priceSpecification <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_fees_out_of_state> .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/application_fee_grad> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "APPLFEEG" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "application fee" ;
+    schema:name "Graduate application fee" ;
+    schema:price 75.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "application" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/application_fee_ug> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "APPLFEEU" ;
+    kgn:population kgn:Undergraduate ;
+    kgn:priceComponent "application fee" ;
+    schema:name "Undergraduate application fee" ;
+    schema:price 60.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "application" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/books_supplies> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "CHG4AY3" ;
+    kgn:population kgn:All ;
+    kgn:priceComponent "books supplies" ;
+    schema:name "Books and supplies, 2024-25" ;
+    schema:price 1230.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_fees_in_district> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "FEE5" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "fees" ;
+    kgn:residency "in-district" ;
+    schema:name "Graduate required fees, in-district" ;
+    schema:price 400.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_fees_in_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "FEE6" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "fees" ;
+    kgn:residency "in-state" ;
+    schema:name "Graduate required fees, in-state" ;
+    schema:price 400.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_fees_out_of_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "FEE7" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "fees" ;
+    kgn:residency "out-of-state" ;
+    schema:name "Graduate required fees, out-of-state" ;
+    schema:price 400.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_per_credit_in_district> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "HRCHG5" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "tuition per credit" ;
+    kgn:residency "in-district" ;
+    schema:name "Graduate per-credit-hour charge, in-district" ;
+    schema:price 967.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "credit hour" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_per_credit_in_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "HRCHG6" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "tuition per credit" ;
+    kgn:residency "in-state" ;
+    schema:name "Graduate per-credit-hour charge, in-state" ;
+    schema:price 967.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "credit hour" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_per_credit_out_of_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "HRCHG7" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "tuition per credit" ;
+    kgn:residency "out-of-state" ;
+    schema:name "Graduate per-credit-hour charge, out-of-state" ;
+    schema:price 967.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "credit hour" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_tuition_in_district> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "TUITION5" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "tuition" ;
+    kgn:residency "in-district" ;
+    schema:name "Graduate average tuition, full-time, in-district" ;
+    schema:price 33467.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_tuition_in_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "TUITION6" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "tuition" ;
+    kgn:residency "in-state" ;
+    schema:name "Graduate average tuition, full-time, in-state" ;
+    schema:price 33467.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/grad_tuition_out_of_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "TUITION7" ;
+    kgn:population kgn:Graduate ;
+    kgn:priceComponent "tuition" ;
+    kgn:residency "out-of-state" ;
+    schema:name "Graduate average tuition, full-time, out-of-state" ;
+    schema:price 33467.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/off_campus_other_expenses> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "CHG8AY3" ;
+    kgn:population kgn:All ;
+    kgn:priceComponent "off campus other expenses" ;
+    schema:name "Off-campus (not with family) other expenses, 2024-25" ;
+    schema:price 750.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/off_campus_room_board> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "CHG7AY3" ;
+    kgn:population kgn:All ;
+    kgn:priceComponent "off campus room board" ;
+    schema:name "Off-campus (not with family) room and board, 2024-25" ;
+    schema:price 29500.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/off_campus_with_family_other_expenses> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "CHG9AY3" ;
+    kgn:population kgn:All ;
+    kgn:priceComponent "off campus with family other expenses" ;
+    schema:name "Off-campus (with family) other expenses, 2024-25" ;
+    schema:price 750.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_per_credit_in_district> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "HRCHG1" ;
+    kgn:population kgn:Undergraduate ;
+    kgn:priceComponent "tuition per credit" ;
+    kgn:residency "in-district" ;
+    schema:name "UG per-credit-hour charge, in-district" ;
+    schema:price 500.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "credit hour" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_per_credit_in_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "HRCHG2" ;
+    kgn:population kgn:Undergraduate ;
+    kgn:priceComponent "tuition per credit" ;
+    kgn:residency "in-state" ;
+    schema:name "UG per-credit-hour charge, in-state" ;
+    schema:price 500.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "credit hour" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_per_credit_out_of_state> a schema:UnitPriceSpecification ;
+    kgn:ipedsVariable "HRCHG3" ;
+    kgn:population kgn:Undergraduate ;
+    kgn:priceComponent "tuition per credit" ;
+    kgn:residency "out-of-state" ;
+    schema:name "UG per-credit-hour charge, out-of-state" ;
+    schema:price 500.00 ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "credit hour" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_fees_in_district> a schema:CompoundPriceSpecification ;
+    kgn:ipedsVariable "CHG1AY3" ;
+    kgn:population kgn:Undergraduate ;
+    kgn:priceComponent "tuition and fees" ;
+    kgn:residency "in-district" ;
+    schema:name "UG published tuition + required fees, in-district, 2024-25" ;
+    schema:price 20005.00 ;
+    schema:priceComponent <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_fees_in_district>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_in_district> ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_fees_in_state> a schema:CompoundPriceSpecification ;
+    kgn:ipedsVariable "CHG2AY3" ;
+    kgn:population kgn:Undergraduate ;
+    kgn:priceComponent "tuition and fees" ;
+    kgn:residency "in-state" ;
+    schema:name "UG published tuition + required fees, in-state, 2024-25" ;
+    schema:price 20005.00 ;
+    schema:priceComponent <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_fees_in_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_in_state> ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+<https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_fees_out_of_state> a schema:CompoundPriceSpecification ;
+    kgn:ipedsVariable "CHG3AY3" ;
+    kgn:population kgn:Undergraduate ;
+    kgn:priceComponent "tuition and fees" ;
+    kgn:residency "out-of-state" ;
+    schema:name "UG published tuition + required fees, out-of-state, 2024-25" ;
+    schema:price 20005.00 ;
+    schema:priceComponent <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_fees_out_of_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/price/ug_tuition_out_of_state> ;
+    schema:priceCurrency "USD" ;
+    schema:unitText "academic year" .
+
+ipeds:459736 a schema:CollegeOrUniversity ;
+    kgn:admissionsUrl "tu.edu/admissions--aid/"^^xsd:anyURI ;
+    kgn:admitRatePct 0.0 ;
+    kgn:admits 0 ;
+    kgn:allProgramsDistanceCode 2 ;
+    kgn:applicants 10 ;
+    kgn:awardsOffered "Associate's; Master's; Post-master's certificate; Doctor's professional practice" ;
+    kgn:calendarSystem "Semester" ;
+    kgn:carnegieBasic2021 "Special Focus Four-Year: Medical Schools & Centers" ;
+    kgn:carnegieBasic2021Code 25 ;
+    kgn:control "Private not-for-profit" ;
+    kgn:controlAffiliation "Private not-for-profit (religious affiliation)" ;
+    kgn:controlCode 2 ;
+    kgn:creditForAp true ;
+    kgn:creditForLifeExperience false ;
+    kgn:creditForMilitaryTraining false ;
+    kgn:creditNoneOfAbove false ;
+    kgn:deAllExclusiveInState 153 ;
+    kgn:deAllExclusiveOutOfState 12 ;
+    kgn:deAllExclusively 165 ;
+    kgn:deAllNone 684 ;
+    kgn:deAllOnlineSharePct 14.4 ;
+    kgn:deAllSome 295 ;
+    kgn:deGradExclusively 165 ;
+    kgn:deGradNone 661 ;
+    kgn:deGradOnlineSharePct 14.7 ;
+    kgn:deGradSome 295 ;
+    kgn:deUgExclusively 0 ;
+    kgn:deUgNone 23 ;
+    kgn:deUgOnlineSharePct 0.0 ;
+    kgn:deUgSome 0 ;
+    kgn:distanceCoursesOffered true ;
+    kgn:distanceProgramsOffered true ;
+    kgn:enrollFullTime 1052 ;
+    kgn:enrollGrad 1121 ;
+    kgn:enrollNonresident 0 ;
+    kgn:enrollPartTime 92 ;
+    kgn:enrollTotal 1144 ;
+    kgn:enrollUg 23 ;
+    kgn:enrollUgHispanic 10 ;
+    kgn:enrollWomen 721 ;
+    kgn:financialAidUrl "tu.edu/admissions--aid/financial-aid/"^^xsd:anyURI ;
+    kgn:ftftRequiredOnCampus false ;
+    kgn:gpaPolicy "Required" ;
+    kgn:gradDistanceCourses true ;
+    kgn:gradDistancePrograms true ;
+    kgn:gradNoDistance false ;
+    kgn:hbcu false ;
+    kgn:hbcuCode 2 ;
+    kgn:highestLevelOffered "Doctor's degree" ;
+    kgn:highestLevelOfferedCode 9 ;
+    kgn:institutionCategory "Degree-granting, graduate with no undergraduate degrees" ;
+    kgn:institutionCategoryCode 1 ;
+    kgn:level "Four or more years" ;
+    kgn:levelCode 1 ;
+    kgn:locale "City: Midsize" ;
+    kgn:localeCode 12 ;
+    kgn:mealPlanCode 3 ;
+    kgn:netPriceCalculatorUrl "tu.edu/admissions--aid/tuition/"^^xsd:anyURI ;
+    kgn:nonresidentSharePct 0.0 ;
+    kgn:offersAwardLevel awlevel:18,
+        awlevel:3,
+        awlevel:7,
+        awlevel:8 ;
+    kgn:onCampusHousing false ;
+    kgn:opeid "04142600" ;
+    kgn:openAdmission false ;
+    kgn:pctAllUgFederalLoan 0.0 ;
+    kgn:pctAllUgGrantAid 0.0 ;
+    kgn:pctAllUgPell 0.0 ;
+    kgn:region "Far West" ;
+    kgn:regionCode 8 ;
+    kgn:religiousAffiliation "Jewish" ;
+    kgn:religiousAffiliationCode 80 ;
+    kgn:retentionCohortFtAdj 0 ;
+    kgn:rotc false ;
+    kgn:rotcAirForce false ;
+    kgn:rotcArmy false ;
+    kgn:rotcNavy false ;
+    kgn:sector "Private not-for-profit, 4-year or above" ;
+    kgn:sectorCode 2 ;
+    kgn:servicemembersOpportunityColleges false ;
+    kgn:sizeCategory "1,000 - 4,999" ;
+    kgn:sizeCategoryCode 2 ;
+    kgn:stratum "Graduate-only (INSTCAT=1)" ;
+    kgn:stratumId "S20" ;
+    kgn:studentFacultyRatio 3 ;
+    kgn:studentVeteranOrg true ;
+    kgn:studyAbroad false ;
+    kgn:teacherCertification true ;
+    kgn:testPolicy "Neither required nor recommended" ;
+    kgn:testPolicyCode 3 ;
+    kgn:tribal false ;
+    kgn:tribalCode 2 ;
+    kgn:tuitionVariesByResidency false ;
+    kgn:ugDistanceCourses true ;
+    kgn:ugDistancePrograms false ;
+    kgn:ugHispanicSharePct 43.5 ;
+    kgn:ugNoDistance false ;
+    kgn:ugTotalCountSfa 0 ;
+    kgn:unitid "459736" ;
+    kgn:veteranPointOfContact false ;
+    kgn:veteranServicesNone false ;
+    kgn:veteransUrl "tu.edu/admissions--aid/tuition/"^^xsd:anyURI ;
+    kgn:weekendEveningCollege true ;
+    kgn:yellowRibbon true ;
+    schema:address <https://knowledgegraphnavigator.com/id/ipeds/459736/address> ;
+    schema:alternateName "TUC" ;
+    schema:geo <https://knowledgegraphnavigator.com/id/ipeds/459736/geo> ;
+    schema:makesOffer <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/application_fee_grad>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/application_fee_ug>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/books_supplies>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_fees_in_district>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_fees_in_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_fees_out_of_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_per_credit_in_district>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_per_credit_in_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_per_credit_out_of_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_tuition_in_district>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_tuition_in_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/grad_tuition_out_of_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/off_campus_other_expenses>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/off_campus_room_board>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/off_campus_with_family_other_expenses>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_per_credit_in_district>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_per_credit_in_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_per_credit_out_of_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_tuition_fees_in_district>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_tuition_fees_in_state>,
+        <https://knowledgegraphnavigator.com/id/ipeds/459736/offer/ug_tuition_fees_out_of_state> ;
+    schema:name "Touro University California" ;
+    schema:url "www.tu.edu/"^^xsd:anyURI .
+

@@ -1,0 +1,15 @@
+# Q2. Which facts came from the ADM2024 survey file?
+# Named graphs, one per fact.
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX kgn:  <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX ipeds: <https://knowledgegraphnavigator.com/id/ipeds/>
+PREFIX src:  <https://knowledgegraphnavigator.com/id/ipeds/source/>
+PREFIX g:    <https://knowledgegraphnavigator.com/id/ipeds/graph/>
+PREFIX act:  <https://knowledgegraphnavigator.com/id/ipeds/activity/>
+
+SELECT (COUNT(DISTINCT ?fact) AS ?facts) (COUNT(DISTINCT ?s) AS ?subjects) WHERE {
+  ?fact kgn:column/kgn:ipedsSourceFile src:ADM2024 .
+  GRAPH ?fact { ?s ?p ?o }
+}

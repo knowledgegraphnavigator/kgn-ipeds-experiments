@@ -1,0 +1,39 @@
+unitid,source_url,evidence_field,reason
+132903,https://www.ucf.edu/,c.online[0],"marketing text, no figure"
+132903,https://www.ucf.edu/,c.online[1],"navigation text, no figure"
+132903,https://www.ucf.edu/,c.rank[0],ranking claim (out of scope)
+104151,https://www.asu.edu/about,c.enroll[0],'270+ athletic championships' and a truncated 'patents' figure: athletics and patents are out of scope; alumni figure used
+104151,https://www.asu.edu/about,c.rank[0],ranking claim (out of scope)
+104151,https://www.asu.edu/about,c.rank[1],ranking claim (out of scope)
+104151,https://www.asu.edu/about/facts-and-figures,c.enroll[1],'4 out of 5 Undergr...' is cut off
+135081,https://www.keiseruniversity.edu/,c.grad[0],"ranking of graduation rates, not a rate"
+135081,https://www.keiseruniversity.edu/,org[1].n,second node repeats the first node's name and URL
+233374,https://www.richmond.edu/,org[1].n,"accreditor node, not the institution"
+190594,https://www.hunter.cuny.edu/about/facts-and-statistics/,org[0].n,facts page repeats the homepage organization node
+190594,https://www.hunter.cuny.edu/about/facts-and-statistics/,c.tuition[0],"'$18,600 Full-time annual t...' is cut off before the residency label"
+132903,https://www.ucf.edu/about-ucf/,org[0].n,about page repeats the homepage organization node
+132903,https://www.ucf.edu/,org[0].tel,empty telephone list
+195173,https://www.sfc.edu/,org[1].ty,Organization node with no name
+484613,https://www.phoenix.edu/,c.found[0],"'since 1978' dates accreditation, not founding"
+484613,https://www.phoenix.edu/,c.tuition[0],"average transfer-credit savings, not a price"
+449339,https://www.apus.edu/,c.found[0],'since 1900' refers to a university named in a cut-off clause; subject unclear
+454810,https://www.escoffier.edu/,c.grad[0],"quotation from a student, not a figure"
+454810,https://www.escoffier.edu/,org[0].ad,empty address string
+150987,https://www.ivytech.edu/,org[1].n,"accreditor node, not the institution"
+232946,https://www.nvcc.edu/,org[1].n,"foundation node, not the institution"
+131520,https://howard.edu/,c.grad[0],"Howard: 'rising retention and graduation rates', no figure"
+380368,https://fdltcc.edu/,ld,LocalBusiness node; the extractor's type filter does not record its properties
+122755,https://www.sjsu.edu/,org[1].n,"system office node (California State University), not the institution"
+173957,https://college.mayo.edu/,org[1].n,"parent organization node (Mayo Clinic), not the college"
+173957,https://college.mayo.edu/,c.enroll[0],'450+ educational programs' and '5 schools': program counts are out of scope; the student figure is used
+129367,https://ctstate.edu/,org[1].n,second node repeats the first
+242972,https://northbridge.edu/en/,org[0].url,Spanish (es-pr) url and telephone values; English values used
+223232,https://about.web.baylor.edu/facts-figures,c.found[1],"TEG grant program established in 1972, not the university"
+223232,https://about.web.baylor.edu/facts-figures,c.enroll[1],"statewide grant figures, not about Baylor"
+122755,https://www.sjsu.edu/facts-and-accomplishments/index.php,c.found[0],"'since 1857' is phrased as a record of excellence, not a founding date"
+123961,https://www.usc.edu/we-are-usc/the-university/facts-and-stats/,c.grad[1],the 97% before 'Fall 2020' has its row label cut off
+123961,https://www.usc.edu/we-are-usc/the-university/facts-and-stats/,c.found[0],"'since 1880' is phrased as community membership, not a founding date"
+123961,https://www.usc.edu/we-are-usc/the-university/facts-and-stats/,c.grad[0],"'Total 11,959' ends a table whose subject is cut off (likely international students)"
+230038,https://www.byu.edu/facts-figures,c.found[0],"'since 1996' refers to speakers, not founding"
+230038,https://www.byu.edu/facts-figures,c.admit[0],"'...plicants: 3,020' is cut off before its label"
+486840,https://www.kennesaw.edu/about/,c.enroll[0],"'over 190 undergraduate, master's, doc...' programs: program counts are out of scope"

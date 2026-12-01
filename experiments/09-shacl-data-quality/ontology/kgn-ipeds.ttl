@@ -1,0 +1,1054 @@
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+kgn:actComposite25 a owl:DatatypeProperty ;
+    rdfs:label "ACT Composite 25th pct" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:act_composite_25" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ACTCM25" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:actComposite75 a owl:DatatypeProperty ;
+    rdfs:label "ACT Composite 75th pct" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:act_composite_75" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ACTCM75" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:actSubmitPct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% submitting ACT" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:act_submit_pct" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ACTPCT" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:admissionsUrl a owl:DatatypeProperty ;
+    rdfs:label "Admissions office URL" ;
+    kgn:datasetColumn "institutions-v1.0.csv:admissions_url" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "ADMINURL" .
+
+kgn:admitRatePct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "Admission rate (%), computed" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:admit_rate_pct" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ADMSSN/APPLCN" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:admits a owl:DatatypeProperty ;
+    rdfs:label "Admissions (admitted applicants)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:admits" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ADMSSN" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:allProgramsDistanceCode a owl:DatatypeProperty ;
+    rdfs:label "All programs offered completely via distance education (raw code)" ;
+    kgn:datasetColumn "offerings-v1.0.csv:all_programs_distance_code" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DISTNCED" ;
+    kgn:needsVerification "raw code (1/2 observed; likely 1=Yes 2=No) - verify with IC2024_Dict" .
+
+kgn:applicants a owl:DatatypeProperty ;
+    rdfs:label "Applicants, first-time degree/cert-seeking UG, fall 2024" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:applicants" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "APPLCN" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:applicationUrl a owl:DatatypeProperty ;
+    rdfs:label "Online application URL" ;
+    kgn:datasetColumn "institutions-v1.0.csv:application_url" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "APPLURL" .
+
+kgn:awardsOffered a owl:DatatypeProperty ;
+    rdfs:label "Award levels offered (list)" ;
+    kgn:datasetColumn "offerings-v1.0.csv:awards_offered" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "LEVEL1A-LEVEL19" .
+
+kgn:calendarSystem a owl:DatatypeProperty ;
+    rdfs:label "Calendar system" ;
+    kgn:datasetColumn "offerings-v1.0.csv:calendar_system" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "CALSYS" .
+
+kgn:carnegieBasic2021 a owl:DatatypeProperty ;
+    rdfs:label "Carnegie Classification 2021: Basic (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:carnegie_basic_2021" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "C21BASIC" .
+
+kgn:carnegieBasic2021Code a owl:DatatypeProperty ;
+    rdfs:label "Carnegie Classification 2021: Basic (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:carnegie_basic_2021_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "C21BASIC" .
+
+kgn:completionsMen a owl:DatatypeProperty ;
+    rdfs:label "Awards to men" ;
+    kgn:datasetColumn "programs-v1.0.csv:completions_men" ;
+    kgn:ipedsFile "C2024_A" ;
+    kgn:ipedsVariable "CTOTALM" .
+
+kgn:completionsTotal a owl:DatatypeProperty ;
+    rdfs:label "Total awards conferred (first major), 2023-24" ;
+    kgn:datasetColumn "programs-v1.0.csv:completions_total" ;
+    kgn:ipedsFile "C2024_A" ;
+    kgn:ipedsVariable "CTOTALT" .
+
+kgn:completionsWomen a owl:DatatypeProperty ;
+    rdfs:label "Awards to women" ;
+    kgn:datasetColumn "programs-v1.0.csv:completions_women" ;
+    kgn:ipedsFile "C2024_A" ;
+    kgn:ipedsVariable "CTOTALW" .
+
+kgn:control a owl:DatatypeProperty ;
+    rdfs:label "Control of institution (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:control" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "CONTROL" .
+
+kgn:controlAffiliation a owl:DatatypeProperty ;
+    rdfs:label "Institutional control or affiliation (decoded)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:control_affiliation" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "CNTLAFFI" .
+
+kgn:controlCode a owl:DatatypeProperty ;
+    rdfs:label "Control of institution (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:control_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "CONTROL" .
+
+kgn:creditForAp a owl:DatatypeProperty ;
+    rdfs:label "Accepts Advanced Placement (AP) credits" ;
+    kgn:datasetColumn "offerings-v1.0.csv:credit_for_ap" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "CREDITS3" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; CREDITS1-4 labels from prior-year IC dictionary (CREDITS1 dual credit absent in 2024 file); verify with IC2024_Dict" .
+
+kgn:creditForLifeExperience a owl:DatatypeProperty ;
+    rdfs:label "Accepts credit for life experiences" ;
+    kgn:datasetColumn "offerings-v1.0.csv:credit_for_life_experience" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "CREDITS2" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; CREDITS1-4 labels from prior-year IC dictionary (CREDITS1 dual credit absent in 2024 file); verify with IC2024_Dict" .
+
+kgn:creditForMilitaryTraining a owl:DatatypeProperty ;
+    rdfs:label "Credit for military training" ;
+    kgn:datasetColumn "offerings-v1.0.csv:credit_for_military_training" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "VET2" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify" .
+
+kgn:creditNoneOfAbove a owl:DatatypeProperty ;
+    rdfs:label "None of the listed credit types accepted" ;
+    kgn:datasetColumn "offerings-v1.0.csv:credit_none_of_above" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "CREDITS4" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; CREDITS1-4 labels from prior-year IC dictionary (CREDITS1 dual credit absent in 2024 file); verify with IC2024_Dict" .
+
+kgn:deAllExclusiveInState a owl:DatatypeProperty ;
+    rdfs:label "Exclusively-distance students located in same state as institution" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_all_exclusive_in_state" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEX1 where EFDELEV=1" ;
+    kgn:needsVerification "label from prior-year dictionary ordering (EX1-EX5 = in-state, other state, US state unknown, outside US, unknown); verify with EF2024A_DIST_Dict" .
+
+kgn:deAllExclusiveOutOfState a owl:DatatypeProperty ;
+    rdfs:label "Exclusively-distance students located in U.S., different state" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_all_exclusive_out_of_state" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEX2 where EFDELEV=1" ;
+    kgn:needsVerification "label from prior-year dictionary ordering (EX1-EX5 = in-state, other state, US state unknown, outside US, unknown); verify with EF2024A_DIST_Dict" .
+
+kgn:deAllExclusively a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 all students enrolled exclusively in distance education" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_all_exclusively" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEXC where EFDELEV=1" .
+
+kgn:deAllNone a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 all students not enrolled in any distance education" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_all_none" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDENON where EFDELEV=1" .
+
+kgn:deAllOnlineSharePct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "Share of all students exclusively distance (%)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_all_online_share_pct" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEXC/EFDETOT where EFDELEV=1" .
+
+kgn:deAllSome a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 all students enrolled in some (not all) distance education courses" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_all_some" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDESOM where EFDELEV=1" .
+
+kgn:deGradExclusively a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 grad students enrolled exclusively in distance education" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_grad_exclusively" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEXC where EFDELEV=12" ;
+    kgn:population kgn:Graduate .
+
+kgn:deGradNone a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 grad students not enrolled in any distance education" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_grad_none" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDENON where EFDELEV=12" ;
+    kgn:population kgn:Graduate .
+
+kgn:deGradOnlineSharePct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "Share of grad students exclusively distance (%)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_grad_online_share_pct" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEXC/EFDETOT where EFDELEV=12" ;
+    kgn:population kgn:Graduate .
+
+kgn:deGradSome a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 grad students enrolled in some (not all) distance education courses" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_grad_some" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDESOM where EFDELEV=12" ;
+    kgn:population kgn:Graduate .
+
+kgn:deUgExclusively a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 ug students enrolled exclusively in distance education" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_ug_exclusively" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEXC where EFDELEV=2" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:deUgNone a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 ug students not enrolled in any distance education" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_ug_none" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDENON where EFDELEV=2" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:deUgOnlineSharePct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "Share of ug students exclusively distance (%)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_ug_online_share_pct" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDEEXC/EFDETOT where EFDELEV=2" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:deUgSome a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 ug students enrolled in some (not all) distance education courses" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:de_ug_some" ;
+    kgn:ipedsFile "EF2024A_DIST" ;
+    kgn:ipedsVariable "EFDESOM where EFDELEV=2" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:distanceCoursesOffered a owl:DatatypeProperty ;
+    rdfs:label "Offers distance education courses" ;
+    kgn:datasetColumn "offerings-v1.0.csv:distance_courses_offered" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DISTCRS" .
+
+kgn:distanceEdAvailable a owl:DatatypeProperty ;
+    rdfs:label "Distance-ed availability flag for program" ;
+    kgn:datasetColumn "programs-v1.0.csv:distance_ed_available" ;
+    kgn:ipedsFile "C2024DEP" ;
+    kgn:ipedsVariable "derived" ;
+    kgn:needsVerification "derived from the C2024DEP DE/DES fields (README: verify)" .
+
+kgn:distanceProgramsOffered a owl:DatatypeProperty ;
+    rdfs:label "Offers programs completely via distance education" ;
+    kgn:datasetColumn "offerings-v1.0.csv:distance_programs_offered" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DISTPGS" .
+
+kgn:enrollFullTime a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 full-time enrollment, all students" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_full_time" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=21" .
+
+kgn:enrollGrad a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 graduate enrollment" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_grad" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=12" ;
+    kgn:population kgn:Graduate .
+
+kgn:enrollNonresident a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 U.S. nonresident (international) students, total" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_nonresident" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFNRALT where EFALEVEL=1" .
+
+kgn:enrollPartTime a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 part-time enrollment, all students" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_part_time" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=41" .
+
+kgn:enrollTotal a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 total enrollment (all students)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_total" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=1" .
+
+kgn:enrollUg a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 undergraduate enrollment" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_ug" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=2" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:enrollUgFirstTime a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 first-time degree/cert-seeking UG" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_ug_first_time" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFTOTLT where EFALEVEL=4" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:enrollUgHispanic a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 Hispanic/Latino UG" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_ug_hispanic" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFHISPT where EFALEVEL=2" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:enrollWomen a owl:DatatypeProperty ;
+    rdfs:label "Fall 2024 total enrollment, women" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enroll_women" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFTOTLW where EFALEVEL=1" .
+
+kgn:enrolledFirstTime a owl:DatatypeProperty ;
+    rdfs:label "Enrolled first-time UG (admitted and enrolled)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enrolled_first_time" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ENRLT" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:enrolledFirstTimeFt a owl:DatatypeProperty ;
+    rdfs:label "Enrolled first-time, full-time" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enrolled_first_time_ft" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ENRLFT" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:enrolledFirstTimePt a owl:DatatypeProperty ;
+    rdfs:label "Enrolled first-time, part-time" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:enrolled_first_time_pt" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ENRLPT" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:enteringUgTotal a owl:DatatypeProperty ;
+    rdfs:label "Total entering UG students, fall 2024" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:entering_ug_total" ;
+    kgn:ipedsFile "EF2024D" ;
+    kgn:ipedsVariable "UGENTERN" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:financialAidUrl a owl:DatatypeProperty ;
+    rdfs:label "Financial aid office URL" ;
+    kgn:datasetColumn "institutions-v1.0.csv:finaid_url" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "FAIDURL" .
+
+kgn:ftftRequiredOnCampus a owl:DatatypeProperty ;
+    rdfs:label "Full-time first-time students required to live on campus" ;
+    kgn:datasetColumn "offerings-v1.0.csv:ftft_required_on_campus" ;
+    kgn:ipedsFile "COST1_2024" ;
+    kgn:ipedsVariable "ALLONCAM" .
+
+kgn:gpaPolicy a owl:DatatypeProperty ;
+    rdfs:label "Admission consideration: secondary school GPA (decoded)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:gpa_policy" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ADMCON1" .
+
+kgn:gr200BachRate100Pct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "GR200: bachelor's completion within 100%" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr200_bach_rate_100_pct" ;
+    kgn:ipedsFile "GR200_24" ;
+    kgn:ipedsVariable "BAGR100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr200BachRate150Pct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "GR200: bachelor's completion within 150%" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr200_bach_rate_150_pct" ;
+    kgn:ipedsFile "GR200_24" ;
+    kgn:ipedsVariable "BAGR150" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr200BachRate200Pct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "GR200: bachelor's completion within 200% (8 yrs)" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr200_bach_rate_200_pct" ;
+    kgn:ipedsFile "GR200_24" ;
+    kgn:ipedsVariable "BAGR200" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr200Lt4Rate100Pct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "GR200: less-than-4-yr inst completion within 100%" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr200_lt4_rate_100_pct" ;
+    kgn:ipedsFile "GR200_24" ;
+    kgn:ipedsVariable "L4GR100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr200Lt4Rate150Pct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "GR200: less-than-4-yr inst completion within 150%" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr200_lt4_rate_150_pct" ;
+    kgn:ipedsFile "GR200_24" ;
+    kgn:ipedsVariable "L4GR150" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr200Lt4Rate200Pct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "GR200: less-than-4-yr inst completion within 200%" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr200_lt4_rate_200_pct" ;
+    kgn:ipedsFile "GR200_24" ;
+    kgn:ipedsVariable "L4GR200" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr2Cohort a owl:DatatypeProperty ;
+    rdfs:label "2-yr inst: adjusted degree/cert-seeking cohort (2021 cohort)" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr2_cohort" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE=29" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr2Rate150Pct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "2-yr inst: graduation rate within 150%" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr2_rate_150_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE 30/29" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr2TransferOutRatePct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "2-yr inst: transfer-out rate" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr2_transfer_out_rate_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE 33/29" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4CohortAll a owl:DatatypeProperty ;
+    rdfs:label "4-yr inst: adjusted cohort, all degree/cert-seeking FTFT (2018 cohort)" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_cohort_all" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE=2" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4CohortBach a owl:DatatypeProperty ;
+    rdfs:label "4-yr inst: adjusted bachelor's-seeking cohort" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_cohort_bach" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE=8" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4Completers150All a owl:DatatypeProperty ;
+    rdfs:label "4-yr inst: completers within 150% normal time" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_completers_150_all" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE=3" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4Rate100BachPct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "Bachelor's 4-year (100%) graduation rate" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_rate_100_bach_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE 13/8" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4Rate125BachPct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "Bachelor's 5-year (125%) graduation rate" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_rate_125_bach_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE (13+14)/8" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4Rate150AllPct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "4-yr inst: graduation rate within 150%, all degree-seeking" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_rate_150_all_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE 3/2" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4Rate150BachPct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "Bachelor's-seeking graduation rate within 150% (6 yrs)" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_rate_150_bach_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE 9/8" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gr4TransferOutRatePct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "4-yr inst: transfer-out rate" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:gr4_transfer_out_rate_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE 4/2" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:gradDistanceCourses a owl:DatatypeProperty ;
+    rdfs:label "Graduate: distance education courses offered" ;
+    kgn:datasetColumn "offerings-v1.0.csv:grad_distance_courses" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DSTNGC" ;
+    kgn:population kgn:Graduate .
+
+kgn:gradDistancePrograms a owl:DatatypeProperty ;
+    rdfs:label "Graduate: programs offered completely via distance education" ;
+    kgn:datasetColumn "offerings-v1.0.csv:grad_distance_programs" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DSTNGP" ;
+    kgn:population kgn:Graduate .
+
+kgn:gradNoDistance a owl:DatatypeProperty ;
+    rdfs:label "Graduate: no distance education offered" ;
+    kgn:datasetColumn "offerings-v1.0.csv:grad_no_distance" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DSTNGN" ;
+    kgn:population kgn:Graduate .
+
+kgn:gradRate150OverallPct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "Overall graduation rate within 150% (4-yr or 2-yr cohort as applicable)" ;
+    kgn:datasetColumn "outcomes-v1.0.csv:grad_rate_150_overall_pct" ;
+    kgn:ipedsFile "GR2024" ;
+    kgn:ipedsVariable "GRTYPE 3/2 else 30/29" ;
+    kgn:needsVerification "GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:hbcu a owl:DatatypeProperty ;
+    rdfs:label "Historically Black College or University (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:hbcu" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "HBCU" .
+
+kgn:hbcuCode a owl:DatatypeProperty ;
+    rdfs:label "Historically Black College or University (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:hbcu_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "HBCU" .
+
+kgn:highestLevelOffered a owl:DatatypeProperty ;
+    rdfs:label "Highest level of offering (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:highest_level_offered" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "HLOFFER" .
+
+kgn:highestLevelOfferedCode a owl:DatatypeProperty ;
+    rdfs:label "Highest level of offering (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:highest_level_offered_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "HLOFFER" .
+
+kgn:housingCapacity a owl:DatatypeProperty ;
+    rdfs:label "Total dormitory capacity" ;
+    kgn:datasetColumn "offerings-v1.0.csv:housing_capacity" ;
+    kgn:ipedsFile "COST1_2024" ;
+    kgn:ipedsVariable "ROOMCAP" .
+
+kgn:institutionCategory a owl:DatatypeProperty ;
+    rdfs:label "Institutional category (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:institution_category" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "INSTCAT" .
+
+kgn:institutionCategoryCode a owl:DatatypeProperty ;
+    rdfs:label "Institutional category (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:institution_category_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "INSTCAT" .
+
+kgn:level a owl:DatatypeProperty ;
+    rdfs:label "Level of institution (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:level" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "ICLEVEL" .
+
+kgn:levelCode a owl:DatatypeProperty ;
+    rdfs:label "Level of institution (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:level_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "ICLEVEL" .
+
+kgn:locale a owl:DatatypeProperty ;
+    rdfs:label "Degree of urbanization (NCES locale) (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:locale" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "LOCALE" .
+
+kgn:localeCode a owl:DatatypeProperty ;
+    rdfs:label "Degree of urbanization (NCES locale) (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:locale_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "LOCALE" .
+
+kgn:mealPlanCode a owl:DatatypeProperty ;
+    rdfs:label "Meal plan offered (raw code)" ;
+    kgn:datasetColumn "offerings-v1.0.csv:meal_plan_code" ;
+    kgn:ipedsFile "COST1_2024" ;
+    kgn:ipedsVariable "BOARD" .
+
+kgn:needsVerification rdfs:comment "The dataset README or data dictionary says this field's label was inferred and should be verified." .
+
+kgn:netPriceCalculatorUrl a owl:DatatypeProperty ;
+    rdfs:label "Net price calculator URL" ;
+    kgn:datasetColumn "institutions-v1.0.csv:netprice_url" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "NPRICURL" .
+
+kgn:nonresidentSharePct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "U.S. nonresident share of total enrollment (%)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:nonresident_share_pct" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFNRALT/EFTOTLT" .
+
+kgn:onCampusHousing a owl:DatatypeProperty ;
+    rdfs:label "Institution provides on-campus housing" ;
+    kgn:datasetColumn "offerings-v1.0.csv:on_campus_housing" ;
+    kgn:ipedsFile "COST1_2024" ;
+    kgn:ipedsVariable "ROOM" .
+
+kgn:openAdmission a owl:DatatypeProperty ;
+    rdfs:label "Open admission policy (UG)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:open_admission" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "OPENADMP" .
+
+kgn:pctAllUgFederalLoan a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% of all UG awarded federal loans" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_all_ug_federal_loan" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "UFLOANP" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctAllUgGrantAid a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% of all UG awarded grant aid" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_all_ug_grant_aid" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "UAGRNTP" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctAllUgPell a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% of all UG awarded Pell grants" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_all_ug_pell" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "UPGRNTP" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctEnteringInGrCohort a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% of entering UG in the GR (full-time first-time) cohort" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:pct_entering_in_gr_cohort" ;
+    kgn:ipedsFile "EF2024D" ;
+    kgn:ipedsVariable "PGRCOHRT" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctFtftAnyAid a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% of full-time first-time (FTFT) UG awarded any financial aid" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_ftft_any_aid" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "ANYAIDP" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctFtftFederalLoan a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% FTFT UG awarded federal student loans" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_ftft_federal_loan" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "FLOAN_P" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctFtftGrantAid a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% FTFT UG awarded grant/scholarship aid (any source)" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_ftft_grant_aid" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "AGRNT_P" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctFtftInstitutionalGrant a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% FTFT UG awarded institutional grants" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_ftft_institutional_grant" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "IGRNT_P" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctFtftPell a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% FTFT UG awarded Pell grants" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_ftft_pell" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "PGRNT_P" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:pctFtftStateLocalGrant a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% FTFT UG awarded state/local grants" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:pct_ftft_state_local_grant" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "SGRNT_P" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:programsOffered a owl:DatatypeProperty ;
+    rdfs:label "Number of programs offered at this CIP x award level" ;
+    kgn:datasetColumn "programs-v1.0.csv:programs_offered" ;
+    kgn:ipedsFile "C2024DEP" ;
+    kgn:ipedsVariable "P<AWARD> e.g. PBACHL" .
+
+kgn:programsOfferedFullyDistance a owl:DatatypeProperty ;
+    rdfs:label "Programs offered via distance education" ;
+    kgn:datasetColumn "programs-v1.0.csv:programs_offered_fully_distance" ;
+    kgn:ipedsFile "C2024DEP" ;
+    kgn:ipedsVariable "P<AWARD>DE" ;
+    kgn:needsVerification "suffix DE = completely via distance ed (verify with C2024DEP_Dict)" .
+
+kgn:programsOfferedSomeDistance a owl:DatatypeProperty ;
+    rdfs:label "Programs offered with some distance education component" ;
+    kgn:datasetColumn "programs-v1.0.csv:programs_offered_some_distance" ;
+    kgn:ipedsFile "C2024DEP" ;
+    kgn:ipedsVariable "P<AWARD>DES" ;
+    kgn:needsVerification "suffix DES interpretation inferred - verify with C2024DEP_Dict" .
+
+kgn:region a owl:DatatypeProperty ;
+    rdfs:label "Bureau of Economic Analysis (BEA) region (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:region" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "OBEREG" .
+
+kgn:regionCode a owl:DatatypeProperty ;
+    rdfs:label "Bureau of Economic Analysis (BEA) region (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:region_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "OBEREG" .
+
+kgn:religiousAffiliation a owl:DatatypeProperty ;
+    rdfs:label "Religious affiliation (decoded)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:religious_affiliation" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "RELAFFIL" .
+
+kgn:religiousAffiliationCode a owl:DatatypeProperty ;
+    rdfs:label "Religious affiliation (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:religious_affiliation_code" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "RELAFFIL" .
+
+kgn:retentionCohortFtAdj a owl:DatatypeProperty ;
+    rdfs:label "Full-time adjusted retention cohort" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:retention_cohort_ft_adj" ;
+    kgn:ipedsFile "EF2024D" ;
+    kgn:ipedsVariable "RRFTCTA" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:retentionRateFtPct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "Full-time retention rate (%), fall 2023 cohort to fall 2024" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:retention_rate_ft_pct" ;
+    kgn:ipedsFile "EF2024D" ;
+    kgn:ipedsVariable "RET_PCF" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:retentionRatePtPct a owl:DatatypeProperty,
+        kgn:OutcomeRate,
+        kgn:PercentProperty ;
+    rdfs:label "Part-time retention rate (%)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:retention_rate_pt_pct" ;
+    kgn:ipedsFile "EF2024D" ;
+    kgn:ipedsVariable "RET_PCP" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:rotc a owl:DatatypeProperty ;
+    rdfs:label "ROTC offered" ;
+    kgn:datasetColumn "offerings-v1.0.csv:rotc" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "SLO5" ;
+    kgn:needsVerification "IC SLO5 label from prior-year dictionary (README: verify)" .
+
+kgn:rotcAirForce a owl:DatatypeProperty ;
+    rdfs:label "Air Force ROTC" ;
+    kgn:datasetColumn "offerings-v1.0.csv:rotc_air_force" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "SLO53" ;
+    kgn:needsVerification "IC SLO53 label from prior-year dictionary (README: verify)" .
+
+kgn:rotcArmy a owl:DatatypeProperty ;
+    rdfs:label "Army ROTC" ;
+    kgn:datasetColumn "offerings-v1.0.csv:rotc_army" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "SLO51" ;
+    kgn:needsVerification "IC SLO51 label from prior-year dictionary (README: verify)" .
+
+kgn:rotcNavy a owl:DatatypeProperty ;
+    rdfs:label "Navy ROTC" ;
+    kgn:datasetColumn "offerings-v1.0.csv:rotc_navy" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "SLO52" ;
+    kgn:needsVerification "IC SLO52 label from prior-year dictionary (README: verify)" .
+
+kgn:satEbrw25 a owl:DatatypeProperty ;
+    rdfs:label "SAT Evidence-Based Reading & Writing 25th pct" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:sat_ebrw_25" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "SATVR25" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:satEbrw75 a owl:DatatypeProperty ;
+    rdfs:label "SAT EBRW 75th pct" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:sat_ebrw_75" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "SATVR75" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:satMath25 a owl:DatatypeProperty ;
+    rdfs:label "SAT Math 25th pct" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:sat_math_25" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "SATMT25" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:satMath75 a owl:DatatypeProperty ;
+    rdfs:label "SAT Math 75th pct" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:sat_math_75" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "SATMT75" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:satSubmitPct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "% of enrolled first-time submitting SAT" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:sat_submit_pct" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "SATPCT" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:sector a owl:DatatypeProperty ;
+    rdfs:label "Sector (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:sector" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "SECTOR" .
+
+kgn:sectorCode a owl:DatatypeProperty ;
+    rdfs:label "Sector (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:sector_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "SECTOR" .
+
+kgn:servicemembersOpportunityColleges a owl:DatatypeProperty ;
+    rdfs:label "Member of Servicemembers Opportunity Colleges (SOC)" ;
+    kgn:datasetColumn "offerings-v1.0.csv:servicemembers_opportunity_colleges" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "VET5" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify" .
+
+kgn:sizeCategory a owl:DatatypeProperty ;
+    rdfs:label "Institution size category (total enrollment) (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:size_category" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "INSTSIZE" .
+
+kgn:sizeCategoryCode a owl:DatatypeProperty ;
+    rdfs:label "Institution size category (total enrollment) (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:size_category_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "INSTSIZE" .
+
+kgn:stratum a owl:DatatypeProperty ;
+    rdfs:label "Why selected (stratum definition)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:stratum" .
+
+kgn:stratumId a owl:DatatypeProperty ;
+    rdfs:label "Sample stratum ID" ;
+    kgn:datasetColumn "institutions-v1.0.csv:stratum_id" .
+
+kgn:studentFacultyRatio a owl:DatatypeProperty ;
+    rdfs:label "Student-to-faculty ratio (x:1), fall 2024" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:student_faculty_ratio" ;
+    kgn:ipedsFile "EF2024D" ;
+    kgn:ipedsVariable "STUFACR" .
+
+kgn:studentVeteranOrg a owl:DatatypeProperty ;
+    rdfs:label "Recognized student veteran organization" ;
+    kgn:datasetColumn "offerings-v1.0.csv:student_veteran_org" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "VET4" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify" .
+
+kgn:studyAbroad a owl:DatatypeProperty ;
+    rdfs:label "Study abroad" ;
+    kgn:datasetColumn "offerings-v1.0.csv:study_abroad" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "SLO6" ;
+    kgn:needsVerification "IC SLO6 label from prior-year dictionary (README: verify)" .
+
+kgn:teacherCertification a owl:DatatypeProperty ;
+    rdfs:label "Teacher certification (below postsecondary level)" ;
+    kgn:datasetColumn "offerings-v1.0.csv:teacher_certification" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "SLO8" ;
+    kgn:needsVerification "IC SLO8 label from prior-year dictionary (README: verify)" .
+
+kgn:testPolicy a owl:DatatypeProperty ;
+    rdfs:label "Admission test score policy (decoded)" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:test_policy" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ADMCON7" .
+
+kgn:testPolicyCode a owl:DatatypeProperty ;
+    rdfs:label "Admission consideration: admission test scores (SAT/ACT), raw code" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:test_policy_code" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ADMCON7" .
+
+kgn:tribal a owl:DatatypeProperty ;
+    rdfs:label "Tribal college (decoded label)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:tribal" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "TRIBAL" .
+
+kgn:tribalCode a owl:DatatypeProperty ;
+    rdfs:label "Tribal college (raw code)" ;
+    kgn:datasetColumn "institutions-v1.0.csv:tribal_code" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "TRIBAL" .
+
+kgn:tuitionVariesByResidency a owl:DatatypeProperty ;
+    rdfs:label "Tuition varies for in-district/in-state/out-of-state students" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:tuition_varies_by_residency" ;
+    kgn:ipedsFile "COST1_2024" ;
+    kgn:ipedsVariable "TUITVARY" .
+
+kgn:ugDistanceCourses a owl:DatatypeProperty ;
+    rdfs:label "UG: distance education courses offered" ;
+    kgn:datasetColumn "offerings-v1.0.csv:ug_distance_courses" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DSTNUGC" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:ugDistancePrograms a owl:DatatypeProperty ;
+    rdfs:label "UG: programs offered completely via distance education" ;
+    kgn:datasetColumn "offerings-v1.0.csv:ug_distance_programs" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DSTNUGP" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:ugHispanicSharePct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "Hispanic share of UG headcount (%) - HSI proxy" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:ug_hispanic_share_pct" ;
+    kgn:ipedsFile "EF2024A" ;
+    kgn:ipedsVariable "EFHISPT/EFTOTLT (EFALEVEL=2)" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:ugNoDistance a owl:DatatypeProperty ;
+    rdfs:label "UG: no distance education offered" ;
+    kgn:datasetColumn "offerings-v1.0.csv:ug_no_distance" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "DSTNUGN" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:ugTotalCountSfa a owl:DatatypeProperty ;
+    rdfs:label "Total number of undergraduates (SFA universe, 2023-24)" ;
+    kgn:datasetColumn "cost-aid-v1.0.csv:ug_total_count_sfa" ;
+    kgn:ipedsFile "SFA2324" ;
+    kgn:ipedsVariable "SCUGRAD" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:veteranPointOfContact a owl:DatatypeProperty ;
+    rdfs:label "Dedicated point of contact for veterans/service members" ;
+    kgn:datasetColumn "offerings-v1.0.csv:veteran_point_of_contact" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "VET3" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify" .
+
+kgn:veteranServicesNone a owl:DatatypeProperty ;
+    rdfs:label "None of the veteran services" ;
+    kgn:datasetColumn "offerings-v1.0.csv:veteran_services_none" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "VET9" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify" .
+
+kgn:veteransUrl a owl:DatatypeProperty ;
+    rdfs:label "Veterans tuition policies URL" ;
+    kgn:datasetColumn "institutions-v1.0.csv:veterans_url" ;
+    kgn:ipedsFile "HD2024" ;
+    kgn:ipedsVariable "VETURL" .
+
+kgn:weekendEveningCollege a owl:DatatypeProperty ;
+    rdfs:label "Weekend/evening college" ;
+    kgn:datasetColumn "offerings-v1.0.csv:weekend_evening_college" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "SLO7" ;
+    kgn:needsVerification "IC SLO7 label from prior-year dictionary (README: verify)" .
+
+kgn:yellowRibbon a owl:DatatypeProperty ;
+    rdfs:label "Yellow Ribbon Program participant (officially approved)" ;
+    kgn:datasetColumn "offerings-v1.0.csv:yellow_ribbon" ;
+    kgn:ipedsFile "IC2024" ;
+    kgn:ipedsVariable "VET1" ;
+    kgn:needsVerification "1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify" .
+
+kgn:yieldPct a owl:DatatypeProperty,
+        kgn:PercentProperty ;
+    rdfs:label "Admissions yield (%), computed" ;
+    kgn:datasetColumn "admissions-enrollment-v1.0.csv:yield_pct" ;
+    kgn:ipedsFile "ADM2024" ;
+    kgn:ipedsVariable "ENRLT/ADMSSN" ;
+    kgn:population kgn:Undergraduate .
+
+kgn:OutcomeRate a owl:Class ;
+    rdfs:comment "A property holding a completion, transfer or retention rate." .
+
+kgn:PercentProperty a owl:Class ;
+    rdfs:comment "A property whose values are percents from 0 to 100." .
+

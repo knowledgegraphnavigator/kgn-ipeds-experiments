@@ -1,0 +1,17 @@
+# Q3. Which crawled institutions publish no JSON-LD organization node on their homepage?
+# An institution has one when at least one JSON-LD claim about it comes from its homepage.
+PREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?institution ?homepage ?blocks ?missingFacts
+WHERE {
+  ?inst a schema:CollegeOrUniversity ;
+        schema:name ?institution ;
+        kgn:homepage ?homepage .
+  ?homepage kgn:jsonLdBlocks ?blocks .
+  FILTER NOT EXISTS {
+    ?c a kgn:Claim ; schema:about ?inst ; schema:appearance ?homepage ; kgn:sourceKind "jsonld" .
+  }
+  { SELECT ?inst (COUNT(?m) AS ?missingFacts) WHERE { ?m a kgn:MissingFact ; schema:about ?inst } GROUP BY ?inst }
+}
+ORDER BY ?blocks ?institution

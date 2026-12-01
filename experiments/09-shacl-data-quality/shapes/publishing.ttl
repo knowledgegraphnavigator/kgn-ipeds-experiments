@@ -1,0 +1,49 @@
+# What a page built from this graph would need before publishing: an
+# accreditor and absolute URLs.
+
+@prefix sh:     <http://www.w3.org/ns/shacl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn:    <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh:  <https://knowledgegraphnavigator.com/shapes/ipeds#> .
+
+# Warning, documented gap. Every school in the sample is Title IV eligible, so
+# every one has an institutional accreditor in reality; the data just doesn't
+# carry it yet. Missing, not wrong, so Warning rather than Violation. schema.org
+# has no "accreditedBy" on an organization; the closest path is a credential
+# the school holds, recognized by the accreditor.
+kgnsh:InstitutionalAccreditor a sh:NodeShape ;
+    rdfs:label "Institution names its institutional accreditor" ;
+    rdfs:comment "Path: schema:hasCredential / schema:recognizedBy." ;
+    kgn:knownGap "data/README.md, Known gaps: No College Scorecard data yet (planned v1.1): institutional accreditor (accreditingBodyName) ... Join via opeid." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path ( schema:hasCredential schema:recognizedBy ) ; sh:severity sh:Warning ; sh:minCount 1 ;
+        sh:message "No institutional accreditor (College Scorecard not joined yet)" ] .
+
+# Warning, documented in the data dictionary ("as reported, scheme often
+# omitted"). "www.asu.edu/" in schema:url is a relative URL: a consumer
+# resolves it against the page it sits on and gets the wrong address.
+kgnsh:HomepageUrlAbsolute a sh:NodeShape ;
+    rdfs:label "Homepage URL is absolute (has http:// or https://)" ;
+    kgn:knownGap "data/data-dictionary-v1.0.csv, institutions web_url: as reported, scheme often omitted." ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Warning ;
+    sh:property [
+        sh:path schema:url ; sh:severity sh:Warning ;
+        sh:minCount 1 ; sh:pattern "^https?://" ;
+        sh:message "Homepage URL has no scheme" ] .
+
+# Warning, not documented: the same problem in the office URLs, which the
+# dictionary doesn't mention.
+kgnsh:OfficeUrlsAbsolute a sh:NodeShape ;
+    rdfs:label "Admissions, aid, net price, application and veterans URLs are absolute" ;
+    sh:targetClass schema:CollegeOrUniversity ;
+    sh:severity sh:Warning ;
+    sh:property
+        [ sh:path kgn:admissionsUrl ; sh:pattern "^https?://" ; sh:severity sh:Warning ; sh:message "Admissions URL has no scheme" ] ,
+        [ sh:path kgn:financialAidUrl ; sh:pattern "^https?://" ; sh:severity sh:Warning ; sh:message "Financial aid URL has no scheme" ] ,
+        [ sh:path kgn:netPriceCalculatorUrl ; sh:pattern "^https?://" ; sh:severity sh:Warning ; sh:message "Net price calculator URL has no scheme" ] ,
+        [ sh:path kgn:applicationUrl ; sh:pattern "^https?://" ; sh:severity sh:Warning ; sh:message "Application URL has no scheme" ] ,
+        [ sh:path kgn:veteransUrl ; sh:pattern "^https?://" ; sh:severity sh:Warning ; sh:message "Veterans URL has no scheme" ] .

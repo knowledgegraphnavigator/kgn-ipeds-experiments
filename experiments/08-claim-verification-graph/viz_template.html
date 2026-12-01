@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Claim Verification Graph</title>
+<meta name="description" content="Claims from 56 university web pages, checked against IPEDS 2024: each claim is an edge from the institution, colored by verification status.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --node: #2457c5; --edge: #a8a8a0; --code: #2a2a27;
+  --match: #1f7a3d; --mismatch: #b42318; --stale: #b25e09; --definitional: #6941c6;
+  --unverifiable: #85857d; --missing: #a8a8a0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --node: #7aa2ff; --edge: #5c5c56; --code: #e2e2dc;
+    --match: #7fd49a; --mismatch: #ff8a7a; --stale: #f5b759; --definitional: #b9a3ff;
+    --unverifiable: #9a9a92; --missing: #6a6a63;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --node: #7aa2ff; --edge: #5c5c56; --code: #e2e2dc;
+  --match: #7fd49a; --mismatch: #ff8a7a; --stale: #f5b759; --definitional: #b9a3ff;
+  --unverifiable: #9a9a92; --missing: #6a6a63;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.summary { margin-top: 16px; padding: 12px 14px; }
+.summary h2, .card h2 { font-size: 15px; margin: 0; }
+.bar { display: flex; height: 28px; border-radius: 6px; overflow: hidden; margin: 10px 0 8px; background: var(--surface-2); }
+.bar div { min-width: 2px; display: flex; align-items: center; justify-content: center; color: #fff;
+  font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; overflow: hidden; white-space: nowrap; }
+:root[data-theme="dark"] .bar div { color: #141413; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .bar div { color: #141413; } }
+.bar .missing { background: repeating-linear-gradient(135deg, var(--missing) 0 6px, transparent 6px 10px); color: var(--text) !important; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--muted); margin: 0; padding: 0; list-style: none; }
+.legend li { display: inline-flex; align-items: center; gap: 6px; }
+.sw { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
+.sw.missing { border-top-style: dashed; }
+.note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; }
+.controls > span { font-size: 13px; color: var(--muted); }
+select { font: inherit; font-size: 14px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); max-width: 100%; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 6px 11px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; padding-top: 16px; padding-bottom: 8px; }
+.card .head { padding: 12px 14px 4px; }
+.card .meta { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+.hub svg { width: 100%; height: auto; display: block; }
+.nlabel { font-size: 13px; fill: var(--text); paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; }
+.center { font-size: 14px; font-weight: 600; }
+g.claim { cursor: pointer; }
+g.claim:focus { outline: none; }
+g.claim:focus-visible circle, g.claim.sel circle { stroke-width: 4; }
+.empty { padding: 24px 14px 28px; color: var(--muted); }
+.detail { padding: 12px 14px 14px; }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; border: 1.5px solid; }
+.detail dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 10px 0 0; font-size: 14px; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; overflow-wrap: anywhere; }
+.detail p { font-size: 14px; margin: 10px 0 0; }
+blockquote { margin: 8px 0 0; padding: 8px 12px; background: var(--surface-2); border-radius: 8px;
+  font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); overflow-wrap: anywhere; }
+a { color: var(--accent); }
+section.table { padding-top: 8px; padding-bottom: 8px; }
+.card.wide { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 14px; border-top: 1px solid var(--border); vertical-align: top; overflow-wrap: anywhere; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+tbody tr { cursor: pointer; }
+tbody tr:hover, tbody tr.sel { background: var(--surface-2); }
+td .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+@media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  th, td { padding: 6px 8px; }
+  .hide-sm { display: none; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Claim Verification Graph</h1>
+  <p class="sub" id="sub"></p>
+  <div class="card summary">
+    <h2 id="sumtitle"></h2>
+    <div class="bar" id="bar" role="img"></div>
+    <ul class="legend" id="legend"></ul>
+    <p class="note" id="jsonldnote"></p>
+  </div>
+  <div class="controls">
+    <span>Institution:</span>
+    <select id="pick" aria-label="Institution"></select>
+    <span>Try:</span>
+    <div class="seg" id="quick"></div>
+  </div>
+</header>
+<main>
+  <div class="card hub">
+    <div class="head"><h2 id="iname"></h2><p class="meta" id="imeta"></p></div>
+    <div id="hub"></div>
+  </div>
+  <div class="card"><div class="detail" id="detail"></div></div>
+</main>
+<section class="table">
+  <div class="card wide">
+    <table>
+      <thead><tr><th>Claim</th><th>Page says</th><th>IPEDS 2024</th><th>Status</th><th class="hide-sm">Source</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection (HD2024, EF2024A, EF2024D, ADM2024, COST1_2024), 45-institution sample; web pages crawled 2026-11-29.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/08-claim-verification-graph">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const NS = "http://www.w3.org/2000/svg";
+const ST = DATA.statuses;
+const QUICK = [["104151", "ASU"], ["242972", "NUC / Northbridge"], ["123961", "USC"], ["190594", "Hunter"],
+  ["230038", "BYU"], ["441371", "UMA"]];
+const byId = Object.fromEntries(DATA.institutions.map(i => [i.unitid, i]));
+let cur = "104151", sel = null;
+
+const fmt = n => n.toLocaleString("en-US");
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text != null) e.textContent = text;
+  return e;
+}
+const color = s => `var(--${s})`;
+
+function summary() {
+  const s = DATA.summary, total = ST.reduce((a, k) => a + s[k], 0), c = DATA.crawl;
+  document.getElementById("sub").textContent =
+    `${fmt(DATA.claimsTotal)} claims read from ${c.pages} pages (${c.homepages} homepages, ${c.facts_pages} facts and about pages) ` +
+    `for ${c.institutions_crawled} of ${c.institutions_in_dataset} institutions, each checked against IPEDS 2024 with fixed rules. ` +
+    `Pick an institution, then click a claim to see the evidence, the IPEDS value and the rule that decided its status.`;
+  document.getElementById("sumtitle").textContent =
+    `All institutions: ${fmt(DATA.claimsTotal)} claims and ${fmt(s.missing)} missing facts`;
+  const bar = document.getElementById("bar");
+  bar.setAttribute("aria-label", ST.map(k => `${k} ${s[k]}`).join(", "));
+  for (const k of ST) {
+    const d = h("div", { class: k, title: `${k}: ${s[k]}` }, s[k] / total > 0.03 ? String(s[k]) : "");
+    d.style.flex = `${s[k]} 0 0`;
+    if (k !== "missing") d.style.background = color(k);
+    bar.appendChild(d);
+  }
+  const lg = document.getElementById("legend");
+  for (const k of ST) {
+    const li = h("li", { title: DATA.statusText[k] });
+    const sw = h("span", { class: "sw " + k }); sw.style.borderColor = color(k);
+    li.append(sw, `${k} ${s[k]}`);
+    lg.appendChild(li);
+  }
+  const m = DATA.jsonldMix;
+  document.getElementById("jsonldnote").textContent =
+    `Homepage JSON-LD: ${m["organization node"]} with an organization node for the institution, ` +
+    `${m["JSON-LD, no organization node"]} with JSON-LD but no organization node, ${m["no JSON-LD"]} with none at all, ` +
+    `${m["not crawled"]} not crawled. "Missing" counts identity facts (name, website, street, city, state, ZIP) that IPEDS has and the homepage JSON-LD doesn't.`;
+}
+
+function controls() {
+  const pick = document.getElementById("pick");
+  const withClaims = DATA.institutions.filter(i => i.claims.length), without = DATA.institutions.filter(i => !i.claims.length);
+  for (const [label, list] of [["With claims", withClaims], ["No claims read", without]]) {
+    const g = h("optgroup", { label });
+    for (const i of list) g.appendChild(h("option", { value: i.unitid },
+      `${i.name} (${i.claims.length}${i.missing.length ? " + " + i.missing.length + " missing" : ""})`));
+    pick.appendChild(g);
+  }
+  pick.addEventListener("change", () => show(pick.value));
+  const q = document.getElementById("quick");
+  for (const [u, label] of QUICK) {
+    const b = h("button", { "data-u": u, "aria-pressed": "false" }, label);
+    b.addEventListener("click", () => show(u));
+    q.appendChild(b);
+  }
+}
+
+function items(inst) { return inst.claims.concat(inst.missing); }
+
+function hub(inst) {
+  const box = document.getElementById("hub");
+  box.innerHTML = "";
+  const all = items(inst);
+  if (!all.length) {
+    box.appendChild(h("p", { class: "empty" }, inst.jsonld === "not crawled"
+      ? "Not crawled: the browser extension was not allowed to open this domain."
+      : "No claims were read from the crawled pages."));
+    return;
+  }
+  const W = 800, H = 540, cx = W / 2, cy = H / 2, Rx = 180, Ry = 195;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${inst.name}: ${all.length} claims and missing facts` }, box);
+  const n = all.length;
+  all.forEach((c, k) => {
+    const a = -Math.PI / 2 + (2 * Math.PI * (k + 0.5)) / n;
+    const x = cx + Rx * Math.cos(a), y = cy + Ry * Math.sin(a);
+    const g = el("g", { class: "claim" + (sel === c.id ? " sel" : ""), tabindex: 0, role: "button",
+      "aria-label": `${c.prop}: ${c.status}` }, svg);
+    el("line", { x1: cx, y1: cy, x2: x, y2: y, stroke: color(c.status), "stroke-width": c.status === "missing" ? 2 : 3,
+      "stroke-dasharray": c.status === "missing" ? "6 5" : "none" }, g);
+    el("circle", { cx: x, cy: y, r: 9, fill: c.status === "missing" ? "var(--surface)" : color(c.status),
+      stroke: color(c.status), "stroke-width": 2 }, g);
+    const cos = Math.cos(a), sin = Math.sin(a), lx = x + 15 * cos, ly = y + 15 * sin + (sin < 0 ? -8 : 4);
+    const anchor = Math.abs(cos) < 0.12 ? "middle" : cos > 0 ? "start" : "end";
+    const t = el("text", { x: lx, y: Math.abs(cos) < 0.12 ? (Math.sin(a) > 0 ? ly + 8 : ly - 4) : ly,
+      "text-anchor": anchor, class: "nlabel" }, g, c.prop);
+    const v = c.value || (c.status === "missing" ? "(none)" : "");
+    if (v) el("tspan", { x: lx, dy: 15, class: "muted", fill: "var(--muted)" }, t, v.length > 26 ? v.slice(0, 25) + "…" : v);
+    const choose = () => { sel = c.id; render(); };
+    g.addEventListener("click", choose);
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); choose(); } });
+  });
+  el("circle", { cx, cy, r: 30, fill: "var(--node)" }, svg);
+  el("text", { x: cx, y: cy + 4, "text-anchor": "middle", fill: "var(--surface)", "font-size": 11, "font-weight": 600 }, svg, inst.unitid);
+}
+
+function detail(inst) {
+  const box = document.getElementById("detail");
+  box.innerHTML = "";
+  const all = items(inst), c = all.find(x => x.id === sel);
+  if (!c) {
+    box.appendChild(h("h2", {}, "Pick a claim"));
+    box.appendChild(h("p", {}, all.length ? "Click a node in the graph or a row in the table." : "Nothing to show for this institution."));
+    return;
+  }
+  const head = h("h2", {}, c.prop + " ");
+  const pill = h("span", { class: "pill" }, c.status);
+  pill.style.color = color(c.status); pill.style.borderColor = color(c.status);
+  head.appendChild(pill);
+  box.appendChild(head);
+  const dl = h("dl");
+  const row = (k, v) => { if (v) { dl.append(h("dt", {}, k), h("dd", {}, v)); } };
+  row("Page says", c.status === "missing" ? "(no JSON-LD claim)" : c.value);
+  row("IPEDS 2024", c.ipeds ? `${c.ipeds}` : "(no value)");
+  row("IPEDS field", c.field ? `${c.field}: ${c.fieldLabel}` : "none in dataset v1.0");
+  row("Time on page", c.time);
+  row("Page scope", c.scope);
+  row("Source", c.status === "missing" ? "homepage JSON-LD (checked, none found)" : `${c.source === "jsonld" ? "JSON-LD" : "visible text"}, ${c.page === "home" ? "homepage" : "facts or about page"}`);
+  box.appendChild(dl);
+  box.appendChild(h("p", {}, c.rule));
+  if (c.evidence) {
+    box.appendChild(h("p", { class: "note" }, `Evidence (${c.evidenceField} in pages.json):`));
+    box.appendChild(h("blockquote", {}, c.evidence));
+  }
+  if (c.note) box.appendChild(h("p", { class: "note" }, "Curation note: " + c.note));
+  const p = h("p", { class: "note" }, c.status === "missing" ? "Checked page: " : "Page: ");
+  const a = h("a", { href: c.url, rel: "noopener" }, c.url); p.appendChild(a);
+  box.appendChild(p);
+}
+
+function table(inst) {
+  const tb = document.getElementById("tbody");
+  tb.innerHTML = "";
+  for (const c of items(inst)) {
+    const tr = h("tr", { class: c.id === sel ? "sel" : "" });
+    const st = h("td"); const dot = h("span", { class: "dot" }); dot.style.background = color(c.status);
+    if (c.status === "missing") { dot.style.background = "transparent"; dot.style.border = `1.5px dashed ${color("missing")}`; }
+    st.append(dot, c.status);
+    tr.append(h("td", {}, c.prop), h("td", {}, c.value || "–"), h("td", {}, c.ipeds || "–"), st,
+      h("td", { class: "hide-sm" }, c.status === "missing" ? "homepage JSON-LD" :
+        `${c.source === "jsonld" ? "JSON-LD" : "text"}, ${c.page}`));
+    tr.addEventListener("click", () => { sel = c.id; render(); document.getElementById("detail").scrollIntoView({ block: "nearest" }); });
+    tb.appendChild(tr);
+  }
+  if (!tb.children.length) { const tr = h("tr"); const td = h("td", { colspan: 5 }, "No claims."); tr.appendChild(td); tb.appendChild(tr); }
+}
+
+function render() {
+  const inst = byId[cur];
+  document.getElementById("pick").value = cur;
+  document.querySelectorAll("#quick button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.u === cur)));
+  document.getElementById("iname").textContent = inst.name;
+  const counts = ST.map(s => [s, items(inst).filter(c => c.status === s).length]).filter(x => x[1]);
+  document.getElementById("imeta").textContent = `IPEDS ${inst.unitid} · homepage: ${inst.jsonld}` +
+    (counts.length ? " · " + counts.map(([s, n]) => `${n} ${s}`).join(", ") : "");
+  hub(inst); detail(inst); table(inst);
+}
+
+function show(u) {
+  cur = u;
+  const inst = byId[u], all = items(inst);
+  const first = all.find(c => c.status === "mismatch" || c.status === "stale" || c.status === "definitional") || all[0];
+  sel = first ? first.id : null;
+  render();
+}
+
+summary(); controls(); show(cur);
+</script>
+</body>
+</html>

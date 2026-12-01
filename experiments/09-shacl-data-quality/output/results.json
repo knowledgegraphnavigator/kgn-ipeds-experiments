@@ -1,0 +1,6279 @@
+{
+ "engine": {
+  "pyshacl": "0.40.2",
+  "rdflib": "7.6.0"
+ },
+ "graph": {
+  "triples": 115257,
+  "vocabulary_triples": 898,
+  "nodes_by_class": {
+   "CollegeOrUniversity": 45,
+   "EducationalOccupationalProgram": 8034,
+   "DefinedTerm": 1065,
+   "Offer": 851,
+   "UnitPriceSpecification": 974,
+   "CompoundPriceSpecification": 123,
+   "MonetaryAmount": 304,
+   "EducationalOccupationalCredential": 12
+  },
+  "percent_properties": 35,
+  "outcome_rate_properties": 16,
+  "verify_properties": 34
+ },
+ "shapes": [
+  {
+   "id": "AmountHasCurrency",
+   "label": "Every aid amount has a value and a currency",
+   "comment": "",
+   "file": "shapes/prices.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "CipCode",
+   "label": "CIP term has a well-formed 6-digit code",
+   "comment": "CIP codes are text in the form XX.XXXX. Read as numbers, 01.0101 becomes 1.0101 and 11.0700 becomes 11.07.",
+   "file": "shapes/identifiers.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "CipTitle",
+   "label": "CIP term has a title",
+   "comment": "Every 6-digit CIP code should carry its CIP 2020 title as schema:name.",
+   "file": "shapes/programs.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": "data/README.md, Known gaps: cip_title (programs) intentionally blank: 6-digit CIP titles are not in the downloaded files and were not invented. Join the NCES CIP 2020 code list.",
+   "kind": "core",
+   "final": {
+    "results": 1065,
+    "focus_nodes": 1065,
+    "institutions": 0,
+    "classification": "documented gap"
+   },
+   "before": {
+    "results": 1065,
+    "focus_nodes": 1065,
+    "institutions": 0,
+    "classification": "documented gap"
+   }
+  },
+  {
+   "id": "CompletionsAddUp",
+   "label": "Completions by men and women add up to the total",
+   "comment": "Checked per school across all of its offerings: CTOTALM + CTOTALW = CTOTALT.",
+   "file": "shapes/programs.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "CountsInOrder",
+   "label": "Counts and percentiles are in order",
+   "comment": "Admits <= applicants, enrolled <= admits, 25th <= 75th percentile, and graduation within 4 years <= 5 years <= 6 years (GR2024 and GR200).",
+   "file": "shapes/rates.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "DistanceCodeDecoded",
+   "label": "All-programs-distance code has a decoded label",
+   "comment": "",
+   "file": "shapes/labels.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": "data/README.md, Known gaps: Raw code kept, decode with _Dict: ... DISTNCED.",
+   "kind": "core",
+   "final": {
+    "results": 45,
+    "focus_nodes": 45,
+    "institutions": 45,
+    "classification": "documented gap"
+   },
+   "before": {
+    "results": 45,
+    "focus_nodes": 45,
+    "institutions": 45,
+    "classification": "documented gap"
+   }
+  },
+  {
+   "id": "EnrollmentAddsUp",
+   "label": "Enrollment breakdowns add up to the total",
+   "comment": "Fall 2024: undergraduate + graduate, full-time + part-time, and exclusively/some/no distance education each equal total enrollment.",
+   "file": "shapes/rates.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "FieldLabelVerified",
+   "label": "Field label verified against the IPEDS dictionary",
+   "comment": "Targets every vocabulary property annotated kgn:needsVerification (from the data dictionary's notes and the README's 'verify' list).",
+   "file": "shapes/labels.ttl",
+   "severity": "Info",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": "data/README.md, Known gaps: Labels inferred from file structure / prior-year dictionaries (verify): GR2024 GRTYPE codes, IC VET1-VET5, SLO5/51/52/53/6/7/8, CREDITS2-4, EF2024A_DIST EFDEEX1/EFDEEX2, C2024DEP DE vs DES suffixes.",
+   "kind": "core",
+   "final": {
+    "results": 34,
+    "focus_nodes": 34,
+    "institutions": 0,
+    "classification": "documented gap"
+   },
+   "before": {
+    "results": 34,
+    "focus_nodes": 34,
+    "institutions": 0,
+    "classification": "documented gap"
+   }
+  },
+  {
+   "id": "GraduateOnlyNoUndergradData",
+   "label": "Graduate-only institutions carry no undergraduate data (strict, rejected)",
+   "comment": "First version: any undergraduate field, price, award level or program at an INSTCAT = 1 school is a violation.",
+   "file": "shapes/before-relaxing/graduate-only-strict.ttl",
+   "severity": "Violation",
+   "strict_draft": true,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": null,
+   "before": {
+    "results": 55,
+    "focus_nodes": 2,
+    "institutions": 2,
+    "classification": "too strict (rejected)"
+   }
+  },
+  {
+   "id": "GraduateOnlyNoUndergradDegrees",
+   "label": "Graduate-only institutions offer no undergraduate degrees",
+   "comment": "No associate's or bachelor's level in the IC2024 award-level flags or in the programs file.",
+   "file": "shapes/graduate-only.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": "GraduateOnlyNoUndergradData",
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 1,
+    "focus_nodes": 1,
+    "institutions": 1,
+    "classification": "data problem"
+   },
+   "before": null
+  },
+  {
+   "id": "GraduateOnlyNoUndergradOutcomes",
+   "label": "Graduate-only institutions carry no undergraduate outcome rates",
+   "comment": "Applies to properties typed kgn:OutcomeRate in the vocabulary: GR2024 and GR200 graduation and transfer rates and EF2024D retention rates.",
+   "file": "shapes/graduate-only.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": "GraduateOnlyNoUndergradData",
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": null
+  },
+  {
+   "id": "GraduateOnlyUndergradFootprint",
+   "label": "Graduate-only institutions: undergraduate students or certificates",
+   "comment": "Notes undergraduate enrollment and each undergraduate certificate level with programs at INSTCAT = 1 schools.",
+   "file": "shapes/graduate-only.ttl",
+   "severity": "Info",
+   "strict_draft": false,
+   "relaxes": "GraduateOnlyNoUndergradData",
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 4,
+    "focus_nodes": 2,
+    "institutions": 2,
+    "classification": "note"
+   },
+   "before": null
+  },
+  {
+   "id": "HighestLevelCoversPrograms",
+   "label": "Highest level offered is at least the highest program level",
+   "comment": "HD2024 HLOFFER uses a 1-9 scale; each AWLEVEL maps onto it (doctorates are 9).",
+   "file": "shapes/programs.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "HomepageUrlAbsolute",
+   "label": "Homepage URL is absolute (has http:// or https://)",
+   "comment": "",
+   "file": "shapes/publishing.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": "data/data-dictionary-v1.0.csv, institutions web_url: as reported, scheme often omitted.",
+   "kind": "core",
+   "final": {
+    "results": 25,
+    "focus_nodes": 25,
+    "institutions": 25,
+    "classification": "documented gap"
+   },
+   "before": {
+    "results": 25,
+    "focus_nodes": 25,
+    "institutions": 25,
+    "classification": "documented gap"
+   }
+  },
+  {
+   "id": "ICLevelHasPrograms",
+   "label": "IC award-level flags have at least one program row",
+   "comment": "If IC2024 says a school offers an award level, the programs file usually has a row at that level.",
+   "file": "shapes/programs.ttl",
+   "severity": "Info",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 3,
+    "focus_nodes": 3,
+    "institutions": 3,
+    "classification": "note"
+   },
+   "before": {
+    "results": 3,
+    "focus_nodes": 3,
+    "institutions": 3,
+    "classification": "note"
+   }
+  },
+  {
+   "id": "InstitutionIdentifiers",
+   "label": "Institution has UNITID, OPE ID and name",
+   "comment": "UNITID is six digits and OPE ID eight, both kept as text. A CSV reader that guesses types turns OPE ID 00108100 into the number 108100, and the College Scorecard join silently fails.",
+   "file": "shapes/identifiers.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "InstitutionalAccreditor",
+   "label": "Institution names its institutional accreditor",
+   "comment": "Path: schema:hasCredential / schema:recognizedBy.",
+   "file": "shapes/publishing.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": "data/README.md, Known gaps: No College Scorecard data yet (planned v1.1): institutional accreditor (accreditingBodyName) ... Join via opeid.",
+   "kind": "core",
+   "final": {
+    "results": 45,
+    "focus_nodes": 45,
+    "institutions": 45,
+    "classification": "documented gap"
+   },
+   "before": {
+    "results": 45,
+    "focus_nodes": 45,
+    "institutions": 45,
+    "classification": "documented gap"
+   }
+  },
+  {
+   "id": "MealPlanDecoded",
+   "label": "Meal plan code has a decoded label",
+   "comment": "",
+   "file": "shapes/labels.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": "data/README.md, Known gaps: Raw code kept, decode with _Dict: ... COST1 BOARD (meal plan).",
+   "kind": "core",
+   "final": {
+    "results": 45,
+    "focus_nodes": 45,
+    "institutions": 45,
+    "classification": "documented gap"
+   },
+   "before": {
+    "results": 45,
+    "focus_nodes": 45,
+    "institutions": 45,
+    "classification": "documented gap"
+   }
+  },
+  {
+   "id": "OfferHasPrice",
+   "label": "Every offer has exactly one price specification",
+   "comment": "",
+   "file": "shapes/prices.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "OfferingAwardLevel",
+   "label": "Every program offering has a credential (award) level",
+   "comment": "schema:educationalCredentialAwarded must point to exactly one award-level credential, and that credential needs a name and an IPEDS AWLEVEL code.",
+   "file": "shapes/programs.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "OfferingLinks",
+   "label": "Program offering points to one school and one CIP code",
+   "comment": "Every programs row is one school x CIP code x award level. The offering node must point to exactly one of each.",
+   "file": "shapes/identifiers.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "OfficeUrlsAbsolute",
+   "label": "Admissions, aid, net price, application and veterans URLs are absolute",
+   "comment": "",
+   "file": "shapes/publishing.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 95,
+    "focus_nodes": 27,
+    "institutions": 27,
+    "classification": "data problem"
+   },
+   "before": {
+    "results": 95,
+    "focus_nodes": 27,
+    "institutions": 27,
+    "classification": "data problem"
+   }
+  },
+  {
+   "id": "PercentInRange",
+   "label": "Every rate is a decimal between 0 and 100",
+   "comment": "Applies to every property typed kgn:PercentProperty in the vocabulary: graduation, retention, admission, yield, aid and share rates.",
+   "file": "shapes/rates.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "PriceHasCurrency",
+   "label": "Every price has an amount and a currency",
+   "comment": "Each unit or compound price specification has one non-negative decimal price, one ISO 4217 currency code and a unit.",
+   "file": "shapes/prices.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "ProgramLevelListedInIC",
+   "label": "Award levels with programs are listed in the school's IC award-level flags",
+   "comment": "If C2024_A/C2024DEP show a program at an award level, IC2024 LEVEL* should say the school offers that level.",
+   "file": "shapes/programs.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 1,
+    "focus_nodes": 1,
+    "institutions": 1,
+    "classification": "data problem"
+   },
+   "before": {
+    "results": 1,
+    "focus_nodes": 1,
+    "institutions": 1,
+    "classification": "data problem"
+   }
+  },
+  {
+   "id": "PublishedChargeEqualsComponents",
+   "label": "Published tuition + fees equals tuition plus fees (strict, rejected)",
+   "comment": "First version: a compound price equals the sum of its components (within $1): CHG*AY3 = TUITION* + FEE*.",
+   "file": "shapes/before-relaxing/tuition-strict.ttl",
+   "severity": "Violation",
+   "strict_draft": true,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": null,
+   "before": {
+    "results": 24,
+    "focus_nodes": 24,
+    "institutions": 8,
+    "classification": "too strict (rejected)"
+   }
+  },
+  {
+   "id": "PublishedChargeNearComponents",
+   "label": "Published tuition + fees within 10% of average tuition plus fees",
+   "comment": "The published undergraduate charge (CHG1-3AY3) is a schema:CompoundPriceSpecification whose priceComponents are average tuition (TUITION1-3) and required fees (FEE1-3) for the same residency.",
+   "file": "shapes/prices.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": "PublishedChargeEqualsComponents",
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 6,
+    "focus_nodes": 6,
+    "institutions": 2,
+    "classification": "data problem"
+   },
+   "before": null
+  },
+  {
+   "id": "ReligiousAffiliationDecoded",
+   "label": "Religious affiliation code has a decoded label",
+   "comment": "The README says only codes 30, 54, 75, 80 and 94 were decoded (102, for example, was left raw).",
+   "file": "shapes/labels.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "core",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "ReligiousControlAgrees",
+   "label": "Religious affiliation code agrees with control/affiliation",
+   "comment": "IC2024 CNTLAFFI 'religious affiliation' if and only if a RELAFFIL code is present.",
+   "file": "shapes/labels.ttl",
+   "severity": "Violation",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  },
+  {
+   "id": "VerifyFieldsConsistent",
+   "label": "Fields marked 'verify' are consistent with their guessed labels",
+   "comment": "CREDITS4 'none' vs CREDITS2/3; VET9 'none' vs VET1-5; ROTC branch implies ROTC; EFDEEX1 + EFDEEX2 <= exclusively distance; DISTNCED = 1 (guessed Yes) implies at least 99% exclusively online; DE + DES program counts <= programs offered.",
+   "file": "shapes/labels.ttl",
+   "severity": "Warning",
+   "strict_draft": false,
+   "relaxes": null,
+   "known_gap": null,
+   "kind": "SPARQL",
+   "final": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   },
+   "before": {
+    "results": 0,
+    "focus_nodes": 0,
+    "institutions": 0,
+    "classification": "passes"
+   }
+  }
+ ],
+ "totals": {
+  "final": {
+   "by_severity": {
+    "Violation": 0,
+    "Warning": 1328,
+    "Info": 41
+   },
+   "by_classification": {
+    "passes": 0,
+    "documented gap": 1259,
+    "data problem": 103,
+    "note": 7
+   },
+   "results": 1369
+  },
+  "before": {
+   "by_severity": {
+    "Violation": 79,
+    "Warning": 1321,
+    "Info": 37
+   },
+   "by_classification": {
+    "passes": 0,
+    "documented gap": 1259,
+    "too strict (rejected)": 79,
+    "note": 3,
+    "data problem": 96
+   },
+   "results": 1437
+  }
+ },
+ "institutions": [
+  {
+   "unitid": "449339",
+   "name": "American Public University System",
+   "stratum": "For-profit 4yr, online-heavy (>=80% exclusively distance)",
+   "sector": "Private for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "449339"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "449339"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "449339"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.apu.apus.edu/calc/apu.html",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "449339"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "449339"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "449339"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "449339"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.apu.apus.edu/calc/apu.html",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "449339"
+    }
+   ]
+  },
+  {
+   "unitid": "104151",
+   "name": "Arizona State University Campus Immersion",
+   "stratum": "Public 4yr R1 (Carnegie 15)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "104151"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.asu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "104151"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "104151"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "104151"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "104151"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.asu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "104151"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "104151"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "104151"
+    }
+   ]
+  },
+  {
+   "unitid": "454810",
+   "name": "Auguste Escoffier School of Culinary Arts-Boulder",
+   "stratum": "For-profit 2yr",
+   "sector": "Private for-profit, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "454810"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.escoffier.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "454810"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.escoffier.edu/admissions-aid/new-students/",
+     "message": "Admissions URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.escoffier.edu/admissions-aid/apply/",
+     "message": "Application URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.escoffier.edu/admissions-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.escoffier.edu/tuition/boulder/index.html",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "454810"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "454810"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.escoffier.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "454810"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.escoffier.edu/admissions-aid/new-students/",
+     "message": "Admissions URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.escoffier.edu/admissions-aid/apply/",
+     "message": "Application URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.escoffier.edu/admissions-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "454810"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.escoffier.edu/tuition/boulder/index.html",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "454810"
+    }
+   ]
+  },
+  {
+   "unitid": "223232",
+   "name": "Baylor University",
+   "stratum": "Religious-affiliated private nonprofit, campus-based (RELAFFIL coded, <50% exclusively distance, distinct affiliations)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "223232"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.baylor.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "223232"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "admissions.web.baylor.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "admissions.web.baylor.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "onestop.web.baylor.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.baylor.edu/sfs/netpricecalculator/npcalc.htm",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "223232"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "223232"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.baylor.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "223232"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "admissions.web.baylor.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "admissions.web.baylor.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "onestop.web.baylor.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "223232"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.baylor.edu/sfs/netpricecalculator/npcalc.htm",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "223232"
+    }
+   ]
+  },
+  {
+   "unitid": "230038",
+   "name": "Brigham Young University",
+   "stratum": "Religious-affiliated private nonprofit, campus-based (RELAFFIL coded, <50% exclusively distance, distinct affiliations)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "230038"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "230038"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "230038"
+    },
+    {
+     "shape": "ProgramLevelListedInIC",
+     "severity": "Warning",
+     "path": null,
+     "value": "offering/230038-30.1401-6",
+     "message": "Offering offering/230038-30.1401-6 is at award level 'Postbaccalaureate certificate', which the school's IC2024 award-level flags do not list",
+     "focus": "230038"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "230038"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "230038"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "230038"
+    },
+    {
+     "shape": "ProgramLevelListedInIC",
+     "severity": "Warning",
+     "path": null,
+     "value": "offering/230038-30.1401-6",
+     "message": "Offering offering/230038-30.1401-6 is at award level 'Postbaccalaureate certificate', which the school's IC2024 award-level flags do not list",
+     "focus": "230038"
+    }
+   ]
+  },
+  {
+   "unitid": "211291",
+   "name": "Bucknell University",
+   "stratum": "Private nonprofit liberal arts (Carnegie 21)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "211291"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.bucknell.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "211291"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "211291"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "211291"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "npc.collegeboard.org/student/app/bucknell",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "211291"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "211291"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.bucknell.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "211291"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "211291"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "211291"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "npc.collegeboard.org/student/app/bucknell",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "211291"
+    }
+   ]
+  },
+  {
+   "unitid": "190594",
+   "name": "CUNY Hunter College",
+   "stratum": "Public regional/master's (Carnegie 18-20, <50% exclusively distance)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "190594"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.hunter.cuny.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "190594"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.hunter.cuny.edu/admissions",
+     "message": "Admissions URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "hunter.cuny.edu/students/admissions/undergraduate/apply/",
+     "message": "Application URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.hunter.cuny.edu/onestop/finances/financial-aid",
+     "message": "Financial aid URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.hunter.cuny.edu/veterans/va-education-benefits",
+     "message": "Veterans URL has no scheme",
+     "focus": "190594"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "190594"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.hunter.cuny.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "190594"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.hunter.cuny.edu/admissions",
+     "message": "Admissions URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "hunter.cuny.edu/students/admissions/undergraduate/apply/",
+     "message": "Application URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.hunter.cuny.edu/onestop/finances/financial-aid",
+     "message": "Financial aid URL has no scheme",
+     "focus": "190594"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.hunter.cuny.edu/veterans/va-education-benefits",
+     "message": "Veterans URL has no scheme",
+     "focus": "190594"
+    }
+   ]
+  },
+  {
+   "unitid": "110565",
+   "name": "California State University-Fullerton",
+   "stratum": "Public 4yr R2 (Carnegie 16)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "110565"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.fullerton.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "110565"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "admissions.fullerton.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.fullerton.edu/financialaid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.fullerton.edu/financialaid/calculator/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.fullerton.edu/veteranservices",
+     "message": "Veterans URL has no scheme",
+     "focus": "110565"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "110565"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.fullerton.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "110565"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "admissions.fullerton.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.fullerton.edu/financialaid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.fullerton.edu/financialaid/calculator/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "110565"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.fullerton.edu/veteranservices",
+     "message": "Veterans URL has no scheme",
+     "focus": "110565"
+    }
+   ]
+  },
+  {
+   "unitid": "110608",
+   "name": "California State University-Northridge",
+   "stratum": "Public regional/master's (Carnegie 18-20, <50% exclusively distance)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "110608"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "110608"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "110608"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "110608"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "110608"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "110608"
+    }
+   ]
+  },
+  {
+   "unitid": "454227",
+   "name": "Chamberlain University-Illinois",
+   "stratum": "Nursing/health special focus 4yr (Carnegie 26)",
+   "sector": "Private for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "454227"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "454227"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "454227"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "454227"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "454227"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "454227"
+    }
+   ]
+  },
+  {
+   "unitid": "129367",
+   "name": "Connecticut State Community College",
+   "stratum": "Public 2yr community college",
+   "sector": "Public, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "129367"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "129367"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "129367"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "ctstate.edu/net-price-calculator",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "129367"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "ctstate.edu/veterans",
+     "message": "Veterans URL has no scheme",
+     "focus": "129367"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "129367"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "129367"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "129367"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "ctstate.edu/net-price-calculator",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "129367"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "ctstate.edu/veterans",
+     "message": "Veterans URL has no scheme",
+     "focus": "129367"
+    }
+   ]
+  },
+  {
+   "unitid": "113193",
+   "name": "Cuesta College",
+   "stratum": "Rural public 2yr (LOCALE 41-43)",
+   "sector": "Public, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "113193"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "113193"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "113193"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.cuesta.edu/student/studentservices/veterans/index.html",
+     "message": "Veterans URL has no scheme",
+     "focus": "113193"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "113193"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "113193"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "113193"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.cuesta.edu/student/studentservices/veterans/index.html",
+     "message": "Veterans URL has no scheme",
+     "focus": "113193"
+    }
+   ]
+  },
+  {
+   "unitid": "144740",
+   "name": "DePaul University",
+   "stratum": "Religious-affiliated private nonprofit, campus-based (RELAFFIL coded, <50% exclusively distance, distinct affiliations)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "144740"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "144740"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "144740"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "144740"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "144740"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "144740"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "45999.00",
+     "message": "Published UG tuition and fees, in-district (45999.00 USD), does not equal the sum of its components, average tuition plus required fees (45405.00 USD)",
+     "focus": "144740/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "45999.00",
+     "message": "Published UG tuition and fees, in-state (45999.00 USD), does not equal the sum of its components, average tuition plus required fees (45405.00 USD)",
+     "focus": "144740/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "45999.00",
+     "message": "Published UG tuition and fees, out-of-state (45999.00 USD), does not equal the sum of its components, average tuition plus required fees (45405.00 USD)",
+     "focus": "144740/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "113856",
+   "name": "East Los Angeles College",
+   "stratum": "HSI proxy - public 2yr (>=25% Hispanic UG headcount, 50 states)",
+   "sector": "Public, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "113856"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.elac.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "113856"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "113856"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "113856"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "113856"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.elac.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "113856"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "113856"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "113856"
+    }
+   ]
+  },
+  {
+   "unitid": "380368",
+   "name": "Fond du Lac Tribal and Community College",
+   "stratum": "Tribal college (TRIBAL=1)",
+   "sector": "Public, 4-year or above",
+   "instcat": 3,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "380368"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.fdltcc.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "ICLevelHasPrograms",
+     "severity": "Info",
+     "path": null,
+     "value": "awlevel/4",
+     "message": "IC2024 says the school offers 'Certificate of at least 2 but less than 4 academic years', but the programs file has no offering at that level",
+     "focus": "380368"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "380368"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "fdltcc.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "fdltcc.edu/admissions/apply-here/",
+     "message": "Application URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "fdltcc.edu/paying-for-college/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "fdltcc.edu/faculty-staff/business-services/tuition-and-fee-payments/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "fdltcc.edu/student-support/veterans-resources/",
+     "message": "Veterans URL has no scheme",
+     "focus": "380368"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "380368"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.fdltcc.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "ICLevelHasPrograms",
+     "severity": "Info",
+     "path": null,
+     "value": "awlevel/4",
+     "message": "IC2024 says the school offers 'Certificate of at least 2 but less than 4 academic years', but the programs file has no offering at that level",
+     "focus": "380368"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "380368"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "fdltcc.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "fdltcc.edu/admissions/apply-here/",
+     "message": "Application URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "fdltcc.edu/paying-for-college/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "fdltcc.edu/faculty-staff/business-services/tuition-and-fee-payments/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "380368"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "fdltcc.edu/student-support/veterans-resources/",
+     "message": "Veterans URL has no scheme",
+     "focus": "380368"
+    }
+   ]
+  },
+  {
+   "unitid": "131520",
+   "name": "Howard University",
+   "stratum": "HBCU - private nonprofit",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "131520"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.howard.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "131520"
+    },
+    {
+     "shape": "ICLevelHasPrograms",
+     "severity": "Info",
+     "path": null,
+     "value": "awlevel/6",
+     "message": "IC2024 says the school offers 'Postbaccalaureate certificate', but the programs file has no offering at that level",
+     "focus": "131520"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "131520"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "131520"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www2.howard.edu/admission",
+     "message": "Admissions URL has no scheme",
+     "focus": "131520"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www2.howard.edu/student-financial-services",
+     "message": "Financial aid URL has no scheme",
+     "focus": "131520"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "studentaffairs.howard.edu/OMVS",
+     "message": "Veterans URL has no scheme",
+     "focus": "131520"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "131520"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.howard.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "131520"
+    },
+    {
+     "shape": "ICLevelHasPrograms",
+     "severity": "Info",
+     "path": null,
+     "value": "awlevel/6",
+     "message": "IC2024 says the school offers 'Postbaccalaureate certificate', but the programs file has no offering at that level",
+     "focus": "131520"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "131520"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "131520"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www2.howard.edu/admission",
+     "message": "Admissions URL has no scheme",
+     "focus": "131520"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www2.howard.edu/student-financial-services",
+     "message": "Financial aid URL has no scheme",
+     "focus": "131520"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "studentaffairs.howard.edu/OMVS",
+     "message": "Veterans URL has no scheme",
+     "focus": "131520"
+    }
+   ]
+  },
+  {
+   "unitid": "150987",
+   "name": "Ivy Tech Community College",
+   "stratum": "Public 2yr community college",
+   "sector": "Public, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "150987"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.ivytech.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "150987"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.ivytech.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.ivytech.edu/apply-now/",
+     "message": "Application URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.ivytech.edu/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.ivytech.edu/financial-aid/estimator.html",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.ivytech.edu/veteran-services/",
+     "message": "Veterans URL has no scheme",
+     "focus": "150987"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "150987"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.ivytech.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "150987"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.ivytech.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.ivytech.edu/apply-now/",
+     "message": "Application URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.ivytech.edu/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.ivytech.edu/financial-aid/estimator.html",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "150987"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.ivytech.edu/veteran-services/",
+     "message": "Veterans URL has no scheme",
+     "focus": "150987"
+    }
+   ]
+  },
+  {
+   "unitid": "455196",
+   "name": "Jersey College",
+   "stratum": "Health special focus 2yr (Carnegie 10)",
+   "sector": "Private for-profit, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "455196"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "455196"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "455196"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "455196"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "455196"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "455196"
+    }
+   ]
+  },
+  {
+   "unitid": "135081",
+   "name": "Keiser University-Ft Lauderdale",
+   "stratum": "Private nonprofit large doctoral/prof or master's (Carnegie 17-18)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 3,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "135081"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.keiseruniversity.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "135081"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.keiseruniversity.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "enroll.keiseruniversity.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.keiseruniversity.edu/financial-services/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "enroll.keiseruniversity.edu/Npc",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "135081"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "135081"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.keiseruniversity.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "135081"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.keiseruniversity.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "enroll.keiseruniversity.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.keiseruniversity.edu/financial-services/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "135081"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "enroll.keiseruniversity.edu/Npc",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "135081"
+    }
+   ]
+  },
+  {
+   "unitid": "486840",
+   "name": "Kennesaw State University",
+   "stratum": "Public 4yr R2 (Carnegie 16)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "486840"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.kennesaw.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "486840"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.kennesaw.edu/admissions.php",
+     "message": "Admissions URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.kennesaw.edu/apply.php",
+     "message": "Application URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "financialaid.kennesaw.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "financialaid.kennesaw.edu/npcalc/npcalc.htm",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "registrar.kennesaw.edu/military-veterans.php",
+     "message": "Veterans URL has no scheme",
+     "focus": "486840"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "486840"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.kennesaw.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "486840"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.kennesaw.edu/admissions.php",
+     "message": "Admissions URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.kennesaw.edu/apply.php",
+     "message": "Application URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "financialaid.kennesaw.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "financialaid.kennesaw.edu/npcalc/npcalc.htm",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "486840"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "registrar.kennesaw.edu/military-veterans.php",
+     "message": "Veterans URL has no scheme",
+     "focus": "486840"
+    }
+   ]
+  },
+  {
+   "unitid": "436429",
+   "name": "Los Angeles Film School",
+   "stratum": "Arts/music/design special focus (Carnegie 30)",
+   "sector": "Private for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "436429"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.lafilm.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "436429"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.lafilm.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "apply.lafilm.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.lafilm.edu/admissions/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "lafilm.studentaidcalculator.com/survey.aspx",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.lafilm.edu/military/",
+     "message": "Veterans URL has no scheme",
+     "focus": "436429"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "436429"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.lafilm.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "436429"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.lafilm.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "apply.lafilm.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.lafilm.edu/admissions/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "lafilm.studentaidcalculator.com/survey.aspx",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "436429"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.lafilm.edu/military/",
+     "message": "Veterans URL has no scheme",
+     "focus": "436429"
+    }
+   ]
+  },
+  {
+   "unitid": "173957",
+   "name": "Mayo Clinic College of Medicine and Science",
+   "stratum": "Graduate-only (INSTCAT=1)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 1,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyUndergradFootprint",
+     "severity": "Info",
+     "path": "kgn:enrollUg",
+     "value": "309",
+     "message": "Graduate-only institution has 309 undergraduate students in fall 2024",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyUndergradFootprint",
+     "severity": "Info",
+     "path": "schema:educationalCredentialAwarded",
+     "value": "awlevel/2",
+     "message": "Graduate-only institution has undergraduate certificate programs (Certificate of at least 1 but less than 2 academic years)",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyUndergradFootprint",
+     "severity": "Info",
+     "path": "schema:educationalCredentialAwarded",
+     "value": "awlevel/21",
+     "message": "Graduate-only institution has undergraduate certificate programs (Certificate of at least 12 weeks but less than 1 year)",
+     "focus": "173957"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "173957"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "173957"
+    },
+    {
+     "shape": "PublishedChargeNearComponents",
+     "severity": "Warning",
+     "path": null,
+     "value": "3257.00",
+     "message": "Published UG tuition and fees, in-district (3257.00 USD), is more than 10% away from the sum of its components, average tuition plus required fees (9040.00 USD)",
+     "focus": "173957/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeNearComponents",
+     "severity": "Warning",
+     "path": null,
+     "value": "3257.00",
+     "message": "Published UG tuition and fees, in-state (3257.00 USD), is more than 10% away from the sum of its components, average tuition plus required fees (9040.00 USD)",
+     "focus": "173957/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeNearComponents",
+     "severity": "Warning",
+     "path": null,
+     "value": "3257.00",
+     "message": "Published UG tuition and fees, out-of-state (3257.00 USD), is more than 10% away from the sum of its components, average tuition plus required fees (9040.00 USD)",
+     "focus": "173957/price/ug_tuition_fees_out_of_state"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:admitRatePct",
+     "value": "39.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:admitRatePct = 39.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:admits",
+     "value": "55",
+     "message": "Graduate-only institution has undergraduate data: kgn:admits = 55",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:applicants",
+     "value": "141",
+     "message": "Graduate-only institution has undergraduate data: kgn:applicants = 141",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:deUgNone",
+     "value": "309",
+     "message": "Graduate-only institution has undergraduate data: kgn:deUgNone = 309",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enrollUg",
+     "value": "309",
+     "message": "Graduate-only institution has undergraduate data: kgn:enrollUg = 309",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enrollUgFirstTime",
+     "value": "55",
+     "message": "Graduate-only institution has undergraduate data: kgn:enrollUgFirstTime = 55",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enrollUgHispanic",
+     "value": "31",
+     "message": "Graduate-only institution has undergraduate data: kgn:enrollUgHispanic = 31",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enrolledFirstTime",
+     "value": "55",
+     "message": "Graduate-only institution has undergraduate data: kgn:enrolledFirstTime = 55",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enrolledFirstTimeFt",
+     "value": "55",
+     "message": "Graduate-only institution has undergraduate data: kgn:enrolledFirstTimeFt = 55",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enteringUgTotal",
+     "value": "198",
+     "message": "Graduate-only institution has undergraduate data: kgn:enteringUgTotal = 198",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:offersAwardLevel",
+     "value": "awlevel/2",
+     "message": "Graduate-only institution has undergraduate data: kgn:offersAwardLevel = awlevel/2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:offersAwardLevel",
+     "value": "awlevel/21",
+     "message": "Graduate-only institution has undergraduate data: kgn:offersAwardLevel = awlevel/21",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:pctAllUgFederalLoan",
+     "value": "11.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:pctAllUgFederalLoan = 11.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:pctAllUgGrantAid",
+     "value": "74.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:pctAllUgGrantAid = 74.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:pctAllUgPell",
+     "value": "2.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:pctAllUgPell = 2.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:pctEnteringInGrCohort",
+     "value": "28.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:pctEnteringInGrCohort = 28.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:pctFtftAnyAid",
+     "value": "100.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:pctFtftAnyAid = 100.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:pctFtftGrantAid",
+     "value": "100.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:pctFtftGrantAid = 100.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:pctFtftInstitutionalGrant",
+     "value": "100.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:pctFtftInstitutionalGrant = 100.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:ugHispanicSharePct",
+     "value": "10.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:ugHispanicSharePct = 10.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:ugNoDistance",
+     "value": "true",
+     "message": "Graduate-only institution has undergraduate data: kgn:ugNoDistance = true",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:ugTotalCountSfa",
+     "value": "295",
+     "message": "Graduate-only institution has undergraduate data: kgn:ugTotalCountSfa = 295",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:yieldPct",
+     "value": "100.0",
+     "message": "Graduate-only institution has undergraduate data: kgn:yieldPct = 100.0",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "173957/price/ug_tuition_fees_in_district",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 173957/price/ug_tuition_fees_in_district",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "173957/price/ug_tuition_fees_in_state",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 173957/price/ug_tuition_fees_in_state",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "173957/price/ug_tuition_fees_out_of_state",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 173957/price/ug_tuition_fees_out_of_state",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0805-21",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0805-21",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0901-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0901-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0903-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0903-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0904-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0904-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0905-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0905-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0905-21",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0905-21",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0907-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0907-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0908-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0908-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0910-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0910-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0911-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0911-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.0920-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.0920-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.1002-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.1002-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.1008-21",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.1008-21",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.1009-21",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.1009-21",
+     "focus": "173957"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:provider",
+     "value": "offering/173957-51.1803-2",
+     "message": "Graduate-only institution has undergraduate data: schema:provider = offering/173957-51.1803-2",
+     "focus": "173957"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "173957"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "173957"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "3257.00",
+     "message": "Published UG tuition and fees, in-district (3257.00 USD), does not equal the sum of its components, average tuition plus required fees (9040.00 USD)",
+     "focus": "173957/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "3257.00",
+     "message": "Published UG tuition and fees, in-state (3257.00 USD), does not equal the sum of its components, average tuition plus required fees (9040.00 USD)",
+     "focus": "173957/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "3257.00",
+     "message": "Published UG tuition and fees, out-of-state (3257.00 USD), does not equal the sum of its components, average tuition plus required fees (9040.00 USD)",
+     "focus": "173957/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "178208",
+   "name": "Midwestern Baptist Theological Seminary",
+   "stratum": "Faith-related special focus (Carnegie 24)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "178208"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "178208"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "178208"
+    },
+    {
+     "shape": "PublishedChargeNearComponents",
+     "severity": "Warning",
+     "path": null,
+     "value": "10120.00",
+     "message": "Published UG tuition and fees, in-district (10120.00 USD), is more than 10% away from the sum of its components, average tuition plus required fees (11530.00 USD)",
+     "focus": "178208/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeNearComponents",
+     "severity": "Warning",
+     "path": null,
+     "value": "10120.00",
+     "message": "Published UG tuition and fees, in-state (10120.00 USD), is more than 10% away from the sum of its components, average tuition plus required fees (11530.00 USD)",
+     "focus": "178208/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeNearComponents",
+     "severity": "Warning",
+     "path": null,
+     "value": "10120.00",
+     "message": "Published UG tuition and fees, out-of-state (10120.00 USD), is more than 10% away from the sum of its components, average tuition plus required fees (11530.00 USD)",
+     "focus": "178208/price/ug_tuition_fees_out_of_state"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "178208"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "178208"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "178208"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "10120.00",
+     "message": "Published UG tuition and fees, in-district (10120.00 USD), does not equal the sum of its components, average tuition plus required fees (11530.00 USD)",
+     "focus": "178208/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "10120.00",
+     "message": "Published UG tuition and fees, in-state (10120.00 USD), does not equal the sum of its components, average tuition plus required fees (11530.00 USD)",
+     "focus": "178208/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "10120.00",
+     "message": "Published UG tuition and fees, out-of-state (10120.00 USD), does not equal the sum of its components, average tuition plus required fees (11530.00 USD)",
+     "focus": "178208/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "242972",
+   "name": "NUC University",
+   "stratum": "For-profit 4yr, campus-based (<50% exclusively distance)",
+   "sector": "Private for-profit, 4-year or above",
+   "instcat": 3,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "242972"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.nuc.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "242972"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.nuc.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.nuc.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.nuc.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.nuc.edu/",
+     "message": "Veterans URL has no scheme",
+     "focus": "242972"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "242972"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.nuc.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "242972"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.nuc.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.nuc.edu/",
+     "message": "Application URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.nuc.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.nuc.edu/",
+     "message": "Veterans URL has no scheme",
+     "focus": "242972"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "12698.00",
+     "message": "Published UG tuition and fees, in-district (12698.00 USD), does not equal the sum of its components, average tuition plus required fees (12723.00 USD)",
+     "focus": "242972/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "12698.00",
+     "message": "Published UG tuition and fees, in-state (12698.00 USD), does not equal the sum of its components, average tuition plus required fees (12723.00 USD)",
+     "focus": "242972/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "13853.00",
+     "message": "Published UG tuition and fees, out-of-state (13853.00 USD), does not equal the sum of its components, average tuition plus required fees (13886.00 USD)",
+     "focus": "242972/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "193900",
+   "name": "New York University",
+   "stratum": "Private nonprofit R1 (Carnegie 15)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "193900"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "193900"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "193900"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "193900"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "193900"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "193900"
+    }
+   ]
+  },
+  {
+   "unitid": "199102",
+   "name": "North Carolina A & T State University",
+   "stratum": "HBCU - public 4yr",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "199102"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.ncat.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "199102"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "199102"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "199102"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.ncat.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "199102"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.ncat.edu/admissions/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "199102"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "199102"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.ncat.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "199102"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "199102"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "199102"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.ncat.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "199102"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.ncat.edu/admissions/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "199102"
+    }
+   ]
+  },
+  {
+   "unitid": "232946",
+   "name": "Northern Virginia Community College",
+   "stratum": "Public 2yr community college",
+   "sector": "Public, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "232946"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "232946"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "232946"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "232946"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "232946"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "232946"
+    }
+   ]
+  },
+  {
+   "unitid": "204796",
+   "name": "Ohio State University-Main Campus",
+   "stratum": "Public 4yr R1 (Carnegie 15)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "204796"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.osu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "204796"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "undergrad.osu.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "undergrad.osu.edu/apply",
+     "message": "Application URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "undergrad.osu.edu/cost-and-aid/financial-aid",
+     "message": "Financial aid URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "veterans.osu.edu/",
+     "message": "Veterans URL has no scheme",
+     "focus": "204796"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "204796"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.osu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "204796"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "undergrad.osu.edu/",
+     "message": "Admissions URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "undergrad.osu.edu/apply",
+     "message": "Application URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "undergrad.osu.edu/cost-and-aid/financial-aid",
+     "message": "Financial aid URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "sfa.osu.edu/incoming-freshmen/about-aid/net-price-calculator",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "204796"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "veterans.osu.edu/",
+     "message": "Veterans URL has no scheme",
+     "focus": "204796"
+    }
+   ]
+  },
+  {
+   "unitid": "152318",
+   "name": "Rose-Hulman Institute of Technology",
+   "stratum": "Engineering/technology special focus (Carnegie 28)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "152318"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "152318"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "152318"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "152318"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "152318"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "152318"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "58649.00",
+     "message": "Published UG tuition and fees, in-district (58649.00 USD), does not equal the sum of its components, average tuition plus required fees (56046.00 USD)",
+     "focus": "152318/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "58649.00",
+     "message": "Published UG tuition and fees, in-state (58649.00 USD), does not equal the sum of its components, average tuition plus required fees (56046.00 USD)",
+     "focus": "152318/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "58649.00",
+     "message": "Published UG tuition and fees, out-of-state (58649.00 USD), does not equal the sum of its components, average tuition plus required fees (56046.00 USD)",
+     "focus": "152318/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "122755",
+   "name": "San Jose State University",
+   "stratum": "HSI proxy - public 4yr regional (Carnegie 17-20, >=25% Hispanic UG headcount, 50 states)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "122755"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.sjsu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "122755"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "122755"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "122755"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.sjsu.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "122755"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.sjsu.edu/faso/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "122755"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.sjsu.edu/veterans/",
+     "message": "Veterans URL has no scheme",
+     "focus": "122755"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "122755"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.sjsu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "122755"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "122755"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "122755"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.sjsu.edu/admissions/",
+     "message": "Admissions URL has no scheme",
+     "focus": "122755"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.sjsu.edu/faso/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "122755"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.sjsu.edu/veterans/",
+     "message": "Veterans URL has no scheme",
+     "focus": "122755"
+    }
+   ]
+  },
+  {
+   "unitid": "183026",
+   "name": "Southern New Hampshire University",
+   "stratum": "Predominantly online nonprofit/public (>=80% exclusively distance)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "183026"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.snhu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "183026"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.snhu.edu/admission",
+     "message": "Admissions URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.snhu.edu/admission/apply-now",
+     "message": "Application URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.snhu.edu/tuition-and-financial-aid",
+     "message": "Financial aid URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.snhu.edu/student-experience/military-student-experience",
+     "message": "Veterans URL has no scheme",
+     "focus": "183026"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "183026"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.snhu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "183026"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.snhu.edu/admission",
+     "message": "Admissions URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.snhu.edu/admission/apply-now",
+     "message": "Application URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.snhu.edu/tuition-and-financial-aid",
+     "message": "Financial aid URL has no scheme",
+     "focus": "183026"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.snhu.edu/student-experience/military-student-experience",
+     "message": "Veterans URL has no scheme",
+     "focus": "183026"
+    }
+   ]
+  },
+  {
+   "unitid": "195173",
+   "name": "St. Francis College",
+   "stratum": "Private nonprofit small baccalaureate diverse (Carnegie 22, <5,000)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "195173"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "195173"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "195173"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "195173"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "195173"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "195173"
+    }
+   ]
+  },
+  {
+   "unitid": "195809",
+   "name": "St. John's University-New York",
+   "stratum": "Private nonprofit large doctoral/prof or master's (Carnegie 17-18)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "195809"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.stjohns.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "195809"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.stjohns.edu/admission",
+     "message": "Admissions URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.stjohns.edu/services/financial",
+     "message": "Financial aid URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "apply.stjohns.edu/register/npc?token=RINYVbexS5VOyxhnL4TgsxAT-H8-04ZTZzaikRtfabo",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.stjohns.edu/admission/tuition-and-financial-aid/veterans-benefits",
+     "message": "Veterans URL has no scheme",
+     "focus": "195809"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "195809"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.stjohns.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "195809"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.stjohns.edu/admission",
+     "message": "Admissions URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.stjohns.edu/services/financial",
+     "message": "Financial aid URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "apply.stjohns.edu/register/npc?token=RINYVbexS5VOyxhnL4TgsxAT-H8-04ZTZzaikRtfabo",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.stjohns.edu/admission/tuition-and-financial-aid/veterans-benefits",
+     "message": "Veterans URL has no scheme",
+     "focus": "195809"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "53020.00",
+     "message": "Published UG tuition and fees, in-district (53020.00 USD), does not equal the sum of its components, average tuition plus required fees (53529.00 USD)",
+     "focus": "195809/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "53020.00",
+     "message": "Published UG tuition and fees, in-state (53020.00 USD), does not equal the sum of its components, average tuition plus required fees (53529.00 USD)",
+     "focus": "195809/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "53020.00",
+     "message": "Published UG tuition and fees, out-of-state (53020.00 USD), does not equal the sum of its components, average tuition plus required fees (53529.00 USD)",
+     "focus": "195809/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "228547",
+   "name": "Tarrant County College District",
+   "stratum": "Public 2yr community college",
+   "sector": "Public, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "228547"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.tccd.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "228547"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.tccd.edu/admission/how-to-apply/",
+     "message": "Admissions URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.tccd.edu/admission/how-to-apply/",
+     "message": "Application URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.tccd.edu/services/paying-for-college/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.tccd.edu/services/paying-for-college/tuition-and-fees/cost-of-attendance/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.tccd.edu/services/veterans-services/",
+     "message": "Veterans URL has no scheme",
+     "focus": "228547"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "228547"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.tccd.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "228547"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.tccd.edu/admission/how-to-apply/",
+     "message": "Admissions URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.tccd.edu/admission/how-to-apply/",
+     "message": "Application URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.tccd.edu/services/paying-for-college/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.tccd.edu/services/paying-for-college/tuition-and-fees/cost-of-attendance/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "228547"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.tccd.edu/services/veterans-services/",
+     "message": "Veterans URL has no scheme",
+     "focus": "228547"
+    }
+   ]
+  },
+  {
+   "unitid": "459736",
+   "name": "Touro University California",
+   "stratum": "Graduate-only (INSTCAT=1)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 1,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradDegrees",
+     "severity": "Warning",
+     "path": null,
+     "value": "awlevel/3",
+     "message": "Graduate-only institution (IC2024 award-level flag) lists an undergraduate degree: Associate's degree",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyUndergradFootprint",
+     "severity": "Info",
+     "path": "kgn:enrollUg",
+     "value": "23",
+     "message": "Graduate-only institution has 23 undergraduate students in fall 2024",
+     "focus": "459736"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.tu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "ICLevelHasPrograms",
+     "severity": "Info",
+     "path": null,
+     "value": "awlevel/3",
+     "message": "IC2024 says the school offers 'Associate's degree', but the programs file has no offering at that level",
+     "focus": "459736"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "459736"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "tu.edu/admissions--aid/",
+     "message": "Admissions URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "tu.edu/admissions--aid/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "tu.edu/admissions--aid/tuition/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "tu.edu/admissions--aid/tuition/",
+     "message": "Veterans URL has no scheme",
+     "focus": "459736"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:applicants",
+     "value": "10",
+     "message": "Graduate-only institution has undergraduate data: kgn:applicants = 10",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:deUgNone",
+     "value": "23",
+     "message": "Graduate-only institution has undergraduate data: kgn:deUgNone = 23",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enrollUg",
+     "value": "23",
+     "message": "Graduate-only institution has undergraduate data: kgn:enrollUg = 23",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:enrollUgHispanic",
+     "value": "10",
+     "message": "Graduate-only institution has undergraduate data: kgn:enrollUgHispanic = 10",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:offersAwardLevel",
+     "value": "awlevel/3",
+     "message": "Graduate-only institution has undergraduate data: kgn:offersAwardLevel = awlevel/3",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:ugDistanceCourses",
+     "value": "true",
+     "message": "Graduate-only institution has undergraduate data: kgn:ugDistanceCourses = true",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "kgn:ugHispanicSharePct",
+     "value": "43.5",
+     "message": "Graduate-only institution has undergraduate data: kgn:ugHispanicSharePct = 43.5",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "459736/price/application_fee_ug",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 459736/price/application_fee_ug",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "459736/price/ug_per_credit_in_district",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 459736/price/ug_per_credit_in_district",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "459736/price/ug_per_credit_in_state",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 459736/price/ug_per_credit_in_state",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "459736/price/ug_per_credit_out_of_state",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 459736/price/ug_per_credit_out_of_state",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "459736/price/ug_tuition_fees_in_district",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 459736/price/ug_tuition_fees_in_district",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "459736/price/ug_tuition_fees_in_state",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 459736/price/ug_tuition_fees_in_state",
+     "focus": "459736"
+    },
+    {
+     "shape": "GraduateOnlyNoUndergradData",
+     "severity": "Violation",
+     "path": "schema:makesOffer",
+     "value": "459736/price/ug_tuition_fees_out_of_state",
+     "message": "Graduate-only institution has undergraduate data: schema:makesOffer = 459736/price/ug_tuition_fees_out_of_state",
+     "focus": "459736"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.tu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "ICLevelHasPrograms",
+     "severity": "Info",
+     "path": null,
+     "value": "awlevel/3",
+     "message": "IC2024 says the school offers 'Associate's degree', but the programs file has no offering at that level",
+     "focus": "459736"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "459736"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "tu.edu/admissions--aid/",
+     "message": "Admissions URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "tu.edu/admissions--aid/financial-aid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "tu.edu/admissions--aid/tuition/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "459736"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "tu.edu/admissions--aid/tuition/",
+     "message": "Veterans URL has no scheme",
+     "focus": "459736"
+    }
+   ]
+  },
+  {
+   "unitid": "152567",
+   "name": "Trine University",
+   "stratum": "Private nonprofit small baccalaureate diverse (Carnegie 22, <5,000)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "152567"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.trine.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "152567"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.trine.edu/admission-aid/index.aspx",
+     "message": "Admissions URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.trine.edu/admission-aid/undergraduate-admission.aspx",
+     "message": "Application URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.trine.edu/admission-aid/tuition-aid/index.aspx",
+     "message": "Financial aid URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.trine.edu/admission-aid/tuition-aid/trine-net-price-calculator.aspx",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.trine.edu/admission-aid/tuition-aid/veteran-assistant.aspx",
+     "message": "Veterans URL has no scheme",
+     "focus": "152567"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "152567"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.trine.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "152567"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.trine.edu/admission-aid/index.aspx",
+     "message": "Admissions URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.trine.edu/admission-aid/undergraduate-admission.aspx",
+     "message": "Application URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.trine.edu/admission-aid/tuition-aid/index.aspx",
+     "message": "Financial aid URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.trine.edu/admission-aid/tuition-aid/trine-net-price-calculator.aspx",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "152567"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.trine.edu/admission-aid/tuition-aid/veteran-assistant.aspx",
+     "message": "Veterans URL has no scheme",
+     "focus": "152567"
+    }
+   ]
+  },
+  {
+   "unitid": "441371",
+   "name": "Ultimate Medical Academy",
+   "stratum": "Private nonprofit 2yr",
+   "sector": "Private not-for-profit, 2-year",
+   "instcat": 4,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "441371"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "441371"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "441371"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "441371"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "441371"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "441371"
+    }
+   ]
+  },
+  {
+   "unitid": "132903",
+   "name": "University of Central Florida",
+   "stratum": "Public 4yr R1 (Carnegie 15)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "132903"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "132903"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "132903"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "132903"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "132903"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "132903"
+    }
+   ]
+  },
+  {
+   "unitid": "484613",
+   "name": "University of Phoenix-Arizona",
+   "stratum": "For-profit 4yr, online-heavy (>=80% exclusively distance)",
+   "sector": "Private for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "484613"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "484613"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "484613"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.phoenix.edu/colleges_divisions/military/tuition.html",
+     "message": "Veterans URL has no scheme",
+     "focus": "484613"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "484613"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "484613"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "484613"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.phoenix.edu/colleges_divisions/military/tuition.html",
+     "message": "Veterans URL has no scheme",
+     "focus": "484613"
+    }
+   ]
+  },
+  {
+   "unitid": "233374",
+   "name": "University of Richmond",
+   "stratum": "Private nonprofit liberal arts (Carnegie 21)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "233374"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "233374"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "233374"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "233374"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "233374"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "233374"
+    }
+   ]
+  },
+  {
+   "unitid": "123961",
+   "name": "University of Southern California",
+   "stratum": "Private nonprofit R1 (Carnegie 15)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "123961"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.usc.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "123961"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "123961"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "123961"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "financialaid.usc.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "123961"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "123961"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.usc.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "123961"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "123961"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "123961"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "financialaid.usc.edu/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "123961"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "72097.00",
+     "message": "Published UG tuition and fees, in-district (72097.00 USD), does not equal the sum of its components, average tuition plus required fees (71647.00 USD)",
+     "focus": "123961/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "72097.00",
+     "message": "Published UG tuition and fees, in-state (72097.00 USD), does not equal the sum of its components, average tuition plus required fees (71647.00 USD)",
+     "focus": "123961/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "72097.00",
+     "message": "Published UG tuition and fees, out-of-state (72097.00 USD), does not equal the sum of its components, average tuition plus required fees (71647.00 USD)",
+     "focus": "123961/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "236948",
+   "name": "University of Washington-Seattle Campus",
+   "stratum": "Public 4yr R1 (Carnegie 15)",
+   "sector": "Public, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "236948"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "236948"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "236948"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "236948"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "236948"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "236948"
+    }
+   ]
+  },
+  {
+   "unitid": "230737",
+   "name": "Utah Valley University",
+   "stratum": "Public regional/master's (Carnegie 18-20, <50% exclusively distance)",
+   "sector": "Public, 4-year or above",
+   "instcat": 3,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "230737"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.uvu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "230737"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.uvu.edu/welcome/",
+     "message": "Admissions URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.uvu.edu/welcome/",
+     "message": "Application URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.uvu.edu/financialaid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.uvu.edu/financialaid/docs/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.uvu.edu/military-affiliated/",
+     "message": "Veterans URL has no scheme",
+     "focus": "230737"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "230737"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.uvu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "230737"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.uvu.edu/welcome/",
+     "message": "Admissions URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:applicationUrl",
+     "value": "www.uvu.edu/welcome/",
+     "message": "Application URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.uvu.edu/financialaid/",
+     "message": "Financial aid URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.uvu.edu/financialaid/docs/",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "230737"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.uvu.edu/military-affiliated/",
+     "message": "Veterans URL has no scheme",
+     "focus": "230737"
+    }
+   ]
+  },
+  {
+   "unitid": "130697",
+   "name": "Wesleyan University",
+   "stratum": "Private nonprofit liberal arts (Carnegie 21)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "130697"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "130697"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "130697"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "130697"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "130697"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "130697"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "70342.00",
+     "message": "Published UG tuition and fees, in-district (70342.00 USD), does not equal the sum of its components, average tuition plus required fees (70042.00 USD)",
+     "focus": "130697/price/ug_tuition_fees_in_district"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "70342.00",
+     "message": "Published UG tuition and fees, in-state (70342.00 USD), does not equal the sum of its components, average tuition plus required fees (70042.00 USD)",
+     "focus": "130697/price/ug_tuition_fees_in_state"
+    },
+    {
+     "shape": "PublishedChargeEqualsComponents",
+     "severity": "Violation",
+     "path": null,
+     "value": "70342.00",
+     "message": "Published UG tuition and fees, out-of-state (70342.00 USD), does not equal the sum of its components, average tuition plus required fees (70042.00 USD)",
+     "focus": "130697/price/ug_tuition_fees_out_of_state"
+    }
+   ]
+  },
+  {
+   "unitid": "433387",
+   "name": "Western Governors University",
+   "stratum": "Predominantly online nonprofit/public (>=80% exclusively distance)",
+   "sector": "Private not-for-profit, 4-year or above",
+   "instcat": 2,
+   "final": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "433387"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.wgu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "433387"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.wgu.edu/admissions/requirements.asp",
+     "message": "Admissions URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.wgu.edu/tuition_financial_aid/financial_aid_application.asp",
+     "message": "Financial aid URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.wgu.edu/tuition_financial_aid/net_price_calculator",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.wgu.edu/tuition_financial_aid/veterans",
+     "message": "Veterans URL has no scheme",
+     "focus": "433387"
+    }
+   ],
+   "before": [
+    {
+     "shape": "DistanceCodeDecoded",
+     "severity": "Warning",
+     "path": "kgn:allProgramsDistance",
+     "value": null,
+     "message": "IC DISTNCED is a raw code (1/2, likely Yes/No) with no label",
+     "focus": "433387"
+    },
+    {
+     "shape": "HomepageUrlAbsolute",
+     "severity": "Warning",
+     "path": "schema:url",
+     "value": "www.wgu.edu/",
+     "message": "Homepage URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "InstitutionalAccreditor",
+     "severity": "Warning",
+     "path": "schema:hasCredential/schema:recognizedBy",
+     "value": null,
+     "message": "No institutional accreditor (College Scorecard not joined yet)",
+     "focus": "433387"
+    },
+    {
+     "shape": "MealPlanDecoded",
+     "severity": "Warning",
+     "path": "kgn:mealPlan",
+     "value": null,
+     "message": "COST1 BOARD (meal plan) is a raw code with no label",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:admissionsUrl",
+     "value": "www.wgu.edu/admissions/requirements.asp",
+     "message": "Admissions URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:financialAidUrl",
+     "value": "www.wgu.edu/tuition_financial_aid/financial_aid_application.asp",
+     "message": "Financial aid URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:netPriceCalculatorUrl",
+     "value": "www.wgu.edu/tuition_financial_aid/net_price_calculator",
+     "message": "Net price calculator URL has no scheme",
+     "focus": "433387"
+    },
+    {
+     "shape": "OfficeUrlsAbsolute",
+     "severity": "Warning",
+     "path": "kgn:veteransUrl",
+     "value": "www.wgu.edu/tuition_financial_aid/veterans",
+     "message": "Veterans URL has no scheme",
+     "focus": "433387"
+    }
+   ]
+  }
+ ],
+ "shared_nodes": {
+  "CipTitle": {
+   "count": 1065,
+   "sample": [
+    "cip/01.0000",
+    "cip/01.0101",
+    "cip/01.0102",
+    "cip/01.0103",
+    "cip/01.0201",
+    "cip/01.0204"
+   ]
+  },
+  "FieldLabelVerified": {
+   "count": 34,
+   "sample": [
+    "kgn:allProgramsDistanceCode",
+    "kgn:creditForAp",
+    "kgn:creditForLifeExperience",
+    "kgn:creditForMilitaryTraining",
+    "kgn:creditNoneOfAbove",
+    "kgn:deAllExclusiveInState"
+   ]
+  }
+ },
+ "verify_properties": [
+  "kgn:allProgramsDistanceCode",
+  "kgn:creditForAp",
+  "kgn:creditForLifeExperience",
+  "kgn:creditForMilitaryTraining",
+  "kgn:creditNoneOfAbove",
+  "kgn:deAllExclusiveInState",
+  "kgn:deAllExclusiveOutOfState",
+  "kgn:distanceEdAvailable",
+  "kgn:gr2Cohort",
+  "kgn:gr2Rate150Pct",
+  "kgn:gr2TransferOutRatePct",
+  "kgn:gr4CohortAll",
+  "kgn:gr4CohortBach",
+  "kgn:gr4Completers150All",
+  "kgn:gr4Rate100BachPct",
+  "kgn:gr4Rate125BachPct",
+  "kgn:gr4Rate150AllPct",
+  "kgn:gr4Rate150BachPct",
+  "kgn:gr4TransferOutRatePct",
+  "kgn:gradRate150OverallPct",
+  "kgn:programsOfferedFullyDistance",
+  "kgn:programsOfferedSomeDistance",
+  "kgn:rotc",
+  "kgn:rotcAirForce",
+  "kgn:rotcArmy",
+  "kgn:rotcNavy",
+  "kgn:servicemembersOpportunityColleges",
+  "kgn:studentVeteranOrg",
+  "kgn:studyAbroad",
+  "kgn:teacherCertification",
+  "kgn:veteranPointOfContact",
+  "kgn:veteranServicesNone",
+  "kgn:weekendEveningCollege",
+  "kgn:yellowRibbon"
+ ],
+ "verify_evidence": [
+  {
+   "premise": "CREDITS4 'none of the above' is true",
+   "nodes": 3
+  },
+  {
+   "premise": "VET9 'no veteran services' is true",
+   "nodes": 1
+  },
+  {
+   "premise": "SLO5 ROTC is false",
+   "nodes": 22
+  },
+  {
+   "premise": "EFDEEX1/EFDEEX2 reported",
+   "nodes": 41
+  },
+  {
+   "premise": "DISTNCED = 1",
+   "nodes": 2
+  },
+  {
+   "premise": "Offerings with DE and DES counts",
+   "nodes": 8034
+  }
+ ],
+ "distnced_1": [
+  {
+   "name": "American Public University System",
+   "online_share_pct": 100.0
+  },
+  {
+   "name": "Western Governors University",
+   "online_share_pct": 100.0
+  }
+ ],
+ "mutations": [
+  {
+   "shape": "AmountHasCurrency",
+   "defect": "Aid amount loses its currency",
+   "focus": "104151/aid/avg_ftft_pell",
+   "caught": true
+  },
+  {
+   "shape": "CipCode",
+   "defect": "CIP code read as a number (01.0304 -> 1.0304)",
+   "focus": "cip/01.0304",
+   "caught": true
+  },
+  {
+   "shape": "CompletionsAddUp",
+   "defect": "Completions by men off by one",
+   "focus": "104151",
+   "caught": true
+  },
+  {
+   "shape": "CountsInOrder",
+   "defect": "More admits than applicants",
+   "focus": "104151",
+   "caught": true
+  },
+  {
+   "shape": "EnrollmentAddsUp",
+   "defect": "Undergraduate enrollment off by one",
+   "focus": "104151",
+   "caught": true
+  },
+  {
+   "shape": "GraduateOnlyNoUndergradOutcomes",
+   "defect": "Graduate-only school given a graduation rate",
+   "focus": "173957",
+   "caught": true
+  },
+  {
+   "shape": "HighestLevelCoversPrograms",
+   "defect": "Highest level offered set to master's at a school with doctoral programs",
+   "focus": "459736",
+   "caught": true
+  },
+  {
+   "shape": "InstitutionIdentifiers",
+   "defect": "OPE ID read as a number (00108100 -> 108100), as a type-guessing CSV reader does",
+   "focus": "104151",
+   "caught": true
+  },
+  {
+   "shape": "OfferHasPrice",
+   "defect": "Offer loses its price",
+   "focus": "104151/offer/on_campus_room_board",
+   "caught": true
+  },
+  {
+   "shape": "OfferingAwardLevel",
+   "defect": "Offering loses its award level",
+   "focus": "offering/104151-11.0701-7",
+   "caught": true
+  },
+  {
+   "shape": "OfferingLinks",
+   "defect": "Offering loses its provider",
+   "focus": "offering/104151-11.0701-5",
+   "caught": true
+  },
+  {
+   "shape": "PercentInRange",
+   "defect": "Graduation rate of 104",
+   "focus": "104151",
+   "caught": true
+  },
+  {
+   "shape": "PriceHasCurrency",
+   "defect": "Price loses its currency",
+   "focus": "104151/price/books_supplies",
+   "caught": true
+  },
+  {
+   "shape": "ReligiousAffiliationDecoded",
+   "defect": "Religious affiliation label dropped (raw code only)",
+   "focus": "230038",
+   "caught": true
+  },
+  {
+   "shape": "ReligiousControlAgrees",
+   "defect": "Control/affiliation says no religious affiliation, but RELAFFIL is coded",
+   "focus": "230038",
+   "caught": true
+  },
+  {
+   "shape": "VerifyFieldsConsistent",
+   "defect": "'None of the above' credit types set while AP credit is accepted",
+   "focus": "104151",
+   "caught": true
+  }
+ ],
+ "mutation_collateral": [],
+ "checks": {
+  "final_violations": 0,
+  "documented_gaps_still_fire": true,
+  "seeded_defects_caught": 16,
+  "seeded_defects": 16,
+  "ok": true
+ }
+}

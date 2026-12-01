@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Did This Fact Come From?</title>
+<meta name="description" content="One IPEDS fact, UCF's fall 2024 admit rate, expanded into its source survey, survey year and derivation chain with RDF 1.2 reifiers, named graphs and PROV-O.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4; --warn: #8a5a00; --warn-bg: #fbf0d9;
+  --node: #2457c5; --node-2: #c2572b; --node-3: #1f7a3d; --node-4: #7a3fb0; --lit: #6d6d66; --edge: #a8a8a0; --code: #2a2a27;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18; --warn: #f2c46d; --warn-bg: #3a2e14;
+    --node: #7aa2ff; --node-2: #f08a5d; --node-3: #7fd49a; --node-4: #c69cf2; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18; --warn: #f2c46d; --warn-bg: #3a2e14;
+  --node: #7aa2ff; --node-2: #f08a5d; --node-3: #7fd49a; --node-4: #c69cf2; --lit: #b4b4ac; --edge: #5c5c56; --code: #e2e2dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, main, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 15px; margin: 0; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.question { margin: 14px 0 0; font-size: 17px; font-weight: 600; max-width: 960px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 0; }
+.controls > span { font-size: 13px; color: var(--muted); min-width: 64px; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { font: inherit; font-size: 13px; padding: 7px 12px; border: 0; background: transparent; color: var(--text); cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--border); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.summary { margin: 12px 0 0; max-width: 960px; }
+main { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 16px; padding-top: 16px; padding-bottom: 8px; align-items: start; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+.card .head { padding: 12px 14px 8px; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; justify-content: space-between; }
+.card .desc { margin: 0 14px 8px; font-size: 13px; color: var(--muted); }
+.tools { display: flex; gap: 6px; }
+.tools button { font: inherit; font-size: 12px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface); color: var(--text); cursor: pointer; }
+.tree { padding: 4px 14px 14px; font-size: 13px; }
+.tree ul { list-style: none; margin: 0; padding: 0; }
+.tree li { position: relative; padding: 3px 0; }
+.tree ul ul { margin-left: 8px; }
+.tree ul ul > li { padding-left: 14px; border-left: 1px solid var(--edge); }
+.tree ul ul > li:last-child { border-left-color: transparent; }
+.tree ul ul > li::before { content: ""; position: absolute; left: -1px; top: 0; width: 12px; height: 14px;
+  border-left: 1px solid var(--edge); border-bottom: 1px solid var(--edge); }
+.row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; }
+.tog { width: 18px; height: 18px; flex: none; padding: 0; border: 1px solid var(--border); border-radius: 4px; background: var(--surface-2);
+  color: var(--text); font-size: 11px; line-height: 16px; cursor: pointer; align-self: center; }
+.tog.none { visibility: hidden; }
+.via { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+.pill { border-radius: 6px; padding: 1px 7px; border: 1.5px solid var(--edge); background: var(--surface); overflow-wrap: anywhere;
+  font: 12.5px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.k-triple { border-color: var(--node); background: var(--node); color: #fff; font-weight: 600; font-size: 13.5px; padding: 3px 9px; }
+:root[data-theme="dark"] .k-triple { color: #141413; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .k-triple { color: #141413; } }
+.k-fact { border-color: var(--node-2); }
+.k-column { border-color: var(--node); }
+.k-source, .k-graph { border-color: var(--node-3); }
+.k-graph { border-width: 2px; border-style: double; border-width: 3px; }
+.k-activity { border-color: var(--node-4); }
+.k-agent { border-color: var(--edge); }
+.k-variable { border-color: var(--warn); background: var(--warn-bg); color: var(--warn); }
+.k-literal { border: 0; padding: 0 2px; color: var(--code); background: transparent; }
+.k-concept { border-style: dashed; }
+.k-missing { border: 1px dashed var(--bad); background: var(--bad-bg); color: var(--bad); font-family: inherit; }
+.k-more { border: 0; color: var(--muted); font-family: inherit; }
+.subl { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.tag { font-size: 11px; color: var(--muted); border: 1px solid var(--border); border-radius: 10px; padding: 0 6px; }
+.ref { font-size: 11px; color: var(--muted); font-style: italic; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 12px; padding: 0 14px 12px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 5px; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; border: 2px solid; display: inline-block; }
+.fields { list-style: none; margin: 0; padding: 0 14px 6px; }
+.fields li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 2px 6px; padding: 7px 0; border-top: 1px solid var(--border); font-size: 13px; }
+.fields li:first-child { border-top: 0; }
+.fields .mark { font-weight: 700; text-align: center; }
+.fields .name { font-weight: 600; }
+.fields .val { grid-column: 2; overflow-wrap: anywhere; }
+.fields .val code { font: 12px ui-monospace, SFMono-Regular, Menlo, monospace; }
+.okc { color: var(--ok); } .badc { color: var(--bad); } .mutc { color: var(--muted); }
+.note { margin: 4px 14px 10px; padding: 8px 10px; border-radius: 8px; font-size: 13px; background: var(--surface-2); }
+.size { margin: 0 14px 6px; font-size: 13px; color: var(--muted); }
+details { margin: 8px 14px 0; font-size: 13px; }
+details:last-of-type { margin-bottom: 12px; }
+summary { cursor: pointer; color: var(--accent); }
+pre { margin: 6px 0 0; padding: 10px 12px; overflow: auto; max-height: 360px; background: var(--surface-2); border-radius: 8px;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code); white-space: pre; }
+section.table { padding-top: 8px; padding-bottom: 8px; }
+.card.wide { overflow-x: auto; }
+.card.wide h2 { padding: 12px 14px 4px; }
+.card.wide p { margin: 0 14px 8px; font-size: 13px; color: var(--muted); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 14px; border-top: 1px solid var(--border); vertical-align: top; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr.sel td { background: var(--surface-2); }
+.bar { height: 6px; border-radius: 3px; background: var(--accent); margin-top: 4px; opacity: .75; }
+.yes { color: var(--ok); font-weight: 600; } .no { color: var(--bad); font-weight: 600; } .part { color: var(--warn); font-weight: 600; }
+.qs { list-style: none; margin: 0; padding: 4px 14px 12px; font-size: 13px; }
+.qs li { margin: 3px 0; }
+footer { padding-top: 8px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1000px) { main { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, main, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .controls > span { min-width: 0; width: 100%; }
+  table.cmp th:nth-child(3), table.cmp td:nth-child(3) { display: none; }
+  th, td { padding: 7px 8px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>Where Did This Fact Come From?</h1>
+  <p class="sub">Every IPEDS fact in the 45-school dataset carries statement-level provenance generated from the data dictionary: the survey file, the IPEDS variable, the survey year and, for calculated values, the facts it was calculated from. Here one fact expands into that chain, written three ways and queried in Oxigraph.</p>
+  <p class="question" id="question"></p>
+  <div class="controls">
+    <span>Fact:</span><div class="seg" id="facts"></div>
+  </div>
+  <div class="controls">
+    <span>Written as:</span><div class="seg" id="approaches"></div>
+  </div>
+  <p class="summary" id="summary"></p>
+</header>
+<main>
+  <article class="card">
+    <div class="head"><h2 id="treeTitle">The fact, expanded</h2>
+      <div class="tools"><button id="expand">Expand all</button><button id="collapse">Collapse</button></div></div>
+    <p class="desc" id="treeDesc"></p>
+    <div class="tree" id="tree"></div>
+    <div class="legend" id="legend"></div>
+  </article>
+  <article class="card">
+    <div class="head"><h2>What the query returns</h2></div>
+    <p class="desc" id="fieldsDesc"></p>
+    <ul class="fields" id="fields"></ul>
+    <div class="note" id="exNote"></div>
+    <div class="size" id="size"></div>
+    <div id="code"></div>
+  </article>
+</main>
+<section class="table">
+  <div class="card wide">
+    <h2>All 120,241 facts, four questions</h2>
+    <p id="tableDesc"></p>
+    <table class="cmp">
+      <thead><tr><th>Approach</th><th>Statements</th><th>Overhead vs bare</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <ol class="qs" id="qs"></ol>
+  </div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection (HD2024, IC2024, ADM2024, EF2024A, EF2024A_DIST, EF2024D, COST1_2024, SFA2324, GR2024, GR200_24, C2024_A, C2024DEP) and the dataset's data dictionary, 45-institution sample.
+  Code and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/07-provenance-three-ways">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const ORDER = ["rdf12", "graphs", "prov", "graphs-per-fact", "wikidata", "bare"];
+const NAME = { rdf12: "RDF 1.2 reifier", graphs: "Named graph per survey file", prov: "PROV-O",
+  "graphs-per-fact": "Named graph per fact", wikidata: "Wikidata pattern", bare: "Bare triple" };
+const BUTTON = { rdf12: "RDF 1.2 reifier", graphs: "Named graphs", prov: "PROV-O",
+  "graphs-per-fact": "Graph per fact", wikidata: "Wikidata (sketch)", bare: "Bare triple" };
+const DESC = {
+  rdf12: "Each fact gets its own reifier, written with the annotation syntax s p o ~ fact:… {| … |}. The reifier points to its column's dictionary entry and, for a calculated value, to the reifiers of the facts it was calculated from.",
+  graphs: "Each IPEDS survey file is one named graph, and the graph carries the source and survey year. A statement inside it knows nothing more than its graph, so the IPEDS variable and the calculation inputs have nowhere to go.",
+  prov: "The fact's reifier is a prov:Entity. Copied values were generated by the dataset build. A calculated value has its own prov:Activity that used the input facts. PROV-O is a vocabulary, so it still needs a reifier (or a graph) to point at one statement.",
+  "graphs-per-fact": "A variant beyond the three in the plan: every fact in its own named graph. The graph name does the reifier's job and answers everything, at the cost of 120,241 graphs, and the facts are no longer in the default graph.",
+  wikidata: "A conceptual sketch, not built or queried. Wikidata gives every claim a statement node. Qualifiers such as point in time change what the claim means; references such as stated in say where it came from; ranks mark the current value.",
+  bare: "Just the triple. The number and nothing about it.",
+};
+const FIELD = { value: "Value", source: "Source survey file", variable: "IPEDS variable", surveyYear: "Survey year",
+  datasetFile: "Dataset file", inputs: "Calculated from" };
+const WD_FIELD = {
+  value: ["ok", "ps: main value"], source: ["ok", "reference: pr:P248 stated in (an item for the survey file)"],
+  variable: ["part", "no standard slot; a qualifier such as pq:P459 determination method could name the formula"],
+  surveyYear: ["ok", "qualifier: pq:P585 point in time. It's part of the claim, not just its provenance"],
+  datasetFile: ["part", "reference: pr:P854 reference URL, if the file has one"],
+  inputs: ["bad", "no standard way to point at the statements a value was calculated from"],
+};
+const KINDS = [["triple", "the fact", "var(--node)"], ["fact", "statement handle", "var(--node-2)"],
+  ["column", "dictionary column", "var(--node)"], ["source", "survey file", "var(--node-3)"],
+  ["activity", "activity", "var(--node-4)"], ["variable", "variable not in dataset", "var(--warn)"]];
+let cur = 0, app = "rdf12", openAll = null;
+
+const fmt = v => typeof v === "number" ? v.toLocaleString(undefined, { maximumFractionDigits: 1 }) : String(v);
+const ex = () => DATA.examples[cur];
+const A = k => DATA.approaches[k];
+
+function sentence(e) {
+  const v = fmt(e.value);
+  const s = {
+    "admissions-enrollment.admit_rate_pct": `UCF's fall 2024 admit rate is ${v}%.`,
+    "outcomes.gr4_rate_150_bach_pct": `UCF's six-year graduation rate for bachelor's-seeking students is ${v}%.`,
+    "cost-aid.pct_ftft_pell": `${v}% of UCF's full-time, first-time undergraduates received Pell grants.`,
+    "outcomes.retention_rate_ft_pct": `UCF's full-time retention rate is ${v}%.`,
+  }[e.key] || `${e.label}: ${v}.`;
+  return s + " Where did it come from?";
+}
+function short(e) {
+  return { "admissions-enrollment.admit_rate_pct": "Admit rate", "outcomes.gr4_rate_150_bach_pct": "Graduation rate",
+    "cost-aid.pct_ftft_pell": "Pell share", "outcomes.retention_rate_ft_pct": "Retention rate" }[e.key] || e.column;
+}
+function exampleNote(e) {
+  const T = e.truth, ins = T.inputs, q4 = DATA.truth.q4.facts;
+  if (e.key.endsWith("admit_rate_pct"))
+    return `A calculation: admits ÷ applicants, both from ADM2024. Recomputing it from the two input facts gives ${fmt(e.value)}, and the same check passes for all ${DATA.ratio_check.checked} plain ratios in the dataset.`;
+  if (e.key.endsWith("gr4_rate_150_bach_pct"))
+    return `A calculation from two GR2024 counts (GRTYPE 9 ÷ GRTYPE 8), but the dataset kept only the cohort count, so the chain ends at a variable name. The survey file is "GR2024", yet the label says it describes the 2018 entering cohort.`;
+  if (e.key.endsWith("pct_ftft_pell"))
+    return `Copied straight from SFA2324, the 2023-24 aid year. It's one of ${q4.toLocaleString()} facts in this "2024" dataset whose survey year starts before 2024.`;
+  if (e.key.endsWith("retention_rate_ft_pct"))
+    return `The same value sits in two dataset files. The bare graph and the per-file named graph can hold the triple only once; RDF 1.2 allows any number of reifiers per triple, so each file keeps its own.`;
+  return "";
+}
+
+function treeFor(e, k) {
+  if (k === "wikidata") return e.wikidata;
+  const t = JSON.parse(JSON.stringify(e.approaches[k].tree));
+  const f = e.approaches[k].fields, miss = [];
+  if (k === "bare") miss.push("nothing else is recorded");
+  else {
+    if (f.variable === "not recorded") miss.push("IPEDS variable: not recorded");
+    if (f.inputs === "not recorded") miss.push(e.derived ? "calculated from: not recorded" : "calculated from: not recordable (not a calculation here)");
+  }
+  const target = t.children && t.children.length ? t.children[0] : t;
+  if (miss.length) (target.children = target.children || []).push(...miss.map(m => ({ via: "", kind: "missing", label: m })));
+  return t;
+}
+
+function li(n, depth) {
+  const item = document.createElement("li");
+  const row = document.createElement("div"); row.className = "row";
+  const kids = n.children || [];
+  const tog = document.createElement("button"); tog.className = "tog" + (kids.length ? "" : " none");
+  tog.setAttribute("aria-label", "expand or collapse");
+  row.appendChild(tog);
+  if (n.via) { const v = document.createElement("span"); v.className = "via"; v.textContent = n.via; row.appendChild(v); }
+  const p = document.createElement("span"); p.className = "pill k-" + n.kind; p.textContent = n.label;
+  if (n.iri) p.title = n.iri;
+  row.appendChild(p);
+  (n.types || []).filter(t => !/kgn:Column|kgn:SourceFile|kgn:SourceGraph/.test(t)).forEach(t => {
+    const g = document.createElement("span"); g.className = "tag"; g.textContent = t; row.appendChild(g); });
+  if (n.size != null && n.kind === "graph") { const g = document.createElement("span"); g.className = "tag"; g.textContent = n.size.toLocaleString() + " triples inside"; row.appendChild(g); }
+  if (n.sub) { const s = document.createElement("span"); s.className = "subl"; s.textContent = n.sub; row.appendChild(s); }
+  if (n.ref) { const s = document.createElement("span"); s.className = "ref"; s.textContent = "(expanded elsewhere)"; row.appendChild(s); }
+  item.appendChild(row);
+  if (kids.length) {
+    const ul = document.createElement("ul");
+    kids.forEach(c => ul.appendChild(li(c, depth + 1)));
+    item.appendChild(ul);
+    const hub = kids.some(c => c.kind === "more");
+    let open = openAll != null ? openAll : (depth <= 1 || (["column", "source", "graph", "concept", "activity"].includes(n.kind) && !hub) || (n.kind === "fact" && depth <= 2));
+    const set = o => { open = o; ul.style.display = o ? "" : "none"; tog.textContent = o ? "−" : "+"; };
+    set(open);
+    tog.onclick = () => set(!open);
+  }
+  return item;
+}
+
+function renderTree() {
+  const box = document.getElementById("tree"); box.innerHTML = "";
+  const ul = document.createElement("ul"); ul.appendChild(li(treeFor(ex(), app), 0)); box.appendChild(ul);
+}
+
+function fieldValue(k, vals, e) {
+  if (!vals || !vals.length) return k === "inputs" ? (e.derived ? "nothing returned" : "none: copied, not calculated") : "nothing returned";
+  if (k === "inputs") return vals.map(([p, v]) => v == null ? `${p} (not kept in the dataset)` : `${p} = ${fmt(v)}`).join("; ");
+  return vals.map(fmt).join("; ");
+}
+
+function renderFields() {
+  const e = ex(), box = document.getElementById("fields"); box.innerHTML = "";
+  const desc = document.getElementById("fieldsDesc");
+  if (app === "wikidata") {
+    desc.textContent = "Where each piece would go in a Wikidata statement. Nothing here was built, queried or fetched.";
+    for (const k of Object.keys(FIELD)) {
+      const [st, txt] = WD_FIELD[k];
+      addField(box, k, st === "ok" ? "✓" : st === "part" ? "~" : "✗", st === "ok" ? "okc" : st === "part" ? "mutc" : "badc", txt);
+    }
+  } else {
+    const r = e.approaches[app];
+    desc.textContent = `Q1 asked of this fact (${NAME[app]}) and checked against the data dictionary.`;
+    for (const k of Object.keys(FIELD)) {
+      const st = r.fields[k];
+      const txt = st === "not recorded" ? "not recorded in this approach" : fieldValue(k, r.got[k], e) + (st === "wrong" ? ` (dictionary: ${fieldValue(k, e.truth[k], e)})` : "");
+      addField(box, k, st === "ok" ? "✓" : "✗", st === "ok" ? "okc" : "badc", txt);
+    }
+  }
+  document.getElementById("exNote").textContent = exampleNote(e);
+  const s = A(app), sz = document.getElementById("size");
+  sz.textContent = app === "wikidata" ? "Full dataset: not built." :
+    `Full dataset: ${s.statements.toLocaleString()} statements` + (s.graphs ? ` (${s.named_graph_quads.toLocaleString()} quads in ${s.graphs.toLocaleString()} graph${s.graphs > 1 ? "s" : ""})` : "") +
+    (app === "bare" ? "." : `, ${s.ratio.toFixed(2)}× the bare facts.`);
+  const code = document.getElementById("code"); code.innerHTML = "";
+  if (app !== "wikidata") {
+    const r = e.approaches[app];
+    for (const [lab, txt] of [[`Show the ${s.format} for this fact (prefixes omitted)`, r.code], ["Show the query", r.query]]) {
+      const det = document.createElement("details");
+      det.innerHTML = "<summary></summary><pre></pre>";
+      det.querySelector("summary").textContent = lab;
+      det.querySelector("pre").textContent = txt;
+      code.appendChild(det);
+    }
+  }
+}
+function addField(box, k, mark, cls, txt) {
+  const li = document.createElement("li");
+  li.innerHTML = `<span class="mark ${cls}"></span><span class="name"></span><span class="val"></span>`;
+  li.children[0].textContent = mark; li.children[1].textContent = FIELD[k]; li.children[2].textContent = txt;
+  box.appendChild(li);
+}
+
+const MARK = { yes: ["✓ yes", "yes"], partial: ["~ partial", "part"], no: ["✗ no", "no"], wrong: ["✗ wrong", "no"] };
+function table() {
+  const tb = document.getElementById("tbody"); tb.innerHTML = "";
+  const max = Math.max(...Object.values(DATA.approaches).map(a => a.statements));
+  for (const k of ORDER) {
+    const tr = document.createElement("tr"); if (k === app) tr.className = "sel";
+    tr.innerHTML = "<td></td><td class='num'></td><td class='num'></td><td></td><td></td><td></td><td></td>";
+    const td = tr.children; td[0].textContent = NAME[k];
+    if (k === "wikidata") {
+      td[1].textContent = "not built"; td[2].textContent = "n/a";
+      for (let i = 3; i < 7; i++) td[i].textContent = "n/a";
+    } else {
+      const a = A(k);
+      td[1].textContent = a.statements.toLocaleString();
+      const bar = document.createElement("div"); bar.className = "bar"; bar.style.width = (100 * a.statements / max) + "%"; td[1].appendChild(bar);
+      td[2].textContent = a.overhead ? `+${a.overhead.toLocaleString()} (${a.overhead_per_fact} per fact)` : (k === "bare" ? "baseline" : "+" + a.overhead);
+      ["q1", "q2", "q3", "q4"].forEach((q, i) => {
+        const [t, c] = MARK[a.answers[q].status]; const s = document.createElement("span"); s.className = c; s.textContent = t; td[3 + i].appendChild(s);
+        if (q === "q1" && a.answers.q1.status === "partial") {
+          const miss = Object.entries(a.answers.q1.fields).filter(([, v]) => v !== "ok").map(([f]) => FIELD[f].toLowerCase());
+          td[3].title = "missing: " + miss.join(", ");
+        }
+      });
+    }
+    tr.style.cursor = "pointer"; tr.onclick = () => { app = k; render(); };
+    tb.appendChild(tr);
+  }
+  const d = DATA.dataset, T = DATA.truth;
+  document.getElementById("tableDesc").textContent =
+    `${d.facts.toLocaleString()} facts (every non-blank cell) make ${d.bare_triples.toLocaleString()} distinct triples. Every approach was loaded into ${DATA.engine} and asked the same four questions; answers were checked against the data dictionary. Click a row to show it above.`;
+  const qs = document.getElementById("qs"); qs.innerHTML = "";
+  [`Q1. Where did UCF's fall 2024 admit rate come from? Dictionary: ADM2024, ADMSSN/APPLCN, fall 2024, admissions-enrollment-v1.0.csv, from admits (24,653) and applicants (61,456).`,
+   `Q2. Which facts came from ADM2024? Dictionary: ${T.q2.facts.toLocaleString()} facts about ${T.q2.subjects} schools.`,
+   `Q3. Which facts are derived calculations, and from what? Dictionary: ${T.q3.derived_facts.toLocaleString()} derived facts, ${T.q3.with_input_facts.toLocaleString()} linkable to at least one input fact.`,
+   `Q4. Which facts describe a survey year before 2024? Dictionary: ${T.q4.facts.toLocaleString()} facts (` + T.q4.by_source.map(r => `${r.source} ${r.year}: ${r.facts.toLocaleString()}`).join(", ") + ").",
+  ].forEach(t => { const li = document.createElement("li"); li.textContent = t; qs.appendChild(li); });
+}
+
+function render() {
+  const e = ex();
+  document.getElementById("question").textContent = sentence(e);
+  [...document.querySelectorAll("#facts button")].forEach((b, i) => b.setAttribute("aria-pressed", i === cur));
+  [...document.querySelectorAll("#approaches button")].forEach(b => b.setAttribute("aria-pressed", b.dataset.k === app));
+  document.getElementById("summary").textContent = DESC[app];
+  document.getElementById("treeTitle").textContent = "The fact, expanded: " + NAME[app];
+  document.getElementById("treeDesc").textContent = app === "wikidata"
+    ? "Dashed boxes are a sketch of Wikidata's statement model, filled in from the dictionary. Nothing was fetched from Wikidata."
+    : "Built from the loaded graph: everything the fact's provenance handle leads to. Click + and − to open and close nodes.";
+  openAll = null;
+  renderTree(); renderFields(); table();
+}
+
+const leg = document.getElementById("legend");
+KINDS.forEach(([k, t, c]) => { const s = document.createElement("span"); s.innerHTML = `<i style="border-color:${c}"></i>`; s.append(t); leg.appendChild(s); });
+DATA.examples.forEach((e, i) => {
+  const b = document.createElement("button"); b.textContent = short(e);
+  b.onclick = () => { cur = i; render(); }; document.getElementById("facts").appendChild(b);
+});
+ORDER.forEach(k => {
+  const b = document.createElement("button"); b.textContent = BUTTON[k]; b.dataset.k = k;
+  b.onclick = () => { app = k; render(); }; document.getElementById("approaches").appendChild(b);
+});
+document.getElementById("expand").onclick = () => { openAll = true; renderTree(); };
+document.getElementById("collapse").onclick = () => { openAll = false; renderTree(); };
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+# SHACL shapes for the claim graph itself: is every claim traceable and complete?
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+@prefix kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#> .
+@prefix kgnsh: <https://knowledgegraphnavigator.com/shapes/claims#> .
+
+# Every claim names its institution, the page it appeared on, its evidence and a status.
+kgnsh:ClaimShape a sh:NodeShape ;
+  sh:targetClass kgn:Claim ;
+  sh:property [ sh:path schema:about ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:CollegeOrUniversity ;
+                sh:message "A claim must be about exactly one institution." ] ;
+  sh:property [ sh:path schema:appearance ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:WebPage ;
+                sh:message "A claim must name the one crawled page it came from." ] ;
+  sh:property [ sh:path kgn:evidence ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ;
+                sh:message "A claim must carry the exact snippet or JSON-LD value as evidence." ] ;
+  sh:property [ sh:path kgn:evidenceField ; sh:minCount 1 ; sh:pattern "^(org\\[[01]\\]\\.\\w+|c\\.\\w+\\[[0-2]\\])$" ;
+                sh:message "A claim must point to the pages.json field its evidence came from." ] ;
+  sh:property [ sh:path kgn:sourceKind ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "jsonld" "text" ) ] ;
+  sh:property [ sh:path kgn:claimedProperty ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+  sh:property [ sh:path kgn:claimedValue ; sh:minCount 1 ; sh:maxCount 1 ] ;
+  sh:property [ sh:path kgn:status ; sh:minCount 1 ; sh:maxCount 1 ;
+                sh:in ( kgn:match kgn:mismatch kgn:stale kgn:definitional kgn:unverifiable ) ;
+                sh:message "A claim must have exactly one status other than missing." ] ;
+  sh:property [ sh:path kgn:ruleNote ; sh:minCount 1 ; sh:message "A claim must say which rule decided its status." ] .
+
+# A claim that was compared (match, mismatch, stale, definitional) must say with what.
+kgnsh:ComparedClaimShape a sh:NodeShape ;
+  sh:targetClass kgn:Claim ;
+  sh:or (
+    [ sh:path kgn:status ; sh:in ( kgn:unverifiable ) ]
+    [ sh:and (
+        [ sh:path kgn:comparedField ; sh:minCount 1 ; sh:maxCount 1 ; sh:class kgn:IpedsField ]
+        [ sh:path kgn:ipedsValue ; sh:minCount 1 ; sh:maxCount 1 ]
+    ) ]
+  ) ;
+  sh:message "A match, mismatch, stale or definitional claim must name the IPEDS field and value it was compared with." .
+
+# A missing fact has no evidence (that's the point), but it must say what IPEDS has and which page was checked.
+kgnsh:MissingFactShape a sh:NodeShape ;
+  sh:targetClass kgn:MissingFact ;
+  sh:property [ sh:path schema:about ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:CollegeOrUniversity ] ;
+  sh:property [ sh:path kgn:checkedPage ; sh:minCount 1 ; sh:class schema:WebPage ] ;
+  sh:property [ sh:path kgn:comparedField ; sh:minCount 1 ; sh:class kgn:IpedsField ] ;
+  sh:property [ sh:path kgn:ipedsValue ; sh:minCount 1 ] ;
+  sh:property [ sh:path kgn:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue kgn:missing ] .
+
+# Every page in the graph is a crawled page with a fetch time.
+kgnsh:PageShape a sh:NodeShape ;
+  sh:targetClass schema:WebPage ;
+  sh:property [ sh:path kgn:fetched ; sh:minCount 1 ; sh:datatype xsd:dateTime ] ;
+  sh:property [ sh:path kgn:pageKind ; sh:minCount 1 ; sh:in ( "home" "facts" ) ] .
