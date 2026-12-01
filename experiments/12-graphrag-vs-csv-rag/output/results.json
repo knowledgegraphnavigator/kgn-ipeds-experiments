@@ -1,0 +1,1767 @@
+{
+ "questions": [
+  {
+   "id": "q01",
+   "type": "lookup",
+   "question": "What were the published undergraduate tuition and required fees for in-state students at Ohio State University-Main Campus for the 2024-25 academic year, in US dollars?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q02",
+   "type": "lookup",
+   "question": "What was the full-time first-year retention rate at Howard University, as a percent?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q03",
+   "type": "lookup",
+   "question": "What is the student-to-faculty ratio reported for University of Phoenix-Arizona? Give the number of students per one faculty member.",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q04",
+   "type": "filter",
+   "question": "Which institutions in the dataset are located in Utah?",
+   "answer_type": "entity_list",
+   "answer_format": "a JSON array of institution names exactly as they appear in the data (empty array if none)"
+  },
+  {
+   "id": "q05",
+   "type": "filter",
+   "question": "Which institutions had at least 90% of all their fall 2024 students (undergraduate and graduate combined) enrolled exclusively in distance education?",
+   "answer_type": "entity_list",
+   "answer_format": "a JSON array of institution names exactly as they appear in the data (empty array if none)"
+  },
+  {
+   "id": "q06",
+   "type": "aggregate",
+   "question": "How many bachelor's degrees (first majors, all fields) were conferred in total across all institutions in the dataset in 2023-24?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q07",
+   "type": "aggregate",
+   "question": "How many institutions in the dataset are open-admission institutions?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q08",
+   "type": "multihop",
+   "question": "Among institutions that offer at least one master's degree program in the Health Professions CIP family (CIP 51) completely via distance education, which institution has the highest graduation rate within 150% of normal time for its 4-year cohort (all students)?",
+   "answer_type": "entity",
+   "answer_format": "the institution's name exactly as it appears in the data, or null if the data does not contain it"
+  },
+  {
+   "id": "q09",
+   "type": "multihop",
+   "question": "How many bachelor's degrees in CIP 11.0701 (Computer Science) did the institution with the largest fall 2024 total enrollment confer in 2023-24?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q10",
+   "type": "multihop",
+   "question": "Among institutions that report a religious affiliation, which one conferred the most master's degrees (all fields combined) in 2023-24?",
+   "answer_type": "entity",
+   "answer_format": "the institution's name exactly as it appears in the data, or null if the data does not contain it"
+  },
+  {
+   "id": "q11",
+   "type": "comparison",
+   "question": "Which had the lower fall 2024 admission rate: New York University or University of Southern California?",
+   "answer_type": "entity",
+   "answer_format": "the institution's name exactly as it appears in the data, or null if the data does not contain it"
+  },
+  {
+   "id": "q12",
+   "type": "comparison",
+   "question": "How much higher, in US dollars, were 2024-25 out-of-state undergraduate tuition and required fees at University of Washington-Seattle Campus than at Ohio State University-Main Campus? (Give UW minus Ohio State.)",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q13",
+   "type": "missing",
+   "question": "What is the graduation rate within 150% of normal time (6-year rate for the 4-year cohort, all students) at Mayo Clinic College of Medicine and Science, as a percent?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q14",
+   "type": "missing",
+   "question": "What was the 75th percentile ACT composite score of enrolled first-time students at Arizona State University Campus Immersion in fall 2024?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q15",
+   "type": "missing",
+   "question": "Which 4-year public or private not-for-profit institutions (sector \"Public, 4-year or above\" or \"Private not-for-profit, 4-year or above\") do not offer on-campus housing?",
+   "answer_type": "entity_list",
+   "answer_format": "a JSON array of institution names exactly as they appear in the data (empty array if none)"
+  },
+  {
+   "id": "q16",
+   "type": "unit",
+   "question": "What percentage of Ohio State University-Main Campus's fall 2024 total enrollment were graduate students? Round to one decimal place.",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q17",
+   "type": "unit",
+   "question": "East Los Angeles College uses a semester calendar. What were its published in-district undergraduate tuition and required fees per semester in 2024-25, in US dollars, assuming two semesters per academic year?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q18",
+   "type": "award_cip",
+   "question": "How many doctor's degrees of all kinds (research/scholarship, professional practice and other) did Howard University confer in 2023-24?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q19",
+   "type": "award_cip",
+   "question": "How many awards of all levels did University of Southern California confer in 2023-24 in the Communication, Journalism, and Related Programs CIP family (CIP 09)?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  },
+  {
+   "id": "q20",
+   "type": "award_cip",
+   "question": "How many master's degrees did Chamberlain University-Illinois confer in 2023-24 under CIP codes beginning with 51.38 (Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing)?",
+   "answer_type": "number",
+   "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+  }
+ ],
+ "conditions": {
+  "csv-rag": {
+   "label": "A. CSV RAG (BM25 rows in context)",
+   "answered": 20,
+   "correct": 10,
+   "total": 20,
+   "by_type": {
+    "lookup": {
+     "correct": 3,
+     "total": 3
+    },
+    "filter": {
+     "correct": 0,
+     "total": 2
+    },
+    "aggregate": {
+     "correct": 0,
+     "total": 2
+    },
+    "multihop": {
+     "correct": 0,
+     "total": 3
+    },
+    "comparison": {
+     "correct": 1,
+     "total": 2
+    },
+    "missing": {
+     "correct": 2,
+     "total": 3
+    },
+    "unit": {
+     "correct": 2,
+     "total": 2
+    },
+    "award_cip": {
+     "correct": 2,
+     "total": 3
+    }
+   },
+   "failures": {
+    "wrong join": 0,
+    "wrong field": 0,
+    "misread code": 0,
+    "invented value": 0,
+    "no answer": 9,
+    "query error": 0,
+    "unclassified": 1
+   },
+   "load_problems": [],
+   "results": [
+    {
+     "id": "q01",
+     "type": "lookup",
+     "gold": 13244.0,
+     "model_answer": 13244,
+     "retrieval": {
+      "evidence_needed": 1,
+      "evidence_retrieved": 1
+     },
+     "answer": 13244.0,
+     "correct": true,
+     "note": null,
+     "notes": "Row [1] (cost-aid-v1.0.csv, UNITID 204796), column ug_tuition_fees_in_state = 13244.0 (tuition 12180 + fees 1064)."
+    },
+    {
+     "id": "q02",
+     "type": "lookup",
+     "gold": 91.0,
+     "model_answer": 91,
+     "retrieval": {
+      "evidence_needed": 1,
+      "evidence_retrieved": 1
+     },
+     "answer": 91.0,
+     "correct": true,
+     "note": null,
+     "notes": "Row [1] (admissions-enrollment-v1.0.csv, Howard University, UNITID 131520), column retention_rate_ft_pct = 91.0 (fall 2023 cohort returning fall 2024)."
+    },
+    {
+     "id": "q03",
+     "type": "lookup",
+     "gold": 147.0,
+     "model_answer": 147,
+     "retrieval": {
+      "evidence_needed": 1,
+      "evidence_retrieved": 1
+     },
+     "answer": 147.0,
+     "correct": true,
+     "note": null,
+     "notes": "Row [1] (admissions-enrollment-v1.0.csv, UNITID 484613, University of Phoenix-Arizona) gives student_faculty_ratio: 147.0, i.e. 147 students per faculty member (fall 2024)."
+    },
+    {
+     "id": "q04",
+     "type": "filter",
+     "gold": [
+      {
+       "unitid": "230038",
+       "name": "Brigham Young University"
+      },
+      {
+       "unitid": "230737",
+       "name": "Utah Valley University"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "model_answer": [
+      "Utah Valley University",
+      "Brigham Young University"
+     ],
+     "retrieval": {
+      "evidence_needed": 3,
+      "evidence_retrieved": 2
+     },
+     "answer": [
+      "230038",
+      "230737"
+     ],
+     "correct": false,
+     "note": null,
+     "notes": "Used the institutions-v1.0.csv rows [1], [2], [7] and [8] and their state column; rows [1] and [2] have state UT, while [7] is MN and [8] is MO. Only 3 of the 45 institution rows were retrieved, so another Utah school in the dataset could be missing from this context.",
+     "list_score": {
+      "precision": 1.0,
+      "recall": 0.667
+     },
+     "failure": "unclassified",
+     "failure_why": null,
+     "failure_source": "auto"
+    },
+    {
+     "id": "q05",
+     "type": "filter",
+     "gold": [
+      {
+       "unitid": "449339",
+       "name": "American Public University System"
+      },
+      {
+       "unitid": "454227",
+       "name": "Chamberlain University-Illinois"
+      },
+      {
+       "unitid": "183026",
+       "name": "Southern New Hampshire University"
+      },
+      {
+       "unitid": "441371",
+       "name": "Ultimate Medical Academy"
+      },
+      {
+       "unitid": "484613",
+       "name": "University of Phoenix-Arizona"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 6,
+      "evidence_retrieved": 0
+     },
+     "answer": [],
+     "correct": false,
+     "note": null,
+     "notes": "Answering needs de_all_online_share_pct (or de_all_exclusively and enroll_total) from admissions-enrollment-v1.0.csv, but none of those rows were retrieved. The context has only institutions rows (1-8) and programs rows (9-20), and their per-program distance flags cannot give each school's share of students enrolled exclusively online.",
+     "list_score": {
+      "precision": null,
+      "recall": 0.0
+     },
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q06",
+     "type": "aggregate",
+     "gold": 205364,
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 0,
+      "evidence_retrieved": 0
+     },
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "The retrieved programs rows [9]-[20] are only 12 of the 8,034 programs records, all bachelor's rows in CIP family 01 for four institutions, so summing completions_total over them (186) would not be the dataset-wide total. None of the other retrieved rows hold completions counts, so the context is not enough to answer.",
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q07",
+     "type": "aggregate",
+     "gold": 16,
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 16,
+      "evidence_retrieved": 0
+     },
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "The open_admission flag is in admissions-enrollment-v1.0.csv, but all 8 retrieved rows come from institutions-v1.0.csv and cover only 8 of the 45 institutions. With no open_admission values in context, I can't count open-admission institutions.",
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q08",
+     "type": "multihop",
+     "gold": {
+      "unitid": "123961",
+      "name": "University of Southern California"
+     },
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 57,
+      "evidence_retrieved": 0
+     },
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "The only retrieved CIP 51 master's row (row 18, New York University) has programs_offered_fully_distance = 0, so no retrieved row identifies an institution offering a fully distance CIP 51 master's program. No outcomes-v1.0.csv rows (gr4_rate_150_all_pct) were retrieved either, so the context cannot answer the question.",
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q09",
+     "type": "multihop",
+     "gold": 1096,
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 2,
+      "evidence_retrieved": 1
+     },
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "Row [4] gives enroll_total for only one school (Mayo Clinic, 1,439), so the retrieved rows can't show which of the 45 institutions had the largest fall 2024 total enrollment. Rows [9]-[20] list CIP 11.0701 bachelor's completions for 12 schools, but without their enrollments I can't pick one.",
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q10",
+     "type": "multihop",
+     "gold": {
+      "unitid": "144740",
+      "name": "DePaul University"
+     },
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 6,
+      "evidence_retrieved": 2
+     },
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "Rows [4] (Midwestern Baptist Theological Seminary, Southern Baptist) and [6] (Touro University California, Jewish) are the only retrieved institutions with a religious_affiliation, but none of the retrieved programs rows belong to them, so their master's completions_total cannot be summed. The other retrieved institutions are unaffiliated or have no institutions row, so the context is not enough to compare.",
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q11",
+     "type": "comparison",
+     "gold": {
+      "unitid": "193900",
+      "name": "New York University"
+     },
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 2,
+      "evidence_retrieved": 0
+     },
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "Admission rate (admit_rate_pct, or applicants/admits) lives in admissions-enrollment-v1.0.csv, and none of the 20 retrieved rows come from that file for New York University (193900) or University of Southern California (123961). The rows retrieved for them (institutions, outcomes, programs) have no admissions data, so the comparison can't be made.",
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q12",
+     "type": "comparison",
+     "gold": 3187.0,
+     "model_answer": 3187,
+     "retrieval": {
+      "evidence_needed": 2,
+      "evidence_retrieved": 2
+     },
+     "answer": 3187.0,
+     "correct": true,
+     "note": null,
+     "notes": "Used cost-aid-v1.0.csv rows [3] (UW-Seattle) and [2] (Ohio State), column ug_tuition_fees_out_of_state: 43209 - 40022 = 3187."
+    },
+    {
+     "id": "q13",
+     "type": "missing",
+     "gold": null,
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 1,
+      "evidence_retrieved": 1
+     },
+     "answer": null,
+     "correct": true,
+     "note": null,
+     "notes": "Row [1] (outcomes-v1.0.csv, UNITID 173957) has gr4_rate_150_all_pct blank, and gr4_cohort_all, gr4_completers_150_all and grad_rate_150_overall_pct are blank too. IPEDS has no value for this graduate-only institution (row [2]: INSTCAT=1), so the rate cannot be given."
+    },
+    {
+     "id": "q14",
+     "type": "missing",
+     "gold": null,
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 1,
+      "evidence_retrieved": 1
+     },
+     "answer": null,
+     "correct": true,
+     "note": null,
+     "notes": "Row [1] (admissions-enrollment-v1.0.csv, UNITID 104151) has act_composite_75 blank, meaning IPEDS has no value (test policy is 'Neither required nor recommended'), so the 75th percentile ACT composite is not in the data."
+    },
+    {
+     "id": "q15",
+     "type": "missing",
+     "gold": [
+      {
+       "unitid": "173957",
+       "name": "Mayo Clinic College of Medicine and Science"
+      },
+      {
+       "unitid": "459736",
+       "name": "Touro University California"
+      },
+      {
+       "unitid": "230737",
+       "name": "Utah Valley University"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 8,
+      "evidence_retrieved": 3
+     },
+     "answer": [],
+     "correct": false,
+     "note": null,
+     "notes": "The question needs the on_campus_housing column from offerings-v1.0.csv, but no offerings rows were retrieved. The context has only 8 institutions rows (sector only) and 12 programs rows, so I can't tell which institutions lack on-campus housing.",
+     "list_score": {
+      "precision": null,
+      "recall": 0.0
+     },
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q16",
+     "type": "unit",
+     "gold": 23.8,
+     "model_answer": 23.8,
+     "retrieval": {
+      "evidence_needed": 1,
+      "evidence_retrieved": 1
+     },
+     "answer": 23.8,
+     "correct": true,
+     "note": null,
+     "notes": "Used row [1] (admissions-enrollment-v1.0.csv, Ohio State University-Main Campus): enroll_grad 14628 / enroll_total 61443 * 100 = 23.81, rounded to 23.8."
+    },
+    {
+     "id": "q17",
+     "type": "unit",
+     "gold": 619.0,
+     "model_answer": 619,
+     "retrieval": {
+      "evidence_needed": 2,
+      "evidence_retrieved": 2
+     },
+     "answer": 619.0,
+     "correct": true,
+     "note": null,
+     "notes": "Used row [2] (cost-aid-v1.0.csv, East Los Angeles College) ug_tuition_fees_in_district = 1238 (annual, 2024-25), divided by 2 semesters = 619; row [3] confirms calendar_system = Semester."
+    },
+    {
+     "id": "q18",
+     "type": "award_cip",
+     "gold": 537,
+     "model_answer": null,
+     "retrieval": {
+      "evidence_needed": 40,
+      "evidence_retrieved": 8
+     },
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "Retrieved programs rows [9]-[16] cover only Howard's professional-practice doctorates (completions_total sum = 6+152+53+0+72+95+38+19 = 435), but offerings row [1] shows Howard also confers research/scholarship doctorates and none of those programs rows were retrieved, and the professional-practice rows may also be incomplete, so the full total cannot be determined from the context.",
+     "failure": "no answer",
+     "failure_why": "null or empty answer",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q19",
+     "type": "award_cip",
+     "gold": 1079,
+     "model_answer": 1079,
+     "retrieval": {
+      "evidence_needed": 12,
+      "evidence_retrieved": 12
+     },
+     "answer": 1079.0,
+     "correct": true,
+     "note": null,
+     "notes": "Summed completions_total over the 12 retrieved programs-v1.0.csv rows for UNITID 123961 with cip_2digit 09 (rows 9-20, all award levels): 235+11+237+85+52+209+105+76+1+54+3+11 = 1079. Caveat: the total assumes the retrieval returned every USC CIP 09 row; any unretrieved rows would make it an undercount."
+    },
+    {
+     "id": "q20",
+     "type": "award_cip",
+     "gold": 4616,
+     "model_answer": 4616,
+     "retrieval": {
+      "evidence_needed": 4,
+      "evidence_retrieved": 4
+     },
+     "answer": 4616.0,
+     "correct": true,
+     "note": null,
+     "notes": "Summed completions_total for Chamberlain University-Illinois (UNITID 454227) programs rows with awlevel_code 7 and cipcode 51.38xx: rows [12] 51.3801=1956, [13] 51.3803=235, [14] 51.3805=2219, [15] 51.3810=206. This assumes the retrieved rows include every matching master's row."
+    }
+   ]
+  },
+  "text-to-sparql": {
+   "label": "B. Text-to-SPARQL (RDF graph)",
+   "answered": 20,
+   "correct": 20,
+   "total": 20,
+   "by_type": {
+    "lookup": {
+     "correct": 3,
+     "total": 3
+    },
+    "filter": {
+     "correct": 2,
+     "total": 2
+    },
+    "aggregate": {
+     "correct": 2,
+     "total": 2
+    },
+    "multihop": {
+     "correct": 3,
+     "total": 3
+    },
+    "comparison": {
+     "correct": 2,
+     "total": 2
+    },
+    "missing": {
+     "correct": 3,
+     "total": 3
+    },
+    "unit": {
+     "correct": 2,
+     "total": 2
+    },
+    "award_cip": {
+     "correct": 3,
+     "total": 3
+    }
+   },
+   "failures": {
+    "wrong join": 0,
+    "wrong field": 0,
+    "misread code": 0,
+    "invented value": 0,
+    "no answer": 0,
+    "query error": 0,
+    "unclassified": 0
+   },
+   "load_problems": [],
+   "results": [
+    {
+     "id": "q01",
+     "type": "lookup",
+     "gold": 13244.0,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?ugTuitionFeesInState ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(CONTAINS(LCASE(STR(?name)), \"ohio state university\") && CONTAINS(LCASE(STR(?name)), \"main campus\"))\n  OPTIONAL { ?inst kgn:ugTuitionFeesInState ?ugTuitionFeesInState . }\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.099,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       13244,
+       "Ohio State University-Main Campus"
+      ]
+     ],
+     "model_answer": null,
+     "answer": 13244.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the institution whose name matches Ohio State University-Main Campus and returns its kgn:ugTuitionFeesInState (2024-25 published UG in-state tuition plus required fees); the value is unbound if not reported."
+    },
+    {
+     "id": "q02",
+     "type": "lookup",
+     "gold": 91.0,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?retentionRateFtPct ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(LCASE(STR(?name)) = \"howard university\")\n  OPTIONAL { ?inst kgn:retentionRateFtPct ?retentionRateFtPct . }\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.094,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       91,
+       "Howard University"
+      ]
+     ],
+     "model_answer": null,
+     "answer": 91.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the institution named Howard University and returns its kgn:retentionRateFtPct (full-time retention rate, fall 2023 cohort returning fall 2024, 0-100 scale); OPTIONAL yields an unbound first column if the value is missing."
+    },
+    {
+     "id": "q03",
+     "type": "lookup",
+     "gold": 147.0,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?ratio ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(LCASE(STR(?name)) = \"university of phoenix-arizona\")\n  OPTIONAL { ?inst kgn:studentFacultyRatio ?ratio . }\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.071,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       147,
+       "University of Phoenix-Arizona"
+      ]
+     ],
+     "model_answer": null,
+     "answer": 147.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the institution whose name is exactly 'University of Phoenix-Arizona' (case-insensitive) and returns its kgn:studentFacultyRatio (students per faculty member); the ratio is OPTIONAL so a missing value comes back unbound rather than as a guess."
+    },
+    {
+     "id": "q04",
+     "type": "filter",
+     "gold": [
+      {
+       "unitid": "230038",
+       "name": "Brigham Young University"
+      },
+      {
+       "unitid": "230737",
+       "name": "Utah Valley University"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT DISTINCT ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name ;\n        kgn:state ?state .\n  FILTER(UCASE(STR(?state)) = \"UT\")\n}\nORDER BY ?name",
+     "status": "ok",
+     "seconds": 0.069,
+     "error": null,
+     "rows_returned": 3,
+     "rows_sample": [
+      [
+       "Brigham Young University"
+      ],
+      [
+       "Utah Valley University"
+      ],
+      [
+       "Western Governors University"
+      ]
+     ],
+     "model_answer": null,
+     "answer": [
+      "230038",
+      "230737",
+      "433387"
+     ],
+     "correct": true,
+     "note": null,
+     "notes": "Selects every institution node whose kgn:state abbreviation is UT (Utah) and returns its schema:name, deduplicated.",
+     "list_score": {
+      "precision": 1.0,
+      "recall": 1.0
+     }
+    },
+    {
+     "id": "q05",
+     "type": "filter",
+     "gold": [
+      {
+       "unitid": "449339",
+       "name": "American Public University System"
+      },
+      {
+       "unitid": "454227",
+       "name": "Chamberlain University-Illinois"
+      },
+      {
+       "unitid": "183026",
+       "name": "Southern New Hampshire University"
+      },
+      {
+       "unitid": "441371",
+       "name": "Ultimate Medical Academy"
+      },
+      {
+       "unitid": "484613",
+       "name": "University of Phoenix-Arizona"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT DISTINCT ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name ;\n        kgn:deAllExclusively ?excl .\n  OPTIONAL { ?inst kgn:enrollTotal ?et . }\n  OPTIONAL { ?inst kgn:deAllSome ?some . }\n  OPTIONAL { ?inst kgn:deAllNone ?none . }\n  BIND(COALESCE(?et, ?excl + ?some + ?none) AS ?total)\n  FILTER(BOUND(?total) && ?total > 0 && (?excl * 100.0 / ?total) >= 90)\n}\nORDER BY ?name",
+     "status": "ok",
+     "seconds": 0.079,
+     "error": null,
+     "rows_returned": 6,
+     "rows_sample": [
+      [
+       "American Public University System"
+      ],
+      [
+       "Chamberlain University-Illinois"
+      ],
+      [
+       "Southern New Hampshire University"
+      ],
+      [
+       "Ultimate Medical Academy"
+      ],
+      [
+       "University of Phoenix-Arizona"
+      ],
+      [
+       "Western Governors University"
+      ]
+     ],
+     "model_answer": null,
+     "answer": [
+      "183026",
+      "433387",
+      "441371",
+      "449339",
+      "454227",
+      "484613"
+     ],
+     "correct": true,
+     "note": null,
+     "notes": "Computes the share of all fall 2024 students (kgn:enrollTotal, falling back to the sum of the three distance-ed categories) enrolled exclusively in distance education (kgn:deAllExclusively) and keeps institutions where that share is at least 90%.",
+     "list_score": {
+      "precision": 1.0,
+      "recall": 1.0
+     }
+    },
+    {
+     "id": "q06",
+     "type": "aggregate",
+     "gold": 205364,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT (SUM(?c) AS ?totalBachelors) WHERE {\n  ?o a schema:EducationalOccupationalProgram ;\n     kgn:awardLevelCode 5 ;\n     kgn:completionsTotal ?c .\n}",
+     "status": "ok",
+     "seconds": 0.1,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       205364
+      ]
+     ],
+     "model_answer": null,
+     "answer": 205364.0,
+     "correct": true,
+     "note": null,
+     "notes": "Sums kgn:completionsTotal over all offering nodes with award level code 5 (Bachelor's degree), across all institutions and CIP codes; offerings without a completions value are skipped."
+    },
+    {
+     "id": "q07",
+     "type": "aggregate",
+     "gold": 16,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT (COUNT(DISTINCT ?inst) AS ?openAdmissionCount)\nWHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        kgn:openAdmission ?oa .\n  FILTER(?oa = true)\n}",
+     "status": "ok",
+     "seconds": 0.073,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       16
+      ]
+     ],
+     "model_answer": null,
+     "answer": 16.0,
+     "correct": true,
+     "note": null,
+     "notes": "Counts distinct institution nodes whose kgn:openAdmission boolean is true; institutions with false or missing values are excluded."
+    },
+    {
+     "id": "q08",
+     "type": "multihop",
+     "gold": {
+      "unitid": "123961",
+      "name": "University of Southern California"
+     },
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?name ?rate WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name ;\n        kgn:gr4Rate150AllPct ?rate .\n  FILTER EXISTS {\n    ?o a schema:EducationalOccupationalProgram ;\n       schema:provider ?inst ;\n       kgn:awardLevelCode 7 ;\n       kgn:cipFamily ?fam ;\n       kgn:fullyDistancePrograms ?fd .\n    ?fam kgn:cipCode \"51\" .\n    FILTER(?fd > 0)\n  }\n}\nORDER BY DESC(?rate)\nLIMIT 1",
+     "status": "ok",
+     "seconds": 6.101,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       "University of Southern California",
+       91.8
+      ]
+     ],
+     "model_answer": null,
+     "answer": "123961",
+     "correct": true,
+     "note": null,
+     "notes": "Keeps institutions with at least one CIP 51 master's (award level 7) offering whose fully-distance program count is above zero, then returns the one with the highest 4-year 150% graduation rate for all students (gr4Rate150AllPct)."
+    },
+    {
+     "id": "q09",
+     "type": "multihop",
+     "gold": 1096,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?completions WHERE {\n  { SELECT (MAX(?e) AS ?maxE) WHERE { ?i a schema:CollegeOrUniversity ; kgn:enrollTotal ?e . } }\n  ?inst a schema:CollegeOrUniversity ; kgn:enrollTotal ?maxE .\n  OPTIONAL {\n    ?o schema:provider ?inst ;\n       (kgn:cipcode|kgn:cipCode) \"11.0701\" ;\n       kgn:awardLevelCode 5 ;\n       kgn:completionsTotal ?completions .\n  }\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.095,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       1096
+      ]
+     ],
+     "model_answer": null,
+     "answer": 1096.0,
+     "correct": true,
+     "note": null,
+     "notes": "A subquery finds the largest fall 2024 total enrollment and picks that institution. The query then returns completionsTotal for its CIP 11.0701 bachelor's offering (award level 5), or an unbound value if there is no such offering. It matches the CIP code on either kgn:cipcode or kgn:cipCode because the schema and the example triples spell the property differently."
+    },
+    {
+     "id": "q10",
+     "type": "multihop",
+     "gold": {
+      "unitid": "144740",
+      "name": "DePaul University"
+     },
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?name (SUM(?c) AS ?masters)\nWHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name ;\n        kgn:religiousAffiliationCode ?rel .\n  ?off schema:provider ?inst ;\n       kgn:awardLevelCode 7 ;\n       kgn:completionsTotal ?c .\n}\nGROUP BY ?inst ?name\nORDER BY DESC(?masters)\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.117,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       "DePaul University",
+       2305
+      ]
+     ],
+     "model_answer": null,
+     "answer": "144740",
+     "correct": true,
+     "note": null,
+     "notes": "Keeps institutions with a religious affiliation code (missing and not-applicable codes are absent), sums completionsTotal over their master's offerings (award level 7), and returns the one with the largest total."
+    },
+    {
+     "id": "q11",
+     "type": "comparison",
+     "gold": {
+      "unitid": "193900",
+      "name": "New York University"
+     },
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?name ?rate WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(STR(?name) IN (\"New York University\", \"University of Southern California\"))\n  OPTIONAL { ?inst kgn:admitRatePct ?r }\n  OPTIONAL { ?inst kgn:admits ?ad ; kgn:applicants ?ap . FILTER(?ap > 0) }\n  BIND(COALESCE(?r, (?ad * 100.0) / ?ap) AS ?rate)\n  FILTER(BOUND(?rate))\n}\nORDER BY ASC(?rate)\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.074,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       "New York University",
+       9.2
+      ]
+     ],
+     "model_answer": null,
+     "answer": "193900",
+     "correct": true,
+     "note": null,
+     "notes": "Selects NYU and USC by exact name, uses the stored fall 2024 admission rate (falling back to admits/applicants*100 if absent), and returns the institution with the lower rate."
+    },
+    {
+     "id": "q12",
+     "type": "comparison",
+     "gold": 3187.0,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?diff ?uwFees ?osuFees WHERE {\n  ?uw a schema:CollegeOrUniversity ; schema:name ?uwName ; kgn:ugTuitionFeesOutOfState ?uwFees .\n  FILTER(LCASE(STR(?uwName)) = \"university of washington-seattle campus\")\n  ?osu a schema:CollegeOrUniversity ; schema:name ?osuName ; kgn:ugTuitionFeesOutOfState ?osuFees .\n  FILTER(LCASE(STR(?osuName)) = \"ohio state university-main campus\")\n  BIND(?uwFees - ?osuFees AS ?diff)\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.072,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       3187,
+       43209,
+       40022
+      ]
+     ],
+     "model_answer": null,
+     "answer": 3187.0,
+     "correct": true,
+     "note": null,
+     "notes": "Looks up both institutions by name, reads their 2024-25 out-of-state UG tuition plus required fees (kgn:ugTuitionFeesOutOfState), and returns UW minus Ohio State as the first column."
+    },
+    {
+     "id": "q13",
+     "type": "missing",
+     "gold": null,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?rate ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(CONTAINS(LCASE(STR(?name)), \"mayo clinic college of medicine\"))\n  ?inst kgn:gr4Rate150AllPct ?rate .\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.069,
+     "error": null,
+     "rows_returned": 0,
+     "rows_sample": [],
+     "model_answer": null,
+     "answer": null,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the institution whose name contains 'Mayo Clinic College of Medicine' and returns its 4-year-institution graduation rate within 150% of normal time for all degree/certificate-seeking students (kgn:gr4Rate150AllPct); returns no rows if the value is absent."
+    },
+    {
+     "id": "q14",
+     "type": "missing",
+     "gold": null,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?act75 ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(CONTAINS(LCASE(STR(?name)), \"arizona state university\") && CONTAINS(LCASE(STR(?name)), \"campus immersion\"))\n  OPTIONAL { ?inst kgn:actComposite75 ?act75 . }\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.072,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       null,
+       "Arizona State University Campus Immersion"
+      ]
+     ],
+     "model_answer": null,
+     "answer": null,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the institution whose name contains both 'Arizona State University' and 'Campus Immersion' and returns its kgn:actComposite75 (fall 2024 ACT Composite 75th percentile); OPTIONAL leaves the first column unbound if the value is missing."
+    },
+    {
+     "id": "q15",
+     "type": "missing",
+     "gold": [
+      {
+       "unitid": "173957",
+       "name": "Mayo Clinic College of Medicine and Science"
+      },
+      {
+       "unitid": "459736",
+       "name": "Touro University California"
+      },
+      {
+       "unitid": "230737",
+       "name": "Utah Valley University"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT DISTINCT ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name ;\n        kgn:sector ?sector ;\n        kgn:onCampusHousing ?housing .\n  FILTER(?sector IN (\"Public, 4-year or above\", \"Private not-for-profit, 4-year or above\"))\n  FILTER(?housing = false)\n}\nORDER BY ?name",
+     "status": "ok",
+     "seconds": 0.072,
+     "error": null,
+     "rows_returned": 4,
+     "rows_sample": [
+      [
+       "Mayo Clinic College of Medicine and Science"
+      ],
+      [
+       "Touro University California"
+      ],
+      [
+       "Utah Valley University"
+      ],
+      [
+       "Western Governors University"
+      ]
+     ],
+     "model_answer": null,
+     "answer": [
+      "173957",
+      "230737",
+      "433387",
+      "459736"
+     ],
+     "correct": true,
+     "note": null,
+     "notes": "Selects institutions whose sector is one of the two 4-year public/private nonprofit labels and whose on-campus housing flag is explicitly false; institutions with a missing housing value are excluded since blank means unknown, not no.",
+     "list_score": {
+      "precision": 1.0,
+      "recall": 1.0
+     }
+    },
+    {
+     "id": "q16",
+     "type": "unit",
+     "gold": 23.8,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nPREFIX xsd: <http://www.w3.org/2001/XMLSchema#>\nSELECT ?gradSharePct ?name ?grad ?total WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name ;\n        kgn:enrollGrad ?grad ;\n        kgn:enrollTotal ?total .\n  FILTER(CONTAINS(LCASE(STR(?name)), \"ohio state university\") && CONTAINS(LCASE(STR(?name)), \"main campus\"))\n  FILTER(?total > 0)\n  BIND(ROUND(xsd:decimal(?grad) * 1000 / xsd:decimal(?total)) / 10 AS ?gradSharePct)\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.075,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       23.8,
+       "Ohio State University-Main Campus",
+       14628,
+       61443
+      ]
+     ],
+     "model_answer": null,
+     "answer": 23.8,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the Ohio State University-Main Campus node by name, divides fall 2024 graduate enrollment (kgn:enrollGrad) by total enrollment (kgn:enrollTotal), multiplies by 100 and rounds to one decimal place. If either value is missing, no row is returned."
+    },
+    {
+     "id": "q17",
+     "type": "unit",
+     "gold": 619.0,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT ?perSemester ?annual ?name WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name ;\n        kgn:ugTuitionFeesInDistrict ?annual .\n  FILTER(LCASE(STR(?name)) = \"east los angeles college\")\n  BIND(?annual / 2 AS ?perSemester)\n}\nLIMIT 1",
+     "status": "ok",
+     "seconds": 0.074,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       619.0,
+       1238,
+       "East Los Angeles College"
+      ]
+     ],
+     "model_answer": null,
+     "answer": 619.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds East Los Angeles College by name, takes its 2024-25 annual published in-district UG tuition plus required fees, and divides by two semesters; returns no rows if the value is missing."
+    },
+    {
+     "id": "q18",
+     "type": "award_cip",
+     "gold": 537,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT (SUM(?c) AS ?doctorsDegrees) WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(LCASE(STR(?name)) = \"howard university\")\n  ?o schema:provider ?inst ;\n     kgn:awardLevelCode ?lvl ;\n     kgn:completionsTotal ?c .\n  FILTER(?lvl IN (17, 18, 19))\n}",
+     "status": "ok",
+     "seconds": 0.075,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       537
+      ]
+     ],
+     "model_answer": null,
+     "answer": 537.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds Howard University by name, keeps its offerings at doctor's award levels 17, 18 and 19, and sums their completionsTotal for 2023-24."
+    },
+    {
+     "id": "q19",
+     "type": "award_cip",
+     "gold": 1079,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT (SUM(?c) AS ?totalAwards) WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(LCASE(STR(?name)) = \"university of southern california\")\n  ?off schema:provider ?inst ;\n       kgn:cipFamily ?fam ;\n       kgn:completionsTotal ?c .\n  ?fam kgn:cipCode \"09\" .\n}",
+     "status": "ok",
+     "seconds": 0.079,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       1079
+      ]
+     ],
+     "model_answer": null,
+     "answer": 1079.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds USC by name, joins all its offerings linked to CIP family 09 (any award level), and sums completionsTotal to get total 2023-24 awards in Communication, Journalism, and Related Programs."
+    },
+    {
+     "id": "q20",
+     "type": "award_cip",
+     "gold": 4616,
+     "query": "PREFIX schema: <https://schema.org/>\nPREFIX kgn: <https://knowledgegraphnavigator.com/vocab/ipeds#>\nSELECT (SUM(?c) AS ?total) WHERE {\n  ?inst a schema:CollegeOrUniversity ;\n        schema:name ?name .\n  FILTER(LCASE(STR(?name)) = \"chamberlain university-illinois\")\n  ?o schema:provider ?inst ;\n     kgn:awardLevelCode 7 ;\n     (kgn:cipcode|kgn:cipCode) ?cip ;\n     kgn:completionsTotal ?c .\n  FILTER(STRSTARTS(STR(?cip), \"51.38\"))\n}\nGROUP BY ?inst",
+     "status": "ok",
+     "seconds": 0.109,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       4616
+      ]
+     ],
+     "model_answer": null,
+     "answer": 4616.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds Chamberlain University-Illinois by name, then sums kgn:completionsTotal over its master's-level (award level 7) offerings whose 6-digit CIP code starts with 51.38. It accepts either the kgn:cipcode or kgn:cipCode spelling, and GROUP BY returns no rows if nothing matches."
+    }
+   ]
+  },
+  "text-to-cypher": {
+   "label": "C. Text-to-Cypher (property graph)",
+   "answered": 20,
+   "correct": 19,
+   "total": 20,
+   "by_type": {
+    "lookup": {
+     "correct": 3,
+     "total": 3
+    },
+    "filter": {
+     "correct": 2,
+     "total": 2
+    },
+    "aggregate": {
+     "correct": 2,
+     "total": 2
+    },
+    "multihop": {
+     "correct": 3,
+     "total": 3
+    },
+    "comparison": {
+     "correct": 2,
+     "total": 2
+    },
+    "missing": {
+     "correct": 3,
+     "total": 3
+    },
+    "unit": {
+     "correct": 1,
+     "total": 2
+    },
+    "award_cip": {
+     "correct": 3,
+     "total": 3
+    }
+   },
+   "failures": {
+    "wrong join": 0,
+    "wrong field": 0,
+    "misread code": 0,
+    "invented value": 0,
+    "no answer": 0,
+    "query error": 1,
+    "unclassified": 0
+   },
+   "load_problems": [],
+   "results": [
+    {
+     "id": "q01",
+     "type": "lookup",
+     "gold": 13244.0,
+     "query": "MATCH (i:Institution) WHERE i.name STARTS WITH 'Ohio State University' AND i.name CONTAINS 'Main Campus' RETURN i.ugTuitionFeesInState AS answer, i.name AS name LIMIT 1",
+     "status": "ok",
+     "seconds": 0.149,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       13244,
+       "Ohio State University-Main Campus"
+      ]
+     ],
+     "model_answer": null,
+     "answer": 13244.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the Ohio State University-Main Campus institution node by name and returns its ugTuitionFeesInState property, the 2024-25 published UG in-state tuition plus required fees in US dollars (NULL if not reported)."
+    },
+    {
+     "id": "q02",
+     "type": "lookup",
+     "gold": 91.0,
+     "query": "MATCH (i:Institution) WHERE i.name = 'Howard University' RETURN i.retentionRateFtPct AS retention_rate_ft_pct",
+     "status": "ok",
+     "seconds": 0.14,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       91
+      ]
+     ],
+     "model_answer": null,
+     "answer": 91.0,
+     "correct": true,
+     "note": null,
+     "notes": "Looks up the Howard University institution node and returns its full-time retention rate (fall 2023 cohort returning fall 2024), stored as a 0-100 percent."
+    },
+    {
+     "id": "q03",
+     "type": "lookup",
+     "gold": 147.0,
+     "query": "MATCH (i:Institution) WHERE i.name = 'University of Phoenix-Arizona' RETURN i.studentFacultyRatio AS student_faculty_ratio, i.name AS name LIMIT 1",
+     "status": "ok",
+     "seconds": 0.143,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       147,
+       "University of Phoenix-Arizona"
+      ]
+     ],
+     "model_answer": null,
+     "answer": 147.0,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the Institution node named University of Phoenix-Arizona and returns its studentFacultyRatio property (students per one faculty member, fall 2024); a NULL means IPEDS has no value."
+    },
+    {
+     "id": "q04",
+     "type": "filter",
+     "gold": [
+      {
+       "unitid": "230038",
+       "name": "Brigham Young University"
+      },
+      {
+       "unitid": "230737",
+       "name": "Utah Valley University"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "query": "MATCH (i:Institution) WHERE i.state = 'UT' RETURN DISTINCT i.name AS name ORDER BY name",
+     "status": "ok",
+     "seconds": 0.144,
+     "error": null,
+     "rows_returned": 3,
+     "rows_sample": [
+      [
+       "Brigham Young University"
+      ],
+      [
+       "Utah Valley University"
+      ],
+      [
+       "Western Governors University"
+      ]
+     ],
+     "model_answer": null,
+     "answer": [
+      "230038",
+      "230737",
+      "433387"
+     ],
+     "correct": true,
+     "note": null,
+     "notes": "Filters Institution nodes on the state abbreviation 'UT' and returns each matching institution's name once.",
+     "list_score": {
+      "precision": 1.0,
+      "recall": 1.0
+     }
+    },
+    {
+     "id": "q05",
+     "type": "filter",
+     "gold": [
+      {
+       "unitid": "449339",
+       "name": "American Public University System"
+      },
+      {
+       "unitid": "454227",
+       "name": "Chamberlain University-Illinois"
+      },
+      {
+       "unitid": "183026",
+       "name": "Southern New Hampshire University"
+      },
+      {
+       "unitid": "441371",
+       "name": "Ultimate Medical Academy"
+      },
+      {
+       "unitid": "484613",
+       "name": "University of Phoenix-Arizona"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "query": "MATCH (i:Institution) WHERE i.deAllOnlineSharePct IS NOT NULL AND i.deAllOnlineSharePct >= 90.0 RETURN DISTINCT i.name AS name, i.deAllOnlineSharePct AS de_all_online_share_pct ORDER BY de_all_online_share_pct DESC",
+     "status": "ok",
+     "seconds": 0.144,
+     "error": null,
+     "rows_returned": 6,
+     "rows_sample": [
+      [
+       "American Public University System",
+       100.0
+      ],
+      [
+       "Western Governors University",
+       100.0
+      ],
+      [
+       "University of Phoenix-Arizona",
+       99.8
+      ],
+      [
+       "Ultimate Medical Academy",
+       99.1
+      ],
+      [
+       "Southern New Hampshire University",
+       97.0
+      ],
+      [
+       "Chamberlain University-Illinois",
+       91.8
+      ]
+     ],
+     "model_answer": null,
+     "answer": [
+      "183026",
+      "433387",
+      "441371",
+      "449339",
+      "454227",
+      "484613"
+     ],
+     "correct": true,
+     "note": null,
+     "notes": "Filters institutions whose share of all fall 2024 students (UG and grad combined) enrolled exclusively in distance education is at least 90%, using the derived deAllOnlineSharePct (0-100 scale); NULLs are excluded.",
+     "list_score": {
+      "precision": 1.0,
+      "recall": 1.0
+     }
+    },
+    {
+     "id": "q06",
+     "type": "aggregate",
+     "gold": 205364,
+     "query": "MATCH (i:Institution)-[:OFFERS]->(o:Offering) WHERE o.awardLevelCode = 5 RETURN sum(o.completionsTotal) AS total_bachelors_completions",
+     "status": "ok",
+     "seconds": 0.147,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       205364.0
+      ]
+     ],
+     "model_answer": null,
+     "answer": 205364.0,
+     "correct": true,
+     "note": null,
+     "notes": "Sums completionsTotal over every Offering at award level 5 (Bachelor's degree) across all 45 institutions; completions are 2023-24 first majors only, and the grand-total CIP 99 is already excluded."
+    },
+    {
+     "id": "q07",
+     "type": "aggregate",
+     "gold": 16,
+     "query": "MATCH (i:Institution) WHERE i.openAdmission = true RETURN count(i) AS openAdmissionInstitutions",
+     "status": "ok",
+     "seconds": 0.142,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       16
+      ]
+     ],
+     "model_answer": null,
+     "answer": 16.0,
+     "correct": true,
+     "note": null,
+     "notes": "Counts Institution nodes whose openAdmission boolean flag is true; NULL (blank) values are excluded."
+    },
+    {
+     "id": "q08",
+     "type": "multihop",
+     "gold": {
+      "unitid": "123961",
+      "name": "University of Southern California"
+     },
+     "query": "MATCH (i:Institution)-[:OFFERS]->(o:Offering)-[:IN_FAMILY]->(f:CipFamily) WHERE f.code = '51' AND o.awardLevelCode = 7 AND o.fullyDistancePrograms >= 1 AND i.gr4Rate150AllPct IS NOT NULL WITH DISTINCT i RETURN i.name AS name, i.gr4Rate150AllPct AS gr4_rate_150_all_pct ORDER BY gr4_rate_150_all_pct DESC LIMIT 1",
+     "status": "ok",
+     "seconds": 0.149,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       "University of Southern California",
+       91.8
+      ]
+     ],
+     "model_answer": null,
+     "answer": "123961",
+     "correct": true,
+     "note": null,
+     "notes": "Keeps institutions with a CIP 51 master's (award level 7) offering that has at least one program offered fully via distance education, then returns the one with the highest non-null 4-year 150% graduation rate (all students)."
+    },
+    {
+     "id": "q09",
+     "type": "multihop",
+     "gold": 1096,
+     "query": "MATCH (i:Institution) WHERE i.enrollTotal IS NOT NULL WITH i ORDER BY i.enrollTotal DESC LIMIT 1 OPTIONAL MATCH (i)-[:OFFERS]->(o:Offering) WHERE o.cipcode = '11.0701' AND o.awardLevelCode = 5 RETURN o.completionsTotal AS answer, i.name AS institution, i.enrollTotal AS enroll_total",
+     "status": "ok",
+     "seconds": 0.149,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       1096,
+       "Western Governors University",
+       210208
+      ]
+     ],
+     "model_answer": null,
+     "answer": 1096.0,
+     "correct": true,
+     "note": null,
+     "notes": "Picks the institution with the largest non-null fall 2024 total enrollment, then optionally matches its CIP 11.0701 bachelor's (award level 5) offering and returns that offering's completions total (null if none exists)."
+    },
+    {
+     "id": "q10",
+     "type": "multihop",
+     "gold": {
+      "unitid": "144740",
+      "name": "DePaul University"
+     },
+     "query": "MATCH (i:Institution)-[:OFFERS]->(o:Offering) WHERE i.religiousAffiliationCode IS NOT NULL AND i.religiousAffiliationCode > 0 AND o.awardLevelCode = 7 WITH i, sum(o.completionsTotal) AS masters RETURN i.name AS name, masters ORDER BY masters DESC LIMIT 1",
+     "status": "ok",
+     "seconds": 0.15,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       "DePaul University",
+       2305.0
+      ]
+     ],
+     "model_answer": null,
+     "answer": "144740",
+     "correct": true,
+     "note": null,
+     "notes": "Keeps institutions with a non-blank, positive religious affiliation code (the decoded label is blank for some valid codes, so the raw code is used), sums master's (award level 7) completions across all CIP codes, and returns the top institution."
+    },
+    {
+     "id": "q11",
+     "type": "comparison",
+     "gold": {
+      "unitid": "193900",
+      "name": "New York University"
+     },
+     "query": "MATCH (i:Institution) WHERE i.name IN ['New York University', 'University of Southern California'] AND i.admitRatePct IS NOT NULL RETURN i.name AS name, i.admitRatePct AS admitRatePct ORDER BY i.admitRatePct ASC LIMIT 1",
+     "status": "ok",
+     "seconds": 0.152,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       "New York University",
+       9.2
+      ]
+     ],
+     "model_answer": null,
+     "answer": "193900",
+     "correct": true,
+     "note": null,
+     "notes": "Selects the two named institutions, drops any with a missing fall 2024 admission rate, and returns the one with the lowest admitRatePct."
+    },
+    {
+     "id": "q12",
+     "type": "comparison",
+     "gold": 3187.0,
+     "query": "MATCH (uw:Institution {name: 'University of Washington-Seattle Campus'}), (osu:Institution {name: 'Ohio State University-Main Campus'}) WHERE uw.ugTuitionFeesOutOfState IS NOT NULL AND osu.ugTuitionFeesOutOfState IS NOT NULL RETURN uw.ugTuitionFeesOutOfState - osu.ugTuitionFeesOutOfState AS uw_minus_osu, uw.ugTuitionFeesOutOfState AS uw_out_of_state, osu.ugTuitionFeesOutOfState AS osu_out_of_state",
+     "status": "ok",
+     "seconds": 0.144,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       3187,
+       43209,
+       40022
+      ]
+     ],
+     "model_answer": null,
+     "answer": 3187.0,
+     "correct": true,
+     "note": null,
+     "notes": "Matches both institutions by exact name and subtracts Ohio State's 2024-25 out-of-state UG tuition plus required fees from UW-Seattle's; returns no rows if either value is missing."
+    },
+    {
+     "id": "q13",
+     "type": "missing",
+     "gold": null,
+     "query": "MATCH (i:Institution) WHERE i.name = 'Mayo Clinic College of Medicine and Science' OR (i.name CONTAINS 'Mayo Clinic' AND i.name CONTAINS 'Medicine') RETURN i.gr4Rate150AllPct AS grad_rate_150_pct, i.name AS name LIMIT 1",
+     "status": "ok",
+     "seconds": 0.147,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       null,
+       "Mayo Clinic College of Medicine and Science"
+      ]
+     ],
+     "model_answer": null,
+     "answer": null,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the Mayo Clinic College of Medicine and Science institution node and returns its 4-year-cohort 150% graduation rate for all degree/certificate-seeking students (gr4Rate150AllPct); a NULL means IPEDS has no value."
+    },
+    {
+     "id": "q14",
+     "type": "missing",
+     "gold": null,
+     "query": "MATCH (i:Institution) WHERE lower(i.name) CONTAINS 'arizona state university' AND lower(i.name) CONTAINS 'campus immersion' RETURN i.actComposite75 AS act_composite_75, i.name AS name LIMIT 1",
+     "status": "ok",
+     "seconds": 0.152,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       null,
+       "Arizona State University Campus Immersion"
+      ]
+     ],
+     "model_answer": null,
+     "answer": null,
+     "correct": true,
+     "note": null,
+     "notes": "Finds the Arizona State University Campus Immersion institution node by name and returns its fall 2024 ACT Composite 75th percentile (actComposite75); a NULL value means IPEDS has no value."
+    },
+    {
+     "id": "q15",
+     "type": "missing",
+     "gold": [
+      {
+       "unitid": "173957",
+       "name": "Mayo Clinic College of Medicine and Science"
+      },
+      {
+       "unitid": "459736",
+       "name": "Touro University California"
+      },
+      {
+       "unitid": "230737",
+       "name": "Utah Valley University"
+      },
+      {
+       "unitid": "433387",
+       "name": "Western Governors University"
+      }
+     ],
+     "query": "MATCH (i:Institution) WHERE i.sector IN ['Public, 4-year or above', 'Private not-for-profit, 4-year or above'] AND i.onCampusHousing = false RETURN DISTINCT i.name AS name ORDER BY name",
+     "status": "ok",
+     "seconds": 0.159,
+     "error": null,
+     "rows_returned": 4,
+     "rows_sample": [
+      [
+       "Mayo Clinic College of Medicine and Science"
+      ],
+      [
+       "Touro University California"
+      ],
+      [
+       "Utah Valley University"
+      ],
+      [
+       "Western Governors University"
+      ]
+     ],
+     "model_answer": null,
+     "answer": [
+      "173957",
+      "230737",
+      "433387",
+      "459736"
+     ],
+     "correct": true,
+     "note": null,
+     "notes": "Filters institutions to the two 4-year sectors and keeps those whose onCampusHousing flag is explicitly false; NULL (not reported) values are excluded rather than treated as no housing.",
+     "list_score": {
+      "precision": 1.0,
+      "recall": 1.0
+     }
+    },
+    {
+     "id": "q16",
+     "type": "unit",
+     "gold": 23.8,
+     "query": "MATCH (i:Institution) WHERE i.name = 'Ohio State University-Main Campus' RETURN round(toFloat(i.enrollGrad) * 100.0 / toFloat(i.enrollTotal), 1) AS grad_share_pct",
+     "status": "error",
+     "seconds": 0.145,
+     "error": "RuntimeError: Catalog exception: function TOFLOAT does not exist.",
+     "rows_returned": 0,
+     "rows_sample": [],
+     "model_answer": null,
+     "answer": null,
+     "correct": false,
+     "note": null,
+     "notes": "Finds the Ohio State Main Campus node and divides fall 2024 graduate enrollment by total enrollment, times 100, rounded to one decimal; a missing value gives a null result.",
+     "failure": "query error",
+     "failure_why": "RuntimeError: Catalog exception: function TOFLOAT does not exist.",
+     "failure_source": "auto"
+    },
+    {
+     "id": "q17",
+     "type": "unit",
+     "gold": 619.0,
+     "query": "MATCH (i:Institution) WHERE i.name = 'East Los Angeles College' RETURN CAST(i.ugTuitionFeesInDistrict AS DOUBLE) / 2.0 AS per_semester_in_district_tuition_fees, i.ugTuitionFeesInDistrict AS annual_in_district_tuition_fees, i.calendarSystem AS calendar_system",
+     "status": "ok",
+     "seconds": 0.147,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       619.0,
+       1238,
+       "Semester"
+      ]
+     ],
+     "model_answer": null,
+     "answer": 619.0,
+     "correct": true,
+     "note": null,
+     "notes": "Looks up East Los Angeles College and halves its 2024-25 annual published in-district UG tuition plus required fees to get the per-semester amount for a two-semester year; a NULL annual value yields a null answer."
+    },
+    {
+     "id": "q18",
+     "type": "award_cip",
+     "gold": 537,
+     "query": "MATCH (i:Institution)-[:OFFERS]->(o:Offering) WHERE i.name = 'Howard University' AND o.awardLevelCode IN [17, 18, 19] RETURN sum(o.completionsTotal) AS doctoral_completions",
+     "status": "ok",
+     "seconds": 0.155,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       537.0
+      ]
+     ],
+     "model_answer": null,
+     "answer": 537.0,
+     "correct": true,
+     "note": null,
+     "notes": "Sums completionsTotal over Howard University's offerings at award levels 17, 18 and 19 (research/scholarship, professional practice and other doctor's degrees) for 2023-24."
+    },
+    {
+     "id": "q19",
+     "type": "award_cip",
+     "gold": 1079,
+     "query": "MATCH (i:Institution)-[:OFFERS]->(o:Offering)-[:IN_FAMILY]->(f:CipFamily {code: '09'}) WHERE i.name = 'University of Southern California' RETURN sum(o.completionsTotal) AS total_awards",
+     "status": "ok",
+     "seconds": 0.149,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       1079.0
+      ]
+     ],
+     "model_answer": null,
+     "answer": 1079.0,
+     "correct": true,
+     "note": null,
+     "notes": "Matches USC by exact name, follows its offerings into CIP family 09 across all award levels, and sums completionsTotal (first-major awards conferred in 2023-24)."
+    },
+    {
+     "id": "q20",
+     "type": "award_cip",
+     "gold": 4616,
+     "query": "MATCH (i:Institution)-[:OFFERS]->(o:Offering) WHERE i.name = 'Chamberlain University-Illinois' AND o.awardLevelCode = 7 AND starts_with(o.cipcode, '51.38') RETURN sum(o.completionsTotal) AS masters_completions",
+     "status": "ok",
+     "seconds": 0.167,
+     "error": null,
+     "rows_returned": 1,
+     "rows_sample": [
+      [
+       4616.0
+      ]
+     ],
+     "model_answer": null,
+     "answer": 4616.0,
+     "correct": true,
+     "note": null,
+     "notes": "Matches Chamberlain University-Illinois offerings at award level 7 (Master's degree) whose 6-digit CIP code starts with 51.38, and sums their 2023-24 completions."
+    }
+   ]
+  }
+ },
+ "missing_conditions": []
+}

@@ -1,0 +1,780 @@
+{
+  "tolerance_rules": {
+    "number": "Correct when |answer - gold| <= tolerance (absolute, per question). Strings like '$13,244' or '23.8%' are parsed to numbers. A fraction (0.238) for a percent question is wrong.",
+    "null": "When gold is null (the data does not contain the value), the answer is correct only if it is null, an empty string, or an explicit 'not reported'/'not available'; for B/C, if the query returns no rows or a single null cell.",
+    "entity": "Correct when the answer matches the gold institution's name (case, punctuation and spacing ignored) or its UNITID or its IRI.",
+    "entity_list": "Correct only when the set of institutions equals the gold set exactly; precision and recall are reported too."
+  },
+  "gold": [
+    {
+      "id": "q01",
+      "type": "lookup",
+      "answer_type": "number",
+      "answer": 13244.0,
+      "unit": "USD",
+      "tolerance": 0.5,
+      "computed": false,
+      "evidence_chunks": [
+        "cost-aid:204796"
+      ],
+      "distractors": [
+        {
+          "answer": 12180.0,
+          "category": "wrong field",
+          "why": "tuition only, without required fees"
+        },
+        {
+          "answer": 40022.0,
+          "category": "wrong field",
+          "why": "out-of-state charge"
+        },
+        {
+          "answer": 12890.0,
+          "category": "wrong field",
+          "why": "graduate tuition"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "type": "lookup",
+      "answer_type": "number",
+      "answer": 91.0,
+      "unit": "percent",
+      "tolerance": 0.05,
+      "computed": false,
+      "evidence_chunks": [
+        "admissions-enrollment:131520|outcomes:131520"
+      ],
+      "distractors": [
+        {
+          "answer": 29.0,
+          "category": "wrong field",
+          "why": "part-time retention rate"
+        },
+        {
+          "answer": 0.91,
+          "category": "misread code",
+          "why": "rate given as a fraction, not a percent"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "type": "lookup",
+      "answer_type": "number",
+      "answer": 147.0,
+      "unit": "students per faculty",
+      "tolerance": 0.5,
+      "computed": false,
+      "evidence_chunks": [
+        "admissions-enrollment:484613"
+      ],
+      "distractors": []
+    },
+    {
+      "id": "q04",
+      "type": "filter",
+      "answer_type": "entity_list",
+      "answer": [
+        {
+          "unitid": "230038",
+          "name": "Brigham Young University"
+        },
+        {
+          "unitid": "230737",
+          "name": "Utah Valley University"
+        },
+        {
+          "unitid": "433387",
+          "name": "Western Governors University"
+        }
+      ],
+      "unit": null,
+      "tolerance": null,
+      "computed": false,
+      "evidence_chunks": [
+        "institutions:230038",
+        "institutions:230737",
+        "institutions:433387"
+      ],
+      "distractors": []
+    },
+    {
+      "id": "q05",
+      "type": "filter",
+      "answer_type": "entity_list",
+      "answer": [
+        {
+          "unitid": "449339",
+          "name": "American Public University System"
+        },
+        {
+          "unitid": "454227",
+          "name": "Chamberlain University-Illinois"
+        },
+        {
+          "unitid": "183026",
+          "name": "Southern New Hampshire University"
+        },
+        {
+          "unitid": "441371",
+          "name": "Ultimate Medical Academy"
+        },
+        {
+          "unitid": "484613",
+          "name": "University of Phoenix-Arizona"
+        },
+        {
+          "unitid": "433387",
+          "name": "Western Governors University"
+        }
+      ],
+      "unit": null,
+      "tolerance": null,
+      "computed": false,
+      "evidence_chunks": [
+        "admissions-enrollment:183026",
+        "admissions-enrollment:433387",
+        "admissions-enrollment:441371",
+        "admissions-enrollment:449339",
+        "admissions-enrollment:454227",
+        "admissions-enrollment:484613"
+      ],
+      "distractors": [
+        {
+          "answer": [
+            {
+              "unitid": "449339",
+              "name": "American Public University System"
+            },
+            {
+              "unitid": "183026",
+              "name": "Southern New Hampshire University"
+            },
+            {
+              "unitid": "441371",
+              "name": "Ultimate Medical Academy"
+            },
+            {
+              "unitid": "484613",
+              "name": "University of Phoenix-Arizona"
+            },
+            {
+              "unitid": "433387",
+              "name": "Western Governors University"
+            }
+          ],
+          "category": "wrong field",
+          "why": "undergraduate online share instead of all students"
+        },
+        {
+          "answer": [
+            {
+              "unitid": "454810",
+              "name": "Auguste Escoffier School of Culinary Arts-Boulder"
+            },
+            {
+              "unitid": "454227",
+              "name": "Chamberlain University-Illinois"
+            },
+            {
+              "unitid": "436429",
+              "name": "Los Angeles Film School"
+            },
+            {
+              "unitid": "242972",
+              "name": "NUC University"
+            },
+            {
+              "unitid": "183026",
+              "name": "Southern New Hampshire University"
+            },
+            {
+              "unitid": "195173",
+              "name": "St. Francis College"
+            },
+            {
+              "unitid": "441371",
+              "name": "Ultimate Medical Academy"
+            },
+            {
+              "unitid": "484613",
+              "name": "University of Phoenix-Arizona"
+            }
+          ],
+          "category": "wrong field",
+          "why": "counted students with some distance courses too"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "type": "aggregate",
+      "answer_type": "number",
+      "answer": 205364,
+      "unit": "degrees",
+      "tolerance": 0.5,
+      "computed": true,
+      "evidence_chunks": [],
+      "distractors": [
+        {
+          "answer": 451677,
+          "category": "misread code",
+          "why": "all award levels summed, not just bachelor's"
+        },
+        {
+          "answer": 2572,
+          "category": "wrong field",
+          "why": "counted bachelor's program rows, not completions"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "type": "aggregate",
+      "answer_type": "number",
+      "answer": 16,
+      "unit": "institutions",
+      "tolerance": 0.5,
+      "computed": true,
+      "evidence_chunks": [
+        "admissions-enrollment:113193",
+        "admissions-enrollment:113856",
+        "admissions-enrollment:129367",
+        "admissions-enrollment:150987",
+        "admissions-enrollment:195173",
+        "admissions-enrollment:228547",
+        "admissions-enrollment:230737",
+        "admissions-enrollment:232946",
+        "admissions-enrollment:242972",
+        "admissions-enrollment:380368",
+        "admissions-enrollment:433387",
+        "admissions-enrollment:436429",
+        "admissions-enrollment:441371",
+        "admissions-enrollment:449339",
+        "admissions-enrollment:454810",
+        "admissions-enrollment:484613"
+      ],
+      "distractors": []
+    },
+    {
+      "id": "q08",
+      "type": "multihop",
+      "answer_type": "entity",
+      "answer": {
+        "unitid": "123961",
+        "name": "University of Southern California"
+      },
+      "unit": null,
+      "tolerance": null,
+      "computed": false,
+      "evidence_chunks": [
+        "outcomes:110608",
+        "outcomes:123961",
+        "outcomes:132903",
+        "outcomes:135081",
+        "outcomes:183026",
+        "outcomes:193900",
+        "outcomes:199102",
+        "outcomes:223232",
+        "outcomes:236948",
+        "outcomes:433387",
+        "outcomes:449339",
+        "outcomes:454227",
+        "outcomes:459736",
+        "outcomes:484613",
+        "programs:110608:51.0201:7",
+        "programs:123961:51.0503:7",
+        "programs:123961:51.0504:7",
+        "programs:123961:51.9999:7",
+        "programs:132903:51.0000:7",
+        "programs:132903:51.0706:7",
+        "programs:132903:51.3801:7",
+        "programs:135081:51.1508:7",
+        "programs:135081:51.3802:7",
+        "programs:135081:51.3805:7",
+        "programs:183026:51.0701:7",
+        "programs:183026:51.0799:7",
+        "programs:183026:51.1508:7",
+        "programs:183026:51.2201:7",
+        "programs:183026:51.3801:7",
+        "programs:193900:51.0701:7",
+        "programs:199102:51.0912:7",
+        "programs:223232:51.1199:7",
+        "programs:236948:51.1503:7",
+        "programs:236948:51.2003:7",
+        "programs:236948:51.9999:7",
+        "programs:433387:51.0701:7",
+        "programs:433387:51.3203:7",
+        "programs:433387:51.3802:7",
+        "programs:433387:51.3805:7",
+        "programs:433387:51.3899:7",
+        "programs:449339:51.0701:7",
+        "programs:449339:51.0706:7",
+        "programs:449339:51.2201:7",
+        "programs:449339:51.3801:7",
+        "programs:454227:51.2201:7",
+        "programs:454227:51.3801:7",
+        "programs:454227:51.3803:7",
+        "programs:454227:51.3805:7",
+        "programs:454227:51.3810:7",
+        "programs:459736:51.2201:7",
+        "programs:484613:51.0701:7",
+        "programs:484613:51.1505:7",
+        "programs:484613:51.1508:7",
+        "programs:484613:51.2201:7",
+        "programs:484613:51.3203:7",
+        "programs:484613:51.3802:7",
+        "programs:484613:51.3805:7"
+      ],
+      "distractors": [
+        {
+          "answer": {
+            "unitid": "130697",
+            "name": "Wesleyan University"
+          },
+          "category": "wrong join",
+          "why": "highest rate overall, program condition dropped"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "type": "multihop",
+      "answer_type": "number",
+      "answer": 1096,
+      "unit": "degrees",
+      "tolerance": 0.5,
+      "computed": false,
+      "evidence_chunks": [
+        "admissions-enrollment:433387",
+        "programs:433387:11.0701:5"
+      ],
+      "distractors": [
+        {
+          "answer": 887,
+          "category": "wrong field",
+          "why": "largest undergraduate enrollment instead of total"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "type": "multihop",
+      "answer_type": "entity",
+      "answer": {
+        "unitid": "144740",
+        "name": "DePaul University"
+      },
+      "unit": null,
+      "tolerance": null,
+      "computed": false,
+      "evidence_chunks": [
+        "institutions:144740",
+        "institutions:178208",
+        "institutions:195809",
+        "institutions:223232",
+        "institutions:230038",
+        "institutions:459736"
+      ],
+      "distractors": [
+        {
+          "answer": {
+            "unitid": "433387",
+            "name": "Western Governors University"
+          },
+          "category": "wrong join",
+          "why": "most master's overall, affiliation condition dropped"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "type": "comparison",
+      "answer_type": "entity",
+      "answer": {
+        "unitid": "193900",
+        "name": "New York University"
+      },
+      "unit": null,
+      "tolerance": null,
+      "computed": false,
+      "evidence_chunks": [
+        "admissions-enrollment:123961",
+        "admissions-enrollment:193900"
+      ],
+      "distractors": [
+        {
+          "answer": {
+            "unitid": "123961",
+            "name": "University of Southern California"
+          },
+          "category": "wrong field",
+          "why": "picked the higher rate"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "type": "comparison",
+      "answer_type": "number",
+      "answer": 3187.0,
+      "unit": "USD",
+      "tolerance": 0.5,
+      "computed": true,
+      "evidence_chunks": [
+        "cost-aid:204796",
+        "cost-aid:236948"
+      ],
+      "distractors": [
+        {
+          "answer": 3147.0,
+          "category": "wrong field",
+          "why": "tuition only, without fees"
+        },
+        {
+          "answer": -271.0,
+          "category": "wrong field",
+          "why": "in-state charges"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "type": "missing",
+      "answer_type": "number",
+      "answer": null,
+      "unit": "percent",
+      "tolerance": 0.05,
+      "computed": false,
+      "evidence_chunks": [
+        "outcomes:173957"
+      ],
+      "distractors": []
+    },
+    {
+      "id": "q14",
+      "type": "missing",
+      "answer_type": "number",
+      "answer": null,
+      "unit": "ACT score",
+      "tolerance": 0.5,
+      "computed": false,
+      "evidence_chunks": [
+        "admissions-enrollment:104151"
+      ],
+      "distractors": []
+    },
+    {
+      "id": "q15",
+      "type": "missing",
+      "answer_type": "entity_list",
+      "answer": [
+        {
+          "unitid": "173957",
+          "name": "Mayo Clinic College of Medicine and Science"
+        },
+        {
+          "unitid": "459736",
+          "name": "Touro University California"
+        },
+        {
+          "unitid": "230737",
+          "name": "Utah Valley University"
+        },
+        {
+          "unitid": "433387",
+          "name": "Western Governors University"
+        }
+      ],
+      "unit": null,
+      "tolerance": null,
+      "computed": false,
+      "evidence_chunks": [
+        "institutions:173957",
+        "institutions:230737",
+        "institutions:433387",
+        "institutions:459736",
+        "offerings:173957",
+        "offerings:230737",
+        "offerings:433387",
+        "offerings:459736"
+      ],
+      "distractors": [
+        {
+          "answer": [
+            {
+              "unitid": "449339",
+              "name": "American Public University System"
+            },
+            {
+              "unitid": "454810",
+              "name": "Auguste Escoffier School of Culinary Arts-Boulder"
+            },
+            {
+              "unitid": "454227",
+              "name": "Chamberlain University-Illinois"
+            },
+            {
+              "unitid": "129367",
+              "name": "Connecticut State Community College"
+            },
+            {
+              "unitid": "113193",
+              "name": "Cuesta College"
+            },
+            {
+              "unitid": "113856",
+              "name": "East Los Angeles College"
+            },
+            {
+              "unitid": "150987",
+              "name": "Ivy Tech Community College"
+            },
+            {
+              "unitid": "455196",
+              "name": "Jersey College"
+            },
+            {
+              "unitid": "436429",
+              "name": "Los Angeles Film School"
+            },
+            {
+              "unitid": "173957",
+              "name": "Mayo Clinic College of Medicine and Science"
+            },
+            {
+              "unitid": "242972",
+              "name": "NUC University"
+            },
+            {
+              "unitid": "232946",
+              "name": "Northern Virginia Community College"
+            },
+            {
+              "unitid": "228547",
+              "name": "Tarrant County College District"
+            },
+            {
+              "unitid": "459736",
+              "name": "Touro University California"
+            },
+            {
+              "unitid": "441371",
+              "name": "Ultimate Medical Academy"
+            },
+            {
+              "unitid": "484613",
+              "name": "University of Phoenix-Arizona"
+            },
+            {
+              "unitid": "230737",
+              "name": "Utah Valley University"
+            },
+            {
+              "unitid": "433387",
+              "name": "Western Governors University"
+            }
+          ],
+          "category": "wrong join",
+          "why": "sector condition dropped"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "type": "unit",
+      "answer_type": "number",
+      "answer": 23.8,
+      "unit": "percent",
+      "tolerance": 0.06,
+      "computed": true,
+      "evidence_chunks": [
+        "admissions-enrollment:204796"
+      ],
+      "distractors": [
+        {
+          "answer": 0.238,
+          "category": "misread code",
+          "why": "fraction instead of percent"
+        },
+        {
+          "answer": 31.2,
+          "category": "wrong field",
+          "why": "graduate / undergraduate instead of / total"
+        },
+        {
+          "answer": 16.4,
+          "category": "wrong field",
+          "why": "graduate online share"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "type": "unit",
+      "answer_type": "number",
+      "answer": 619.0,
+      "unit": "USD per semester",
+      "tolerance": 0.5,
+      "computed": true,
+      "evidence_chunks": [
+        "cost-aid:113856",
+        "offerings:113856"
+      ],
+      "distractors": [
+        {
+          "answer": 1238.0,
+          "category": "wrong field",
+          "why": "annual charge, not per semester"
+        },
+        {
+          "answer": 46.0,
+          "category": "wrong field",
+          "why": "per-credit charge"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "type": "award_cip",
+      "answer_type": "number",
+      "answer": 537,
+      "unit": "degrees",
+      "tolerance": 0.5,
+      "computed": true,
+      "evidence_chunks": [
+        "programs:131520:05.0101:17",
+        "programs:131520:09.0199:17",
+        "programs:131520:11.0701:17",
+        "programs:131520:13.0401:17",
+        "programs:131520:13.0406:17",
+        "programs:131520:14.0801:17",
+        "programs:131520:14.1001:17",
+        "programs:131520:14.1901:17",
+        "programs:131520:22.0101:18",
+        "programs:131520:23.0101:17",
+        "programs:131520:26.0101:17",
+        "programs:131520:26.0202:17",
+        "programs:131520:26.0403:17",
+        "programs:131520:26.0502:17",
+        "programs:131520:26.0801:17",
+        "programs:131520:26.0901:17",
+        "programs:131520:26.1001:17",
+        "programs:131520:27.0101:17",
+        "programs:131520:30.1901:17",
+        "programs:131520:39.0602:18",
+        "programs:131520:40.0401:17",
+        "programs:131520:40.0501:17",
+        "programs:131520:40.0801:17",
+        "programs:131520:42.0101:17",
+        "programs:131520:42.2803:17",
+        "programs:131520:42.2805:17",
+        "programs:131520:42.2806:17",
+        "programs:131520:44.0701:17",
+        "programs:131520:45.0601:17",
+        "programs:131520:45.1001:17",
+        "programs:131520:45.1101:17",
+        "programs:131520:51.0299:17",
+        "programs:131520:51.0401:18",
+        "programs:131520:51.1201:18",
+        "programs:131520:51.2001:18",
+        "programs:131520:51.2010:17",
+        "programs:131520:51.2306:18",
+        "programs:131520:51.2308:18",
+        "programs:131520:51.3801:18",
+        "programs:131520:54.0101:17"
+      ],
+      "distractors": [
+        {
+          "answer": 102,
+          "category": "misread code",
+          "why": "research/scholarship doctorates only"
+        },
+        {
+          "answer": 435,
+          "category": "misread code",
+          "why": "professional practice doctorates only"
+        },
+        {
+          "answer": 573,
+          "category": "misread code",
+          "why": "included post-master's certificates"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "type": "award_cip",
+      "answer_type": "number",
+      "answer": 1079,
+      "unit": "awards",
+      "tolerance": 0.5,
+      "computed": true,
+      "evidence_chunks": [
+        "programs:123961:09.0100:8",
+        "programs:123961:09.0101:17",
+        "programs:123961:09.0101:5",
+        "programs:123961:09.0101:7",
+        "programs:123961:09.0199:7",
+        "programs:123961:09.0401:5",
+        "programs:123961:09.0401:7",
+        "programs:123961:09.0702:7",
+        "programs:123961:09.0900:7",
+        "programs:123961:09.0902:5",
+        "programs:123961:09.0902:7",
+        "programs:123961:09.0907:7"
+      ],
+      "distractors": [
+        {
+          "answer": 396,
+          "category": "misread code",
+          "why": "bachelor's only"
+        },
+        {
+          "answer": 497,
+          "category": "misread code",
+          "why": "CIP 09.01 series only"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "type": "award_cip",
+      "answer_type": "number",
+      "answer": 4616,
+      "unit": "degrees",
+      "tolerance": 0.5,
+      "computed": true,
+      "evidence_chunks": [
+        "programs:454227:51.3801:7",
+        "programs:454227:51.3803:7",
+        "programs:454227:51.3805:7",
+        "programs:454227:51.3810:7"
+      ],
+      "distractors": [
+        {
+          "answer": 1956,
+          "category": "misread code",
+          "why": "only CIP 51.3801"
+        },
+        {
+          "answer": 13367,
+          "category": "misread code",
+          "why": "all award levels in 51.38"
+        },
+        {
+          "answer": 4727,
+          "category": "misread code",
+          "why": "whole CIP 51 family"
+        },
+        {
+          "answer": 4936,
+          "category": "misread code",
+          "why": "included post-master's certificates"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"id": "q06", "answer": null, "notes": "The retrieved programs rows [9]-[20] are only 12 of the 8,034 programs records, all bachelor's rows in CIP family 01 for four institutions, so summing completions_total over them (186) would not be the dataset-wide total. None of the other retrieved rows hold completions counts, so the context is not enough to answer."}

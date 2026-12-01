@@ -1,0 +1,154 @@
+{
+  "types": {
+    "lookup": "Single lookup",
+    "filter": "Filter",
+    "aggregate": "Aggregate",
+    "multihop": "Multi-hop join",
+    "comparison": "Comparison",
+    "missing": "Negation / missing data",
+    "unit": "Unit / percent trap",
+    "award_cip": "Award-level / CIP trap"
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "type": "lookup",
+      "question": "What were the published undergraduate tuition and required fees for in-state students at Ohio State University-Main Campus for the 2024-25 academic year, in US dollars?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q02",
+      "type": "lookup",
+      "question": "What was the full-time first-year retention rate at Howard University, as a percent?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q03",
+      "type": "lookup",
+      "question": "What is the student-to-faculty ratio reported for University of Phoenix-Arizona? Give the number of students per one faculty member.",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q04",
+      "type": "filter",
+      "question": "Which institutions in the dataset are located in Utah?",
+      "answer_type": "entity_list",
+      "answer_format": "a JSON array of institution names exactly as they appear in the data (empty array if none)"
+    },
+    {
+      "id": "q05",
+      "type": "filter",
+      "question": "Which institutions had at least 90% of all their fall 2024 students (undergraduate and graduate combined) enrolled exclusively in distance education?",
+      "answer_type": "entity_list",
+      "answer_format": "a JSON array of institution names exactly as they appear in the data (empty array if none)"
+    },
+    {
+      "id": "q06",
+      "type": "aggregate",
+      "question": "How many bachelor's degrees (first majors, all fields) were conferred in total across all institutions in the dataset in 2023-24?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q07",
+      "type": "aggregate",
+      "question": "How many institutions in the dataset are open-admission institutions?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q08",
+      "type": "multihop",
+      "question": "Among institutions that offer at least one master's degree program in the Health Professions CIP family (CIP 51) completely via distance education, which institution has the highest graduation rate within 150% of normal time for its 4-year cohort (all students)?",
+      "answer_type": "entity",
+      "answer_format": "the institution's name exactly as it appears in the data, or null if the data does not contain it"
+    },
+    {
+      "id": "q09",
+      "type": "multihop",
+      "question": "How many bachelor's degrees in CIP 11.0701 (Computer Science) did the institution with the largest fall 2024 total enrollment confer in 2023-24?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q10",
+      "type": "multihop",
+      "question": "Among institutions that report a religious affiliation, which one conferred the most master's degrees (all fields combined) in 2023-24?",
+      "answer_type": "entity",
+      "answer_format": "the institution's name exactly as it appears in the data, or null if the data does not contain it"
+    },
+    {
+      "id": "q11",
+      "type": "comparison",
+      "question": "Which had the lower fall 2024 admission rate: New York University or University of Southern California?",
+      "answer_type": "entity",
+      "answer_format": "the institution's name exactly as it appears in the data, or null if the data does not contain it"
+    },
+    {
+      "id": "q12",
+      "type": "comparison",
+      "question": "How much higher, in US dollars, were 2024-25 out-of-state undergraduate tuition and required fees at University of Washington-Seattle Campus than at Ohio State University-Main Campus? (Give UW minus Ohio State.)",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q13",
+      "type": "missing",
+      "question": "What is the graduation rate within 150% of normal time (6-year rate for the 4-year cohort, all students) at Mayo Clinic College of Medicine and Science, as a percent?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q14",
+      "type": "missing",
+      "question": "What was the 75th percentile ACT composite score of enrolled first-time students at Arizona State University Campus Immersion in fall 2024?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q15",
+      "type": "missing",
+      "question": "Which 4-year public or private not-for-profit institutions (sector \"Public, 4-year or above\" or \"Private not-for-profit, 4-year or above\") do not offer on-campus housing?",
+      "answer_type": "entity_list",
+      "answer_format": "a JSON array of institution names exactly as they appear in the data (empty array if none)"
+    },
+    {
+      "id": "q16",
+      "type": "unit",
+      "question": "What percentage of Ohio State University-Main Campus's fall 2024 total enrollment were graduate students? Round to one decimal place.",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q17",
+      "type": "unit",
+      "question": "East Los Angeles College uses a semester calendar. What were its published in-district undergraduate tuition and required fees per semester in 2024-25, in US dollars, assuming two semesters per academic year?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q18",
+      "type": "award_cip",
+      "question": "How many doctor's degrees of all kinds (research/scholarship, professional practice and other) did Howard University confer in 2023-24?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q19",
+      "type": "award_cip",
+      "question": "How many awards of all levels did University of Southern California confer in 2023-24 in the Communication, Journalism, and Related Programs CIP family (CIP 09)?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    },
+    {
+      "id": "q20",
+      "type": "award_cip",
+      "question": "How many master's degrees did Chamberlain University-Illinois confer in 2023-24 under CIP codes beginning with 51.38 (Registered Nursing, Nursing Administration, Nursing Research and Clinical Nursing)?",
+      "answer_type": "number",
+      "answer_format": "a single number (no units, no thousands separators), or null if the data does not contain it"
+    }
+  ]
+}

@@ -1,0 +1,1840 @@
+{
+ "retriever": {
+  "method": "Okapi BM25",
+  "k1": 1.5,
+  "b": 0.75,
+  "top_institution_rows": 8,
+  "top_programs_rows": 12,
+  "chunks": {
+   "per_institution": 225,
+   "programs": 8034
+  }
+ },
+ "questions": {
+  "q01": {
+   "retrieved": [
+    {
+     "chunk": "cost-aid:204796",
+     "score": 16.126
+    },
+    {
+     "chunk": "admissions-enrollment:204796",
+     "score": 13.169
+    },
+    {
+     "chunk": "institutions:204796",
+     "score": 11.263
+    },
+    {
+     "chunk": "outcomes:204796",
+     "score": 11.202
+    },
+    {
+     "chunk": "cost-aid:449339",
+     "score": 11.08
+    },
+    {
+     "chunk": "cost-aid:232946",
+     "score": 10.689
+    },
+    {
+     "chunk": "institutions:459736",
+     "score": 10.584
+    },
+    {
+     "chunk": "institutions:193900",
+     "score": 10.522
+    },
+    {
+     "chunk": "programs:204796:45.0203:5",
+     "score": 14.153
+    },
+    {
+     "chunk": "programs:204796:16.0905:5",
+     "score": 13.949
+    },
+    {
+     "chunk": "programs:204796:40.0501:17",
+     "score": 13.949
+    },
+    {
+     "chunk": "programs:204796:51.0702:7",
+     "score": 13.949
+    },
+    {
+     "chunk": "programs:204796:52.1301:7",
+     "score": 13.849
+    },
+    {
+     "chunk": "programs:204796:14.1001:21",
+     "score": 12.088
+    },
+    {
+     "chunk": "programs:204796:40.0201:21",
+     "score": 12.003
+    },
+    {
+     "chunk": "programs:204796:40.0203:21",
+     "score": 12.003
+    },
+    {
+     "chunk": "programs:204796:40.0601:21",
+     "score": 12.003
+    },
+    {
+     "chunk": "programs:204796:40.0605:21",
+     "score": 12.003
+    },
+    {
+     "chunk": "programs:204796:40.0699:21",
+     "score": 12.003
+    },
+    {
+     "chunk": "programs:204796:45.0202:21",
+     "score": 12.003
+    }
+   ],
+   "evidence_needed": 1,
+   "evidence_retrieved": 1,
+   "evidence_missing": []
+  },
+  "q02": {
+   "retrieved": [
+    {
+     "chunk": "admissions-enrollment:131520",
+     "score": 14.498
+    },
+    {
+     "chunk": "admissions-enrollment:242972",
+     "score": 10.984
+    },
+    {
+     "chunk": "admissions-enrollment:132903",
+     "score": 10.971
+    },
+    {
+     "chunk": "admissions-enrollment:230737",
+     "score": 10.971
+    },
+    {
+     "chunk": "admissions-enrollment:433387",
+     "score": 10.971
+    },
+    {
+     "chunk": "admissions-enrollment:484613",
+     "score": 10.971
+    },
+    {
+     "chunk": "admissions-enrollment:449339",
+     "score": 10.957
+    },
+    {
+     "chunk": "admissions-enrollment:144740",
+     "score": 10.943
+    },
+    {
+     "chunk": "programs:131520:13.0401:7",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:13.1001:7",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:13.1101:7",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:13.1202:5",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:13.1202:7",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:13.1205:7",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:14.0701:5",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:14.0701:7",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:14.0801:5",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:14.0901:5",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:14.1001:5",
+     "score": 4.4
+    },
+    {
+     "chunk": "programs:131520:14.1001:7",
+     "score": 4.4
+    }
+   ],
+   "evidence_needed": 1,
+   "evidence_retrieved": 1,
+   "evidence_missing": []
+  },
+  "q03": {
+   "retrieved": [
+    {
+     "chunk": "admissions-enrollment:484613",
+     "score": 12.32
+    },
+    {
+     "chunk": "institutions:484613",
+     "score": 12.098
+    },
+    {
+     "chunk": "outcomes:484613",
+     "score": 8.914
+    },
+    {
+     "chunk": "admissions-enrollment:104151",
+     "score": 8.594
+    },
+    {
+     "chunk": "offerings:484613",
+     "score": 7.902
+    },
+    {
+     "chunk": "institutions:104151",
+     "score": 7.12
+    },
+    {
+     "chunk": "cost-aid:484613",
+     "score": 6.422
+    },
+    {
+     "chunk": "institutions:211291",
+     "score": 5.839
+    },
+    {
+     "chunk": "programs:484613:13.1001:6",
+     "score": 6.806
+    },
+    {
+     "chunk": "programs:484613:13.1202:6",
+     "score": 6.806
+    },
+    {
+     "chunk": "programs:484613:13.1205:6",
+     "score": 6.806
+    },
+    {
+     "chunk": "programs:484613:13.0301:7",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.0401:7",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.0403:7",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.1001:7",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.1101:7",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.1202:5",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.1202:7",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.1205:7",
+     "score": 6.755
+    },
+    {
+     "chunk": "programs:484613:13.1210:5",
+     "score": 6.755
+    }
+   ],
+   "evidence_needed": 1,
+   "evidence_retrieved": 1,
+   "evidence_missing": []
+  },
+  "q04": {
+   "retrieved": [
+    {
+     "chunk": "institutions:230737",
+     "score": 6.793
+    },
+    {
+     "chunk": "institutions:230038",
+     "score": 5.053
+    },
+    {
+     "chunk": "outcomes:230737",
+     "score": 4.378
+    },
+    {
+     "chunk": "offerings:230737",
+     "score": 3.497
+    },
+    {
+     "chunk": "admissions-enrollment:230737",
+     "score": 3.41
+    },
+    {
+     "chunk": "cost-aid:230737",
+     "score": 3.154
+    },
+    {
+     "chunk": "institutions:173957",
+     "score": 2.304
+    },
+    {
+     "chunk": "institutions:178208",
+     "score": 2.169
+    },
+    {
+     "chunk": "programs:230737:13.0301:6",
+     "score": 3.47
+    },
+    {
+     "chunk": "programs:230737:13.0401:6",
+     "score": 3.47
+    },
+    {
+     "chunk": "programs:230737:13.1101:7",
+     "score": 3.47
+    },
+    {
+     "chunk": "programs:230737:13.1311:6",
+     "score": 3.47
+    },
+    {
+     "chunk": "programs:230737:42.0101:5",
+     "score": 3.47
+    },
+    {
+     "chunk": "programs:230737:13.0301:7",
+     "score": 3.444
+    },
+    {
+     "chunk": "programs:230737:13.0401:7",
+     "score": 3.444
+    },
+    {
+     "chunk": "programs:230737:13.0406:7",
+     "score": 3.444
+    },
+    {
+     "chunk": "programs:230737:13.1003:5",
+     "score": 3.444
+    },
+    {
+     "chunk": "programs:230737:13.1011:5",
+     "score": 3.444
+    },
+    {
+     "chunk": "programs:230737:13.1202:5",
+     "score": 3.444
+    },
+    {
+     "chunk": "programs:230737:13.1210:3",
+     "score": 3.444
+    }
+   ],
+   "evidence_needed": 3,
+   "evidence_retrieved": 2,
+   "evidence_missing": [
+    "institutions:433387"
+   ]
+  },
+  "q05": {
+   "retrieved": [
+    {
+     "chunk": "institutions:190594",
+     "score": 14.975
+    },
+    {
+     "chunk": "institutions:173957",
+     "score": 12.358
+    },
+    {
+     "chunk": "institutions:459736",
+     "score": 11.788
+    },
+    {
+     "chunk": "institutions:441371",
+     "score": 10.197
+    },
+    {
+     "chunk": "institutions:150987",
+     "score": 9.873
+    },
+    {
+     "chunk": "institutions:193900",
+     "score": 9.419
+    },
+    {
+     "chunk": "institutions:113856",
+     "score": 9.146
+    },
+    {
+     "chunk": "institutions:110608",
+     "score": 8.399
+    },
+    {
+     "chunk": "programs:236948:13.1210:5",
+     "score": 8.463
+    },
+    {
+     "chunk": "programs:129367:48.0510:2",
+     "score": 7.643
+    },
+    {
+     "chunk": "programs:123961:14.9999:7",
+     "score": 6.098
+    },
+    {
+     "chunk": "programs:130697:45.0603:5",
+     "score": 6.053
+    },
+    {
+     "chunk": "programs:132903:14.0801:5",
+     "score": 6.053
+    },
+    {
+     "chunk": "programs:123961:45.0603:7",
+     "score": 6.008
+    },
+    {
+     "chunk": "programs:223232:26.0101:5",
+     "score": 6.008
+    },
+    {
+     "chunk": "programs:123961:26.1501:5",
+     "score": 5.963
+    },
+    {
+     "chunk": "programs:123961:50.0602:5",
+     "score": 5.963
+    },
+    {
+     "chunk": "programs:144740:11.0802:7",
+     "score": 5.963
+    },
+    {
+     "chunk": "programs:123961:22.0215:8",
+     "score": 5.92
+    },
+    {
+     "chunk": "programs:433387:11.0901:5",
+     "score": 5.92
+    }
+   ],
+   "evidence_needed": 6,
+   "evidence_retrieved": 0,
+   "evidence_missing": [
+    "admissions-enrollment:183026",
+    "admissions-enrollment:433387",
+    "admissions-enrollment:441371",
+    "admissions-enrollment:449339",
+    "admissions-enrollment:454227",
+    "admissions-enrollment:484613"
+   ]
+  },
+  "q06": {
+   "retrieved": [
+    {
+     "chunk": "institutions:178208",
+     "score": 8.015
+    },
+    {
+     "chunk": "institutions:173957",
+     "score": 7.738
+    },
+    {
+     "chunk": "institutions:459736",
+     "score": 7.135
+    },
+    {
+     "chunk": "institutions:195173",
+     "score": 6.778
+    },
+    {
+     "chunk": "institutions:152567",
+     "score": 6.717
+    },
+    {
+     "chunk": "admissions-enrollment:195809",
+     "score": 4.938
+    },
+    {
+     "chunk": "cost-aid:195809",
+     "score": 4.87
+    },
+    {
+     "chunk": "institutions:380368",
+     "score": 4.43
+    },
+    {
+     "chunk": "programs:230038:01.0605:5",
+     "score": 5.898
+    },
+    {
+     "chunk": "programs:230038:01.1001:5",
+     "score": 5.898
+    },
+    {
+     "chunk": "programs:230038:01.1199:5",
+     "score": 5.898
+    },
+    {
+     "chunk": "programs:230038:01.1299:5",
+     "score": 5.898
+    },
+    {
+     "chunk": "programs:236948:01.1001:5",
+     "score": 5.856
+    },
+    {
+     "chunk": "programs:199102:01.0000:5",
+     "score": 5.815
+    },
+    {
+     "chunk": "programs:199102:01.0308:5",
+     "score": 5.815
+    },
+    {
+     "chunk": "programs:199102:01.0901:5",
+     "score": 5.815
+    },
+    {
+     "chunk": "programs:199102:01.0999:5",
+     "score": 5.815
+    },
+    {
+     "chunk": "programs:204796:01.0103:5",
+     "score": 5.815
+    },
+    {
+     "chunk": "programs:204796:01.0308:5",
+     "score": 5.815
+    },
+    {
+     "chunk": "programs:204796:01.0401:5",
+     "score": 5.815
+    }
+   ],
+   "evidence_needed": 0,
+   "evidence_retrieved": 0,
+   "evidence_missing": []
+  },
+  "q07": {
+   "retrieved": [
+    {
+     "chunk": "institutions:152567",
+     "score": 5.887
+    },
+    {
+     "chunk": "institutions:130697",
+     "score": 5.52
+    },
+    {
+     "chunk": "institutions:144740",
+     "score": 5.449
+    },
+    {
+     "chunk": "institutions:195809",
+     "score": 5.399
+    },
+    {
+     "chunk": "institutions:228547",
+     "score": 5.223
+    },
+    {
+     "chunk": "institutions:183026",
+     "score": 5.169
+    },
+    {
+     "chunk": "institutions:104151",
+     "score": 4.724
+    },
+    {
+     "chunk": "institutions:123961",
+     "score": 4.679
+    }
+   ],
+   "evidence_needed": 16,
+   "evidence_retrieved": 0,
+   "evidence_missing": [
+    "admissions-enrollment:113193",
+    "admissions-enrollment:113856",
+    "admissions-enrollment:129367",
+    "admissions-enrollment:150987",
+    "admissions-enrollment:195173",
+    "admissions-enrollment:228547",
+    "admissions-enrollment:230737",
+    "admissions-enrollment:232946",
+    "admissions-enrollment:242972",
+    "admissions-enrollment:380368",
+    "admissions-enrollment:433387",
+    "admissions-enrollment:436429",
+    "admissions-enrollment:441371",
+    "admissions-enrollment:449339",
+    "admissions-enrollment:454810",
+    "admissions-enrollment:484613"
+   ]
+  },
+  "q08": {
+   "retrieved": [
+    {
+     "chunk": "institutions:441371",
+     "score": 28.603
+    },
+    {
+     "chunk": "institutions:455196",
+     "score": 25.787
+    },
+    {
+     "chunk": "institutions:190594",
+     "score": 21.241
+    },
+    {
+     "chunk": "institutions:454227",
+     "score": 20.797
+    },
+    {
+     "chunk": "institutions:454810",
+     "score": 18.55
+    },
+    {
+     "chunk": "institutions:113856",
+     "score": 18.464
+    },
+    {
+     "chunk": "institutions:110608",
+     "score": 18.188
+    },
+    {
+     "chunk": "institutions:178208",
+     "score": 17.532
+    },
+    {
+     "chunk": "programs:113856:51.0904:21",
+     "score": 12.282
+    },
+    {
+     "chunk": "programs:129367:51.0899:21",
+     "score": 12.282
+    },
+    {
+     "chunk": "programs:150987:51.0805:21",
+     "score": 12.282
+    },
+    {
+     "chunk": "programs:150987:51.0902:21",
+     "score": 12.282
+    },
+    {
+     "chunk": "programs:150987:51.1009:21",
+     "score": 12.282
+    },
+    {
+     "chunk": "programs:150987:51.2006:21",
+     "score": 12.282
+    },
+    {
+     "chunk": "programs:380368:51.1501:21",
+     "score": 12.114
+    },
+    {
+     "chunk": "programs:113856:51.0908:4",
+     "score": 11.493
+    },
+    {
+     "chunk": "programs:150987:46.0302:21",
+     "score": 11.217
+    },
+    {
+     "chunk": "programs:193900:51.3802:7",
+     "score": 11.154
+    },
+    {
+     "chunk": "programs:113193:51.1502:4",
+     "score": 11.102
+    },
+    {
+     "chunk": "programs:113193:51.3801:4",
+     "score": 11.102
+    }
+   ],
+   "evidence_needed": 57,
+   "evidence_retrieved": 0,
+   "evidence_missing": [
+    "outcomes:110608",
+    "outcomes:123961",
+    "outcomes:132903",
+    "outcomes:135081",
+    "outcomes:183026",
+    "outcomes:193900",
+    "outcomes:199102",
+    "outcomes:223232",
+    "outcomes:236948",
+    "outcomes:433387",
+    "outcomes:449339",
+    "outcomes:454227",
+    "outcomes:459736",
+    "outcomes:484613",
+    "programs:110608:51.0201:7",
+    "programs:123961:51.0503:7",
+    "programs:123961:51.0504:7",
+    "programs:123961:51.9999:7",
+    "programs:132903:51.0000:7",
+    "programs:132903:51.0706:7",
+    "programs:132903:51.3801:7",
+    "programs:135081:51.1508:7",
+    "programs:135081:51.3802:7",
+    "programs:135081:51.3805:7",
+    "programs:183026:51.0701:7",
+    "programs:183026:51.0799:7",
+    "programs:183026:51.1508:7",
+    "programs:183026:51.2201:7",
+    "programs:183026:51.3801:7",
+    "programs:193900:51.0701:7",
+    "programs:199102:51.0912:7",
+    "programs:223232:51.1199:7",
+    "programs:236948:51.1503:7",
+    "programs:236948:51.2003:7",
+    "programs:236948:51.9999:7",
+    "programs:433387:51.0701:7",
+    "programs:433387:51.3203:7",
+    "programs:433387:51.3802:7",
+    "programs:433387:51.3805:7",
+    "programs:433387:51.3899:7",
+    "programs:449339:51.0701:7",
+    "programs:449339:51.0706:7",
+    "programs:449339:51.2201:7",
+    "programs:449339:51.3801:7",
+    "programs:454227:51.2201:7",
+    "programs:454227:51.3801:7",
+    "programs:454227:51.3803:7",
+    "programs:454227:51.3805:7",
+    "programs:454227:51.3810:7",
+    "programs:459736:51.2201:7",
+    "programs:484613:51.0701:7",
+    "programs:484613:51.1505:7",
+    "programs:484613:51.1508:7",
+    "programs:484613:51.2201:7",
+    "programs:484613:51.3203:7",
+    "programs:484613:51.3802:7",
+    "programs:484613:51.3805:7"
+   ]
+  },
+  "q09": {
+   "retrieved": [
+    {
+     "chunk": "institutions:173957",
+     "score": 9.185
+    },
+    {
+     "chunk": "institutions:150987",
+     "score": 6.54
+    },
+    {
+     "chunk": "cost-aid:195809",
+     "score": 6.287
+    },
+    {
+     "chunk": "admissions-enrollment:173957",
+     "score": 6.256
+    },
+    {
+     "chunk": "institutions:178208",
+     "score": 5.849
+    },
+    {
+     "chunk": "cost-aid:123961",
+     "score": 5.542
+    },
+    {
+     "chunk": "cost-aid:113856",
+     "score": 5.531
+    },
+    {
+     "chunk": "cost-aid:178208",
+     "score": 5.531
+    },
+    {
+     "chunk": "programs:130697:11.0701:5",
+     "score": 9.377
+    },
+    {
+     "chunk": "programs:131520:11.0701:5",
+     "score": 9.377
+    },
+    {
+     "chunk": "programs:144740:11.0701:5",
+     "score": 9.377
+    },
+    {
+     "chunk": "programs:223232:11.0701:5",
+     "score": 9.377
+    },
+    {
+     "chunk": "programs:433387:11.0701:5",
+     "score": 9.377
+    },
+    {
+     "chunk": "programs:484613:11.0701:5",
+     "score": 9.377
+    },
+    {
+     "chunk": "programs:123961:11.0701:5",
+     "score": 9.309
+    },
+    {
+     "chunk": "programs:183026:11.0701:5",
+     "score": 9.309
+    },
+    {
+     "chunk": "programs:190594:11.0701:5",
+     "score": 9.309
+    },
+    {
+     "chunk": "programs:230038:11.0701:5",
+     "score": 9.309
+    },
+    {
+     "chunk": "programs:230737:11.0701:5",
+     "score": 9.309
+    },
+    {
+     "chunk": "programs:486840:11.0701:5",
+     "score": 9.309
+    }
+   ],
+   "evidence_needed": 2,
+   "evidence_retrieved": 1,
+   "evidence_missing": [
+    "admissions-enrollment:433387"
+   ]
+  },
+  "q10": {
+   "retrieved": [
+    {
+     "chunk": "institutions:211291",
+     "score": 14.261
+    },
+    {
+     "chunk": "institutions:122755",
+     "score": 13.88
+    },
+    {
+     "chunk": "institutions:195173",
+     "score": 13.789
+    },
+    {
+     "chunk": "institutions:178208",
+     "score": 13.389
+    },
+    {
+     "chunk": "institutions:173957",
+     "score": 13.348
+    },
+    {
+     "chunk": "institutions:459736",
+     "score": 12.779
+    },
+    {
+     "chunk": "institutions:152567",
+     "score": 12.19
+    },
+    {
+     "chunk": "institutions:230737",
+     "score": 10.796
+    },
+    {
+     "chunk": "programs:193900:38.0101:5",
+     "score": 7.948
+    },
+    {
+     "chunk": "programs:454227:51.3203:8",
+     "score": 6.561
+    },
+    {
+     "chunk": "programs:193900:01.1001:7",
+     "score": 5.98
+    },
+    {
+     "chunk": "programs:230038:01.1001:7",
+     "score": 5.98
+    },
+    {
+     "chunk": "programs:204796:01.1105:7",
+     "score": 5.938
+    },
+    {
+     "chunk": "programs:236948:01.1101:7",
+     "score": 5.938
+    },
+    {
+     "chunk": "programs:236948:01.1299:7",
+     "score": 5.938
+    },
+    {
+     "chunk": "programs:236948:01.8102:7",
+     "score": 5.938
+    },
+    {
+     "chunk": "programs:199102:01.0000:7",
+     "score": 5.896
+    },
+    {
+     "chunk": "programs:199102:01.0308:7",
+     "score": 5.896
+    },
+    {
+     "chunk": "programs:204796:01.0103:7",
+     "score": 5.896
+    },
+    {
+     "chunk": "programs:204796:01.0302:7",
+     "score": 5.896
+    }
+   ],
+   "evidence_needed": 6,
+   "evidence_retrieved": 2,
+   "evidence_missing": [
+    "institutions:144740",
+    "institutions:195809",
+    "institutions:223232",
+    "institutions:230038"
+   ]
+  },
+  "q11": {
+   "retrieved": [
+    {
+     "chunk": "institutions:195809",
+     "score": 11.29
+    },
+    {
+     "chunk": "institutions:130697",
+     "score": 10.597
+    },
+    {
+     "chunk": "outcomes:193900",
+     "score": 9.925
+    },
+    {
+     "chunk": "outcomes:183026",
+     "score": 9.901
+    },
+    {
+     "chunk": "outcomes:123961",
+     "score": 9.863
+    },
+    {
+     "chunk": "outcomes:195809",
+     "score": 9.855
+    },
+    {
+     "chunk": "institutions:193900",
+     "score": 9.551
+    },
+    {
+     "chunk": "institutions:183026",
+     "score": 9.277
+    },
+    {
+     "chunk": "programs:183026:13.0101:6",
+     "score": 5.603
+    },
+    {
+     "chunk": "programs:183026:13.1299:6",
+     "score": 5.603
+    },
+    {
+     "chunk": "programs:123961:13.0406:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:13.0410:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:13.0607:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:13.1399:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:13.1401:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:14.0201:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:14.0501:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:14.0701:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:14.0803:7",
+     "score": 5.591
+    },
+    {
+     "chunk": "programs:123961:14.0901:7",
+     "score": 5.591
+    }
+   ],
+   "evidence_needed": 2,
+   "evidence_retrieved": 0,
+   "evidence_missing": [
+    "admissions-enrollment:123961",
+    "admissions-enrollment:193900"
+   ]
+  },
+  "q12": {
+   "retrieved": [
+    {
+     "chunk": "institutions:236948",
+     "score": 24.505
+    },
+    {
+     "chunk": "cost-aid:204796",
+     "score": 23.195
+    },
+    {
+     "chunk": "cost-aid:236948",
+     "score": 19.799
+    },
+    {
+     "chunk": "admissions-enrollment:204796",
+     "score": 18.985
+    },
+    {
+     "chunk": "outcomes:204796",
+     "score": 18.579
+    },
+    {
+     "chunk": "offerings:204796",
+     "score": 16.164
+    },
+    {
+     "chunk": "institutions:204796",
+     "score": 15.311
+    },
+    {
+     "chunk": "admissions-enrollment:236948",
+     "score": 15.074
+    },
+    {
+     "chunk": "programs:204796:45.0203:5",
+     "score": 20.112
+    },
+    {
+     "chunk": "programs:204796:16.0905:5",
+     "score": 19.822
+    },
+    {
+     "chunk": "programs:204796:40.0501:17",
+     "score": 19.822
+    },
+    {
+     "chunk": "programs:204796:51.0702:7",
+     "score": 19.822
+    },
+    {
+     "chunk": "programs:204796:52.1301:7",
+     "score": 19.68
+    },
+    {
+     "chunk": "programs:204796:14.1001:21",
+     "score": 17.436
+    },
+    {
+     "chunk": "programs:204796:40.0201:21",
+     "score": 17.314
+    },
+    {
+     "chunk": "programs:204796:40.0203:21",
+     "score": 17.314
+    },
+    {
+     "chunk": "programs:204796:40.0601:21",
+     "score": 17.314
+    },
+    {
+     "chunk": "programs:204796:40.0605:21",
+     "score": 17.314
+    },
+    {
+     "chunk": "programs:204796:40.0699:21",
+     "score": 17.314
+    },
+    {
+     "chunk": "programs:204796:45.0202:21",
+     "score": 17.314
+    }
+   ],
+   "evidence_needed": 2,
+   "evidence_retrieved": 2,
+   "evidence_missing": []
+  },
+  "q13": {
+   "retrieved": [
+    {
+     "chunk": "outcomes:173957",
+     "score": 28.782
+    },
+    {
+     "chunk": "institutions:173957",
+     "score": 26.539
+    },
+    {
+     "chunk": "admissions-enrollment:173957",
+     "score": 22.213
+    },
+    {
+     "chunk": "offerings:173957",
+     "score": 15.716
+    },
+    {
+     "chunk": "cost-aid:173957",
+     "score": 13.936
+    },
+    {
+     "chunk": "institutions:178208",
+     "score": 13.696
+    },
+    {
+     "chunk": "institutions:454810",
+     "score": 13.295
+    },
+    {
+     "chunk": "institutions:193900",
+     "score": 12.051
+    },
+    {
+     "chunk": "programs:173957:51.1004:6",
+     "score": 25.789
+    },
+    {
+     "chunk": "programs:173957:51.0805:21",
+     "score": 24.945
+    },
+    {
+     "chunk": "programs:173957:51.0905:21",
+     "score": 24.945
+    },
+    {
+     "chunk": "programs:173957:51.1008:21",
+     "score": 24.945
+    },
+    {
+     "chunk": "programs:173957:51.1009:21",
+     "score": 24.945
+    },
+    {
+     "chunk": "programs:173957:51.0901:2",
+     "score": 24.542
+    },
+    {
+     "chunk": "programs:173957:51.0905:2",
+     "score": 24.542
+    },
+    {
+     "chunk": "programs:173957:14.0501:17",
+     "score": 23.582
+    },
+    {
+     "chunk": "programs:173957:51.1804:6",
+     "score": 23.582
+    },
+    {
+     "chunk": "programs:173957:51.3199:6",
+     "score": 23.582
+    },
+    {
+     "chunk": "programs:173957:51.3812:6",
+     "score": 23.582
+    },
+    {
+     "chunk": "programs:173957:26.0210:17",
+     "score": 23.351
+    }
+   ],
+   "evidence_needed": 1,
+   "evidence_retrieved": 1,
+   "evidence_missing": []
+  },
+  "q14": {
+   "retrieved": [
+    {
+     "chunk": "admissions-enrollment:104151",
+     "score": 21.543
+    },
+    {
+     "chunk": "admissions-enrollment:484613",
+     "score": 17.402
+    },
+    {
+     "chunk": "admissions-enrollment:204796",
+     "score": 15.195
+    },
+    {
+     "chunk": "admissions-enrollment:236948",
+     "score": 15.117
+    },
+    {
+     "chunk": "admissions-enrollment:486840",
+     "score": 14.497
+    },
+    {
+     "chunk": "admissions-enrollment:110565",
+     "score": 14.479
+    },
+    {
+     "chunk": "admissions-enrollment:110608",
+     "score": 14.479
+    },
+    {
+     "chunk": "admissions-enrollment:122755",
+     "score": 14.479
+    },
+    {
+     "chunk": "programs:104151:13.0101:6",
+     "score": 8.258
+    },
+    {
+     "chunk": "programs:104151:13.0401:7",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.0406:6",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.0601:6",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1001:5",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1001:7",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1202:5",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1202:7",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1205:5",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1205:7",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1210:5",
+     "score": 8.196
+    },
+    {
+     "chunk": "programs:104151:13.1316:6",
+     "score": 8.196
+    }
+   ],
+   "evidence_needed": 1,
+   "evidence_retrieved": 1,
+   "evidence_missing": []
+  },
+  "q15": {
+   "retrieved": [
+    {
+     "chunk": "institutions:173957",
+     "score": 43.001
+    },
+    {
+     "chunk": "institutions:183026",
+     "score": 42.341
+    },
+    {
+     "chunk": "institutions:178208",
+     "score": 41.623
+    },
+    {
+     "chunk": "institutions:459736",
+     "score": 41.582
+    },
+    {
+     "chunk": "institutions:433387",
+     "score": 41.511
+    },
+    {
+     "chunk": "institutions:211291",
+     "score": 40.803
+    },
+    {
+     "chunk": "institutions:131520",
+     "score": 40.616
+    },
+    {
+     "chunk": "institutions:135081",
+     "score": 40.345
+    },
+    {
+     "chunk": "programs:449339:13.0501:21",
+     "score": 19.757
+    },
+    {
+     "chunk": "programs:129367:44.0701:21",
+     "score": 19.685
+    },
+    {
+     "chunk": "programs:449339:30.2001:21",
+     "score": 19.478
+    },
+    {
+     "chunk": "programs:230737:44.0000:21",
+     "score": 19.341
+    },
+    {
+     "chunk": "programs:449339:11.1004:21",
+     "score": 19.207
+    },
+    {
+     "chunk": "programs:449339:15.0801:21",
+     "score": 19.207
+    },
+    {
+     "chunk": "programs:449339:52.0907:21",
+     "score": 19.074
+    },
+    {
+     "chunk": "programs:449339:52.1803:21",
+     "score": 19.074
+    },
+    {
+     "chunk": "programs:449339:43.0302:21",
+     "score": 18.814
+    },
+    {
+     "chunk": "programs:104151:13.1302:21",
+     "score": 18.264
+    },
+    {
+     "chunk": "programs:104151:27.9999:21",
+     "score": 18.154
+    },
+    {
+     "chunk": "programs:104151:05.0207:21",
+     "score": 17.728
+    }
+   ],
+   "evidence_needed": 8,
+   "evidence_retrieved": 3,
+   "evidence_missing": [
+    "institutions:230737",
+    "offerings:173957",
+    "offerings:230737",
+    "offerings:433387",
+    "offerings:459736"
+   ]
+  },
+  "q16": {
+   "retrieved": [
+    {
+     "chunk": "admissions-enrollment:204796",
+     "score": 11.329
+    },
+    {
+     "chunk": "offerings:204796",
+     "score": 10.752
+    },
+    {
+     "chunk": "outcomes:204796",
+     "score": 10.712
+    },
+    {
+     "chunk": "institutions:204796",
+     "score": 10.011
+    },
+    {
+     "chunk": "cost-aid:204796",
+     "score": 9.879
+    },
+    {
+     "chunk": "institutions:230038",
+     "score": 8.724
+    },
+    {
+     "chunk": "institutions:459736",
+     "score": 8.288
+    },
+    {
+     "chunk": "institutions:173957",
+     "score": 7.768
+    },
+    {
+     "chunk": "programs:204796:13.0607:7",
+     "score": 9.176
+    },
+    {
+     "chunk": "programs:204796:13.1210:3",
+     "score": 9.176
+    },
+    {
+     "chunk": "programs:204796:13.1301:7",
+     "score": 9.176
+    },
+    {
+     "chunk": "programs:204796:13.1302:7",
+     "score": 9.176
+    },
+    {
+     "chunk": "programs:204796:14.0101:7",
+     "score": 9.176
+    },
+    {
+     "chunk": "programs:204796:14.9999:7",
+     "score": 9.176
+    },
+    {
+     "chunk": "programs:204796:13.0101:7",
+     "score": 9.109
+    },
+    {
+     "chunk": "programs:204796:13.0408:5",
+     "score": 9.109
+    },
+    {
+     "chunk": "programs:204796:13.1001:5",
+     "score": 9.109
+    },
+    {
+     "chunk": "programs:204796:13.1202:5",
+     "score": 9.109
+    },
+    {
+     "chunk": "programs:204796:13.1203:5",
+     "score": 9.109
+    },
+    {
+     "chunk": "programs:204796:13.1301:5",
+     "score": 9.109
+    }
+   ],
+   "evidence_needed": 1,
+   "evidence_retrieved": 1,
+   "evidence_missing": []
+  },
+  "q17": {
+   "retrieved": [
+    {
+     "chunk": "institutions:113856",
+     "score": 18.191
+    },
+    {
+     "chunk": "cost-aid:113856",
+     "score": 17.553
+    },
+    {
+     "chunk": "offerings:113856",
+     "score": 16.18
+    },
+    {
+     "chunk": "cost-aid:436429",
+     "score": 14.271
+    },
+    {
+     "chunk": "outcomes:113856",
+     "score": 11.674
+    },
+    {
+     "chunk": "admissions-enrollment:113856",
+     "score": 11.538
+    },
+    {
+     "chunk": "cost-aid:232946",
+     "score": 11.248
+    },
+    {
+     "chunk": "institutions:436429",
+     "score": 10.57
+    },
+    {
+     "chunk": "programs:113856:11.0101:21",
+     "score": 18.632
+    },
+    {
+     "chunk": "programs:113856:52.0203:21",
+     "score": 18.504
+    },
+    {
+     "chunk": "programs:113856:43.0102:21",
+     "score": 18.253
+    },
+    {
+     "chunk": "programs:113856:04.0901:2",
+     "score": 15.809
+    },
+    {
+     "chunk": "programs:113856:22.0301:2",
+     "score": 15.809
+    },
+    {
+     "chunk": "programs:113856:50.0409:2",
+     "score": 15.809
+    },
+    {
+     "chunk": "programs:113856:47.0104:2",
+     "score": 15.699
+    },
+    {
+     "chunk": "programs:113856:47.0604:2",
+     "score": 15.699
+    },
+    {
+     "chunk": "programs:113856:51.0707:2",
+     "score": 15.699
+    },
+    {
+     "chunk": "programs:113856:51.0707:4",
+     "score": 15.699
+    },
+    {
+     "chunk": "programs:113856:51.0713:2",
+     "score": 15.699
+    },
+    {
+     "chunk": "programs:113856:51.0801:2",
+     "score": 15.699
+    }
+   ],
+   "evidence_needed": 2,
+   "evidence_retrieved": 2,
+   "evidence_missing": []
+  },
+  "q18": {
+   "retrieved": [
+    {
+     "chunk": "offerings:131520",
+     "score": 17.186
+    },
+    {
+     "chunk": "offerings:236948",
+     "score": 14.329
+    },
+    {
+     "chunk": "offerings:193900",
+     "score": 14.317
+    },
+    {
+     "chunk": "offerings:123961",
+     "score": 14.308
+    },
+    {
+     "chunk": "offerings:132903",
+     "score": 13.635
+    },
+    {
+     "chunk": "offerings:230038",
+     "score": 13.633
+    },
+    {
+     "chunk": "offerings:173957",
+     "score": 13.607
+    },
+    {
+     "chunk": "offerings:122755",
+     "score": 13.568
+    },
+    {
+     "chunk": "programs:131520:39.0602:18",
+     "score": 16.251
+    },
+    {
+     "chunk": "programs:131520:22.0101:18",
+     "score": 16.132
+    },
+    {
+     "chunk": "programs:131520:51.2001:18",
+     "score": 16.132
+    },
+    {
+     "chunk": "programs:131520:51.3801:18",
+     "score": 16.132
+    },
+    {
+     "chunk": "programs:131520:51.0401:18",
+     "score": 16.015
+    },
+    {
+     "chunk": "programs:131520:51.1201:18",
+     "score": 16.015
+    },
+    {
+     "chunk": "programs:131520:51.2306:18",
+     "score": 16.015
+    },
+    {
+     "chunk": "programs:131520:51.2308:18",
+     "score": 16.015
+    },
+    {
+     "chunk": "programs:236948:13.0401:19",
+     "score": 12.643
+    },
+    {
+     "chunk": "programs:110565:13.0401:18",
+     "score": 12.099
+    },
+    {
+     "chunk": "programs:110608:13.0401:18",
+     "score": 12.099
+    },
+    {
+     "chunk": "programs:144740:22.0101:18",
+     "score": 12.099
+    }
+   ],
+   "evidence_needed": 40,
+   "evidence_retrieved": 8,
+   "evidence_missing": [
+    "programs:131520:05.0101:17",
+    "programs:131520:09.0199:17",
+    "programs:131520:11.0701:17",
+    "programs:131520:13.0401:17",
+    "programs:131520:13.0406:17",
+    "programs:131520:14.0801:17",
+    "programs:131520:14.1001:17",
+    "programs:131520:14.1901:17",
+    "programs:131520:23.0101:17",
+    "programs:131520:26.0101:17",
+    "programs:131520:26.0202:17",
+    "programs:131520:26.0403:17",
+    "programs:131520:26.0502:17",
+    "programs:131520:26.0801:17",
+    "programs:131520:26.0901:17",
+    "programs:131520:26.1001:17",
+    "programs:131520:27.0101:17",
+    "programs:131520:30.1901:17",
+    "programs:131520:40.0401:17",
+    "programs:131520:40.0501:17",
+    "programs:131520:40.0801:17",
+    "programs:131520:42.0101:17",
+    "programs:131520:42.2803:17",
+    "programs:131520:42.2805:17",
+    "programs:131520:42.2806:17",
+    "programs:131520:44.0701:17",
+    "programs:131520:45.0601:17",
+    "programs:131520:45.1001:17",
+    "programs:131520:45.1101:17",
+    "programs:131520:51.0299:17",
+    "programs:131520:51.2010:17",
+    "programs:131520:54.0101:17"
+   ]
+  },
+  "q19": {
+   "retrieved": [
+    {
+     "chunk": "institutions:178208",
+     "score": 13.884
+    },
+    {
+     "chunk": "cost-aid:123961",
+     "score": 9.898
+    },
+    {
+     "chunk": "offerings:123961",
+     "score": 9.882
+    },
+    {
+     "chunk": "offerings:183026",
+     "score": 7.447
+    },
+    {
+     "chunk": "outcomes:123961",
+     "score": 7.178
+    },
+    {
+     "chunk": "offerings:459736",
+     "score": 7.065
+    },
+    {
+     "chunk": "offerings:110565",
+     "score": 7.025
+    },
+    {
+     "chunk": "offerings:110608",
+     "score": 7.025
+    },
+    {
+     "chunk": "programs:123961:09.0101:5",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0101:7",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0199:7",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0401:5",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0401:7",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0702:7",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0900:7",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0902:5",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0902:7",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0907:7",
+     "score": 18.02
+    },
+    {
+     "chunk": "programs:123961:09.0100:8",
+     "score": 17.889
+    },
+    {
+     "chunk": "programs:123961:09.0101:17",
+     "score": 17.76
+    }
+   ],
+   "evidence_needed": 12,
+   "evidence_retrieved": 12,
+   "evidence_missing": []
+  },
+  "q20": {
+   "retrieved": [
+    {
+     "chunk": "institutions:454227",
+     "score": 49.236
+    },
+    {
+     "chunk": "offerings:454227",
+     "score": 13.058
+    },
+    {
+     "chunk": "outcomes:454227",
+     "score": 9.711
+    },
+    {
+     "chunk": "admissions-enrollment:454227",
+     "score": 7.514
+    },
+    {
+     "chunk": "cost-aid:454227",
+     "score": 6.996
+    },
+    {
+     "chunk": "institutions:173957",
+     "score": 6.78
+    },
+    {
+     "chunk": "offerings:193900",
+     "score": 6.317
+    },
+    {
+     "chunk": "offerings:236948",
+     "score": 6.291
+    },
+    {
+     "chunk": "programs:454227:51.3203:8",
+     "score": 19.033
+    },
+    {
+     "chunk": "programs:454227:44.0701:7",
+     "score": 17.963
+    },
+    {
+     "chunk": "programs:454227:51.2201:7",
+     "score": 14.012
+    },
+    {
+     "chunk": "programs:454227:51.3801:7",
+     "score": 14.012
+    },
+    {
+     "chunk": "programs:454227:51.3803:7",
+     "score": 14.012
+    },
+    {
+     "chunk": "programs:454227:51.3805:7",
+     "score": 14.012
+    },
+    {
+     "chunk": "programs:454227:51.3810:7",
+     "score": 14.012
+    },
+    {
+     "chunk": "programs:454227:51.0912:7",
+     "score": 13.909
+    },
+    {
+     "chunk": "programs:454227:51.3801:8",
+     "score": 13.909
+    },
+    {
+     "chunk": "programs:454227:51.3803:8",
+     "score": 13.909
+    },
+    {
+     "chunk": "programs:454227:51.3805:8",
+     "score": 13.909
+    },
+    {
+     "chunk": "programs:454227:51.3810:8",
+     "score": 13.909
+    }
+   ],
+   "evidence_needed": 4,
+   "evidence_retrieved": 4,
+   "evidence_missing": []
+  }
+ }
+}

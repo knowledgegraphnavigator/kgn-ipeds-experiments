@@ -1,0 +1,1 @@
+{"id": "q19", "answer": 1079, "notes": "Summed completions_total over the 12 retrieved programs-v1.0.csv rows for UNITID 123961 with cip_2digit 09 (rows 9-20, all award levels): 235+11+237+85+52+209+105+76+1+54+3+11 = 1079. Caveat: the total assumes the retrieval returned every USC CIP 09 row; any unretrieved rows would make it an undercount."}

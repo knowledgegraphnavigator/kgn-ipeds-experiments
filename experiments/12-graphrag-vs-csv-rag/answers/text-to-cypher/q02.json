@@ -1,0 +1,1 @@
+{"id": "q02", "answer": null, "query": "MATCH (i:Institution) WHERE i.name = 'Howard University' RETURN i.retentionRateFtPct AS retention_rate_ft_pct", "notes": "Looks up the Howard University institution node and returns its full-time retention rate (fall 2023 cohort returning fall 2024), stored as a 0-100 percent."}

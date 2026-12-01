@@ -1,0 +1,1 @@
+{"id": "q07", "answer": null, "query": "MATCH (i:Institution) WHERE i.openAdmission = true RETURN count(i) AS openAdmissionInstitutions", "notes": "Counts Institution nodes whose openAdmission boolean flag is true; NULL (blank) values are excluded."}

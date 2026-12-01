@@ -1,0 +1,1 @@
+{"id": "q04", "answer": ["Utah Valley University", "Brigham Young University"], "notes": "Used the institutions-v1.0.csv rows [1], [2], [7] and [8] and their state column; rows [1] and [2] have state UT, while [7] is MN and [8] is MO. Only 3 of the 45 institution rows were retrieved, so another Utah school in the dataset could be missing from this context."}

@@ -1,0 +1,247 @@
+# Property graph schema (Cypher)
+
+Engine: Kuzu 0.11 (embedded, Cypher dialect). Kuzu is strongly typed: compare integers to integers, strings to strings.
+
+```
+(:Institution)-[:OFFERS]->(:Offering)-[:IN_FAMILY]->(:CipFamily)
+```
+
+- `Institution`: one node per institution (45 nodes), primary key `unitid`.
+- `Offering`: one node per programs row (institution x 6-digit CIP code x award level) (8034 nodes), primary key `id` = "{unitid}-{cipcode}-{awardLevelCode}".
+- `CipFamily`: one node per 2-digit CIP family (38 nodes): `code` (STRING, two digits with leading zero, e.g. "01"), `title` (STRING).
+- `OFFERS` and `IN_FAMILY` have no properties.
+
+A blank CSV cell is stored as NULL.
+
+## Institution properties
+
+- `unitid` (STRING; CSV `institutions.UNITID`): IPEDS unit ID (join key). 2024-25 (IC Header, collected fall 2024)
+- `opeid` (STRING; CSV `institutions.opeid`): OPE ID (join key for College Scorecard v1.1). 2024-25 (IC Header, collected fall 2024). raw text
+- `name` (STRING; CSV `institutions.name`): Institution name. 2024-25 (IC Header, collected fall 2024)
+- `alias` (STRING; CSV `institutions.alias`): Institution name alias(es). 2024-25 (IC Header, collected fall 2024). free text from IPEDS
+- `address` (STRING; CSV `institutions.address`): Street address. 2024-25 (IC Header, collected fall 2024)
+- `city` (STRING; CSV `institutions.city`): City. 2024-25 (IC Header, collected fall 2024)
+- `state` (STRING; CSV `institutions.state`): State abbreviation. 2024-25 (IC Header, collected fall 2024)
+- `zip` (STRING; CSV `institutions.zip`): ZIP code. 2024-25 (IC Header, collected fall 2024). text, may be ZIP+4
+- `county` (STRING; CSV `institutions.county`): County name. 2024-25 (IC Header, collected fall 2024)
+- `latitude` (DOUBLE; CSV `institutions.latitude`): Latitude. 2024-25 (IC Header, collected fall 2024). decimal degrees
+- `longitude` (DOUBLE; CSV `institutions.longitude`): Longitude. 2024-25 (IC Header, collected fall 2024). decimal degrees
+- `webUrl` (STRING; CSV `institutions.web_url`): Institution website. 2024-25 (IC Header, collected fall 2024). as reported, scheme often omitted
+- `admissionsUrl` (STRING; CSV `institutions.admissions_url`): Admissions office URL. 2024-25 (IC Header, collected fall 2024)
+- `finaidUrl` (STRING; CSV `institutions.finaid_url`): Financial aid office URL. 2024-25 (IC Header, collected fall 2024)
+- `netpriceUrl` (STRING; CSV `institutions.netprice_url`): Net price calculator URL. 2024-25 (IC Header, collected fall 2024)
+- `applicationUrl` (STRING; CSV `institutions.application_url`): Online application URL. 2024-25 (IC Header, collected fall 2024)
+- `veteransUrl` (STRING; CSV `institutions.veterans_url`): Veterans tuition policies URL. 2024-25 (IC Header, collected fall 2024)
+- `sectorCode` (INT64; CSV `institutions.sector_code`): Sector (raw code). 2024-25 (IC Header, collected fall 2024)
+- `sector` (STRING; CSV `institutions.sector`): Sector (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `controlCode` (INT64; CSV `institutions.control_code`): Control of institution (raw code). 2024-25 (IC Header, collected fall 2024)
+- `control` (STRING; CSV `institutions.control`): Control of institution (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `levelCode` (INT64; CSV `institutions.level_code`): Level of institution (raw code). 2024-25 (IC Header, collected fall 2024)
+- `level` (STRING; CSV `institutions.level`): Level of institution (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `highestLevelOfferedCode` (INT64; CSV `institutions.highest_level_offered_code`): Highest level of offering (raw code). 2024-25 (IC Header, collected fall 2024)
+- `highestLevelOffered` (STRING; CSV `institutions.highest_level_offered`): Highest level of offering (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `institutionCategoryCode` (INT64; CSV `institutions.institution_category_code`): Institutional category (raw code). 2024-25 (IC Header, collected fall 2024)
+- `institutionCategory` (STRING; CSV `institutions.institution_category`): Institutional category (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `carnegieBasic2021Code` (INT64; CSV `institutions.carnegie_basic_2021_code`): Carnegie Classification 2021: Basic (raw code). 2024-25 (IC Header, collected fall 2024)
+- `carnegieBasic2021` (STRING; CSV `institutions.carnegie_basic_2021`): Carnegie Classification 2021: Basic (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `hbcuCode` (INT64; CSV `institutions.hbcu_code`): Historically Black College or University (raw code). 2024-25 (IC Header, collected fall 2024)
+- `hbcu` (BOOLEAN; CSV `institutions.hbcu`): Historically Black College or University (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list; 1=Yes 2=No
+- `tribalCode` (INT64; CSV `institutions.tribal_code`): Tribal college (raw code). 2024-25 (IC Header, collected fall 2024)
+- `tribal` (BOOLEAN; CSV `institutions.tribal`): Tribal college (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list; 1=Yes 2=No
+- `localeCode` (INT64; CSV `institutions.locale_code`): Degree of urbanization (NCES locale) (raw code). 2024-25 (IC Header, collected fall 2024)
+- `locale` (STRING; CSV `institutions.locale`): Degree of urbanization (NCES locale) (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `sizeCategoryCode` (INT64; CSV `institutions.size_category_code`): Institution size category (total enrollment) (raw code). 2024-25 (IC Header, collected fall 2024)
+- `sizeCategory` (STRING; CSV `institutions.size_category`): Institution size category (total enrollment) (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `regionCode` (INT64; CSV `institutions.region_code`): Bureau of Economic Analysis (BEA) region (raw code). 2024-25 (IC Header, collected fall 2024)
+- `region` (STRING; CSV `institutions.region`): Bureau of Economic Analysis (BEA) region (decoded label). 2024-25 (IC Header, collected fall 2024). decoded from IPEDS code list
+- `religiousAffiliationCode` (INT64; CSV `institutions.religious_affiliation_code`): Religious affiliation (raw code). 2024-25 (Institutional Characteristics). IPEDS missing/not-applicable codes (-1,-2,-3) and blanks output as blank. -2 = not applicable (no affiliation)
+- `religiousAffiliation` (STRING; CSV `institutions.religious_affiliation`): Religious affiliation (decoded). 2024-25 (Institutional Characteristics). Decoded only for codes 30,54,75,80,94; other codes (e.g. 102) left blank - decode with IC2024_Dict
+- `controlAffiliation` (STRING; CSV `institutions.control_affiliation`): Institutional control or affiliation (decoded). 2024-25 (Institutional Characteristics). 1 Public, 2 For-profit, 3 Nonprofit independent, 4 Nonprofit religious
+- `stratumId` (STRING; CSV `institutions.stratum_id`): Sample stratum ID. see README sample method
+- `stratum` (STRING; CSV `institutions.stratum`): Why selected (stratum definition)
+- `ugTuitionFeesInDistrict` (INT64; CSV `cost-aid.ug_tuition_fees_in_district`): UG published tuition + required fees, in-district, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugTuitionFeesInState` (INT64; CSV `cost-aid.ug_tuition_fees_in_state`): UG published tuition + required fees, in-state, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugTuitionFeesOutOfState` (INT64; CSV `cost-aid.ug_tuition_fees_out_of_state`): UG published tuition + required fees, out-of-state, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugTuitionInDistrict` (INT64; CSV `cost-aid.ug_tuition_in_district`): UG average tuition, full-time, in-district. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugFeesInDistrict` (INT64; CSV `cost-aid.ug_fees_in_district`): UG required fees, full-time, in-district. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugTuitionInState` (INT64; CSV `cost-aid.ug_tuition_in_state`): UG average tuition, full-time, in-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugFeesInState` (INT64; CSV `cost-aid.ug_fees_in_state`): UG required fees, in-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugTuitionOutOfState` (INT64; CSV `cost-aid.ug_tuition_out_of_state`): UG average tuition, full-time, out-of-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugFeesOutOfState` (INT64; CSV `cost-aid.ug_fees_out_of_state`): UG required fees, out-of-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugPerCreditInDistrict` (INT64; CSV `cost-aid.ug_per_credit_in_district`): UG per-credit-hour charge, in-district. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugPerCreditInState` (INT64; CSV `cost-aid.ug_per_credit_in_state`): UG per-credit-hour charge, in-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `ugPerCreditOutOfState` (INT64; CSV `cost-aid.ug_per_credit_out_of_state`): UG per-credit-hour charge, out-of-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradTuitionInDistrict` (INT64; CSV `cost-aid.grad_tuition_in_district`): Graduate average tuition, full-time, in-district. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradFeesInDistrict` (INT64; CSV `cost-aid.grad_fees_in_district`): Graduate required fees, in-district. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradTuitionInState` (INT64; CSV `cost-aid.grad_tuition_in_state`): Graduate average tuition, full-time, in-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradFeesInState` (INT64; CSV `cost-aid.grad_fees_in_state`): Graduate required fees, in-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradTuitionOutOfState` (INT64; CSV `cost-aid.grad_tuition_out_of_state`): Graduate average tuition, full-time, out-of-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradFeesOutOfState` (INT64; CSV `cost-aid.grad_fees_out_of_state`): Graduate required fees, out-of-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradPerCreditInDistrict` (INT64; CSV `cost-aid.grad_per_credit_in_district`): Graduate per-credit-hour charge, in-district. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradPerCreditInState` (INT64; CSV `cost-aid.grad_per_credit_in_state`): Graduate per-credit-hour charge, in-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `gradPerCreditOutOfState` (INT64; CSV `cost-aid.grad_per_credit_out_of_state`): Graduate per-credit-hour charge, out-of-state. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `programReporterTuitionFeesLargestProgram` (INT64; CSV `cost-aid.program_reporter_tuition_fees_largest_program`): Program reporters: tuition + fees for largest program, 2024-25 (non-academic-year schools). 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `booksSupplies` (INT64; CSV `cost-aid.books_supplies`): Books and supplies, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `onCampusRoomBoard` (INT64; CSV `cost-aid.on_campus_room_board`): On-campus room and board, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `onCampusOtherExpenses` (INT64; CSV `cost-aid.on_campus_other_expenses`): On-campus other expenses, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `offCampusRoomBoard` (INT64; CSV `cost-aid.off_campus_room_board`): Off-campus (not with family) room and board, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `offCampusOtherExpenses` (INT64; CSV `cost-aid.off_campus_other_expenses`): Off-campus (not with family) other expenses, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `offCampusWithFamilyOtherExpenses` (INT64; CSV `cost-aid.off_campus_with_family_other_expenses`): Off-campus (with family) other expenses, 2024-25. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `roomChargeAnnual` (INT64; CSV `cost-aid.room_charge_annual`): Typical room charge, academic year. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `boardChargeAnnual` (INT64; CSV `cost-aid.board_charge_annual`): Typical board charge, academic year. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `combinedRoomBoardCharge` (INT64; CSV `cost-aid.combined_room_board_charge`): Combined room and board charge (when not separable). 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `applicationFeeUg` (INT64; CSV `cost-aid.application_fee_ug`): Undergraduate application fee. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `applicationFeeGrad` (INT64; CSV `cost-aid.application_fee_grad`): Graduate application fee. 2024-25 academic year charges. US dollars; blank = not reported/not applicable
+- `tuitionVariesByResidency` (BOOLEAN; CSV `cost-aid.tuition_varies_by_residency`): Tuition varies for in-district/in-state/out-of-state students. 2024-25 academic year charges. 1=Yes 2=No
+- `pctFtftAnyAid` (INT64; CSV `cost-aid.pct_ftft_any_aid`): % of full-time first-time (FTFT) UG awarded any financial aid. 2023-24 aid year. Percent 0-100 or US dollars
+- `pctFtftGrantAid` (INT64; CSV `cost-aid.pct_ftft_grant_aid`): % FTFT UG awarded grant/scholarship aid (any source). 2023-24 aid year. Percent 0-100 or US dollars
+- `avgFtftGrantAid` (INT64; CSV `cost-aid.avg_ftft_grant_aid`): Average grant/scholarship aid to FTFT UG (any source). 2023-24 aid year. Percent 0-100 or US dollars
+- `pctFtftPell` (INT64; CSV `cost-aid.pct_ftft_pell`): % FTFT UG awarded Pell grants. 2023-24 aid year. Percent 0-100 or US dollars
+- `avgFtftPell` (INT64; CSV `cost-aid.avg_ftft_pell`): Average Pell grant to FTFT UG. 2023-24 aid year. Percent 0-100 or US dollars
+- `pctFtftInstitutionalGrant` (INT64; CSV `cost-aid.pct_ftft_institutional_grant`): % FTFT UG awarded institutional grants. 2023-24 aid year. Percent 0-100 or US dollars
+- `avgFtftInstitutionalGrant` (INT64; CSV `cost-aid.avg_ftft_institutional_grant`): Average institutional grant to FTFT UG. 2023-24 aid year. Percent 0-100 or US dollars
+- `pctFtftStateLocalGrant` (INT64; CSV `cost-aid.pct_ftft_state_local_grant`): % FTFT UG awarded state/local grants. 2023-24 aid year. Percent 0-100 or US dollars
+- `pctFtftFederalLoan` (INT64; CSV `cost-aid.pct_ftft_federal_loan`): % FTFT UG awarded federal student loans. 2023-24 aid year. Percent 0-100 or US dollars
+- `avgFtftFederalLoan` (INT64; CSV `cost-aid.avg_ftft_federal_loan`): Average federal student loan to FTFT UG. 2023-24 aid year. Percent 0-100 or US dollars
+- `ugTotalCountSfa` (INT64; CSV `cost-aid.ug_total_count_sfa`): Total number of undergraduates (SFA universe, 2023-24). 2023-24 aid year. Percent 0-100 or US dollars
+- `pctAllUgGrantAid` (INT64; CSV `cost-aid.pct_all_ug_grant_aid`): % of all UG awarded grant aid. 2023-24 aid year. Percent 0-100 or US dollars
+- `avgAllUgGrantAid` (INT64; CSV `cost-aid.avg_all_ug_grant_aid`): Average grant aid, all UG. 2023-24 aid year. Percent 0-100 or US dollars
+- `pctAllUgPell` (INT64; CSV `cost-aid.pct_all_ug_pell`): % of all UG awarded Pell grants. 2023-24 aid year. Percent 0-100 or US dollars
+- `avgAllUgPell` (INT64; CSV `cost-aid.avg_all_ug_pell`): Average Pell grant, all UG. 2023-24 aid year. Percent 0-100 or US dollars
+- `pctAllUgFederalLoan` (INT64; CSV `cost-aid.pct_all_ug_federal_loan`): % of all UG awarded federal loans. 2023-24 aid year. Percent 0-100 or US dollars
+- `avgAllUgFederalLoan` (INT64; CSV `cost-aid.avg_all_ug_federal_loan`): Average federal loan, all UG. 2023-24 aid year. Percent 0-100 or US dollars
+- `openAdmission` (BOOLEAN; CSV `admissions-enrollment.open_admission`): Open admission policy (UG). 2024-25 (Institutional Characteristics). 1=Yes 2=No; open-admission schools do not report ADM, so ADM columns blank
+- `applicants` (INT64; CSV `admissions-enrollment.applicants`): Applicants, first-time degree/cert-seeking UG, fall 2024. Fall 2024 admissions. count
+- `admits` (INT64; CSV `admissions-enrollment.admits`): Admissions (admitted applicants). Fall 2024 admissions. count
+- `enrolledFirstTime` (INT64; CSV `admissions-enrollment.enrolled_first_time`): Enrolled first-time UG (admitted and enrolled). Fall 2024 admissions. count
+- `enrolledFirstTimeFt` (INT64; CSV `admissions-enrollment.enrolled_first_time_ft`): Enrolled first-time, full-time. Fall 2024 admissions. count
+- `enrolledFirstTimePt` (INT64; CSV `admissions-enrollment.enrolled_first_time_pt`): Enrolled first-time, part-time. Fall 2024 admissions. count
+- `admitRatePct` (DOUBLE; CSV `admissions-enrollment.admit_rate_pct`): Admission rate (%), computed. Fall 2024 admissions. derived = admits/applicants*100
+- `yieldPct` (DOUBLE; CSV `admissions-enrollment.yield_pct`): Admissions yield (%), computed. Fall 2024 admissions. derived = enrolled/admits*100
+- `testPolicyCode` (INT64; CSV `admissions-enrollment.test_policy_code`): Admission consideration: admission test scores (SAT/ACT), raw code. Fall 2024 admissions. 1 Required, 2 Recommended, 3 Neither required nor recommended, 4 Do not know, 5 Considered but not required (test-optional)
+- `testPolicy` (STRING; CSV `admissions-enrollment.test_policy`): Admission test score policy (decoded). Fall 2024 admissions. 5 = test-optional
+- `gpaPolicy` (STRING; CSV `admissions-enrollment.gpa_policy`): Admission consideration: secondary school GPA (decoded). Fall 2024 admissions. same coding as ADMCON7
+- `satSubmitPct` (INT64; CSV `admissions-enrollment.sat_submit_pct`): % of enrolled first-time submitting SAT. Fall 2024 admissions
+- `actSubmitPct` (INT64; CSV `admissions-enrollment.act_submit_pct`): % submitting ACT. Fall 2024 admissions
+- `satEbrw25` (INT64; CSV `admissions-enrollment.sat_ebrw_25`): SAT Evidence-Based Reading & Writing 25th pct. Fall 2024 admissions
+- `satEbrw75` (INT64; CSV `admissions-enrollment.sat_ebrw_75`): SAT EBRW 75th pct. Fall 2024 admissions
+- `satMath25` (INT64; CSV `admissions-enrollment.sat_math_25`): SAT Math 25th pct. Fall 2024 admissions
+- `satMath75` (INT64; CSV `admissions-enrollment.sat_math_75`): SAT Math 75th pct. Fall 2024 admissions
+- `actComposite25` (INT64; CSV `admissions-enrollment.act_composite_25`): ACT Composite 25th pct. Fall 2024 admissions
+- `actComposite75` (INT64; CSV `admissions-enrollment.act_composite_75`): ACT Composite 75th pct. Fall 2024 admissions
+- `enrollTotal` (INT64; CSV `admissions-enrollment.enroll_total`): Fall 2024 total enrollment (all students). Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollUg` (INT64; CSV `admissions-enrollment.enroll_ug`): Fall 2024 undergraduate enrollment. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollGrad` (INT64; CSV `admissions-enrollment.enroll_grad`): Fall 2024 graduate enrollment. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollFullTime` (INT64; CSV `admissions-enrollment.enroll_full_time`): Fall 2024 full-time enrollment, all students. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollPartTime` (INT64; CSV `admissions-enrollment.enroll_part_time`): Fall 2024 part-time enrollment, all students. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollUgFirstTime` (INT64; CSV `admissions-enrollment.enroll_ug_first_time`): Fall 2024 first-time degree/cert-seeking UG. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollWomen` (INT64; CSV `admissions-enrollment.enroll_women`): Fall 2024 total enrollment, women. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollNonresident` (INT64; CSV `admissions-enrollment.enroll_nonresident`): Fall 2024 U.S. nonresident (international) students, total. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `enrollUgHispanic` (INT64; CSV `admissions-enrollment.enroll_ug_hispanic`): Fall 2024 Hispanic/Latino UG. Fall 2024 enrollment. EFALEVEL 1=all students, 2=UG total, 4=first-time UG, 12=graduate, 21=full-time total, 41=part-time total
+- `nonresidentSharePct` (DOUBLE; CSV `admissions-enrollment.nonresident_share_pct`): U.S. nonresident share of total enrollment (%). Fall 2024 enrollment. derived
+- `ugHispanicSharePct` (DOUBLE; CSV `admissions-enrollment.ug_hispanic_share_pct`): Hispanic share of UG headcount (%) - HSI proxy. Fall 2024 enrollment. derived; official HSI status uses FTE and eligibility, not available here
+- `deAllExclusively` (INT64; CSV `admissions-enrollment.de_all_exclusively`): Fall 2024 all students enrolled exclusively in distance education. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deAllSome` (INT64; CSV `admissions-enrollment.de_all_some`): Fall 2024 all students enrolled in some (not all) distance education courses. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deAllNone` (INT64; CSV `admissions-enrollment.de_all_none`): Fall 2024 all students not enrolled in any distance education. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deAllOnlineSharePct` (DOUBLE; CSV `admissions-enrollment.de_all_online_share_pct`): Share of all students exclusively distance (%). Fall 2024 enrollment by distance-ed status. derived
+- `deUgExclusively` (INT64; CSV `admissions-enrollment.de_ug_exclusively`): Fall 2024 ug students enrolled exclusively in distance education. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deUgSome` (INT64; CSV `admissions-enrollment.de_ug_some`): Fall 2024 ug students enrolled in some (not all) distance education courses. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deUgNone` (INT64; CSV `admissions-enrollment.de_ug_none`): Fall 2024 ug students not enrolled in any distance education. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deUgOnlineSharePct` (DOUBLE; CSV `admissions-enrollment.de_ug_online_share_pct`): Share of ug students exclusively distance (%). Fall 2024 enrollment by distance-ed status. derived
+- `deGradExclusively` (INT64; CSV `admissions-enrollment.de_grad_exclusively`): Fall 2024 grad students enrolled exclusively in distance education. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deGradSome` (INT64; CSV `admissions-enrollment.de_grad_some`): Fall 2024 grad students enrolled in some (not all) distance education courses. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deGradNone` (INT64; CSV `admissions-enrollment.de_grad_none`): Fall 2024 grad students not enrolled in any distance education. Fall 2024 enrollment by distance-ed status. EFDELEV 1=all, 2=UG, 12=graduate
+- `deGradOnlineSharePct` (DOUBLE; CSV `admissions-enrollment.de_grad_online_share_pct`): Share of grad students exclusively distance (%). Fall 2024 enrollment by distance-ed status. derived
+- `deAllExclusiveInState` (INT64; CSV `admissions-enrollment.de_all_exclusive_in_state`): Exclusively-distance students located in same state as institution. Fall 2024 enrollment by distance-ed status. label from prior-year dictionary ordering (EX1-EX5 = in-state, other state, US state unknown, outside US, unknown); verify with EF2024A_DIST_Dict
+- `deAllExclusiveOutOfState` (INT64; CSV `admissions-enrollment.de_all_exclusive_out_of_state`): Exclusively-distance students located in U.S., different state. Fall 2024 enrollment by distance-ed status. label from prior-year dictionary ordering (EX1-EX5 = in-state, other state, US state unknown, outside US, unknown); verify with EF2024A_DIST_Dict
+- `retentionRateFtPct` (INT64; CSV `admissions-enrollment.retention_rate_ft_pct`): Full-time retention rate (%), fall 2023 cohort to fall 2024. Fall 2024 (retention: fall 2023 cohort returning fall 2024)
+- `retentionRatePtPct` (INT64; CSV `admissions-enrollment.retention_rate_pt_pct`): Part-time retention rate (%). Fall 2024 (retention: fall 2023 cohort returning fall 2024)
+- `retentionCohortFtAdj` (INT64; CSV `admissions-enrollment.retention_cohort_ft_adj`): Full-time adjusted retention cohort. Fall 2024 (retention: fall 2023 cohort returning fall 2024)
+- `studentFacultyRatio` (INT64; CSV `admissions-enrollment.student_faculty_ratio`): Student-to-faculty ratio (x:1), fall 2024. Fall 2024 (retention: fall 2023 cohort returning fall 2024)
+- `enteringUgTotal` (INT64; CSV `admissions-enrollment.entering_ug_total`): Total entering UG students, fall 2024. Fall 2024 (retention: fall 2023 cohort returning fall 2024)
+- `pctEnteringInGrCohort` (INT64; CSV `admissions-enrollment.pct_entering_in_gr_cohort`): % of entering UG in the GR (full-time first-time) cohort. Fall 2024 (retention: fall 2023 cohort returning fall 2024)
+- `distanceCoursesOffered` (BOOLEAN; CSV `offerings.distance_courses_offered`): Offers distance education courses. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `distanceProgramsOffered` (BOOLEAN; CSV `offerings.distance_programs_offered`): Offers programs completely via distance education. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `ugDistanceCourses` (BOOLEAN; CSV `offerings.ug_distance_courses`): UG: distance education courses offered. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `ugDistancePrograms` (BOOLEAN; CSV `offerings.ug_distance_programs`): UG: programs offered completely via distance education. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `ugNoDistance` (BOOLEAN; CSV `offerings.ug_no_distance`): UG: no distance education offered. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `gradDistanceCourses` (BOOLEAN; CSV `offerings.grad_distance_courses`): Graduate: distance education courses offered. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `gradDistancePrograms` (BOOLEAN; CSV `offerings.grad_distance_programs`): Graduate: programs offered completely via distance education. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `gradNoDistance` (BOOLEAN; CSV `offerings.grad_no_distance`): Graduate: no distance education offered. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `creditForLifeExperience` (BOOLEAN; CSV `offerings.credit_for_life_experience`): Accepts credit for life experiences. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; CREDITS1-4 labels from prior-year IC dictionary (CREDITS1 dual credit absent in 2024 file); verify with IC2024_Dict
+- `creditForAp` (BOOLEAN; CSV `offerings.credit_for_ap`): Accepts Advanced Placement (AP) credits. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; CREDITS1-4 labels from prior-year IC dictionary (CREDITS1 dual credit absent in 2024 file); verify with IC2024_Dict
+- `creditNoneOfAbove` (BOOLEAN; CSV `offerings.credit_none_of_above`): None of the listed credit types accepted. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; CREDITS1-4 labels from prior-year IC dictionary (CREDITS1 dual credit absent in 2024 file); verify with IC2024_Dict
+- `yellowRibbon` (BOOLEAN; CSV `offerings.yellow_ribbon`): Yellow Ribbon Program participant (officially approved). 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify
+- `creditForMilitaryTraining` (BOOLEAN; CSV `offerings.credit_for_military_training`): Credit for military training. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify
+- `veteranPointOfContact` (BOOLEAN; CSV `offerings.veteran_point_of_contact`): Dedicated point of contact for veterans/service members. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify
+- `studentVeteranOrg` (BOOLEAN; CSV `offerings.student_veteran_org`): Recognized student veteran organization. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify
+- `servicemembersOpportunityColleges` (BOOLEAN; CSV `offerings.servicemembers_opportunity_colleges`): Member of Servicemembers Opportunity Colleges (SOC). 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify
+- `veteranServicesNone` (BOOLEAN; CSV `offerings.veteran_services_none`): None of the veteran services. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank; VET1-5 labels per prior-year IC dictionary; verify
+- `rotc` (BOOLEAN; CSV `offerings.rotc`): ROTC offered. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `rotcArmy` (BOOLEAN; CSV `offerings.rotc_army`): Army ROTC. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `rotcNavy` (BOOLEAN; CSV `offerings.rotc_navy`): Navy ROTC. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `rotcAirForce` (BOOLEAN; CSV `offerings.rotc_air_force`): Air Force ROTC. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `studyAbroad` (BOOLEAN; CSV `offerings.study_abroad`): Study abroad. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `weekendEveningCollege` (BOOLEAN; CSV `offerings.weekend_evening_college`): Weekend/evening college. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `teacherCertification` (BOOLEAN; CSV `offerings.teacher_certification`): Teacher certification (below postsecondary level). 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `calendarSystem` (STRING; CSV `offerings.calendar_system`): Calendar system. 2024-25 (Institutional Characteristics). 1 Semester,2 Quarter,3 Trimester,4 4-1-4,5 Other,6 Differs by program,7 Continuous
+- `allProgramsDistanceCode` (INT64; CSV `offerings.all_programs_distance_code`): All programs offered completely via distance education (raw code). 2024-25 (Institutional Characteristics). raw code (1/2 observed; likely 1=Yes 2=No) - verify with IC2024_Dict
+- `onCampusHousing` (BOOLEAN; CSV `offerings.on_campus_housing`): Institution provides on-campus housing. 2024-25 academic year charges. 1=Yes 2=No
+- `housingCapacity` (INT64; CSV `offerings.housing_capacity`): Total dormitory capacity. 2024-25 academic year charges. count
+- `ftftRequiredOnCampus` (BOOLEAN; CSV `offerings.ftft_required_on_campus`): Full-time first-time students required to live on campus. 2024-25 academic year charges. 1=Yes 2=No
+- `mealPlanCode` (INT64; CSV `offerings.meal_plan_code`): Meal plan offered (raw code). 2024-25 academic year charges. raw code 1/2/3 - decode with COST1_2024_Dict
+- `offersCertificateLt12Weeks` (BOOLEAN; CSV `offerings.offers_certificate_lt12_weeks`): Award level offered: Certificate <12 weeks. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersCertificate12WeeksLt1Yr` (BOOLEAN; CSV `offerings.offers_certificate_12_weeks_lt1_yr`): Award level offered: Certificate 12 weeks-<1 yr. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersCertificate1Lt2Yrs` (BOOLEAN; CSV `offerings.offers_certificate_1_lt2_yrs`): Award level offered: Certificate 1-<2 yrs. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersAssociates` (BOOLEAN; CSV `offerings.offers_associates`): Award level offered: Associate's. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersCertificate2Lt4Yrs` (BOOLEAN; CSV `offerings.offers_certificate_2_lt4_yrs`): Award level offered: Certificate 2-<4 yrs. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersBachelors` (BOOLEAN; CSV `offerings.offers_bachelors`): Award level offered: Bachelor's. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersPostbaccalaureateCertificate` (BOOLEAN; CSV `offerings.offers_postbaccalaureate_certificate`): Award level offered: Postbaccalaureate certificate. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersMasters` (BOOLEAN; CSV `offerings.offers_masters`): Award level offered: Master's. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersPostMastersCertificate` (BOOLEAN; CSV `offerings.offers_post_masters_certificate`): Award level offered: Post-master's certificate. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersDoctorsResearchScholarship` (BOOLEAN; CSV `offerings.offers_doctors_research_scholarship`): Award level offered: Doctor's research/scholarship. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersDoctorsProfessionalPractice` (BOOLEAN; CSV `offerings.offers_doctors_professional_practice`): Award level offered: Doctor's professional practice. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `offersDoctorsOther` (BOOLEAN; CSV `offerings.offers_doctors_other`): Award level offered: Doctor's other. 2024-25 (Institutional Characteristics). 1=Yes, 0=No (implied no); -2 not applicable -> blank
+- `awardsOffered` (STRING; CSV `offerings.awards_offered`): Award levels offered (list). 2024-25 (Institutional Characteristics). derived
+- `gr4CohortAll` (INT64; CSV `outcomes.gr4_cohort_all`): 4-yr inst: adjusted cohort, all degree/cert-seeking FTFT (2018 cohort). GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr4Completers150All` (INT64; CSV `outcomes.gr4_completers_150_all`): 4-yr inst: completers within 150% normal time. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr4Rate150AllPct` (DOUBLE; CSV `outcomes.gr4_rate_150_all_pct`): 4-yr inst: graduation rate within 150%, all degree-seeking. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr4CohortBach` (INT64; CSV `outcomes.gr4_cohort_bach`): 4-yr inst: adjusted bachelor's-seeking cohort. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr4Rate150BachPct` (DOUBLE; CSV `outcomes.gr4_rate_150_bach_pct`): Bachelor's-seeking graduation rate within 150% (6 yrs). GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr4Rate100BachPct` (DOUBLE; CSV `outcomes.gr4_rate_100_bach_pct`): Bachelor's 4-year (100%) graduation rate. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr4Rate125BachPct` (DOUBLE; CSV `outcomes.gr4_rate_125_bach_pct`): Bachelor's 5-year (125%) graduation rate. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr4TransferOutRatePct` (DOUBLE; CSV `outcomes.gr4_transfer_out_rate_pct`): 4-yr inst: transfer-out rate. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr2Cohort` (INT64; CSV `outcomes.gr2_cohort`): 2-yr inst: adjusted degree/cert-seeking cohort (2021 cohort). GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr2Rate150Pct` (DOUBLE; CSV `outcomes.gr2_rate_150_pct`): 2-yr inst: graduation rate within 150%. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr2TransferOutRatePct` (DOUBLE; CSV `outcomes.gr2_transfer_out_rate_pct`): 2-yr inst: transfer-out rate. GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gradRate150OverallPct` (DOUBLE; CSV `outcomes.grad_rate_150_overall_pct`): Overall graduation rate within 150% (4-yr or 2-yr cohort as applicable). GR2024: 4-yr institutions 2018 entering cohort; 2-yr 2021 cohort (status as of Aug 31, 2024). GR2024 GRTYPE codes inferred from CHRTSTAT/COHORT structure (verify with GR2024_Dict); rate derived = completers/adjusted cohort*100
+- `gr200BachRate100Pct` (INT64; CSV `outcomes.gr200_bach_rate_100_pct`): GR200: bachelor's completion within 100%. GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort. percent as published
+- `gr200BachRate150Pct` (INT64; CSV `outcomes.gr200_bach_rate_150_pct`): GR200: bachelor's completion within 150%. GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort. percent as published
+- `gr200BachRate200Pct` (INT64; CSV `outcomes.gr200_bach_rate_200_pct`): GR200: bachelor's completion within 200% (8 yrs). GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort. percent as published
+- `gr200Lt4Rate100Pct` (INT64; CSV `outcomes.gr200_lt4_rate_100_pct`): GR200: less-than-4-yr inst completion within 100%. GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort. percent as published
+- `gr200Lt4Rate150Pct` (INT64; CSV `outcomes.gr200_lt4_rate_150_pct`): GR200: less-than-4-yr inst completion within 150%. GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort. percent as published
+- `gr200Lt4Rate200Pct` (INT64; CSV `outcomes.gr200_lt4_rate_200_pct`): GR200: less-than-4-yr inst completion within 200%. GR200_24: 4-yr 2016 cohort, 2-yr 2020 cohort. percent as published
+
+## Offering properties
+
+- `id` (STRING): unitid-cipcode-awardLevelCode
+- `cipcode` (STRING; CSV `programs.cipcode`): CIP 2020 6-digit code. Awards conferred July 1, 2023 - June 30, 2024. text XX.XXXX; first majors only (MAJORNUM=1); grand-total CIP 99 excluded
+- `cipTitle` (STRING; CSV `programs.cip_title`): CIP 6-digit title. Awards conferred July 1, 2023 - June 30, 2024. intentionally blank - not in downloaded files; join NCES CIP 2020 list
+- `awardLevelCode` (INT64; CSV `programs.awlevel_code`): Award level (raw code). Awards conferred July 1, 2023 - June 30, 2024
+- `awardLevel` (STRING; CSV `programs.award_level`): Award level (decoded). Awards conferred July 1, 2023 - June 30, 2024
+- `completionsTotal` (INT64; CSV `programs.completions_total`): Total awards conferred (first major), 2023-24. Awards conferred July 1, 2023 - June 30, 2024. count
+- `completionsMen` (INT64; CSV `programs.completions_men`): Awards to men. Awards conferred July 1, 2023 - June 30, 2024. count
+- `completionsWomen` (INT64; CSV `programs.completions_women`): Awards to women. Awards conferred July 1, 2023 - June 30, 2024. count
+- `programsOffered` (INT64; CSV `programs.programs_offered`): Number of programs offered at this CIP x award level. Programs offered, 2023-24 completions survey. AWLEVEL mapped to C2024DEP prefix (3 PASSOC,5 PBACHL,7 PMASTR,17 PDOCRS,18 PDOCPP,19 PDOCOT,20 PCERT1A,21 PCERT1B,2 PCERT2,4 PCERT4,6 PPBACC,8 PPMAST); blank where no DEP match
+- `fullyDistancePrograms` (INT64; CSV `programs.programs_offered_fully_distance`): Programs offered via distance education. Programs offered, 2023-24 completions survey. suffix DE = completely via distance ed (verify with C2024DEP_Dict)
+- `someDistancePrograms` (INT64; CSV `programs.programs_offered_some_distance`): Programs offered with some distance education component. Programs offered, 2023-24 completions survey. suffix DES interpretation inferred - verify with C2024DEP_Dict
+- `distanceEdAvailable` (STRING; CSV `programs.distance_ed_available`): Distance-ed availability flag for program. Programs offered, 2023-24 completions survey. derived from DE/DES counts
+
+## Example (one institution, a few properties; one offering)
+
+```
+(:Institution {unitid: '113193', name: 'Cuesta College', city: 'San Luis Obispo', state: 'CA', sectorCode: 4, sector: 'Public, 2-year', calendarSystem: 'Semester', studentFacultyRatio: 27, ...})
+  -[:OFFERS]->(:Offering {id: '113193-01.0102-3', cipcode: '01.0102', awardLevelCode: 3, awardLevel: "Associate's degree", ...})
+  -[:IN_FAMILY]->(:CipFamily {code: '01', title: 'Agricultural/Animal/Plant/Veterinary Science and Related Fields'})
+```
+

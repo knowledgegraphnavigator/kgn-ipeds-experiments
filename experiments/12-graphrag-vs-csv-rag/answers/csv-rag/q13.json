@@ -1,0 +1,1 @@
+{"id": "q13", "answer": null, "notes": "Row [1] (outcomes-v1.0.csv, UNITID 173957) has gr4_rate_150_all_pct blank, and gr4_cohort_all, gr4_completers_150_all and grad_rate_150_overall_pct are blank too. IPEDS has no value for this graduate-only institution (row [2]: INSTCAT=1), so the rate cannot be given."}

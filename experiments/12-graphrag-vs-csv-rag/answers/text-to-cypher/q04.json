@@ -1,0 +1,1 @@
+{"id": "q04", "answer": null, "query": "MATCH (i:Institution) WHERE i.state = 'UT' RETURN DISTINCT i.name AS name ORDER BY name", "notes": "Filters Institution nodes on the state abbreviation 'UT' and returns each matching institution's name once."}

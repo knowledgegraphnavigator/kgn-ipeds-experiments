@@ -1,0 +1,1 @@
+{"id": "q15", "answer": null, "notes": "The question needs the on_campus_housing column from offerings-v1.0.csv, but no offerings rows were retrieved. The context has only 8 institutions rows (sector only) and 12 programs rows, so I can't tell which institutions lack on-campus housing."}

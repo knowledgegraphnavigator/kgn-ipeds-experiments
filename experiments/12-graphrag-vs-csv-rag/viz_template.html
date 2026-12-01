@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphRAG vs. CSV RAG</title>
+<meta name="description" content="Twenty questions about 45 colleges in IPEDS 2024, answered three ways: an LLM reading retrieved CSV rows, an LLM writing SPARQL and an LLM writing Cypher. Scores by question type, with every answer, query and note.">
+<style>
+:root {
+  --bg: #f7f7f5; --surface: #ffffff; --surface-2: #f0f0ec; --border: #deded8;
+  --text: #1d1d1b; --muted: #66665f; --accent: #2457c5;
+  --ok: #1f7a3d; --ok-bg: #e3f3e8; --bad: #b42318; --bad-bg: #fde7e4; --code: #2a2a27;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+    --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+    --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18; --code: #e2e2dc;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141413; --surface: #1d1d1b; --surface-2: #262624; --border: #3a3a36;
+  --text: #ecece8; --muted: #a3a39b; --accent: #7aa2ff;
+  --ok: #7fd49a; --ok-bg: #1b3324; --bad: #ff8a7a; --bad-bg: #3d1c18; --code: #e2e2dc;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+header, section, footer { max-width: 1500px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 24px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+.sub { color: var(--muted); margin: 0; max-width: 900px; }
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.tile { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; min-width: 0; }
+.tile .big { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.tile .big small { font-size: 16px; color: var(--muted); font-weight: 400; }
+.tile .lab { font-size: 13px; color: var(--muted); }
+.bar { height: 6px; background: var(--bad-bg); border-radius: 3px; margin-top: 8px; overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--ok); }
+section { padding-top: 16px; }
+h2.sec { font-size: 17px; margin: 0 0 8px; }
+.hint { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 14px; border-top: 1px solid var(--border); vertical-align: middle; }
+thead th { border-top: 0; color: var(--muted); font-weight: 600; }
+td.score { font-variant-numeric: tabular-nums; }
+.cnt { display: inline-block; min-width: 3.2em; font-weight: 600; }
+.cnt.all { color: var(--ok); } .cnt.none { color: var(--bad); }
+.dots { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+.dot { width: 26px; height: 22px; padding: 0; border-radius: 5px; border: 1px solid transparent; cursor: pointer;
+  font: 600 10px/20px ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+.dot.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok); }
+.dot.bad { background: var(--bad-bg); color: var(--bad); border-color: var(--bad); }
+.dot[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 10px; }
+.nav button, .nav select { font: inherit; font-size: 13px; padding: 6px 10px; border: 1px solid var(--border);
+  border-radius: 8px; background: var(--surface); color: var(--text); cursor: pointer; max-width: 100%; }
+.nav select { min-width: 0; flex: 1 1 220px; }
+.qbox { padding: 14px; }
+.qbox .qmeta { font-size: 12px; color: var(--muted); }
+.qbox .qtext { font-size: 17px; font-weight: 600; margin: 4px 0 6px; }
+.qbox .gold { font-size: 14px; }
+.qbox .gold b { font-variant-numeric: tabular-nums; }
+.conds { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.cond .head { padding: 12px 14px 8px; }
+.cond h3 { font-size: 15px; margin: 0; }
+.cond .how { font-size: 12px; color: var(--muted); }
+.answer { margin: 0 14px; padding: 8px 10px; border-radius: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.answer.ok { background: var(--ok-bg); color: var(--ok); }
+.answer.bad { background: var(--bad-bg); color: var(--bad); }
+.block { margin: 10px 14px 0; font-size: 13px; }
+.block:last-child { margin-bottom: 14px; }
+.block .k { color: var(--muted); font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
+.block p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.block ul { margin: 4px 0 0; padding-left: 18px; overflow-wrap: anywhere; }
+.err { color: var(--bad); }
+pre { margin: 4px 0 0; padding: 10px 12px; overflow: auto; max-height: 340px; background: var(--surface-2); border-radius: 8px;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--code);
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+details { margin-top: 4px; }
+summary { cursor: pointer; color: var(--accent); }
+footer { padding-top: 16px; padding-bottom: 32px; font-size: 13px; color: var(--muted); }
+footer a, .sub a { color: var(--accent); }
+@media (max-width: 1000px) { .conds { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 720px) {
+  header, section, footer { padding-left: 16px; padding-right: 16px; }
+  h1 { font-size: 22px; }
+  .tiles { gap: 8px; }
+  .tile { padding: 10px; }
+  .tile .big { font-size: 22px; }
+  .tile .big small { font-size: 13px; }
+  th, td { padding: 8px 6px; }
+  th:first-child, td:first-child { padding-left: 10px; }
+  .cnt { display: block; min-width: 0; }
+  .dots { gap: 2px; }
+  .dot { width: 19px; font-size: 9px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>GraphRAG vs. CSV RAG: a 20-question benchmark</h1>
+  <p class="sub">Twenty questions with known answers about 45 colleges in IPEDS 2024, asked three ways: an LLM reading the CSV rows a BM25 search retrieved, an LLM writing SPARQL for an RDF graph, and an LLM writing Cypher for a property graph. One run, one model, 60 answers.</p>
+  <div class="tiles" id="tiles"></div>
+</header>
+<section>
+  <h2 class="sec">Score by question type</h2>
+  <p class="hint">Each square is one question: green is correct, red is wrong. Pick one to see every answer below.</p>
+  <div class="card"><table>
+    <thead><tr id="thead"></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+</section>
+<section>
+  <h2 class="sec">One question, three answers</h2>
+  <div class="nav">
+    <button id="prev" aria-label="Previous question">&larr; Prev</button>
+    <select id="pick" aria-label="Question"></select>
+    <button id="next" aria-label="Next question">Next &rarr;</button>
+  </div>
+  <div class="card qbox" id="qbox"></div>
+  <div class="conds" id="conds"></div>
+</section>
+<footer>
+  Data: NCES IPEDS 2024 collection (HD2024, IC2024, COST1_2024, ADM2024, EF2024A, EF2024A_DIST, EF2024D, GR2024, GR200_24, SFA2324, C2024_A, C2024DEP), 45-institution sample.
+  Answers: claude-opus-5-5, one fresh sub-agent per prompt, 2026-11-29. Queries run on Oxigraph 0.5.13 and Kuzu 0.11.3.
+  Code, prompts, transcripts and results: <a href="https://github.com/knowledgegraphnavigator/kgn-ipeds-experiments/tree/main/experiments/12-graphrag-vs-csv-rag">github.com/knowledgegraphnavigator/kgn-ipeds-experiments</a> ·
+  <a href="https://www.knowledgegraphnavigator.com/">KnowledgeGraphNavigator.com</a>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const SHORT = { "csv-rag": "A. CSV RAG", "text-to-sparql": "B. SPARQL", "text-to-cypher": "C. Cypher" };
+const HOW = {
+  "csv-rag": "Sees the 20 CSV rows BM25 retrieved for the question, answers from them.",
+  "text-to-sparql": "Sees the RDF schema, writes SPARQL. The harness runs it on Oxigraph 0.5.13.",
+  "text-to-cypher": "Sees the property graph schema, writes Cypher. The harness runs it on Kuzu 0.11.3."
+};
+const Q = DATA.questions, C = DATA.conditions;
+let cur = Math.max(0, Q.findIndex(q => "#" + q.id === location.hash));
+if (!location.hash) cur = Q.findIndex(q => q.id === "q09");
+
+function h(tag, cls, text) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (text != null) e.textContent = text;
+  return e;
+}
+
+function tiles() {
+  const box = document.getElementById("tiles");
+  for (const c of C) {
+    const t = h("div", "tile");
+    const big = h("div", "big", c.correct + " "); big.appendChild(h("small", null, "/ " + c.total));
+    t.appendChild(big);
+    t.appendChild(h("div", "lab", c.label));
+    const bar = h("div", "bar"), s = h("span"); s.style.width = (100 * c.correct / c.total) + "%";
+    bar.appendChild(s); t.appendChild(bar);
+    box.appendChild(t);
+  }
+}
+
+function board() {
+  const hr = document.getElementById("thead");
+  hr.appendChild(h("th", null, "Question type"));
+  for (const c of C) hr.appendChild(h("th", null, SHORT[c.key]));
+  const tb = document.getElementById("tbody");
+  for (const [type, label] of Object.entries(DATA.types)) {
+    const qs = Q.filter(q => q.type === type);
+    const tr = document.createElement("tr");
+    tr.appendChild(h("td", null, label));
+    for (const c of C) {
+      const td = h("td", "score");
+      const n = qs.filter(q => q.conds[c.key].correct).length;
+      td.appendChild(h("span", "cnt" + (n === qs.length ? " all" : n === 0 ? " none" : ""), `${n} / ${qs.length}`));
+      const dots = h("span", "dots");
+      for (const q of qs) {
+        const r = q.conds[c.key];
+        const b = h("button", "dot " + (r.correct ? "ok" : "bad"), q.id.slice(1));
+        b.dataset.q = q.id;
+        b.title = `${q.id} ${SHORT[c.key]}: ${r.correct ? "correct" : "wrong" + (r.failure ? " (" + r.failure + ")" : "")}`;
+        b.setAttribute("aria-label", b.title);
+        b.onclick = () => go(Q.findIndex(x => x.id === q.id), true);
+        dots.appendChild(b);
+      }
+      td.appendChild(dots);
+      tr.appendChild(td);
+    }
+    tb.appendChild(tr);
+  }
+}
+
+function block(parent, key, node) {
+  const b = h("div", "block");
+  b.appendChild(h("div", "k", key));
+  b.appendChild(node);
+  parent.appendChild(b);
+  return b;
+}
+
+function rowsText(rows) {
+  return rows.map(r => r.map(v => v === null ? "null" : typeof v === "string" ? v : JSON.stringify(v)).join("  |  ")).join("\n");
+}
+
+function render() {
+  const q = Q[cur];
+  document.getElementById("pick").value = q.id;
+  document.querySelectorAll(".dot").forEach(d => d.setAttribute("aria-current", d.dataset.q === q.id));
+  const qb = document.getElementById("qbox"); qb.innerHTML = "";
+  qb.appendChild(h("div", "qmeta", `${q.id.toUpperCase()} · ${DATA.types[q.type]}`));
+  qb.appendChild(h("div", "qtext", q.question));
+  const g = h("div", "gold", "Gold answer: ");
+  g.appendChild(h("b", null, q.goldNull ? "null (the data has no value)" : q.gold));
+  qb.appendChild(g);
+
+  const box = document.getElementById("conds"); box.innerHTML = "";
+  for (const c of C) {
+    const r = q.conds[c.key];
+    const card = h("article", "card cond");
+    const head = h("div", "head");
+    head.appendChild(h("h3", null, c.label));
+    head.appendChild(h("div", "how", HOW[c.key]));
+    card.appendChild(head);
+    const a = h("div", "answer " + (r.correct ? "ok" : "bad"));
+    const shown = r.answer === "null" ? "null" : r.answer;
+    a.textContent = r.correct ? `Correct: ${shown}` : `Wrong: ${shown}` + (r.failure ? ` (${r.failure})` : "");
+    if (c.key !== "csv-rag" && r.status === "error") a.textContent = "Wrong: the query did not run (query error)";
+    card.appendChild(a);
+
+    if (c.key === "csv-rag") {
+      const ev = r.retrieval;
+      const p = h("p");
+      if (ev.needed) {
+        p.textContent = `Rows a correct answer needs: ${ev.needed}. Found among the ${ev.rows} retrieved rows: ${ev.retrieved}.`;
+        const blk = block(card, "Retrieval", p);
+        if (ev.missing.length) {
+          const det = document.createElement("details");
+          det.appendChild(h("summary", null, `Show the ${ev.missing.length} missing row${ev.missing.length > 1 ? "s" : ""}`));
+          const ul = h("ul");
+          for (const m of ev.missing) ul.appendChild(h("li", null, m));
+          det.appendChild(ul);
+          if (ev.missing.length <= 3) det.open = true;
+          blk.appendChild(det);
+        }
+      } else {
+        p.textContent = `The answer sums ${DATA.bachelorRows.toLocaleString()} bachelor's rows, more than any top-k retrieval can hold. ${ev.rows} rows were retrieved.`;
+        block(card, "Retrieval", p);
+      }
+    } else {
+      block(card, c.key === "text-to-sparql" ? "SPARQL query" : "Cypher query", h("pre", null, r.query || "(none)"));
+      if (r.status === "error") {
+        block(card, "Engine error", h("p", "err", r.error));
+      } else {
+        const p = h("p", null, `${r.rowsReturned} row${r.rowsReturned === 1 ? "" : "s"} returned` +
+          (r.rowsSample && r.rowsSample.length ? (r.rowsReturned > r.rowsSample.length ? ` (first ${r.rowsSample.length} shown)` : "") + ":" : "."));
+        const blk = block(card, "What the query returned", p);
+        if (r.rowsSample && r.rowsSample.length) blk.appendChild(h("pre", null, rowsText(r.rowsSample)));
+      }
+    }
+    block(card, "Model's notes", h("p", null, r.notes || "(none)"));
+    box.appendChild(card);
+  }
+}
+
+function go(i, scroll) {
+  cur = (i + Q.length) % Q.length;
+  history.replaceState(null, "", "#" + Q[cur].id);
+  render();
+  if (scroll) document.getElementById("qbox").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+const pick = document.getElementById("pick");
+for (const q of Q) {
+  const o = h("option", null, `${q.id}: ${q.question.length > 60 ? q.question.slice(0, 58) + "…" : q.question}`);
+  o.value = q.id; pick.appendChild(o);
+}
+pick.onchange = () => go(Q.findIndex(q => q.id === pick.value));
+document.getElementById("prev").onclick = () => go(cur - 1);
+document.getElementById("next").onclick = () => go(cur + 1);
+tiles(); board(); render();
+</script>
+</body>
+</html>
