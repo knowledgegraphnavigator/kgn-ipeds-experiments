@@ -1,7 +1,7 @@
 """Experiment 2: One Question, Four Query Languages.
 
 Loads the same IPEDS CSVs into three stores so one question can be asked
-in SQL, SPARQL and Cypher (ISO GQL runs separately; see run_gql.py):
+three executable ways (plus once more in ISO GQL, written but not executed):
 
   SQL     -> DuckDB tables, straight from the CSVs
   SPARQL  -> an RDF graph (schema.org where it fits, a small kgn: vocabulary

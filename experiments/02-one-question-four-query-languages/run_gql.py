@@ -16,10 +16,9 @@ Notes on GraphLite 0.0.1, the version this was written against:
   nodes are inserted in small batches.
 - Edges can only be created between nodes found with MATCH, and MATCH has no
   index, so each edge statement scans the graph. Loading all 16,068 edges
-  took about seven minutes when this was written. By default this script
-  loads every institution and CIP family but only the health-professions
-  (CIP 51) offerings, which is everything the question can touch; --full
-  loads all 8,034 offerings.
+  took about seven minutes when this was written. By default this script loads every institution and
+  CIP family but only the health-professions (CIP 51) offerings, which is
+  everything the question can touch; --full loads all 8,034 offerings.
 - FILTER, LET and predicates inside node patterns (all valid GQL) don't parse
   yet, so question.gql uses MATCH ... WHERE ... RETURN ... GROUP BY.
 
@@ -29,6 +28,7 @@ The database is created in .work/graphlite with a local-only admin login.
 import argparse
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
